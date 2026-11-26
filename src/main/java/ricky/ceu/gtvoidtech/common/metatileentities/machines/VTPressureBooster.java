@@ -16,10 +16,10 @@ import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
 import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
 
 import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
+import gregicality.multiblocks.api.unification.GCYMMaterials;
 
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
-import ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
@@ -48,7 +48,7 @@ public class VTPressureBooster extends GCYMRecipeMapMultiblockController {
                 .aisle("RSR", "F F", "F F", "F F", "CCC")
                 .where(' ', any())
                 .where('S', selfPredicate())
-                .where('F', frames(VTMaterials.Maraging_Steel_300))
+                .where('F', frames(GCYMMaterials.MaragingSteel300))
                 .where('Q', states(getCasingState2()))
                 .where('E', states(getCasingState3()))
                 .where('R', states(getCasingState1()).or(autoAbilities(true, true, false, false, false, true, false)))

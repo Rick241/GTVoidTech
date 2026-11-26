@@ -1,21 +1,19 @@
 package ricky.ceu.gtvoidtech.common.block.blocks;
 
-import gregtech.api.block.IHeatingCoilBlockStats;
-import gregtech.api.block.VariantActiveBlock;
-import gregtech.api.unification.material.Material;
-import gregtech.api.unification.material.Materials;
-import gregtech.common.ConfigHolder;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.IStringSerializable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import gregicality.multiblocks.common.block.GCYMMetaBlocks;
-import gregicality.multiblocks.common.block.blocks.BlockLargeMultiblockCasing;
-import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
+
+import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.block.VariantActiveBlock;
+import gregtech.api.unification.material.Material;
+import gregtech.api.unification.material.Materials;
 
 public class VTBlockCoil extends VariantActiveBlock<VTBlockCoil.CoilType> {
 
@@ -34,13 +32,15 @@ public class VTBlockCoil extends VariantActiveBlock<VTBlockCoil.CoilType> {
                                     @NotNull EntityLiving.SpawnPlacementType type) {
         return false;
     }
-/*
-    @Override
-    protected boolean isBloomEnabled(CoilType value) {
-        return ConfigHolder.client.coilsActiveEmissiveTextures;
-    }*/
+    /*
+     * @Override
+     * protected boolean isBloomEnabled(CoilType value) {
+     * return ConfigHolder.client.coilsActiveEmissiveTextures;
+     * }
+     */
 
     public enum CoilType implements IStringSerializable, IHeatingCoilBlockStats {
+
         GRAPHITE_COIL("graphite_coil", 3000, 4, 4, 5, Materials.Graphite);
 
         private final String name;

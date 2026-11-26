@@ -20,7 +20,7 @@ public class VTMaterials {
     private VTMaterials() {};
 
     public static void init() {
-        MetaItems.addOrePrefix(VTOrePrefix.nanites);
+        MetaItems.addOrePrefix(VTOrePrefix.vt_nanites);
         VTMatBaseElementMaterials.register();
         VTAlloysList.register();
     }

@@ -35,18 +35,5 @@ public class VTAlloysList {
                 .flags(EXT2_METAL, GENERATE_FRAME, GENERATE_RING, GENERATE_GEAR, GENERATE_DENSE)
                 .components(Aluminium, 3, Oxygen, 2)
                 .build();
-
-        Maraging_Steel_300 = new Material.Builder(VTConfigHolder.startIDs.customMaterialId++,
-                vtid("maraging_steel_300"))
-                        .ingot()
-                        .fluid()
-                        .color(0x505B6E)
-                        .flags(EXT2_METAL, GENERATE_FRAME, GENERATE_RING, GENERATE_GEAR, GENERATE_DENSE)
-                        .components(Iron, 7, Nickel, 2, Cobalt, 1, Molybdenum, 1, Titanium, 1, Aluminium, 1)
-                        .blast(b -> b
-                                .temp(5000, BlastProperty.GasTier.HIGHER)
-                                .blastStats(VA[ZPM], 2800)
-                                .vacuumStats(VA[ZPM]))
-                        .build();
     }
 }

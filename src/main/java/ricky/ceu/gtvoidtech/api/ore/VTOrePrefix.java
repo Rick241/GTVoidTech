@@ -9,6 +9,6 @@ import ricky.ceu.gtvoidtech.api.unification.materials.VTMaterialFlags;
 
 public class VTOrePrefix {
 
-    public static final OrePrefix nanites = new OrePrefix("nanites", -1, null, VTMatIconType.nanites,
-            ENABLE_UNIFICATION, mat -> mat.hasFlag(VTMaterialFlags.GENERATE_NANITES));
+    public static final OrePrefix vt_nanites = new OrePrefix("nanites", -1, null, VTMatIconType.vt_nanites,
+            ENABLE_UNIFICATION, mat -> mat.hasFlag(VTMaterialFlags.GENERATE_VT_NANITES));
 }

@@ -2,18 +2,13 @@ package ricky.ceu.gtvoidtech.api.recipes;
 
 import gregtech.api.recipes.RecipeMap;
 import gregtech.api.recipes.builders.SimpleRecipeBuilder;
-import gregtech.api.recipes.recipeproperties.TemperatureProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_TemperatureProperty;
 
 public class VTRecipeMaps {
 
     public static RecipeMap<SimpleRecipeBuilder> BEDROCK_CRUSHER_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> AIR_COLLECTOR_RECIPES;
 
-
     public static RecipeMap<SimpleRecipeBuilder> HOT_ISOSTATIC_FURNACE;
-
 
     public static void init() {
         BEDROCK_CRUSHER_RECIPES = new RecipeMap<>(
@@ -34,8 +29,6 @@ public class VTRecipeMaps {
                 1, 2,
                 1, 2,
                 new SimpleRecipeBuilder(),
-                true
-        );
+                true);
     }
-
 }

@@ -1,8 +1,11 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
-import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
-import gregicality.multiblocks.common.block.GCYMMetaBlocks;
-import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
+
+import org.jetbrains.annotations.NotNull;
+
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
@@ -11,17 +14,17 @@ import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
 import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import org.jetbrains.annotations.NotNull;
+
+import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
+import gregicality.multiblocks.api.unification.GCYMMaterials;
+import gregicality.multiblocks.common.block.GCYMMetaBlocks;
+import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
+
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
-import ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
-
 
 public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
 
@@ -77,7 +80,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
                 .where('P', abilities(MultiblockAbility.IMPORT_FLUIDS))
                 .where('D', abilities(MultiblockAbility.EXPORT_FLUIDS))
                 .where('M', abilities(MultiblockAbility.MAINTENANCE_HATCH))
-                .where('F', frames(VTMaterials.Maraging_Steel_300))
+                .where('F', frames(GCYMMaterials.MaragingSteel300))
                 .where('Y', states(getCasingState4()))
                 .where('J', states(getCasingState5()))
                 .where('S', selfPredicate())

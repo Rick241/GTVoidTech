@@ -1,9 +1,11 @@
 package ricky.ceu.gtvoidtech.api.recipes.properties;
-import gregtech.api.GTValues;
-import gregtech.api.recipes.recipeproperties.RecipeProperty;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
+
 import org.jetbrains.annotations.NotNull;
+
+import gregtech.api.recipes.recipeproperties.RecipeProperty;
 
 public class HIF_PressureProperty extends RecipeProperty<Integer> {
 
@@ -20,6 +22,7 @@ public class HIF_PressureProperty extends RecipeProperty<Integer> {
         }
         return INSTANCE;
     }
+
     @Override
     public void drawInfo(@NotNull Minecraft minecraft, int x, int y, int color, Object value) {
         int val = castValue(value);

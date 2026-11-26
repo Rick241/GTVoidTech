@@ -13,6 +13,7 @@ public final class VTTextures {
     public static SimpleOverlayRenderer BEDROCK_CRUSHER_CASING;
     public static SimpleOverlayRenderer PRESSURE_BOOSTER_CASING;
     public static SimpleOverlayRenderer HOT_ISOSTATIC_FURNACE_CASING;
+    public static SimpleOverlayRenderer PRESSURE_HATCH_MP;
 
     // Фронтальный оверлей (показывает состояние машины)
     public static OrientedOverlayRenderer BEDROCK_CRUSHER_OVERLAY;
@@ -32,5 +33,7 @@ public final class VTTextures {
 
         HOT_ISOSTATIC_FURNACE_CASING = new SimpleOverlayRenderer("casings/large_multiblock/alumina_isolating_casing");
         HOT_ISOSTATIC_FURNACE_OVERLAY = new OrientedOverlayRenderer("multiblock/large_macerator");
+
+        PRESSURE_HATCH_MP = new SimpleOverlayRenderer("casings/multiblockparts/pressure_hatch");
     }
 }

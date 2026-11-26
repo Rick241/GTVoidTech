@@ -3,7 +3,6 @@ package ricky.ceu.gtvoidtech.common.block;
 import java.util.Objects;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
@@ -51,9 +50,7 @@ public class VTMetaBlocks {
                     block.getMetaFromState(state),
                     new ModelResourceLocation(
                             Objects.requireNonNull(block.getRegistryName()),
-                            MetaBlocks.statePropertiesToString(state.getProperties())
-                    )
-            );
+                            MetaBlocks.statePropertiesToString(state.getProperties())));
         }
     }
 }

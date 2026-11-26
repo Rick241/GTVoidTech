@@ -21,7 +21,6 @@ public class ClientProxy extends CommonProxy {
         VTMetaBlocks.registerItemModels();
     }
 
-
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
         VTMetaBlocks.registerItemModels();

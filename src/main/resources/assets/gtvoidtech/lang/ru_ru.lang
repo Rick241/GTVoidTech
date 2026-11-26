@@ -44,6 +44,9 @@ gtvoidtech.machine.bedrock_crusher.name=Крушитель коренной по
 gtvoidtech.machine.air_compressor.name=Нагнетатель давления
 gtvoidtech.machine.pressure_booster.name=Нагнетатель давления
 gtvoidtech.machine.thermal_isostatic_furnace.name=Изостатическая печь
+gtvoidtech.machine.advanced_chemical_reactor.name=Усовершенствованный Химический Реактор
+gtvoidtech.machine.advanced_steam_large_oven.name=Усовершенствованная Бронзовая Паровая Печь
+gtvoidtech.machine.bronze_muffler.name= Бронзовый выпускной паровой люк
 
 #Названия всех рецептов в машинах
 recipemap.bedrock_crusher.name=Рецепты Крушителя коренной породы
