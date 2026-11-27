@@ -1,8 +1,6 @@
 package ricky.ceu.gtvoidtech.common.item;
 
 import gregtech.api.items.metaitem.MetaItem;
-import net.minecraft.item.Item;
-import ricky.ceu.gtvoidtech.GTVoidTech;
 
 public class VTMetaItems {
 
@@ -10,6 +8,7 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem MACERATED_BEDROCK_DEBRIS;
     public static MetaItem<?>.MetaValueItem BEDROCK_DEBRIS;
     public static MetaItem<?>.MetaValueItem CARBID_TUNGSTEN_GRINDER;
+    public static MetaItem<?>.MetaValueItem BEDROCK_SHARDS;
 
 
     public static void init() {

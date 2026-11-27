@@ -1,13 +1,25 @@
 #Названия предметов
 metaitem.void_core.name=Пустотное ядро
 metaitem.dustVda.name=VDA (Сплав пустотной пыли)
+
+
 metaitem.macerated_bedrock_debris.name=Дробленая куча коренной породы
+metaitem.macerated_bedrock_debris.tooltip.1=§4§lОСТОРОЖНО! §cВ руки не брать, на землю не бросать. §cЕсли бросить, образует облако абразивной пыли!
+metaitem.macerated_bedrock_debris.tooltip.2=§cОпасно для здоровья!
+
 metaitem.bedrock_debris.name=Обломки коренной породы
+metaitem.bedrock_debris.tooltip=§4§lОСТОРОЖНО! §fОбломки очень острые
+
 metaitem.carbid_tungsten_grinder.name=Дробящий диск из карбида вольфрама
+
+#Осколки бедрока
+metaitem.bedrock_shards.name=Бедроковые осколки
+metaitem.bedrock_shards.tooltip=§cВсе еще опасно для здоровья!
 
 #Названия материалов
 gtvoidtech.material.vda=VDA Сплав
-gtvoidtech.material.bedrock_dust=Коренная порода
+gtvoidtech.material.bedrock_dust=Пыль коренной породы
+
 
 #Жидкости
 gtvoidtech.material.hight_pressure_air=Воздух высокого давления
