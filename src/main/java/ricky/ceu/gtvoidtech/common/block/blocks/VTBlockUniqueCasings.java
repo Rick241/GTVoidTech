@@ -1,14 +1,22 @@
 package ricky.ceu.gtvoidtech.common.block.blocks;
 
+import java.util.List;
+
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.IStringSerializable;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.block.VariantBlock;
 
@@ -30,15 +38,41 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
         return false;
     }
 
+    @Override
+    public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flag) {
+        // meta = ordinal enum в VariantBlock
+        int meta = stack.getMetadata();
+        CasingType[] values = CasingType.values();
+        if (meta < 0 || meta >= values.length) return;
+        CasingType type = values[meta];
+        if (!type.usesQuality()) return;
+
+        int quality = 0;
+        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Quality")) {
+            quality = stack.getTagCompound().getInteger("Quality");
+        }
+        if (quality > 0) {
+            tooltip.add(TextFormatting.GREEN + I18n.format("gtvoidtech.tooltip.quality.good", quality));
+        } else {
+            tooltip.add(TextFormatting.GRAY + I18n.format("gtvoidtech.tooltip.quality.poor"));
+        }
+    }
+
     public enum CasingType implements IStringSerializable {
 
-        HYDRAULIC_PRESS("hydraulic_press"),
-        PRESS_PIPE("press_pipe");
+        HYDRAULIC_PRESS("hydraulic_press", false),
+        PRESS_PIPE("press_pipe", true);
 
         private final String name;
+        private final boolean usesQuality;
 
-        CasingType(String name) {
+        CasingType(String name, boolean usesQuality) {
             this.name = name;
+            this.usesQuality = usesQuality;
+        }
+
+        public boolean usesQuality() {
+            return usesQuality;
         }
 
         @Override

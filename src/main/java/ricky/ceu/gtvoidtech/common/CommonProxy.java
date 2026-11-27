@@ -3,11 +3,20 @@ package ricky.ceu.gtvoidtech.common;
 import java.util.Objects;
 import java.util.function.Function;
 
+import appeng.api.AEApi;
+import appeng.api.parts.IPart;
+import appeng.api.util.AEPartLocation;
+import appeng.tile.networking.TileCableBus;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.event.RegistryEvent;
@@ -15,6 +24,7 @@ import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.network.IGuiHandler;
 import net.minecraftforge.registries.IForgeRegistry;
 
 import gregtech.api.GregTechAPI;
@@ -24,18 +34,21 @@ import gregtech.api.unification.material.event.MaterialRegistryEvent;
 import gregtech.api.unification.material.event.PostMaterialEvent;
 
 import ricky.ceu.gtvoidtech.GTVoidTech;
+import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTAirCollectorRecipes;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockCoil;
+import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.recipes.VTRecipes;
+import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 
 @Mod.EventBusSubscriber(modid = GTVoidTech.MODID)
-public abstract class CommonProxy {
+public abstract class CommonProxy implements IGuiHandler {
 
     public void preInit() {
         VTRecipeMaps.init();
@@ -43,6 +56,7 @@ public abstract class CommonProxy {
         VTMetaItems.init();
         VTMetaTileEntities.init();
     }
+
 
     public void init() {
         VTBedrockCrusherRecipes.init();
@@ -106,5 +120,20 @@ public abstract class CommonProxy {
         if (event.getModID().equals(GTVoidTech.MODID)) {
             ConfigManager.sync(GTVoidTech.MODID, Config.Type.INSTANCE);
         }
+    }
+
+
+    @Override
+    public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
+        if (ID == 100) {
+            TileEntity te = world.getTileEntity(new BlockPos(x, y, z));
+            if (te instanceof TileCableBus cable) {
+                IPart part = cable.getPart(AEPartLocation.INTERNAL); // или нужная сторона
+                if (part instanceof PartPatternTerminal terminal) {
+                    return new ContainerPatternTerminal(player.inventory, terminal);
+                }
+            }
+        }
+        return null;
     }
 }

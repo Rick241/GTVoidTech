@@ -22,14 +22,17 @@ public final class VTMetaTileEntities {
     public static VTAdvancedChemicalReactor ADVANCED_CHEMICAL_REACTOR;
     public static VTLargeAdvancedBronzeSteamOven ADVANCED_STEAM_BRONZE_OVEN;
 
-    /** Бронзовый steam muffler (один, не массив тиров) */
+    /**
+     * Бронзовый steam muffler (один, не массив тиров)
+     */
     public static VTBronzeMuffler BRONZE_MUFFLER;
-    /** Стальной steam muffler */
+    /**
+     * Стальной steam muffler
+     */
     public static VTBronzeMuffler STEEL_MUFFLER;
 
     public static MTEPatternHatch PATTERN_HATCH;
 
-    private VTMetaTileEntities() {}
 
     public static void init() {
         MachineItemBlock.addCreativeTab(GTApi.TAB_VT);
@@ -53,5 +56,6 @@ public final class VTMetaTileEntities {
                 new VTAdvancedChemicalReactor(vtid("advanced_chemical_reactor")));
         ADVANCED_STEAM_BRONZE_OVEN = registerMetaTileEntity(3004,
                 new VTLargeAdvancedBronzeSteamOven(vtid("advanced_steam_large_oven")));
+
     }
 }

@@ -2,6 +2,7 @@ package ricky.ceu.gtvoidtech.common.item;
 
 import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.*;
 
+import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 
 import gregtech.api.items.metaitem.MetaItem;
@@ -12,6 +13,8 @@ import ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTMetaItem extends StandardMetaItem {
+
+
 
     public VTMetaItem() {
         super();

@@ -8,11 +8,16 @@ import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 public class VTBedrockCrusherRecipes {
 
     public static void init() {
+        if (VTMetaItems.BEDROCK_DEBRIS == null) {
+            System.err.println("[GTVoidTech] BEDROCK_DEBRIS is null, recipe not registered!");
+            return;
+        }
         VTRecipeMaps.BEDROCK_CRUSHER_RECIPES.recipeBuilder()
-                .fluidInputs(Materials.DrillingFluid.getFluid(100000))
-                .output(VTMetaItems.BEDROCK_DEBRIS, 1)
-                .duration(200)
-                .EUt(131072)
+                .fluidInputs(Materials.DrillingFluid.getFluid(1000))
+                .output(VTMetaItems.BEDROCK_DEBRIS)
+                .duration(2000)
+                .EUt(512)
                 .buildAndRegister();
+        System.out.println("[GTVoidTech] Bedrock Crusher recipe registered");
     }
 }

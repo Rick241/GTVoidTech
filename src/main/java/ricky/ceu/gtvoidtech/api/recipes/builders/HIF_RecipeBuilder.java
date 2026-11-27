@@ -8,6 +8,7 @@ import gregtech.api.recipes.RecipeMap;
 import gregtech.api.util.EnumValidationResult;
 
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
+import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_QualityProperty;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_TemperatureProperty;
 
 public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
@@ -37,6 +38,10 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
                 this.Pressure(((Number) value).intValue());
                 return true;
             }
+            case HIF_QualityProperty.KEY -> {
+                this.Quality(((Number) value).intValue());
+                return true;
+            }
         }
         return super.applyProperty(key, value);
     }
@@ -54,6 +59,14 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
             recipeStatus = EnumValidationResult.INVALID;
         }
         this.applyProperty(HIF_PressureProperty.getInstance(), pressure);
+        return this;
+    }
+
+    public HIF_RecipeBuilder Quality(int quality) {
+        if (quality < 0) {
+            recipeStatus = EnumValidationResult.INVALID;
+        }
+        this.applyProperty(HIF_QualityProperty.getInstance(), quality);
         return this;
     }
 }

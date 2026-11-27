@@ -9,6 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
@@ -37,6 +38,7 @@ import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
 
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
+import ricky.ceu.gtvoidtech.api.unification.materials.VTMatBaseElementMaterials;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
@@ -54,14 +56,26 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
 
     public static final int MAX_PRESSURE = 1000;
     public static final int MAX_PURITY = 100;
-    public static final int ARGON_PER_PRESSURIZE = 1000;
-    public static final int PRESSURE_PER_PRESSURIZE = 50;
-    public static final int PURITY_PER_PRESSURIZE = 10;
+    public static final int ARGON_PER_SECOND = 1000;
+    public static final int PURITY_PER_FULL_PRESSURE = 20;
     public static final int PURITY_LOSS_AFTER_RECIPE = 25;
     public static final int PURITY_LOSS_WITH_FILTER = 5;
+    public static final int PURITY_DECAY_INTERVAL = 100;
+    public static final int DUMP_PER_SECOND = 1000;
+    public static final int PRESSURE_MULTIPLIER = 2; // buffer at 100% = hatchCapacity * 2
 
     private int pressure;
     private int purity;
+    private boolean pressurizingMode = false;
+    private boolean purityGrantedThisCycle = false;
+    private boolean wasFullyDumped = false;
+    private int pressurizeTimer = 0;
+    private int argonBuffer = 0; // mB of argon currently stored inside the structure
+    private int purityDecayTimer = 0;
+    private int dumpTimer = 0;
+
+    public static final int PRESSURIZE_INTERVAL = 20; // ticks
+    public static final long ENERGY_PER_PRESSURIZE = 512; // EU per cycle
 
     public VTHotIsostaticFurnace(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.HOT_ISOSTATIC_FURNACE);
@@ -100,23 +114,289 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         markDirty();
     }
 
-    /** Кнопка GUI: 1000 mB Ar → +pressure, +purity */
-    public void tryPressurize() {
+    /** Кнопка GUI: включает/выключает режим повышения давления */
+    public void togglePressurizingMode() {
+        if (getWorld() == null || getWorld().isRemote) return;
+        if (!isStructureFormed()) {
+            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.no_structure"));
+            return;
+        }
+
+        if (!pressurizingMode) {
+            String reason = getPressurizeFailReason();
+            if (reason != null) {
+                sendMessage(I18n.format("gtvoidtech.gui.hif.msg.cannot_start", reason));
+                return;
+            }
+            pressurizingMode = true;
+            pressurizeTimer = 0;
+            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.mode_on"));
+        } else {
+            pressurizingMode = false;
+            pressurizeTimer = 0;
+            dumpTimer = 0;
+            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.mode_off", argonBuffer));
+        }
+        markDirty();
+    }
+
+    private void sendMessage(String msg) {
+        if (getWorld() == null || getWorld().isRemote) return;
+        // Простое сообщение в чат ближайшим игрокам (для отладки)
+        getWorld().getMinecraftServer().getPlayerList().sendMessage(
+                new TextComponentString("[HIF] " + msg));
+    }
+
+    /** Возвращает причину отказа или null если всё ок */
+    private String getPressurizeFailReason() {
+        if (!hasEnoughEnergy()) return I18n.format("gtvoidtech.gui.hif.fail.no_energy");
+        if (!hasAnyArgon()) return I18n.format("gtvoidtech.gui.hif.fail.no_argon");
+        if (!hasFullArgonHatch()) return I18n.format("gtvoidtech.gui.hif.fail.hatch_not_full");
+        return null;
+    }
+
+    private boolean hasAnyArgon() {
+        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
+            FluidStack content = tank.getFluid();
+            if (content != null && content.amount > 0 && content.getFluid() == Materials.Argon.getFluid()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Проверка: есть энергия, есть аргон и hatch с аргоном полностью полон */
+    private boolean canPressurize() {
+        if (!isStructureFormed()) return false;
+        if (!hasEnoughEnergy()) return false;
+        return hasFullArgonHatch();
+    }
+
+    private boolean hasEnoughEnergy() {
+        long total = 0;
+        var hatches = getAbilities(MultiblockAbility.INPUT_ENERGY);
+        if (hatches.isEmpty()) return false;
+        for (var energy : hatches) {
+            if (energy == null) continue;
+            try {
+                total += energy.getEnergyStored();
+            } catch (Exception ignored) {
+                // fallback: если метод недоступен, считаем что энергия есть
+                return true;
+            }
+        }
+        return total >= ENERGY_PER_PRESSURIZE;
+    }
+
+    /** Hatch с аргоном должен быть полностью заполнен (capacity == amount) */
+    private boolean hasFullArgonHatch() {
+        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
+            FluidStack content = tank.getFluid();
+            if (content == null || content.amount <= 0) continue;
+            if (content.getFluid() != Materials.Argon.getFluid()) continue;
+            // Объём не важен — важно, что hatch полон
+            if (content.amount >= tank.getCapacity()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void update() {
+        super.update();
         if (getWorld() == null || getWorld().isRemote) return;
         if (!isStructureFormed()) return;
 
-        if (!drainArgon(ARGON_PER_PRESSURIZE, true)) return;
-        drainArgon(ARGON_PER_PRESSURIZE, false);
+        if (pressurizingMode) {
+            pressurizeTimer++;
+            if (pressurizeTimer >= PRESSURIZE_INTERVAL) {
+                pressurizeTimer = 0;
+                doPressurizeCycle();
+            }
+        } else {
+            // Режим выключен — сливаем буфер в output
+            dumpTimer++;
+            if (dumpTimer >= PRESSURIZE_INTERVAL) {
+                dumpTimer = 0;
+                dumpBufferToOutput();
+            }
+            // Чистота падает только если в буфере меньше 50% газа
+            int target = getTargetBuffer();
+            boolean hasHalfBuffer = target > 0 && argonBuffer >= target / 2;
+            if (!hasHalfBuffer && purity > 0) {
+                purityDecayTimer++;
+                if (purityDecayTimer >= PURITY_DECAY_INTERVAL) {
+                    purityDecayTimer = 0;
+                    purity = Math.max(0, purity - 1);
+                    markDirty();
+                }
+            } else {
+                purityDecayTimer = 0;
+            }
+        }
+    }
 
-        pressure = Math.min(MAX_PRESSURE, pressure + PRESSURE_PER_PRESSURIZE);
-        purity = Math.min(MAX_PURITY, purity + PURITY_PER_PRESSURIZE);
+    private void doPressurizeCycle() {
+        // Уже 100% — дальше не качаем. Чистота растёт только если перед этим был полный слив
+        if (pressure >= MAX_PRESSURE) {
+            if (wasFullyDumped && !purityGrantedThisCycle) {
+                purity = Math.min(MAX_PURITY, purity + PURITY_PER_FULL_PRESSURE);
+                purityGrantedThisCycle = true;
+                wasFullyDumped = false;
+                sendMessage(I18n.format("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity));
+                markDirty();
+            }
+            return;
+        }
+
+        if (!canPressurize()) {
+            pressurizingMode = false;
+            markDirty();
+            return;
+        }
+        if (!consumeEnergy(ENERGY_PER_PRESSURIZE)) {
+            pressurizingMode = false;
+            markDirty();
+            return;
+        }
+        if (!drainArgon(ARGON_PER_SECOND, false)) {
+            pressurizingMode = false;
+            markDirty();
+            return;
+        }
+
+        argonBuffer += ARGON_PER_SECOND;
+        updatePressureFromBuffer();
+        // Жёсткий потолок: буфер не больше целевого
+        int target = getTargetBuffer();
+        if (argonBuffer > target) {
+            argonBuffer = target;
+        }
         markDirty();
+
+        if (pressure >= MAX_PRESSURE && wasFullyDumped && !purityGrantedThisCycle) {
+            purity = Math.min(MAX_PURITY, purity + PURITY_PER_FULL_PRESSURE);
+            purityGrantedThisCycle = true;
+            wasFullyDumped = false;
+            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity));
+            markDirty();
+        }
+    }
+
+    /** Давление в % от целевого буфера (ёмкость hatch * 2) */
+    private void updatePressureFromBuffer() {
+        int target = getTargetBuffer();
+        if (target <= 0) {
+            pressure = 0;
+            return;
+        }
+        long p = (long) argonBuffer * MAX_PRESSURE / target;
+        pressure = (int) Math.min(MAX_PRESSURE, p);
+    }
+
+    /** Целевой буфер при 100% = ёмкость argon input hatch * 2 */
+    private int getTargetBuffer() {
+        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
+            FluidStack content = tank.getFluid();
+            if (content != null && content.getFluid() == Materials.Argon.getFluid()) {
+                return tank.getCapacity() * PRESSURE_MULTIPLIER;
+            }
+            // Даже пустой hatch с аргоном (после слива) — берём первый подходящий по ёмкости
+        }
+        // Fallback: первый fluid hatch
+        var inputs = getAbilities(MultiblockAbility.IMPORT_FLUIDS);
+        if (!inputs.isEmpty()) {
+            return inputs.get(0).getCapacity() * PRESSURE_MULTIPLIER;
+        }
+        return 16000 * PRESSURE_MULTIPLIER;
+    }
+
+    /** Сливает порцию буфера в output hatch. Останавливается, если нет места. */
+    private void dumpBufferToOutput() {
+        if (argonBuffer <= 0) return;
+        var outputs = getAbilities(MultiblockAbility.EXPORT_FLUIDS);
+        if (outputs.isEmpty()) return;
+
+        IFluidTank output = outputs.get(0);
+        int toDump = Math.min(DUMP_PER_SECOND, argonBuffer);
+
+        // < 95% purity → Dirty Argon, иначе обычный Argon
+        net.minecraftforge.fluids.Fluid outFluid = (purity < 95)
+                ? VTMatBaseElementMaterials.DirtyArgon.getFluid()
+                : Materials.Argon.getFluid();
+        FluidStack stack = new FluidStack(outFluid, toDump);
+
+        int filled = output.fill(stack, true);
+        if (filled > 0) {
+            argonBuffer -= filled;
+            updatePressureFromBuffer();
+            if (argonBuffer <= 0) {
+                wasFullyDumped = true;
+                purityGrantedThisCycle = false; // разрешаем следующий прирост при повторном 100%
+            }
+            markDirty();
+        }
+    }
+
+    private boolean consumeEnergy(long amount) {
+        long remaining = amount;
+        for (var energy : getAbilities(MultiblockAbility.INPUT_ENERGY)) {
+            if (energy == null) continue;
+            long stored = energy.getEnergyStored();
+            long take = Math.min(stored, remaining);
+            if (take > 0) {
+                energy.removeEnergy(take);
+                remaining -= take;
+                if (remaining <= 0) return true;
+            }
+        }
+        return remaining <= 0;
     }
 
     /**
      * Слив аргона из IMPORT_FLUIDS (IFluidTank).
      * Сначала simulate=true, потом false.
      */
+
+    /**
+     * Сливает весь аргон из input fluid hatch в output fluid hatch.
+     * Требует, чтобы ёмкости hatch'ей совпадали.
+     */
+    private String dumpArgonToOutput() {
+        var inputs = getAbilities(MultiblockAbility.IMPORT_FLUIDS);
+        var outputs = getAbilities(MultiblockAbility.EXPORT_FLUIDS);
+        if (inputs.isEmpty() || outputs.isEmpty()) {
+            return "No fluid hatches";
+        }
+
+        IFluidTank input = null;
+        for (IFluidTank t : inputs) {
+            FluidStack c = t.getFluid();
+            if (c != null && c.getFluid() == Materials.Argon.getFluid()) {
+                input = t;
+                break;
+            }
+        }
+        if (input == null) return "No argon in input";
+
+        IFluidTank output = outputs.get(0);
+        if (input.getCapacity() != output.getCapacity()) {
+            return "Input/Output hatch capacity mismatch (" + input.getCapacity() + " vs " + output.getCapacity() + ")";
+        }
+
+        FluidStack content = input.getFluid();
+        if (content == null || content.amount <= 0) return "Input empty";
+
+        // Пытаемся залить весь объём в output
+        int filled = output.fill(content.copy(), true);
+        if (filled > 0) {
+            input.drain(filled, true);
+            return "Dumped " + filled + " mB Argon to output";
+        }
+        return "Output hatch full or cannot accept";
+    }
+
     private boolean drainArgon(int amount, boolean simulate) {
         int needed = amount;
         for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
@@ -139,6 +419,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
      */
     @Override
     public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
+        // Рецепт стартует только при Purity 100% и Pressure >= требуемого (обычно 100%)
         if (purity < MAX_PURITY) {
             return false;
         }
@@ -181,7 +462,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
     protected Widget getFlexButton(int x, int y, int width, int height) {
         return new ClickButtonWidget(x, y, width, height,
                 I18n.format("gtvoidtech.gui.hif.pressurize"),
-                clickData -> tryPressurize())
+                clickData -> togglePressurizingMode())
                 .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
     }
 
@@ -190,10 +471,30 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         super.addDisplayText(textList);
         if (isStructureFormed()) {
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + "Pressure: " + TextFormatting.AQUA + pressure + "/" + MAX_PRESSURE));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressure") + ": "
+                            + TextFormatting.AQUA + pressure + "/" + MAX_PRESSURE));
             TextFormatting color = purity >= MAX_PURITY ? TextFormatting.GREEN : TextFormatting.RED;
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + "Purity: " + color + purity + "%"));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.purity") + ": "
+                            + color + purity + "%"));
+            textList.add(new TextComponentString(
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.argon_buffer") + ": "
+                            + TextFormatting.WHITE + argonBuffer + " / " + getTargetBuffer() + " mB"));
+            TextFormatting modeColor = pressurizingMode ? TextFormatting.GREEN : TextFormatting.DARK_GRAY;
+            String mode = pressurizingMode
+                    ? I18n.format("gtvoidtech.gui.hif.mode.on")
+                    : I18n.format("gtvoidtech.gui.hif.mode.off");
+            textList.add(new TextComponentString(
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressurize_mode") + ": "
+                            + modeColor + mode));
+            if (!pressurizingMode && argonBuffer > 0) {
+                textList.add(new TextComponentString(
+                        TextFormatting.YELLOW + I18n.format("gtvoidtech.gui.hif.dumping")));
+            }
+            if (pressure <= 0 && purity > 0) {
+                textList.add(new TextComponentString(
+                        TextFormatting.RED + I18n.format("gtvoidtech.gui.hif.purity_decaying")));
+            }
         }
     }
 
@@ -281,6 +582,8 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         super.writeToNBT(data);
         data.setInteger("HIFPressure", pressure);
         data.setInteger("HIFPurity", purity);
+        data.setBoolean("HIFPressurizing", pressurizingMode);
+        data.setInteger("HIFArgonBuffer", argonBuffer);
         return data;
     }
 
@@ -289,5 +592,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         super.readFromNBT(data);
         this.pressure = data.getInteger("HIFPressure");
         this.purity = data.getInteger("HIFPurity");
+        this.pressurizingMode = data.getBoolean("HIFPressurizing");
+        this.argonBuffer = data.getInteger("HIFArgonBuffer");
     }
 }

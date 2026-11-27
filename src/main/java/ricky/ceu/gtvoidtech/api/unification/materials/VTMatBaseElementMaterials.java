@@ -15,6 +15,7 @@ public class VTMatBaseElementMaterials {
     public static Material HiPressureAir;
     public static Material LiquidCarbon;
     public static Material HiPressureArgon;
+    public static Material DirtyArgon;
 
     public static void register() {
         VTMaterials.vda = new Material.Builder(id++, vtid("vda"))
@@ -43,6 +44,10 @@ public class VTMatBaseElementMaterials {
 
         HiPressureArgon = new Material.Builder(id++, vtid("hipressure_argon"))
                 .color(0x12FF12)
+                .gas()
+                .build();
+        DirtyArgon = new Material.Builder(id++, vtid("dirty_argon"))
+                .color(0x12FF8)
                 .gas()
                 .build();
     }

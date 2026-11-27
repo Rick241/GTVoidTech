@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "ricky.ceu.gtvoidtech.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    MixinMetaTileEntityHolderCrafting,
+    MixinContainerInterfaceTerminal
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

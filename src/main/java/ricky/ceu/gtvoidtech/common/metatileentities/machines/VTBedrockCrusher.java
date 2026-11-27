@@ -10,6 +10,9 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
 import org.jetbrains.annotations.NotNull;
@@ -46,6 +49,55 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
     @Override
     public MetaTileEntity createMetaTileEntity(IGregTechTileEntity tileEntity) {
         return new VTBedrockCrusher(metaTileEntityId);
+    }
+
+
+    @Override
+    protected void addDisplayText(java.util.List<ITextComponent> textList) {
+        super.addDisplayText(textList);
+        if (!isStructureFormed()) return;
+
+        if (nextBlockPos != null) {
+            textList.add(new TextComponentString(
+                    TextFormatting.GREEN + I18n.format("gtvoidtech.gui.bedrock.found")
+                            + TextFormatting.WHITE + " " + nextBlockPos.getX() + ", "
+                            + nextBlockPos.getY() + ", " + nextBlockPos.getZ()));
+        } else {
+            String coords = lastScanStart != null
+                    ? (lastScanStart.getX() + ", " + lastScanStart.getY() + ", " + lastScanStart.getZ())
+                    : "?";
+            textList.add(new TextComponentString(
+                    TextFormatting.RED + I18n.format("gtvoidtech.gui.bedrock.not_found")
+                            + TextFormatting.GRAY + " (" + coords + ")"));
+        }
+        textList.add(new TextComponentString(
+                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.bedrock.layers")
+                        + ": " + TextFormatting.AQUA + bedrockLayers));
+        textList.add(new TextComponentString(
+                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.bedrock.destroyed")
+                        + ": " + destroyedCount + "/" + MAX_DEPTH));
+        if (!recipeMapWorkable.isActive() && recipeMapWorkable.isWorkingEnabled()) {
+            textList.add(new TextComponentString(
+                    TextFormatting.YELLOW + I18n.format("gtvoidtech.gui.bedrock.need_fluid")));
+        }
+    }
+
+    private void syncScanStatus() {
+        if (getWorld() == null || getWorld().isRemote) return;
+        writeCustomData(101, buf -> {
+            buf.writeBoolean(nextBlockPos != null);
+            if (nextBlockPos != null) {
+                buf.writeBlockPos(nextBlockPos);
+            }
+            if (lastScanStart != null) {
+                buf.writeBoolean(true);
+                buf.writeBlockPos(lastScanStart);
+            } else {
+                buf.writeBoolean(false);
+            }
+            buf.writeByte(destroyedCount);
+            buf.writeByte(bedrockLayers);
+        });
     }
 
     @Override
@@ -132,7 +184,9 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
 
     // Кэшированная информация о следующем блоке (обновляется только при изменениях)
     private BlockPos nextBlockPos = null;
+    private BlockPos lastScanStart = null;
     private boolean nextBlockIsBedrock = false;
+    private int bedrockLayers = 0;
 
     // ------------------------------------------------------------
     // Инициализация
@@ -151,8 +205,18 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
         super.update();
         if (getWorld() == null || getWorld().isRemote) return;
 
-        if (nextBlockPos == null && this.recipeMapWorkable.isWorkingEnabled()) {
-            this.recipeMapWorkable.setWorkingEnabled(false);
+        // Обновляем кэш, если структура собрана и цель ещё не найдена
+        if (isStructureFormed() && nextBlockPos == null) {
+            updateNextBlockCache();
+        }
+        // Нет бедрока — блокируем пуск и сбрасываем прогресс
+        if (isStructureFormed() && (bedrockLayers == 0 || nextBlockPos == null)) {
+            if (this.recipeMapWorkable.isWorkingEnabled() || this.recipeMapWorkable.isActive()) {
+                this.recipeMapWorkable.setWorkingEnabled(false);
+                this.recipeMapWorkable.invalidate();
+                bedrockLayers = 0;
+                syncScanStatus();
+            }
         }
 
         GCYMMultiblockRecipeLogic logic = (GCYMMultiblockRecipeLogic) this.recipeMapWorkable;
@@ -165,13 +229,13 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
             if (currentProgress >= maxProgress && !wasAtMax) {
                 wasAtMax = true;
                 completionTicks = 0;
-                System.out.println(">>> Progress reached max, scheduling destroy.");
+                
             }
             // Если ожидание активно, считаем тики
             if (wasAtMax) {
                 completionTicks++;
                 if (completionTicks >= 2) {
-                    System.out.println(">>> Destroying block now.");
+                    
                     destroyNextBlock();           // уничтожаем кэшированный блок
                     wasAtMax = false;
                     completionTicks = 0;
@@ -189,51 +253,47 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
     // ------------------------------------------------------------
     // Обновление кэша: поиск следующего блока (вызывается редко)
     // ------------------------------------------------------------
+    /**
+     * Ищет следующий блок для разрушения.
+     * Контроллер смотрит наружу, структура — сзади.
+     * Центр (G) = 2 блока назад от контроллера, на 2 ниже его уровня.
+     * Сканируем вниз до Y=0.
+     */
     private void updateNextBlockCache() {
         World world = getWorld();
         if (world == null) return;
 
-        BlockPos controllerPos = getPos();
         EnumFacing front = getFrontFacing();
-
-        // Защита от вертикальных направлений
         if (front == EnumFacing.UP || front == EnumFacing.DOWN) {
             front = EnumFacing.NORTH;
         }
 
-        EnumFacing localX = front.rotateY();
-        EnumFacing localZ = front;
-        BlockPos targetColumn = controllerPos
-                .offset(localX, 0)
-                .offset(localZ, -2);
+        // Задняя сторона контроллера = противоположное направление взгляда
+        EnumFacing back = front.getOpposite();
 
-        int maxY = targetColumn.getY() - 1;
-        if (maxY < 0) {
-            nextBlockPos = null;
-            return;
-        }
+        // Центр структуры: 2 блока назад, на 2 ниже уровня G
+        BlockPos scanStart = getPos()
+                .offset(back, 2)
+                .down(2);
+        lastScanStart = scanStart;
+        syncScanStatus();
 
-        // Ищем сверху вниз (от maxY до 0)
-        for (int y = maxY; y >= 0; y--) {
-            BlockPos checkPos = new BlockPos(targetColumn.getX(), y, targetColumn.getZ());
-            if (!world.isAirBlock(checkPos)) {
-                if (world.getBlockState(checkPos).getBlock() == Blocks.BEDROCK) {
-                    if (destroyedCount < MAX_DEPTH) {
-                        nextBlockPos = checkPos;
-                        nextBlockIsBedrock = true;
-                        return;
-                    } else {
-                        nextBlockPos = null;
-                        return;
-                    }
-                } else {
+        bedrockLayers = 0;
+        nextBlockPos = null;
+        nextBlockIsBedrock = false;
+
+        // Считаем слои бедрока и берём самый верхний
+        for (int y = scanStart.getY(); y >= 0; y--) {
+            BlockPos checkPos = new BlockPos(scanStart.getX(), y, scanStart.getZ());
+            if (world.getBlockState(checkPos).getBlock() == Blocks.BEDROCK) {
+                bedrockLayers++;
+                if (nextBlockPos == null && destroyedCount < MAX_DEPTH) {
                     nextBlockPos = checkPos;
-                    nextBlockIsBedrock = false;
-                    return;
+                    nextBlockIsBedrock = true;
                 }
             }
         }
-        nextBlockPos = null;
+        syncScanStatus();
     }
 
     // ------------------------------------------------------------
@@ -243,7 +303,7 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
         World world = getWorld();
         if (world == null || world.isRemote) return;
         if (nextBlockPos == null) {
-            System.out.println("destroyNextBlock called but nextBlockPos is null.");
+            
             return;
         }
 
@@ -258,11 +318,10 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
             destroyedCount++;
             totalDestroyed++;
             syncDestroyedCount();
-            System.out.println(
-                    "Destroyed bedrock at " + targetPos + " (bedrock " + destroyedCount + " of " + MAX_DEPTH + ")");
+            
         } else {
             totalDestroyed++;
-            System.out.println("Destroyed ordinary block at " + targetPos);
+            
         }
 
         // После разрушения обновляем кэш, чтобы найти следующий блок
@@ -280,6 +339,7 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
             writeCustomData(100, buf -> {
                 buf.ensureWritable(1);
                 buf.writeByte(destroyedCount);
+            buf.writeByte(bedrockLayers);
             });
         }
     }
@@ -289,6 +349,14 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
         super.receiveCustomData(dataId, buf);
         if (dataId == 100 && buf.readableBytes() >= 1) {
             destroyedCount = buf.readByte();
+        }
+        if (dataId == 101) {
+            boolean found = buf.readBoolean();
+            nextBlockPos = found ? buf.readBlockPos() : null;
+            boolean hasStart = buf.readBoolean();
+            lastScanStart = hasStart ? buf.readBlockPos() : null;
+            destroyedCount = buf.readByte();
+            if (buf.readableBytes() >= 1) bedrockLayers = buf.readByte();
         }
     }
 }

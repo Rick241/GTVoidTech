@@ -16,6 +16,7 @@ gtvoidtech.material.aluminum_oxide=Оксид алюминия
 gtvoidtech.material.fluid_carbon=Жидкий углерод
 gtvoidtech.material.maraging_steel_300=Марагеновая сталь 300
 gtvoidtech.material.hipressure_argon=Аргон высокого давления
+gtvoidtech.material.dirty_argon=Загрязнённый аргон
 
 
 
@@ -56,3 +57,21 @@ recipemap.bedrock_crusher.name=Рецепты Крушителя коренно�
 gtvoidtech.machine.bedrock_crusher.description1=Ломает Коренную породу под собой. §cВНИМАНИЕ!§f После того как вся коренная порода сломается, работа прекратится! Дальше вам требуется структуру разобрать и на её месте установить Коллектор пустотной пыли.
 gtvoidtech.machine.bedrock_crusher.description2=§eПринимает§r только:§r §cZMP§r
 gtvoidtech.machine.bedrock_crusher.description3=Не принимает параллели!
+gtvoidtech.gui.bedrock.layers=Слоёв бедрока
+# Hot Isostatic Furnace GUI
+gtvoidtech.gui.hif.pressurize=Нагнетать
+gtvoidtech.gui.hif.pressurize.tooltip=Включить/выключить режим повышения давления
+gtvoidtech.gui.hif.pressure=Давление
+gtvoidtech.gui.hif.purity=Чистота
+gtvoidtech.gui.hif.argon_buffer=Буфер аргона
+gtvoidtech.gui.hif.pressurize_mode=Режим нагнетания
+gtvoidtech.gui.hif.mode.on=ВКЛ
+gtvoidtech.gui.hif.mode.off=ВЫКЛ
+gtvoidtech.gui.hif.dumping=Слив буфера в выход...
+gtvoidtech.gui.hif.purity_decaying=Чистота падает (нет давления)
+
+gtvoidtech.gui.bedrock.found=Бедрок найден:
+gtvoidtech.gui.bedrock.not_found=Бедрок не найден
+gtvoidtech.gui.bedrock.destroyed=Сломано
+gtvoidtech.gui.bedrock.need_fluid=Нужен Drilling Fluid (1000 mB) во входном люке
+

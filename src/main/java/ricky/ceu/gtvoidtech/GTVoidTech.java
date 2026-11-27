@@ -1,15 +1,18 @@
 package ricky.ceu.gtvoidtech;
 
+import appeng.api.AEApi;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
 import gregtech.GTInternalTags;
 
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.CommonProxy;
+import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 
 @Mod(modid = GTVoidTech.MODID,
      name = GTVoidTech.NAME,
@@ -32,5 +35,17 @@ public class GTVoidTech {
         MinecraftForge.EVENT_BUS.register(this);
         GTVTLog.init(event.getModLog());
         proxy.preInit();
+
+        // Register models for the custom Pattern Terminal part
+        AEApi.instance().registries().partModels()
+                .registerModels(PartPatternTerminal.MODEL_OFF, PartPatternTerminal.MODEL_ON);
     }
+
+    @EventHandler
+    public void init(FMLInitializationEvent event) {
+        proxy.init();
+    }
+
+    @Mod.Instance(MODID)
+    public static GTVoidTech instance;
 }

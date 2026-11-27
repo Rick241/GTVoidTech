@@ -1,46 +1,51 @@
 package ricky.ceu.gtvoidtech.mixin;
 
-import net.minecraft.inventory.InventoryCrafting;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+
+import appeng.api.networking.crafting.ICraftingProvider;
+import appeng.api.networking.crafting.ICraftingProviderHelper;
+import appeng.api.networking.crafting.ICraftingPatternDetails;
 
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.MetaTileEntityHolder;
 
-import appeng.api.networking.crafting.ICraftingPatternDetails;
-import appeng.api.networking.crafting.ICraftingProvider;
-import appeng.api.networking.crafting.ICraftingProviderHelper;
+import net.minecraft.inventory.InventoryCrafting;
 
 /**
- * AE2 checks ICraftingProvider on the grid host (holder), not the MTE.
- * Delegates to MTE when it implements ICraftingProvider (MTEPatternHatch).
+ * Makes the MetaTileEntityHolder expose ICraftingProvider when the hosted
+ * MetaTileEntity implements it (needed for MTEPatternHatch).
  */
 @Mixin(value = MetaTileEntityHolder.class, remap = false)
 public abstract class MixinMetaTileEntityHolderCrafting implements ICraftingProvider {
 
     @Shadow
-    MetaTileEntity metaTileEntity;
+    public abstract MetaTileEntity getMetaTileEntity();
 
-    private ICraftingProvider provider() {
-        return metaTileEntity instanceof ICraftingProvider ? (ICraftingProvider) metaTileEntity : null;
+    @Unique
+    private ICraftingProvider gtvoidtech$getProvider() {
+        MetaTileEntity mte = getMetaTileEntity();
+        return (mte instanceof ICraftingProvider) ? (ICraftingProvider) mte : null;
     }
 
     @Override
     public void provideCrafting(ICraftingProviderHelper helper) {
-        ICraftingProvider p = provider();
-        if (p != null) p.provideCrafting(helper);
+        ICraftingProvider provider = gtvoidtech$getProvider();
+        if (provider != null) {
+            provider.provideCrafting(helper);
+        }
     }
 
     @Override
-    public boolean pushPattern(ICraftingPatternDetails details, InventoryCrafting table) {
-        ICraftingProvider p = provider();
-        return p != null && p.pushPattern(details, table);
+    public boolean pushPattern(ICraftingPatternDetails patternDetails, InventoryCrafting table) {
+        ICraftingProvider provider = gtvoidtech$getProvider();
+        return provider != null && provider.pushPattern(patternDetails, table);
     }
 
     @Override
     public boolean isBusy() {
-        ICraftingProvider p = provider();
-        return p != null && p.isBusy();
+        ICraftingProvider provider = gtvoidtech$getProvider();
+        return provider != null && provider.isBusy();
     }
 }
