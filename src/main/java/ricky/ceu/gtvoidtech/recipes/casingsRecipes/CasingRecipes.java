@@ -1,6 +1,5 @@
 package ricky.ceu.gtvoidtech.recipes.casingsRecipes;
 
-import gregtech.api.items.metaitem.MetaItem;
 import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.api.unification.material.Materials;
@@ -8,7 +7,6 @@ import gregtech.api.unification.ore.OrePrefix;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
-import scala.swing.MainFrame;
 
 import static gregtech.api.GTValues.VA;
 import static gregtech.api.GTValues.ZPM;
@@ -17,7 +15,9 @@ import static gregtech.api.recipes.RecipeMaps.ASSEMBLY_LINE_RECIPES;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static gregtech.common.items.MetaItems.*;
-import static gregtech.loaders.recipe.CraftingComponent.SENSOR;
+import static ricky.ceu.gtvoidtech.recipes.VTRecipeHelper.getCircuitByTier;
+
+import ricky.ceu.gtvoidtech.recipes.VTRecipeHelper;
 
 public class CasingRecipes {
     public static void init() {
@@ -38,7 +38,7 @@ public class CasingRecipes {
     }
     private static void bedrockCrusherController() {
         ASSEMBLY_LINE_RECIPES.recipeBuilder()
-                .input(circuit, MarkerMaterials.Tier.ZPM, 4)
+                .input(circuit, getCircuitByTier(ZPM), 4)
                 .input(cableGtSingle, NaquadahAlloy, 16)
                 .input(SENSOR_ZPM, 4)
                 .input(ELECTRIC_MOTOR_ZPM, 2)

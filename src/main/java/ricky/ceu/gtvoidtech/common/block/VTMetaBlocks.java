@@ -14,15 +14,22 @@ import org.jetbrains.annotations.NotNull;
 
 import gregtech.common.blocks.MetaBlocks;
 
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockCoil;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
+import ricky.ceu.gtvoidtech.api.GTApi;
+import ricky.ceu.gtvoidtech.common.block.blocks.*;
 
 public class VTMetaBlocks {
 
     public static VTBlockLargeMultiblockCasing LARGE_MULTIBLOCK_CASING;
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
     public static VTBlockCoil COIL_BLOCKS;
+    public static BlockMotorCasing MOTOR_CASING;
+    public static BlockPistonCasing PISTON_CASING;
+    public static BlockPumpCasing PUMP_CASING;
+    public static BlockConveyorCasing CONVEYOR_CASING;
+    public static BlockRobotArmCasing ROBOT_ARM_CASING;
+    public static BlockEmitterCasing EMITTER_CASING;
+    public static BlockSensorCasing SENSOR_CASING;
+    public static BlockFieldGenCasing FIELD_GEN_CASING;
 
     public static void init() {
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
@@ -32,14 +39,55 @@ public class VTMetaBlocks {
         UNIQUE_CASINGS.setRegistryName("unique_casing");
 
         COIL_BLOCKS = new VTBlockCoil();
-        COIL_BLOCKS.setRegistryName("coil_blocks"); // Имя должно совпадать с blockstates/coil_blocks.json
+        COIL_BLOCKS.setRegistryName("coil_blocks");
+
+
+        MOTOR_CASING = new BlockMotorCasing();
+        MOTOR_CASING.setRegistryName("motor_casing");
+        MOTOR_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        PISTON_CASING = new BlockPistonCasing();
+        PISTON_CASING.setRegistryName("piston_casing");
+        PISTON_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        PUMP_CASING = new BlockPumpCasing();
+        PUMP_CASING.setRegistryName("pump_casing");
+        PUMP_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        CONVEYOR_CASING = new BlockConveyorCasing();
+        CONVEYOR_CASING.setRegistryName("conveyor_casing");
+        CONVEYOR_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        ROBOT_ARM_CASING = new BlockRobotArmCasing();
+        ROBOT_ARM_CASING.setRegistryName("robot_arm_casing");
+        ROBOT_ARM_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        EMITTER_CASING = new BlockEmitterCasing();
+        EMITTER_CASING.setRegistryName("emitter_casing");
+        EMITTER_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        SENSOR_CASING = new BlockSensorCasing();
+        SENSOR_CASING.setRegistryName("sensor_casing");
+        SENSOR_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        FIELD_GEN_CASING = new BlockFieldGenCasing();
+        FIELD_GEN_CASING.setRegistryName("field_gen_casing");
+        FIELD_GEN_CASING.setCreativeTab(GTApi.TAB_VT);
     }
 
     @SideOnly(Side.CLIENT)
     public static void registerItemModels() {
         registerItemModel(LARGE_MULTIBLOCK_CASING);
         registerItemModel(UNIQUE_CASINGS);
-        registerItemModel(COIL_BLOCKS); // <-- ДОБАВЛЯЕМ
+        registerItemModel(COIL_BLOCKS);
+        registerItemModel(MOTOR_CASING);
+        registerItemModel(PISTON_CASING);
+        registerItemModel(PUMP_CASING);
+        registerItemModel(CONVEYOR_CASING);
+        registerItemModel(ROBOT_ARM_CASING);
+        registerItemModel(EMITTER_CASING);
+        registerItemModel(SENSOR_CASING);
+        registerItemModel(FIELD_GEN_CASING);
     }
 
     @SideOnly(Side.CLIENT)

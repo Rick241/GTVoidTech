@@ -10,6 +10,7 @@ public final class GTVoidTechUtil {
 
     private GTVoidTechUtil() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+
     }
 
     @NotNull

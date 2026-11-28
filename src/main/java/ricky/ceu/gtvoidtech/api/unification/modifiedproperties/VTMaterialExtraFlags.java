@@ -4,6 +4,7 @@ import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials.vda;
 
 import gregtech.api.unification.material.Material;
+import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlag;
 
 public final class VTMaterialExtraFlags {
@@ -44,7 +45,7 @@ public final class VTMaterialExtraFlags {
     private static void screwsBolts() {}
 
     private static void frameBoxes() {
-        Material[] materials = { vda };
+        Material[] materials = { vda, Materials.Electrum, Materials.Osmiridium };
 
         setFlags(materials, GENERATE_FRAME);
     }

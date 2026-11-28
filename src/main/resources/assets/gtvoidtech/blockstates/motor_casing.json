@@ -1,0 +1,29 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "gtvoidtech:motor_casing",
+    "textures": {
+      "0": "gtvoidtech:blocks/casings/solid/component_block_lv",
+      "particle": "gtvoidtech:blocks/casings/solid/component_block_lv",
+      "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/lv"
+    }
+  },
+  "variants": {
+    "variant": {
+      "lv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_lv", "particle": "gtvoidtech:blocks/casings/solid/component_block_lv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/lv" } },
+      "mv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_mv", "particle": "gtvoidtech:blocks/casings/solid/component_block_mv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/mv" } },
+      "hv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_hv", "particle": "gtvoidtech:blocks/casings/solid/component_block_hv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/hv" } },
+      "ev": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_ev", "particle": "gtvoidtech:blocks/casings/solid/component_block_ev", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/ev" } },
+      "iv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_iv", "particle": "gtvoidtech:blocks/casings/solid/component_block_iv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/iv" } },
+      "luv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_luv", "particle": "gtvoidtech:blocks/casings/solid/component_block_luv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/luv" } },
+      "zpm": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_zpm", "particle": "gtvoidtech:blocks/casings/solid/component_block_zpm", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/zpm" } },
+      "uv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_uv", "particle": "gtvoidtech:blocks/casings/solid/component_block_uv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/uv" } },
+      "uhv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_uhv", "particle": "gtvoidtech:blocks/casings/solid/component_block_uhv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/uhv" } },
+      "uev": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_uev", "particle": "gtvoidtech:blocks/casings/solid/component_block_uev", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/uev" } },
+      "uiv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_uiv", "particle": "gtvoidtech:blocks/casings/solid/component_block_uiv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/uiv" } },
+      "umv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_umv", "particle": "gtvoidtech:blocks/casings/solid/component_block_umv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/umv" } },
+      "uxv": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_uxv", "particle": "gtvoidtech:blocks/casings/solid/component_block_uxv", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/uxv" } },
+      "max": { "model": "gtvoidtech:motor_casing", "textures": { "0": "gtvoidtech:blocks/casings/solid/component_block_max", "particle": "gtvoidtech:blocks/casings/solid/component_block_max", "all": "gtvoidtech:blocks/casings/solid/casing_component_colors/max" } }
+    }
+  }
+}

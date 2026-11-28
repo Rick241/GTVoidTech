@@ -209,14 +209,20 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
         if (isStructureFormed() && nextBlockPos == null) {
             updateNextBlockCache();
         }
-        // Нет бедрока — блокируем пуск и сбрасываем прогресс
-        if (isStructureFormed() && (bedrockLayers == 0 || nextBlockPos == null)) {
+        // Нет бедрока — блокируем пуск, сбрасываем прогресс и счётчик
+        if (isStructureFormed() && bedrockLayers == 0) {
+            boolean changed = false;
+            if (destroyedCount != 0) {
+                destroyedCount = 0;
+                totalDestroyed = 0;
+                changed = true;
+            }
             if (this.recipeMapWorkable.isWorkingEnabled() || this.recipeMapWorkable.isActive()) {
                 this.recipeMapWorkable.setWorkingEnabled(false);
                 this.recipeMapWorkable.invalidate();
-                bedrockLayers = 0;
-                syncScanStatus();
+                changed = true;
             }
+            if (changed) syncScanStatus();
         }
 
         GCYMMultiblockRecipeLogic logic = (GCYMMultiblockRecipeLogic) this.recipeMapWorkable;

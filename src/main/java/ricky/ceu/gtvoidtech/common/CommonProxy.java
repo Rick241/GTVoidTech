@@ -41,9 +41,11 @@ import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockCoil;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockComponentCasing;
 import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
+import ricky.ceu.gtvoidtech.recipes.VTComponentCasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTRecipes;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 
@@ -61,6 +63,7 @@ public abstract class CommonProxy implements IGuiHandler {
     public void init() {
         VTBedrockCrusherRecipes.init();
         VTAirCollectorRecipes.init();
+        VTComponentCasingRecipes.init();
 
         // Получаем состояние блока (неактивное)
         IBlockState coilState = VTMetaBlocks.COIL_BLOCKS.getState(VTBlockCoil.CoilType.GRAPHITE_COIL);
@@ -83,6 +86,14 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(VTMetaBlocks.LARGE_MULTIBLOCK_CASING);
         registry.register(VTMetaBlocks.UNIQUE_CASINGS);
         registry.register(VTMetaBlocks.COIL_BLOCKS);
+        registry.register(VTMetaBlocks.MOTOR_CASING);
+        registry.register(VTMetaBlocks.PISTON_CASING);
+        registry.register(VTMetaBlocks.PUMP_CASING);
+        registry.register(VTMetaBlocks.CONVEYOR_CASING);
+        registry.register(VTMetaBlocks.ROBOT_ARM_CASING);
+        registry.register(VTMetaBlocks.EMITTER_CASING);
+        registry.register(VTMetaBlocks.SENSOR_CASING);
+        registry.register(VTMetaBlocks.FIELD_GEN_CASING);
     }
 
     // ==================Регистрация блоков типа ItemBlock===//
@@ -92,6 +103,14 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(createItemBlock(VTMetaBlocks.LARGE_MULTIBLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.UNIQUE_CASINGS, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.COIL_BLOCKS, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.MOTOR_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.PISTON_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.PUMP_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.CONVEYOR_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.ROBOT_ARM_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.EMITTER_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.SENSOR_CASING, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.FIELD_GEN_CASING, VariantItemBlock::new));
     }
 
     @SubscribeEvent
