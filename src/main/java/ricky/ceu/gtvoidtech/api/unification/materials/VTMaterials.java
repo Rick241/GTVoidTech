@@ -14,8 +14,9 @@ public class VTMaterials {
     public static Material bedrock_dust;
     public static Material HSLA_Steel;
     public static Material Aluminum_oxide;
-    public static Material Maraging_Steel_300;
-    public static Material HiPressureArgon;
+    public static Material DIFTORBENZENFENON;
+    public static Material HYDROHINON;
+    public static Material POLYEFEIREFIRKETON;
 
     private VTMaterials() {};
 

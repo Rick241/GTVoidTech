@@ -1,6 +1,5 @@
 package ricky.ceu.gtvoidtech.recipes;
 
-import com.cleanroommc.groovyscript.compat.vanilla.OreDict;
 import net.minecraft.item.ItemStack;
 
 import gregtech.api.items.metaitem.MetaItem;
@@ -12,9 +11,6 @@ import gregtech.common.metatileentities.MetaTileEntities;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 
 import static gregtech.api.GTValues.*;
-import static gregtech.api.unification.material.Materials.Iron;
-import static gregtech.api.unification.material.Materials.Steel;
-import static gregtech.api.unification.ore.OrePrefix.frameGt;
 import static gregtech.common.items.MetaItems.*;
 
 /**
@@ -37,12 +33,21 @@ public final class VTRecipeHelper {
             case ZPM -> MarkerMaterials.Tier.ZPM;
             case UV -> MarkerMaterials.Tier.UV;
             case UHV -> MarkerMaterials.Tier.UHV;
-            case UEV -> MarkerMaterials.Tier.UEV;
-            case UIV -> MarkerMaterials.Tier.UIV;
-            case UXV -> MarkerMaterials.Tier.UXV;
-            case OpV -> MarkerMaterials.Tier.OpV;
-            case MAX -> MarkerMaterials.Tier.MAX;
             default -> MarkerMaterials.Tier.ULV;
+        };
+    }
+
+    public static Material getCableMaterial(int tier) {
+        return switch (tier) {
+            case MV -> Materials.Copper;
+            case HV -> Materials.Silver;
+            case EV -> Materials.Aluminium;
+            case IV -> Materials.Tungsten;
+            case LuV -> Materials.NiobiumTitanium;
+            case ZPM -> Materials.VanadiumGallium;
+            case UV -> Materials.YttriumBariumCuprate;
+            case UHV -> Materials.Europium;
+            default -> Materials.Tin;
         };
     }
 
@@ -58,10 +63,6 @@ public final class VTRecipeHelper {
             case ZPM -> ELECTRIC_MOTOR_ZPM;
             case UV -> ELECTRIC_MOTOR_UV;
             case UHV -> ELECTRIC_MOTOR_UHV;
-            case UEV -> ELECTRIC_MOTOR_UEV;
-            case UIV -> ELECTRIC_MOTOR_UIV;
-            case UXV -> ELECTRIC_MOTOR_UXV;
-            case OpV -> ELECTRIC_MOTOR_OpV;
             default -> ELECTRIC_MOTOR_LV;
         };
     }
@@ -76,10 +77,6 @@ public final class VTRecipeHelper {
             case ZPM -> ELECTRIC_PISTON_ZPM;
             case UV -> ELECTRIC_PISTON_UV;
             case UHV -> ELECTRIC_PISTON_UHV;
-            case UEV -> ELECTRIC_PISTON_UEV;
-            case UIV -> ELECTRIC_PISTON_UIV;
-            case UXV -> ELECTRIC_PISTON_UXV;
-            case OpV -> ELECTRIC_PISTON_OpV;
             default -> ELECTRIC_PISTON_LV;
         };
     }
@@ -94,10 +91,6 @@ public final class VTRecipeHelper {
             case ZPM -> ELECTRIC_PUMP_ZPM;
             case UV -> ELECTRIC_PUMP_UV;
             case UHV -> ELECTRIC_PUMP_UHV;
-            case UEV -> ELECTRIC_PUMP_UEV;
-            case UIV -> ELECTRIC_PUMP_UIV;
-            case UXV -> ELECTRIC_PUMP_UXV;
-            case OpV -> ELECTRIC_PUMP_OpV;
             default -> ELECTRIC_PUMP_LV;
         };
     }
@@ -112,10 +105,6 @@ public final class VTRecipeHelper {
             case ZPM -> CONVEYOR_MODULE_ZPM;
             case UV -> CONVEYOR_MODULE_UV;
             case UHV -> CONVEYOR_MODULE_UHV;
-            case UEV -> CONVEYOR_MODULE_UEV;
-            case UIV -> CONVEYOR_MODULE_UIV;
-            case UXV -> CONVEYOR_MODULE_UXV;
-            case OpV -> CONVEYOR_MODULE_OpV;
             default -> CONVEYOR_MODULE_LV;
         };
     }
@@ -130,10 +119,6 @@ public final class VTRecipeHelper {
             case ZPM -> ROBOT_ARM_ZPM;
             case UV -> ROBOT_ARM_UV;
             case UHV -> ROBOT_ARM_UHV;
-            case UEV -> ROBOT_ARM_UEV;
-            case UIV -> ROBOT_ARM_UIV;
-            case UXV -> ROBOT_ARM_UXV;
-            case OpV -> ROBOT_ARM_OpV;
             default -> ROBOT_ARM_LV;
         };
     }
@@ -148,10 +133,6 @@ public final class VTRecipeHelper {
             case ZPM -> EMITTER_ZPM;
             case UV -> EMITTER_UV;
             case UHV -> EMITTER_UHV;
-            case UEV -> EMITTER_UEV;
-            case UIV -> EMITTER_UIV;
-            case UXV -> EMITTER_UXV;
-            case OpV -> EMITTER_OpV;
             default -> EMITTER_LV;
         };
     }
@@ -166,10 +147,6 @@ public final class VTRecipeHelper {
             case ZPM -> SENSOR_ZPM;
             case UV -> SENSOR_UV;
             case UHV -> SENSOR_UHV;
-            case UEV -> SENSOR_UEV;
-            case UIV -> SENSOR_UIV;
-            case UXV -> SENSOR_UXV;
-            case OpV -> SENSOR_OpV;
             default -> SENSOR_LV;
         };
     }
@@ -184,10 +161,6 @@ public final class VTRecipeHelper {
             case ZPM -> FIELD_GENERATOR_ZPM;
             case UV -> FIELD_GENERATOR_UV;
             case UHV -> FIELD_GENERATOR_UHV;
-            case UEV -> FIELD_GENERATOR_UEV;
-            case UIV -> FIELD_GENERATOR_UIV;
-            case UXV -> FIELD_GENERATOR_UXV;
-            case OpV -> FIELD_GENERATOR_OpV;
             default -> FIELD_GENERATOR_LV;
         };
     }
@@ -199,33 +172,21 @@ public final class VTRecipeHelper {
         return MetaTileEntities.HULL[tier].getStackForm();
     }
 
-    /** Кабель тира (для cableGtSingle) */
-    public static Material getCable(int tier) {
-        return switch (tier) {
-            case MV -> Materials.Copper;
-            case HV -> Materials.Gold;
-            case EV -> Materials.Aluminium;
-            case IV -> Materials.Tungsten;
-            case LuV -> Materials.VanadiumGallium;
-            case ZPM -> Materials.Naquadah;
-            case UV -> Materials.NaquadahAlloy;
-            default -> Materials.Tin;
-        };
-    }
-
     /** Пластина тира */
     public static Material getPlate(int tier) {
         return switch (tier) {
-            case MV -> Materials.Aluminium;
-            case HV -> Materials.StainlessSteel;
+            case LV -> Materials.Steel;
+            case MV -> Materials.Bronze;
+            case HV -> Materials.Electrum;
             case EV -> Materials.Titanium;
-            case IV -> Materials.TungstenSteel;
-            case LuV -> Materials.RhodiumPlatedPalladium;
-            case ZPM -> Materials.NaquadahAlloy;
-            case UV -> Materials.Darmstadtium;
-            default -> Steel;
+            case IV -> Materials.Tungsten;
+            case LuV -> Materials.HSSG;
+            case ZPM -> Materials.Osmiridium;
+            case UV -> Materials.Tritanium;
+            default -> Materials.Iron;
         };
     }
+    /**Каркас тира*/
     public static Material getFrameMetallMaterial(int tier) {
         return switch (tier) {
             case LV -> Materials.Steel;
@@ -240,20 +201,7 @@ public final class VTRecipeHelper {
         };
     }
 
-    public static Material getPlateMetallMaterial(int tier) {
-        return switch (tier) {
-            case LV -> Materials.Steel;
-            case MV -> Materials.Bronze;
-            case HV -> Materials.Electrum;
-            case EV -> Materials.Titanium;
-            case IV -> Materials.Tungsten;
-            case LuV -> Materials.HSSG;
-            case ZPM -> Materials.Osmiridium;
-            case UV -> Materials.Tritanium;
-            default -> Materials.Iron;
-        };
-    }
-
+    /**Кольца тира*/
     public static Material getRingMetallMaterial(int tier) {
         return switch (tier) {
             case LV -> Materials.Steel;
@@ -268,30 +216,7 @@ public final class VTRecipeHelper {
         };
     }
 
-    /** Болт / винт тира */
-    public static Material getBolt(int tier) {
-        return getPlate(tier);
-    }
 
-    /** Стержень тира */
-    public static Material getRod(int tier) {
-        return getPlate(tier);
-    }
-
-    /** Шестерня тира */
-    public static Material getGear(int tier) {
-        return getPlate(tier);
-    }
-
-    /** Кольцо тира */
-    public static Material getRing(int tier) {
-        return getPlate(tier);
-    }
-
-    /** Винт тира */
-    public static Material getScrew(int tier) {
-        return getPlate(tier);
-    }
 
     // ======================== Component Casings ========================
     // meta = tier - 1 (LV=0, MV=1, HV=2, EV=3, IV=4)

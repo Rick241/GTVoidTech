@@ -1,5 +1,9 @@
 package ricky.ceu.gtvoidtech.recipes;
 
+import gregtech.api.items.metaitem.MetaItem;
+import gregtech.api.unification.ore.OrePrefix;
+import gregtech.common.items.MetaItems;
+
 import static gregtech.api.GTValues.LV;
 import static gregtech.api.GTValues.VA;
 import static gregtech.api.recipes.RecipeMaps.ASSEMBLER_RECIPES;
@@ -12,7 +16,7 @@ public final class VTComponentCasingRecipes {
     private VTComponentCasingRecipes() {}
 
     public static void init() {
-        // LV=1 ... MAX=14
+        // For ASSEMBLER Recipes LV=1 ... MAX=14. Default=8
         for (int tier = LV; tier <= 14; tier++) {
             motor(tier);
             piston(tier);
@@ -29,9 +33,10 @@ public final class VTComponentCasingRecipes {
         ASSEMBLER_RECIPES.recipeBuilder()
                 .circuitMeta(tier)
                 .input(frameGt, getFrameMetallMaterial(tier))
-                .input(plate, getPlateMetallMaterial(tier), 4)
+                .input(plate, getPlate(tier), 4)
                 .input(ring, getRingMetallMaterial(tier), 2)
                 .inputs(getMotor(tier).getStackForm())
+                .input(cableGtSingle, (getCableMaterial(tier)))
                 .outputs(getMotorCasing(tier))
                 .EUt(VA[LV])
                 .duration(50)
