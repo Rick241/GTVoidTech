@@ -1,4 +1,4 @@
-package ricky.ceu.gtvoidtech.api.unification.materials;
+package ricky.ceu.gtvoidtech.api.unification.material.materialinfo;
 
 import gregtech.api.unification.material.info.MaterialIconType;
 

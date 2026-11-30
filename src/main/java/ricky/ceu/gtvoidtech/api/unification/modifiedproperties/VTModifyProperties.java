@@ -1,18 +1,21 @@
 package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 
 import static gregtech.api.unification.material.properties.PropertyKey.*;
-import static gregtech.api.unification.material.properties.PropertyKey.INGOT;
-import static ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials.vda;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
+
 
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.properties.*;
-import gregtech.api.unification.material.properties.IngotProperty;
+
 
 public final class VTModifyProperties {
 
     public static void init() {
         ingots();
         dusts();
+    }
+
+    public static void initLate() {
     }
 
     private static void ingots() {

@@ -38,8 +38,9 @@ import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
 
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
-import ricky.ceu.gtvoidtech.api.unification.materials.VTMatBaseElementMaterials;
+import ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
+import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
@@ -323,7 +324,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
 
         // < 95% purity → Dirty Argon, иначе обычный Argon
         net.minecraftforge.fluids.Fluid outFluid = (purity < 95)
-                ? VTMatBaseElementMaterials.DirtyArgon.getFluid()
+                ? VTMaterials.DirtyArgon.getFluid()
                 : Materials.Argon.getFluid();
         FluidStack stack = new FluidStack(outFluid, toDump);
 

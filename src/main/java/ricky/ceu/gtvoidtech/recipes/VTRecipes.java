@@ -9,10 +9,10 @@ import ricky.ceu.gtvoidtech.recipes.mixer.mixerRecipes;
 public class VTRecipes {
 
     public static void init() {
-        mixerRecipes.init();
         alloyBlastRecipes.init();
         CasingRecipes.init();
         chainBedrockRecipe.init();
         chainQuantTonnelSMDTransistor.init();
+        //mixerRecipes.init();
     }
 }

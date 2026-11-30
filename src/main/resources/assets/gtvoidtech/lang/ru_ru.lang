@@ -25,6 +25,7 @@ gtvoidtech.material.diftorbenzenfenon=4,4 Дифторбензофенон
 gtvoidtech.material.hydro_hinon=Гидрохинон
 gtvoidtech.material.polyefirefirketon=Полиэфирэфиркетон
 gtvoidtech.material.graphene_oxygen=Оксид графена
+gtvoidtech.material.ethylanthraquinone=2-Этилантрахинон
 
 
 #Жидкости
@@ -39,7 +40,7 @@ gtvoidtech.material.dirty_argon=Загрязнённый аргон
 
 
 #Названия вкладки мода в креативном меню
-itemGroup.GT: Void Tech=GT: Void Tech
+itemGroup.GT:Void Tech=GT:Void Tech
 
 # Обшивки
 tile.multiblock_casing.vda_casing.name=VDA Корпус

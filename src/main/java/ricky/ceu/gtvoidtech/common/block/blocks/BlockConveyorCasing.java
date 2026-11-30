@@ -11,6 +11,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+
 public class BlockConveyorCasing extends VariantBlock<BlockConveyorCasing.ConveyorCasingTier> {
 
     public BlockConveyorCasing() {
@@ -76,5 +77,4 @@ public class BlockConveyorCasing extends VariantBlock<BlockConveyorCasing.Convey
             this.name = name;
         }
     }
-
 }

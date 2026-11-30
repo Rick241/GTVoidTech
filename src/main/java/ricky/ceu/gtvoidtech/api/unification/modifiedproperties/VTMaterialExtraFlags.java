@@ -1,7 +1,7 @@
 package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 
 import static gregtech.api.unification.material.info.MaterialFlags.*;
-import static ricky.ceu.gtvoidtech.api.unification.materials.VTMaterials.vda;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;

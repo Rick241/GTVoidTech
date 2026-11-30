@@ -40,6 +40,10 @@ public class VTConfigHolder {
                 "Default: 9000" })
         @Config.RangeInt(min = 0)
         public int customMaterialId = 9000;
+
+
+        @Config.RangeInt(min = 10000)
+        public int uniqMaterialId = 10000;
     }
 
     public static class General {

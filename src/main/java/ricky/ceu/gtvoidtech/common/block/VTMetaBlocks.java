@@ -21,7 +21,6 @@ public class VTMetaBlocks {
 
     public static VTBlockLargeMultiblockCasing LARGE_MULTIBLOCK_CASING;
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
-    public static VTBlockCoil COIL_BLOCKS;
     public static BlockMotorCasing MOTOR_CASING;
     public static BlockPistonCasing PISTON_CASING;
     public static BlockPumpCasing PUMP_CASING;
@@ -37,9 +36,6 @@ public class VTMetaBlocks {
 
         UNIQUE_CASINGS = new VTBlockUniqueCasings();
         UNIQUE_CASINGS.setRegistryName("unique_casing");
-
-        COIL_BLOCKS = new VTBlockCoil();
-        COIL_BLOCKS.setRegistryName("coil_blocks");
 
 
         MOTOR_CASING = new BlockMotorCasing();
@@ -79,7 +75,6 @@ public class VTMetaBlocks {
     public static void registerItemModels() {
         registerItemModel(LARGE_MULTIBLOCK_CASING);
         registerItemModel(UNIQUE_CASINGS);
-        registerItemModel(COIL_BLOCKS);
         registerItemModel(MOTOR_CASING);
         registerItemModel(PISTON_CASING);
         registerItemModel(PUMP_CASING);
