@@ -5,3 +5,4 @@ Working with the new materials will require a Mass Spectrometer — a new multib
 
 Work in progress!
 
+<img width="2048" height="375" alt="void_tech_title" src="https://github.com/user-attachments/assets/a76f1c09-a3fb-42b5-8f76-5125994949f3" />
