@@ -19,13 +19,27 @@ metaitem.bedrock_shards.tooltip=§cВсе еще опасно для здоро�
 #Названия материалов
 gtvoidtech.material.vda=VDA Сплав
 gtvoidtech.material.bedrock_dust=Пыль коренной породы
-gtvoidtech.material.silicone_carbide=Карбид крения
+gtvoidtech.material.silicon_carbide=Карбид кремния
 gtvoidtech.material.gallium_nitride=Нитрид галлия
-gtvoidtech.material.diftorbenzenfenon=4,4 Дифторбензофенон
+gtvoidtech.material.difluorobenzophenone=4,4 Дифторбензофенон
 gtvoidtech.material.hydro_hinon=Гидрохинон
 gtvoidtech.material.polyefirefirketon=Полиэфирэфиркетон
-gtvoidtech.material.graphene_oxygen=Оксид графена
+gtvoidtech.material.graphene_oxide=Оксид графена
 gtvoidtech.material.ethylanthraquinone=2-Этилантрахинон
+gtvoidtech.material.silane=Силан
+gtvoidtech.material.trimethylgallium=Триметилгаллий
+
+metaitem.gallium_nitride_boule.name=Буля из нитрида галлия
+metaitem.gallium_nitride_wafer.name=Пластина нитрида галлия
+metaitem.quantum_tunnel_wafer.name=Пластина с квантовым туннелированием
+metaitem.quantum_tunnel_chip.name=Кристалл с квантовым туннелированием
+gtvoidtech.material.fluorobenzene=Фторбензол
+gtvoidtech.material.hydroquinone=Гидрохинон
+gtvoidtech.material.polyether_ether_ketone=Полиэфирэфиркетон
+gtvoidtech.material.aluminium_nitride=Нитрид алюминия
+gtvoidtech.material.tantalum_pentoxide=Пентоксид тантала
+gtvoidtech.material.permendur=Пермендюр
+gtvoidtech.material.boron_doped_silicon_carbide=Легированный бором карбид кремния
 
 
 #Жидкости
@@ -36,6 +50,8 @@ gtvoidtech.material.fluid_carbon=Жидкий углерод
 gtvoidtech.material.maraging_steel_300=Марагеновая сталь 300
 gtvoidtech.material.hipressure_argon=Аргон высокого давления
 gtvoidtech.material.dirty_argon=Загрязнённый аргон
+gtvoidtech.material.silicon_tetrachloride=Тетрахлорид кремния
+gtvoidtech.material.diftorbenzenfenon=Дифторбензолфенон
 
 
 

@@ -29,6 +29,14 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem QUANTUM_TONNEL_SMD_RESISTOR;
     public static MetaItem<?>.MetaValueItem QUANTUM_TONNEL_SMD_TRANSISTOR;
 
+    //=========Boule
+    //=========Wafers & Boules
+    public static MetaItem<?>.MetaValueItem GALLIUM_NITRIDE_BOULE;
+    public static MetaItem<?>.MetaValueItem GALLIUM_NITRIDE_WAFER;
+    public static MetaItem<?>.MetaValueItem QUANTUM_TUNNEL_WAFER; // Необязательно: пластина с чипами после лазера
+    public static MetaItem<?>.MetaValueItem QUANTUM_TUNNEL_CHIP;  // Необязательно: нарезанный чип для UHV схем
+
+
     public static void init() {
         VTMetaItem item = new VTMetaItem();
         item.setRegistryName("vt_meta_item");

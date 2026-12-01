@@ -1,9 +1,15 @@
 package ricky.ceu.gtvoidtech.recipes;
 
 import ricky.ceu.gtvoidtech.recipes.alloyblast.alloyBlastRecipes;
+import ricky.ceu.gtvoidtech.recipes.autoclaveRecipes.autoclaveRecipes;
 import ricky.ceu.gtvoidtech.recipes.casingsRecipes.CasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.chainRecipes.chainBedrockRecipe;
+import ricky.ceu.gtvoidtech.recipes.chainRecipes.chainBouleAndWafer;
+import ricky.ceu.gtvoidtech.recipes.chainRecipes.chainPEEK;
 import ricky.ceu.gtvoidtech.recipes.chainRecipes.chainQuantTonnelSMDTransistor;
+import ricky.ceu.gtvoidtech.recipes.chemicalRecipes.lcrRecipes;
+import ricky.ceu.gtvoidtech.recipes.chemicalRecipes.singleChemReactorRecipes;
+import ricky.ceu.gtvoidtech.recipes.ebf.ebfRecipes;
 import ricky.ceu.gtvoidtech.recipes.mixer.mixerRecipes;
 
 public class VTRecipes {
@@ -13,6 +19,12 @@ public class VTRecipes {
         CasingRecipes.init();
         chainBedrockRecipe.init();
         chainQuantTonnelSMDTransistor.init();
-        //mixerRecipes.init();
+        mixerRecipes.init();
+        ebfRecipes.init();
+        singleChemReactorRecipes.init();
+        lcrRecipes.init();
+        autoclaveRecipes.init();
+        chainBouleAndWafer.init();
+        chainPEEK.init();
     }
 }

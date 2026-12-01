@@ -28,12 +28,19 @@ public final class VTMaterialExtraFlags {
         gears();
         rings();
         rods();
+        foils();
     }
 
     private static void doublePlates() {
         Material[] materials = { vda };
 
         setFlags(materials, GENERATE_DOUBLE_PLATE);
+    }
+
+    private static void foils() {
+        Material[] materials = { Materials.Graphene };
+
+        setFlags(materials, GENERATE_FOIL);
     }
 
     private static void densePlates() {

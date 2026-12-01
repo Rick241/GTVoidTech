@@ -1,13 +1,10 @@
 package ricky.ceu.gtvoidtech.api.multiblock.abilities;
 
 import gregtech.api.capability.IMufflerHatch;
-import gregtech.api.metatileentity.MetaTileEntity;
-import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 

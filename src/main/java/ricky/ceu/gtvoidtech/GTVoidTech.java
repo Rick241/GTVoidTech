@@ -13,6 +13,8 @@ import gregtech.GTInternalTags;
 
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.CommonProxy;
+import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 
 import java.io.IOException;
@@ -37,6 +39,7 @@ public class GTVoidTech {
     public void preInit(FMLPreInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(this);
         GTVTLog.init(event.getModLog());
+
         proxy.preInit();
 
 
@@ -46,13 +49,13 @@ public class GTVoidTech {
     }
 
     @EventHandler
-    public void postInit(FMLPostInitializationEvent event) throws IOException {
-        proxy.postInit();
+    public void init(FMLInitializationEvent event) {
+        proxy.init();
     }
 
     @EventHandler
-    public void init(FMLInitializationEvent event) {
-        proxy.init();
+    public void postInit(FMLPostInitializationEvent event) throws IOException {
+        proxy.postInit();
     }
 
     @Mod.Instance(MODID)

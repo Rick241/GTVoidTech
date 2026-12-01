@@ -2,6 +2,8 @@ package ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart;
 
 import java.util.List;
 
+import gregtech.api.capability.GregtechDataCodes;
+import gregtech.api.metatileentity.multiblock.*;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
@@ -13,6 +15,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -25,9 +29,6 @@ import gregtech.api.gui.ModularUI;
 import gregtech.api.metatileentity.ITieredMetaTileEntity;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
-import gregtech.api.metatileentity.multiblock.IMultiblockAbilityPart;
-import gregtech.api.metatileentity.multiblock.MultiblockAbility;
-import gregtech.api.metatileentity.multiblock.MultiblockWithDisplayBase;
 import gregtech.api.util.GTUtility;
 import gregtech.client.particle.VanillaParticleEffects;
 import gregtech.client.renderer.ICubeRenderer;
@@ -53,6 +54,7 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
 
     private final Variant variant;
     private boolean frontFaceFree;
+    private boolean isActive;
 
     public VTBronzeMuffler(ResourceLocation metaTileEntityId, Variant variant) {
         super(metaTileEntityId, variant == Variant.BRONZE ? 0 : 1);
@@ -79,14 +81,93 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
     }
 
     @Override
+    public void addToMultiBlock(MultiblockControllerBase controllerBase) {
+        super.addToMultiBlock(controllerBase);
+        if (!getWorld().isRemote) {
+            this.frontFaceFree = checkFrontFaceFree();
+            writeCustomData(VTDataCodes.BRONZE_MUFFLER_OBSTRUCTED,
+                    buffer -> buffer.writeBoolean(this.frontFaceFree));
+        }
+    }
+
+
+    @Override
     public void update() {
         super.update();
         if (getWorld().isRemote) {
-            if (getController() instanceof MultiblockWithDisplayBase controller && controller.isActive()) {
-                // Пар для steam-структур
-                VanillaParticleEffects.mufflerEffect(this, EnumParticleTypes.CLOUD);
+            // Проверяем и синхронизированный флаг, и напрямую контроллер на клиенте
+            boolean controllerWorking = getController() != null && getController().isActive();
+            if (this.isActive || controllerWorking) {
+                spawnSteamParticles();
             }
-        } else if (getOffsetTimer() % 10 == 0) {
+        }
+    }
+
+    public void setActive(boolean active) {
+        if (!getWorld().isRemote && this.isActive != active) {
+            this.isActive = active;
+            writeCustomData(VTDataCodes.BRONZE_MUFFLER_ACTIVE,
+                    buffer -> buffer.writeBoolean(this.isActive));
+            markDirty();
+        }
+    }
+
+    @SideOnly(Side.CLIENT)
+    private void spawnSteamParticles() {
+        EnumFacing facing = getFrontFacing();
+        BlockPos pos = getPos();
+        for (int i = 0; i < 3; i++) {
+            double x = pos.getX() + 0.5 + facing.getXOffset() * 0.6 + (getWorld().rand.nextDouble() - 0.5) * 0.25;
+            double y = pos.getY() + 0.5 + facing.getYOffset() * 0.6 + (getWorld().rand.nextDouble() - 0.5) * 0.25;
+            double z = pos.getZ() + 0.5 + facing.getZOffset() * 0.6 + (getWorld().rand.nextDouble() - 0.5) * 0.25;
+
+            double speedX = facing.getXOffset() * 0.08 + (getWorld().rand.nextDouble() - 0.5) * 0.03;
+            double speedY = facing.getYOffset() * 0.08 + 0.04;
+            double speedZ = facing.getZOffset() * 0.08 + (getWorld().rand.nextDouble() - 0.5) * 0.03;
+
+            net.minecraft.client.particle.Particle cloud = new net.minecraft.client.particle.ParticleCloud(
+                    getWorld(), x, y, z, speedX, speedY, speedZ) {
+
+                @Override
+                public void onUpdate() {
+                    this.prevPosX = this.posX;
+                    this.prevPosY = this.posY;
+                    this.prevPosZ = this.posZ;
+
+                    if (this.particleAge++ >= this.particleMaxAge) {
+                        this.setExpired();
+                    }
+
+                    this.setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
+                    this.motionY += 0.004D;
+
+                    // Двигаем частицу только с проверкой коллизии блоков (игнорируя игрока и мобов)
+                    this.move(this.motionX, this.motionY, this.motionZ);
+
+                    this.motionX *= 0.96D;
+                    this.motionY *= 0.96D;
+                    this.motionZ *= 0.96D;
+
+                    if (this.onGround) {
+                        this.motionX *= 0.7D;
+                        this.motionZ *= 0.7D;
+                    }
+                }
+            };
+
+            net.minecraft.client.Minecraft.getMinecraft().effectRenderer.addEffect(cloud);
+        }
+    }
+
+
+    @Override
+    public void recoverItemsTable(List<ItemStack> list) {
+
+    }
+
+    @Override
+    public boolean isFrontFaceFree() {
+        if (!getWorld().isRemote) {
             boolean free = checkFrontFaceFree();
             if (free != this.frontFaceFree) {
                 this.frontFaceFree = free;
@@ -94,16 +175,7 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
                         buffer -> buffer.writeBoolean(this.frontFaceFree));
             }
         }
-    }
-
-    @Override
-    public void recoverItemsTable(List<ItemStack> list) {
-        // только визуал
-    }
-
-    @Override
-    public boolean isFrontFaceFree() {
-        return frontFaceFree;
+        return this.frontFaceFree;
     }
 
     private boolean checkFrontFaceFree() {
@@ -124,12 +196,14 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
     public void writeInitialSyncData(PacketBuffer buf) {
         super.writeInitialSyncData(buf);
         buf.writeBoolean(this.frontFaceFree);
+        buf.writeBoolean(this.isActive);
     }
 
     @Override
     public void receiveInitialSyncData(PacketBuffer buf) {
         super.receiveInitialSyncData(buf);
         this.frontFaceFree = buf.readBoolean();
+        this.isActive = buf.readBoolean();
     }
 
     @Override
@@ -137,6 +211,8 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
         super.receiveCustomData(dataId, buf);
         if (dataId == VTDataCodes.BRONZE_MUFFLER_OBSTRUCTED) {
             this.frontFaceFree = buf.readBoolean();
+        } else if (dataId == VTDataCodes.BRONZE_MUFFLER_ACTIVE) {
+            this.isActive = buf.readBoolean();
         }
     }
 
@@ -150,9 +226,7 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
 
     @Override
     public MultiblockAbility<IMufflerHatch> getAbility() {
-        return variant == Variant.STEEL
-                ? GTVoidTechTraceabilityPredicate.STEEL_MUFFLER_ABILITY
-                : GTVoidTechTraceabilityPredicate.BRONZE_MUFFLER_ABILITY;
+        return MultiblockAbility.MUFFLER_HATCH;
     }
 
     @Override
@@ -194,4 +268,5 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
         tooltip.add(I18n.format("gregtech.tool_action.wrench.set_facing"));
         super.addToolUsages(stack, world, tooltip, advanced);
     }
+
 }

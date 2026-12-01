@@ -35,6 +35,7 @@ import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTAirCollectorRecipes;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
+import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
@@ -70,6 +71,7 @@ public abstract class CommonProxy implements IGuiHandler {
     // ==================Регистрация Обшивок=================//
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
+        GTVTLog.info("GTVoidTech debug - Registering Blocks");
         IForgeRegistry<Block> registry = event.getRegistry();
         registry.register(VTMetaBlocks.LARGE_MULTIBLOCK_CASING);
         registry.register(VTMetaBlocks.UNIQUE_CASINGS);
@@ -86,6 +88,7 @@ public abstract class CommonProxy implements IGuiHandler {
     // ==================Регистрация блоков типа ItemBlock===//
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
+        GTVTLog.info("GTVoidTech debug - Registering Items");
         IForgeRegistry<Item> registry = event.getRegistry();
         registry.register(createItemBlock(VTMetaBlocks.LARGE_MULTIBLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.UNIQUE_CASINGS, VariantItemBlock::new));
@@ -101,11 +104,13 @@ public abstract class CommonProxy implements IGuiHandler {
 
     @SubscribeEvent
     public static void registerMaterials(MaterialEvent event) {
+        GTVTLog.info("GTVoidTech debug - Registering Materials");
         VTMaterials.init();
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void lateMaterialChanges(PostMaterialEvent event) {
+        GTVTLog.info("GTVoidTech debug - Registering Late Material Changers");
         VTMaterials.initChanges();
     }
 
@@ -116,6 +121,7 @@ public abstract class CommonProxy implements IGuiHandler {
 
     @SubscribeEvent()
     public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
+        GTVTLog.info("GTVoidTech debug - Registering Recipes");
         VTRecipes.init();
     }
 
@@ -138,7 +144,7 @@ public abstract class CommonProxy implements IGuiHandler {
         if (ID == 100) {
             TileEntity te = world.getTileEntity(new BlockPos(x, y, z));
             if (te instanceof TileCableBus cable) {
-                IPart part = cable.getPart(AEPartLocation.INTERNAL); // или нужная сторона
+                IPart part = cable.getPart(AEPartLocation.INTERNAL);
                 if (part instanceof PartPatternTerminal terminal) {
                     return new ContainerPatternTerminal(player.inventory, terminal);
                 }

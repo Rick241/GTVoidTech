@@ -29,21 +29,21 @@ public class VTConfigHolder {
         @Config.Comment({ "Start ID for custom meta items",
                 "Default: 25000" })
         @Config.RangeInt(min = 0)
-        public int metaItemCustomId = 25000;
+        public int metaItemCustomId = 15000;
 
         @Config.Comment({ "Start ID for custom meta machines (MTE)",
                 "Default: 25500" })
-        @Config.RangeInt(min = 0)
-        public int metaMachineId = 25500;
+        @Config.RangeInt(min = 0, max = 30000)
+        public int metaMachineId = 14000;
 
         @Config.Comment({ "Start ID for custom materials",
                 "Default: 9000" })
-        @Config.RangeInt(min = 0)
-        public int customMaterialId = 9000;
+        @Config.RangeInt(min = 0, max = 30000)
+        public int customMaterialId = 12000;
 
 
-        @Config.RangeInt(min = 10000)
-        public int uniqMaterialId = 10000;
+        @Config.RangeInt(min = 0, max = 30000)
+        public int uniqMaterialId = 13000;
     }
 
     public static class General {
@@ -58,7 +58,7 @@ public class VTConfigHolder {
         @Config.Comment({ "Set a max parallel of Advanced Large Steam Grinder", "Default: 8" })
         public int maxLargeSteamGrinderParallel = 8;
 
-        @Config.Comment({ "Set a max parrallel of Large Bronze Steam Compressor", "Default: 8" })
+        @Config.Comment({ "Set a max parallel of Large Bronze Steam Compressor", "Default: 8" })
         public int maxLargeSteamBronzeCompressorParallel = 8;
 
         @Config.Comment({ "Set a max parallel of Large Bronze Extractor", "Default: 8" })
