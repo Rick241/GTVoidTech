@@ -1,4 +1,5 @@
-<img width="2048" height="375" alt="void_tech_title" src="https://github.com/user-attachments/assets/5a2c91e5-01f8-49ec-a475-ab6ae8cca014" />
+<img width="2048" height="375" alt="void_tech_title_" src="https://github.com/user-attachments/assets/ff342320-d81e-4269-929b-ba583b7c094b" />
+
 
 
 GTVoidTech - is a HiTech addon for GregTech ceu 2.8.10 (1.12.2) Added new large machines and uhv+ tier content like Gregicality Legacy. 
