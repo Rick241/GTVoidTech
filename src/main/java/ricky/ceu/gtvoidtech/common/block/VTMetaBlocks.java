@@ -30,6 +30,8 @@ public class VTMetaBlocks {
     public static BlockSensorCasing SENSOR_CASING;
     public static BlockFieldGenCasing FIELD_GEN_CASING;
 
+    public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
+
     public static void init() {
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
         LARGE_MULTIBLOCK_CASING.setRegistryName("large_multiblock_casing");
@@ -69,6 +71,10 @@ public class VTMetaBlocks {
         FIELD_GEN_CASING = new BlockFieldGenCasing();
         FIELD_GEN_CASING.setRegistryName("field_gen_casing");
         FIELD_GEN_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        ABRAZIVE_CLOUD_BLOCK = new BlockAbrasiveCloud();
+        ABRAZIVE_CLOUD_BLOCK.setRegistryName("block_abrazive_cloud");
+        ABRAZIVE_CLOUD_BLOCK.setCreativeTab(GTApi.TAB_VT);
     }
 
     @SideOnly(Side.CLIENT)

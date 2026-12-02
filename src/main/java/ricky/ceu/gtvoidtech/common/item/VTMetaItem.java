@@ -15,6 +15,8 @@ import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import gregtech.common.items.behaviors.TooltipBehavior;
+import ricky.ceu.gtvoidtech.common.item.behaviors.AbrasiveDropBehavior;
+import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 
 import java.util.List;
 
@@ -39,10 +41,13 @@ public class VTMetaItem extends StandardMetaItem {
     @Override
     public void registerSubItems() {
         VOID_CORE = addItem(id++,                 "void_core");
-        MACERATED_BEDROCK_DEBRIS = addItem(id++,  "macerated_bedrock_debris");
-        BEDROCK_DEBRIS = addItem(id++,            "bedrock_debris");
+        MACERATED_BEDROCK_DEBRIS = addItem(id++, "macerated_bedrock_debris")
+                .addComponents(new VoidHazardBehavior(3.0F, 20));
+        BEDROCK_DEBRIS = addItem(id++,            "bedrock_debris")
+                .addComponents(new VoidHazardBehavior(3.0F, 20));;
+        BEDROCK_SHARDS = addItem(id++,            "bedrock_shards")
+                .addComponents(new VoidHazardBehavior(2.0F, 20));;
         CARBID_TUNGSTEN_GRINDER = addItem(id++,   "carbid_tungsten_grinder");
-        BEDROCK_SHARDS = addItem(id++,            "bedrock_shards");
 
         //=========Circuits
 

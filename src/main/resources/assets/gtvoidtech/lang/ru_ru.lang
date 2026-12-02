@@ -2,19 +2,30 @@
 metaitem.void_core.name=Пустотное ядро
 metaitem.dustVda.name=VDA (Сплав пустотной пыли)
 
+# Защитный костюм (Hazmat)
+item.gtvoidtech.hazmat_helmet.name=Шлем химзащиты
+item.gtvoidtech.hazmat_chestplate.name=Нагрудник химзащиты
+item.gtvoidtech.hazmat_leggings.name=Поножи химзащиты
+item.gtvoidtech.hazmat_boots.name=Ботинки химзащиты
 
-metaitem.macerated_bedrock_debris.name=Дробленая куча коренной породы
-metaitem.macerated_bedrock_debris.tooltip.1=§4§lОСТОРОЖНО! §cВ руки не брать, на землю не бросать. §cЕсли бросить, образует облако абразивной пыли!
-metaitem.macerated_bedrock_debris.tooltip.2=§cОпасно для здоровья!
+item.gtvoidtech.hazmat.tooltip.protection=Полный комплект защищает от пыли Пустоты и абразивных облаков
+item.gtvoidtech.hazmat.tooltip.durability=Прочность:
 
-metaitem.bedrock_debris.name=Обломки коренной породы
-metaitem.bedrock_debris.tooltip=§4§lОСТОРОЖНО! §fОбломки очень острые
+effect.gtvoidtech.abrasive_cloud=Абразивное облако
+death.attack.abrasive_cloud=%1$s вдохнул смертоносную абразивную пыль Пустоты
+
 
 metaitem.carbid_tungsten_grinder.name=Дробящий диск из карбида вольфрама
 
 #Осколки бедрока
+metaitem.macerated_bedrock_debris.name=Дробленая куча коренной породы
+metaitem.macerated_bedrock_debris.tooltip=§4§lОСТОРОЖНО! §cВ руки не брать, на землю не бросать. §cЕсли бросить, образует облако абразивной пыли!
+metaitem.bedrock_debris.name=Обломки коренной породы
+metaitem.bedrock_debris.tooltip=§4§lОСТОРОЖНО! §fОбломки очень острые
 metaitem.bedrock_shards.name=Бедроковые осколки
 metaitem.bedrock_shards.tooltip=§cВсе еще опасно для здоровья!
+death.attack.void_hazard=%1$s was consumed by unstable Void matter
+metaitem.void_hazard.tooltip=Не брать в руки, опасно!
 
 #Названия материалов
 gtvoidtech.material.vda=VDA Сплав
@@ -134,6 +145,8 @@ metaitem.quantum_tonnel_smd_inductor.name=Сверхпроводящий инд�
 metaitem.quantum_tonnel_smd_diode.name=Квантовый диод
 metaitem.quantum_tonnel_smd_resistor.name=Высокоомный термостойкий резистор
 metaitem.quantum_tonnel_smd_transistor.name=Квантово-туннельный транзистор
+
+
 
 #Component Casings
 
