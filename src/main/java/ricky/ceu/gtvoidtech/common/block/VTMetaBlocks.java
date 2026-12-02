@@ -6,7 +6,9 @@ import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.model.ModelLoader;
+import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -31,6 +33,9 @@ public class VTMetaBlocks {
     public static BlockFieldGenCasing FIELD_GEN_CASING;
 
     public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
+
+
+
 
     public static void init() {
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
@@ -75,6 +80,11 @@ public class VTMetaBlocks {
         ABRAZIVE_CLOUD_BLOCK = new BlockAbrasiveCloud();
         ABRAZIVE_CLOUD_BLOCK.setRegistryName("block_abrazive_cloud");
         ABRAZIVE_CLOUD_BLOCK.setCreativeTab(GTApi.TAB_VT);
+
+        GameRegistry.registerTileEntity(
+                BlockRotatableTierCasing.TileFacing.class,
+                new ResourceLocation("gtvoidtech", "tile_facing")
+        );
     }
 
     @SideOnly(Side.CLIENT)

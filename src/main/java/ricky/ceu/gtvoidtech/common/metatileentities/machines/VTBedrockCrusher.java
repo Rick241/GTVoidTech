@@ -2,6 +2,8 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
 import java.util.List;
 
+import gregtech.api.pattern.PatternMatchContext;
+import gregtech.api.recipes.recipeproperties.IRecipePropertyStorage;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
@@ -35,15 +37,46 @@ import gregtech.common.blocks.MetaBlocks;
 import gregicality.multiblocks.api.capability.impl.GCYMMultiblockRecipeLogic;
 import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
 
+import ricky.ceu.gtvoidtech.api.metatileentity.VTMultiblockController;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
+import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 
-public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
+public class VTBedrockCrusher extends VTMultiblockController {
+
+    // Поле в классе VTBedrockCrusher:
+    private int motorTier = 0;
 
     public VTBedrockCrusher(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.BEDROCK_CRUSHER_RECIPES);
+        this.recipeMapWorkable = new GCYMMultiblockRecipeLogic(this) {
+            @Override
+            protected void modifyOverclockPre(@NotNull int[] values, @NotNull IRecipePropertyStorage storage) {
+                super.modifyOverclockPre(values, storage);
+                // values[0] = EUt (энергопотребление), values[1] = duration (время в тиках)
+                if (motorTier > 0) {
+                    double speedMultiplier = Math.pow(0.90, motorTier);   // -10% времени за тир
+                    double energyMultiplier = Math.pow(1.05, motorTier);  // +5% EU/t за тир
+
+                    values[1] = Math.max(1, (int) Math.round(values[1] * speedMultiplier));
+                    values[0] = Math.max(1, (int) Math.round(values[0] * energyMultiplier));
+                }
+            }
+        };
+    }
+
+    @Override
+    protected void formStructure(PatternMatchContext context) {
+        super.formStructure(context);
+        this.motorTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.MOTOR_TIER_KEY, 0);
+    }
+
+    @Override
+    public void invalidateStructure() {
+        super.invalidateStructure();
+        this.motorTier = 0;
     }
 
     @Override
@@ -53,7 +86,7 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
 
 
     @Override
-    protected void addDisplayText(java.util.List<ITextComponent> textList) {
+    protected void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
         if (!isStructureFormed()) return;
 
@@ -107,7 +140,7 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
                 .aisle("  Q  ", "  C  ", "CCCCC", "VACAV", "CACAC", "CACAC", "CCCCC", "CPPPC", "VAAAV", "CCCCC")
                 .aisle(" Q Q ", " C C ", "CCGCC", "VCGCV", "CCGCC", "CCGCC", "CCGCC", "CPGPC", "VAGAV", "CCCCC")
                 .aisle("  Q  ", "  C  ", "CCCCC", "VACAV", "CACAC", "CACAC", "CCCCC", "CPPPC", "VAAAV", "CCCCC")
-                .aisle("     ", "F   F", "CCSCC", "FVVVF", "FCCCF", "FCCCF", "FCCCF", "FCCCF", "FVVVF", "CCCCC")
+                .aisle("     ", "F   F", "CCSNC", "FVVVF", "FCCCF", "FCCCF", "FCCCF", "FCCCF", "FVVVF", "CCCCC")
                 .where('S', selfPredicate())
                 .where('C', states(getCasingState()))
                 .where('F', frames(Materials.Steel))
@@ -121,6 +154,7 @@ public class VTBedrockCrusher extends GCYMRecipeMapMultiblockController {
                 .where('I', abilities(MultiblockAbility.IMPORT_FLUIDS))
                 .where('E', abilities(MultiblockAbility.INPUT_ENERGY))
                 .where('K', abilities(MultiblockAbility.MAINTENANCE_HATCH))
+                .where('N', GTVoidTechTraceabilityPredicate.motorCasings())
                 .build();
     }
 

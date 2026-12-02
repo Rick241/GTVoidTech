@@ -3,6 +3,7 @@ package ricky.ceu.gtvoidtech.common.item.armor;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemArmor;
@@ -53,9 +54,15 @@ public class ItemHazmatArmor extends ItemArmor {
      * Наносит урон прочности всем 4 частям костюма при контакте с опасной материей
      */
     public static void damageHazmatSuit(EntityPlayer player, int damageAmount) {
+        EntityPlayerMP playerMP = (player instanceof EntityPlayerMP) ? (EntityPlayerMP) player : null;
+
         for (ItemStack armorStack : player.getArmorInventoryList()) {
             if (!armorStack.isEmpty() && armorStack.getItem() instanceof ItemHazmatArmor) {
-                armorStack.damageItem(damageAmount, player);
+                // attemptDamageItem автоматически проверяет уровень зачарования Unbreaking (Прочность)
+                if (armorStack.attemptDamageItem(damageAmount, player.getRNG(), playerMP)) {
+                    player.renderBrokenItemStack(armorStack);
+                    armorStack.shrink(1);
+                }
             }
         }
     }

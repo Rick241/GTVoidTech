@@ -15,6 +15,54 @@ effect.gtvoidtech.abrasive_cloud=Абразивное облако
 death.attack.abrasive_cloud=%1$s вдохнул смертоносную абразивную пыль Пустоты
 
 
+gtvoidtech.multiblock.pattern.error.tiered_casing=Все тировые корпусные компоненты в структуре должны быть одного уровня!
+
+
+# GUI статистики многоблока
+gtvoidtech.gui.motor_tier=Уровень мотора
+gtvoidtech.gui.duration=длительности
+gtvoidtech.casing.tier=Уровень компонента: %s
+
+# Тултипы корпусных компонентов (Плюсы и Минусы)
+tile.motor_casing.tooltip.plus=Ускоряет выполнение рецептов на 10% за тир (мультипликативно)
+tile.motor_casing.tooltip.minus=Увеличивает потребление EU/t на 5% за тир
+
+tile.piston_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир
+tile.piston_casing.tooltip.minus=Увеличивает длительность рецепта на 8% за тир
+
+tile.pump_casing.tooltip.plus=Ускоряет жидкостные процессы на 10% за тир
+tile.pump_casing.tooltip.minus=Увеличивает потребление EU/t на 6% за тир
+
+tile.conveyor_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир
+tile.conveyor_casing.tooltip.minus=Увеличивает потребление EU/t на 5% за тир
+
+tile.robot_arm_casing.tooltip.plus=Ускоряет работу на 10% и даёт +1 параллель за тир
+tile.robot_arm_casing.tooltip.minus=Увеличивает потребление EU/t на 10% за тир
+
+tile.emitter_casing.tooltip.plus=Снижает потребление EU/t на 7% за тир
+tile.emitter_casing.tooltip.minus=Увеличивает длительность рецепта на 5% за тир
+
+tile.sensor_casing.tooltip.plus=Снижает длительность на 5% и EU/t на 4% за тир
+tile.sensor_casing.tooltip.minus=Ограничивает максимальную параллельность
+
+tile.field_gen_casing.tooltip.plus=Открывает высокотировые рецепты и снижает EU/t на 8% за тир
+tile.field_gen_casing.tooltip.minus=Требует стабилизации высокого напряжения
+
+gtvoidtech.gui.comp.summary=Модули: %s время, %s EU/t
+
+
+gtvoidtech.gui.comp.motor=Уровень мотора
+gtvoidtech.gui.comp.piston=Уровень поршня
+gtvoidtech.gui.comp.pump=Уровень помпы
+gtvoidtech.gui.comp.conveyor=Уровень конвейера
+gtvoidtech.gui.comp.robot_arm=Уровень роборуки
+gtvoidtech.gui.comp.emitter=Уровень излучателя
+gtvoidtech.gui.comp.sensor=Уровень сенсора
+gtvoidtech.gui.comp.field_gen=Уровень генератора поля
+gtvoidtech.gui.comp.summary=Итог модулей: %s время, %s EU/t
+
+
+
 metaitem.carbid_tungsten_grinder.name=Дробящий диск из карбида вольфрама
 
 #Осколки бедрока
