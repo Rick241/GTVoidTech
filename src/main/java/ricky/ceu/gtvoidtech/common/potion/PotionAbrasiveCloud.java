@@ -1,5 +1,8 @@
 package ricky.ceu.gtvoidtech.common.potion;
 
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
@@ -14,17 +17,16 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import ricky.ceu.gtvoidtech.common.item.armor.ItemHazmatArmor;
 
-import java.util.Collections;
-import java.util.List;
+import ricky.ceu.gtvoidtech.common.item.armor.ItemHazmatArmor;
 
 public class PotionAbrasiveCloud extends Potion {
 
     public static final DamageSource ABRASIVE_DAMAGE = new DamageSource("abrasive_cloud").setDamageBypassesArmor();
 
     // Путь к вашей текстуре 18x18
-    private static final ResourceLocation ICON_TEXTURE = new ResourceLocation("gtvoidtech", "textures/gui/abrasive_cloud.png");
+    private static final ResourceLocation ICON_TEXTURE = new ResourceLocation("gtvoidtech",
+            "textures/gui/abrasive_cloud.png");
 
     public PotionAbrasiveCloud() {
         super(true, 0x2B1B3D);
@@ -80,8 +82,7 @@ public class PotionAbrasiveCloud extends Potion {
                 ((WorldServer) entity.world).spawnParticle(
                         EnumParticleTypes.SUSPENDED_DEPTH,
                         entity.posX, entity.posY + entity.height * 0.5, entity.posZ,
-                        15, 0.3, 0.5, 0.3, 0.0
-                );
+                        15, 0.3, 0.5, 0.3, 0.0);
             }
         }
     }

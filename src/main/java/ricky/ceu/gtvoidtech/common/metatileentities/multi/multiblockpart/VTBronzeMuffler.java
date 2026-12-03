@@ -2,41 +2,35 @@ package ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart;
 
 import java.util.List;
 
-import gregtech.api.capability.GregtechDataCodes;
-import gregtech.api.metatileentity.multiblock.*;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.pipeline.IVertexOperation;
-import codechicken.lib.vec.Matrix4;
+import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.capability.IMufflerHatch;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.metatileentity.ITieredMetaTileEntity;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
+import gregtech.api.metatileentity.multiblock.*;
 import gregtech.api.util.GTUtility;
-import gregtech.client.particle.VanillaParticleEffects;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.client.utils.TooltipHelper;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityMultiblockPart;
 
-import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.render.pipeline.IVertexOperation;
+import codechicken.lib.vec.Matrix4;
 import ricky.ceu.gtvoidtech.api.util.VTDataCodes;
 
 /**
@@ -45,7 +39,7 @@ import ricky.ceu.gtvoidtech.api.util.VTDataCodes;
  * Facing: все стороны, включая UP/DOWN.
  */
 public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
-        IMultiblockAbilityPart<IMufflerHatch>, ITieredMetaTileEntity, IMufflerHatch {
+                             IMultiblockAbilityPart<IMufflerHatch>, ITieredMetaTileEntity, IMufflerHatch {
 
     public enum Variant {
         BRONZE,
@@ -89,7 +83,6 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
                     buffer -> buffer.writeBoolean(this.frontFaceFree));
         }
     }
-
 
     @Override
     public void update() {
@@ -159,11 +152,8 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
         }
     }
 
-
     @Override
-    public void recoverItemsTable(List<ItemStack> list) {
-
-    }
+    public void recoverItemsTable(List<ItemStack> list) {}
 
     @Override
     public boolean isFrontFaceFree() {
@@ -188,8 +178,7 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
             }
             return blockState.getBlock().isAir(blockState, getWorld(), frontPos);
         }
-        return blockState.getBlock().isAir(blockState, getWorld(), frontPos)
-                || GTUtility.isBlockSnow(blockState);
+        return blockState.getBlock().isAir(blockState, getWorld(), frontPos) || GTUtility.isBlockSnow(blockState);
     }
 
     @Override
@@ -246,9 +235,7 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
 
     @Override
     public ICubeRenderer getBaseTexture() {
-        return variant == Variant.STEEL
-                ? Textures.SOLID_STEEL_CASING
-                : Textures.BRONZE_PLATED_BRICKS;
+        return variant == Variant.STEEL ? Textures.SOLID_STEEL_CASING : Textures.BRONZE_PLATED_BRICKS;
     }
 
     @Override
@@ -268,5 +255,4 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
         tooltip.add(I18n.format("gregtech.tool_action.wrench.set_facing"));
         super.addToolUsages(stack, world, tooltip, advanced);
     }
-
 }

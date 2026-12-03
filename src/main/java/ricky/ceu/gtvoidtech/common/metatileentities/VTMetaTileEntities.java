@@ -3,16 +3,21 @@ package ricky.ceu.gtvoidtech.common.metatileentities;
 import static gregtech.common.metatileentities.MetaTileEntities.registerMetaTileEntity;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
+import gregtech.api.GTValues;
 import gregtech.api.block.machines.MachineItemBlock;
+import gregtech.api.metatileentity.SimpleMachineMetaTileEntity;
+import gregtech.api.util.GTUtility;
+import gregtech.client.renderer.texture.Textures;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
+import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEPatternHatch;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTAdvancedChemicalReactor;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTBedrockCrusher;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTHotIsostaticFurnace;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTPressureBooster;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
 
 public final class VTMetaTileEntities {
@@ -27,6 +32,8 @@ public final class VTMetaTileEntities {
     public static VTAdvancedChemicalReactor ADVANCED_CHEMICAL_REACTOR;
     public static VTLargeAdvancedBronzeSteamOven ADVANCED_STEAM_BRONZE_OVEN;
 
+    public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
+            1];
 
     /**
      * Бронзовый steam muffler (один, не массив тиров)
@@ -38,7 +45,6 @@ public final class VTMetaTileEntities {
     public static VTBronzeMuffler STEEL_MUFFLER;
 
     public static MTEPatternHatch PATTERN_HATCH;
-
 
     public static void init() {
         MachineItemBlock.addCreativeTab(GTApi.TAB_VT);
@@ -63,5 +69,16 @@ public final class VTMetaTileEntities {
         ADVANCED_STEAM_BRONZE_OVEN = registerMetaTileEntity(id++,
                 new VTLargeAdvancedBronzeSteamOven(vtid("advanced_steam_large_oven")));
 
+        for (int i = GTValues.LV; i <= GTValues.UV; i++) {
+            String tierName = GTValues.VN[i].toLowerCase();
+            DISASSEMBLER[i] = registerMetaTileEntity(id++,
+                    new SimpleMachineMetaTileEntity(
+                            vtid("disassembler." + tierName),
+                            VTRecipeMaps.DISASSEMBLER_RECIPES,
+                            Textures.ASSEMBLER_OVERLAY,
+                            i,
+                            true,
+                            GTUtility.defaultTankSizeFunction));
+        }
     }
 }

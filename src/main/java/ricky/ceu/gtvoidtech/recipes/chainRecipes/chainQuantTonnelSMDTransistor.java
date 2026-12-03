@@ -1,13 +1,12 @@
 package ricky.ceu.gtvoidtech.recipes.chainRecipes;
 
-import gregtech.api.recipes.RecipeMaps;
-import gregtech.common.items.MetaItems;
-
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.*;
+
+import gregtech.api.recipes.RecipeMaps;
 
 public class chainQuantTonnelSMDTransistor {
 

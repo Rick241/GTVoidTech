@@ -2,12 +2,10 @@ package ricky.ceu.gtvoidtech.recipes.mixer;
 
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
-import static gregtech.api.unification.material.info.MaterialIconType.gas;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
 import gregtech.api.recipes.RecipeMaps;
-
 
 public class mixerRecipes {
 

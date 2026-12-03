@@ -12,7 +12,6 @@ dependencies {
     implementation(rfg.deobf("curse.maven:gregtech-ce-unofficial-557242:5519022"))
     implementation(rfg.deobf("curse.maven:gregicality-multiblocks-564858:5619513"))
     implementation rfg.deobf("curse.maven:ae2-extended-life-570458:6302098")
-    //implementation rfg.deobf("curse.maven:zbgt-1101263:7020583")
     implementation("zone.rong:mixinbooter:8.9") {
         transitive = false
     }

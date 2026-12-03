@@ -1,5 +1,7 @@
 package ricky.ceu.gtvoidtech.common.item.armor;
 
+import java.util.List;
+
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
@@ -13,10 +15,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import org.jetbrains.annotations.Nullable;
-import ricky.ceu.gtvoidtech.api.GTApi;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
+
+import ricky.ceu.gtvoidtech.api.GTApi;
 
 public class ItemHazmatArmor extends ItemArmor {
 
@@ -25,11 +27,10 @@ public class ItemHazmatArmor extends ItemArmor {
             "VT_HAZMAT",
             "gtvoidtech:hazmat",
             15,
-            new int[]{1, 2, 3, 1},
+            new int[] { 1, 2, 3, 1 },
             5,
             SoundEvents.ITEM_ARMOR_EQUIP_LEATHER,
-            0.0F
-    );
+            0.0F);
 
     public ItemHazmatArmor(String name, EntityEquipmentSlot equipmentSlot) {
         super(HAZMAT_MATERIAL, 0, equipmentSlot);
@@ -66,6 +67,7 @@ public class ItemHazmatArmor extends ItemArmor {
             }
         }
     }
+
     // Внутри класса ItemHazmatArmor:
     @SideOnly(Side.CLIENT)
     @Override
@@ -82,6 +84,7 @@ public class ItemHazmatArmor extends ItemArmor {
         }
 
         tooltip.add(TextFormatting.GRAY + I18n.format("item.gtvoidtech.hazmat.tooltip.protection"));
-        tooltip.add(TextFormatting.GRAY + I18n.format("item.gtvoidtech.hazmat.tooltip.durability") + " " + color + currentDurability + TextFormatting.GRAY + " / " + maxDamage);
+        tooltip.add(TextFormatting.GRAY + I18n.format("item.gtvoidtech.hazmat.tooltip.durability") + " " + color +
+                currentDurability + TextFormatting.GRAY + " / " + maxDamage);
     }
 }

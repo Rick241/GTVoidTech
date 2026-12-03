@@ -4,7 +4,6 @@ import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.widgets.ProgressWidget;
 import gregtech.api.recipes.RecipeMap;
 import gregtech.api.recipes.builders.SimpleRecipeBuilder;
-
 import gregtech.core.sound.GTSoundEvents;
 
 import ricky.ceu.gtvoidtech.api.recipes.builders.HIF_RecipeBuilder;
@@ -14,6 +13,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<SimpleRecipeBuilder> BEDROCK_CRUSHER_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> AIR_COLLECTOR_RECIPES;
     public static RecipeMap<HIF_RecipeBuilder> HOT_ISOSTATIC_FURNACE;
+    public static RecipeMap<SimpleRecipeBuilder> DISASSEMBLER_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -23,7 +23,7 @@ public final class VTRecipeMaps {
                 1, 1, 1, 0,
                 new SimpleRecipeBuilder(),
                 false)
-                .setSound(GTSoundEvents.MOTOR);
+                        .setSound(GTSoundEvents.MOTOR);
 
         AIR_COLLECTOR_RECIPES = new RecipeMap<>(
                 "air_collector",
@@ -36,7 +36,19 @@ public final class VTRecipeMaps {
                 1, 2, 1, 2,
                 new HIF_RecipeBuilder(),
                 false)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.ARC);
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.ARC);
+
+        DISASSEMBLER_RECIPES = new RecipeMap<>(
+                "vt_disassembler",
+                1, // maxInputs (1 входной слот)
+                9, // maxOutputs (9 выходных слотов — сетка 3x3)
+                0, // maxFluidInputs
+                0, // maxFluidOutputs
+                new SimpleRecipeBuilder(),
+                false)
+                        .setSound(GTSoundEvents.ASSEMBLER)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_UNPACKER, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY);
     }
 }

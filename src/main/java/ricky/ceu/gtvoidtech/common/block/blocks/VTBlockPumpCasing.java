@@ -36,6 +36,7 @@ public class VTBlockPumpCasing extends VariantBlock<VTBlockPumpCasing.CasingType
     }
 
     public enum CasingType implements IStringSerializable {
+
         PUMP_LV("pump_lv", GTValues.LV),
         PUMP_MV("pump_mv", GTValues.MV),
         PUMP_HV("pump_hv", GTValues.HV),

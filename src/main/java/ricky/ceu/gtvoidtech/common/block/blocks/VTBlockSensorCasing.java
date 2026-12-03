@@ -36,6 +36,7 @@ public class VTBlockSensorCasing extends VariantBlock<VTBlockSensorCasing.Casing
     }
 
     public enum CasingType implements IStringSerializable {
+
         SENSOR_LV("sensor_lv", GTValues.LV),
         SENSOR_MV("sensor_mv", GTValues.MV),
         SENSOR_HV("sensor_hv", GTValues.HV),

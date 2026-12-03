@@ -3,7 +3,6 @@ package ricky.ceu.gtvoidtech.api.recipes.multiblock;
 import gregtech.api.unification.material.Materials;
 
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
-import ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 
 public class VTAirCollectorRecipes {

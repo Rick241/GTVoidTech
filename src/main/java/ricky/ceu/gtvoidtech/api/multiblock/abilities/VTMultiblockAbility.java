@@ -1,20 +1,19 @@
 package ricky.ceu.gtvoidtech.api.multiblock.abilities;
 
-import gregtech.api.capability.IMufflerHatch;
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-
-import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
-
 import java.util.List;
 import java.util.Map;
 
+import gregtech.api.capability.IMufflerHatch;
+
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
+
 public class VTMultiblockAbility<T> {
+
     public static final Map<VTMultiblockAbility<?>, List<VTMetaTileEntities>> REGISTRY = new Object2ObjectOpenHashMap<>();
 
     public static final VTMultiblockAbility<IMufflerHatch> BRONZE_MUFFLER = vt_ability(
             "bronze_muffler", IMufflerHatch.class);
-
-
 
     private final String name;
 
@@ -33,11 +32,12 @@ public class VTMultiblockAbility<T> {
     public static <R> VTMultiblockAbility<R> vt_ability(String name, Class<R> clazz) {
         return new VTMultiblockAbility<>(name, clazz);
     }
-/*
-    public static void registerMultiblockAbility(VTMultiblockAbility<?> vt_ability, VTMetaTileEntities part) {
-        if (!REGISTRY.containsKey(vt_ability)) {
-            REGISTRY.put(vt_ability, new ArrayList<>());
-        }
-        REGISTRY.get(vt_ability).add(part);
-    }*/
+    /*
+     * public static void registerMultiblockAbility(VTMultiblockAbility<?> vt_ability, VTMetaTileEntities part) {
+     * if (!REGISTRY.containsKey(vt_ability)) {
+     * REGISTRY.put(vt_ability, new ArrayList<>());
+     * }
+     * REGISTRY.get(vt_ability).add(part);
+     * }
+     */
 }

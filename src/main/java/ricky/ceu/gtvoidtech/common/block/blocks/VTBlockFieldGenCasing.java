@@ -36,6 +36,7 @@ public class VTBlockFieldGenCasing extends VariantBlock<VTBlockFieldGenCasing.Ca
     }
 
     public enum CasingType implements IStringSerializable {
+
         FIELD_GEN_LV("field_gen_lv", GTValues.LV),
         FIELD_GEN_MV("field_gen_mv", GTValues.MV),
         FIELD_GEN_HV("field_gen_hv", GTValues.HV),

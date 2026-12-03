@@ -36,6 +36,7 @@ public class VTBlockRobotArmCasing extends VariantBlock<VTBlockRobotArmCasing.Ca
     }
 
     public enum CasingType implements IStringSerializable {
+
         ROBOT_ARM_LV("robot_arm_lv", GTValues.LV),
         ROBOT_ARM_MV("robot_arm_mv", GTValues.MV),
         ROBOT_ARM_HV("robot_arm_hv", GTValues.HV),

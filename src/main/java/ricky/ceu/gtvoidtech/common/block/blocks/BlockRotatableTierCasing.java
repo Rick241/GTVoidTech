@@ -1,10 +1,9 @@
 package ricky.ceu.gtvoidtech.common.block.blocks;
 
-import gregtech.api.GTValues;
-import gregtech.api.block.VariantBlock;
-import gregtech.api.capability.GregtechTileCapabilities;
-import gregtech.api.items.toolitem.ToolClasses;
-import gregtech.core.sound.GTSoundEvents;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -22,6 +21,7 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.*;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.IBlockAccess;
@@ -29,16 +29,13 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import gregtech.api.GTValues;
+import gregtech.api.block.VariantBlock;
+import gregtech.api.items.toolitem.ToolClasses;
+import gregtech.core.sound.GTSoundEvents;
 
-import net.minecraft.util.EnumFacing;
-
-import javax.annotation.Nullable;
-import java.util.Collections;
-import java.util.List;
-
-import static com.ibm.icu.util.ULocale.getVariant;
-
-public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCasing.CasingTier> implements ITileEntityProvider {
+public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCasing.CasingTier>
+                                      implements ITileEntityProvider {
 
     public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
 
@@ -88,7 +85,8 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
     }
 
     @Override
-    public void onBlockPlacedBy(World worldIn, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+    public void onBlockPlacedBy(World worldIn, BlockPos pos, IBlockState state, EntityLivingBase placer,
+                                ItemStack stack) {
         super.onBlockPlacedBy(worldIn, pos, state, placer, stack);
         TileEntity te = worldIn.getTileEntity(pos);
         if (te instanceof TileFacing) {
@@ -98,7 +96,8 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
     }
 
     @Override
-    public boolean onBlockActivated(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn,
+                                    EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ) {
         ItemStack held = playerIn.getHeldItem(hand);
         if (!held.isEmpty() && held.getItem().getToolClasses(held).contains(ToolClasses.WRENCH)) {
             if (!worldIn.isRemote) {
@@ -120,7 +119,8 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
         return false;
     }
 
-    private EnumFacing getTargetFacingFromGrid(EnumFacing side, float hitX, float hitY, float hitZ, EntityPlayer player) {
+    private EnumFacing getTargetFacingFromGrid(EnumFacing side, float hitX, float hitY, float hitZ,
+                                               EntityPlayer player) {
         // На верхней и нижней гранях определяем направление по краям квадрата 3x3
         if (side == EnumFacing.UP || side == EnumFacing.DOWN) {
             boolean isCorner = (hitX < 0.25F || hitX > 0.75F) && (hitZ < 0.25F || hitZ > 0.75F);
@@ -164,22 +164,22 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
             return side.getOpposite();
         }
 
-// 2. Левый средний сектор -> FRONT смотрит влево от игрока
+        // 2. Левый средний сектор -> FRONT смотрит влево от игрока
         if (left) {
             return side.rotateY();
         }
 
-// 3. Правый средний сектор -> FRONT смотрит вправо от игрока
+        // 3. Правый средний сектор -> FRONT смотрит вправо от игрока
         if (right) {
             return side.rotateYCCW();
         }
 
-// 4. Верхний или нижний средний сектор -> FRONT смотрит назад (на противоположную грань)
+        // 4. Верхний или нижний средний сектор -> FRONT смотрит назад (на противоположную грань)
         if (top || bottom) {
             return side.getOpposite();
         }
 
-// 5. Центральный сектор -> FRONT смотрит прямо на игрока (на эту грань)
+        // 5. Центральный сектор -> FRONT смотрит прямо на игрока (на эту грань)
         return side;
     }
 
@@ -195,7 +195,8 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
     }
 
     @Override
-    public boolean canCreatureSpawn(IBlockState state, IBlockAccess world, BlockPos pos, EntityLiving.SpawnPlacementType type) {
+    public boolean canCreatureSpawn(IBlockState state, IBlockAccess world, BlockPos pos,
+                                    EntityLiving.SpawnPlacementType type) {
         return false;
     }
 
@@ -221,6 +222,7 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
     }
 
     public enum CasingTier implements IStringSerializable {
+
         LV("lv", GTValues.LV),
         MV("mv", GTValues.MV),
         HV("hv", GTValues.HV),
@@ -249,6 +251,7 @@ public class BlockRotatableTierCasing extends VariantBlock<BlockRotatableTierCas
     }
 
     public static class TileFacing extends TileEntity {
+
         private EnumFacing facing = EnumFacing.NORTH;
 
         public EnumFacing getFacing() {

@@ -11,6 +11,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 
@@ -42,8 +43,7 @@ public class AbrasiveDropBehavior {
                     ((WorldServer) world).spawnParticle(
                             EnumParticleTypes.SUSPENDED_DEPTH,
                             entityItem.posX, entityItem.posY + 0.3, entityItem.posZ,
-                            40, 0.4, 0.3, 0.4, 0.0
-                    );
+                            40, 0.4, 0.3, 0.4, 0.0);
                 }
 
                 entityItem.setDead();

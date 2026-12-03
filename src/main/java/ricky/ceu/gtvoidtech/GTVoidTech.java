@@ -1,6 +1,7 @@
 package ricky.ceu.gtvoidtech;
 
-import appeng.api.AEApi;
+import java.io.IOException;
+
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
@@ -11,13 +12,10 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
 import gregtech.GTInternalTags;
 
+import appeng.api.AEApi;
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.CommonProxy;
-import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
-import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
-
-import java.io.IOException;
 
 @Mod(modid = GTVoidTech.MODID,
      name = GTVoidTech.NAME,
@@ -41,7 +39,6 @@ public class GTVoidTech {
         GTVTLog.init(event.getModLog());
 
         proxy.preInit();
-
 
         // Register models for the custom Pattern Terminal part
         AEApi.instance().registries().partModels()

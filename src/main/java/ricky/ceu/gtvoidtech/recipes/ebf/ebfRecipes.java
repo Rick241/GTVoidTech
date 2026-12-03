@@ -1,17 +1,16 @@
 package ricky.ceu.gtvoidtech.recipes.ebf;
 
-import gregtech.api.recipes.RecipeMaps;
-
 import static gregtech.api.GTValues.*;
-
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
-public class ebfRecipes {
-    public static void init() {
+import gregtech.api.recipes.RecipeMaps;
 
-        //=============Карбид кремния============
+public class ebfRecipes {
+
+    public static void init() {
+        // =============Карбид кремния============
         RecipeMaps.BLAST_RECIPES.recipeBuilder()
                 .duration(160).EUt(VA[HV])
                 .blastFurnaceTemp(1800)
@@ -21,7 +20,7 @@ public class ebfRecipes {
                 .output(dust, SiliconCarbide, 2)
                 .buildAndRegister();
 
-        //=============Тетрахлорид кремния============
+        // =============Тетрахлорид кремния============
         RecipeMaps.BLAST_RECIPES.recipeBuilder()
                 .duration(200).EUt(VA[MV])
                 .blastFurnaceTemp(1300)
@@ -31,7 +30,6 @@ public class ebfRecipes {
                 .output(dust, Ash, 1)
                 .fluidOutputs(SiliconTetrachloride.getFluid(1000))
                 .buildAndRegister();
-
 
         RecipeMaps.BLAST_RECIPES.recipeBuilder()
                 .duration(200).EUt(VA[MV])
@@ -50,7 +48,7 @@ public class ebfRecipes {
                 .fluidOutputs(CarbonDioxide.getFluid(1000)) // В EBF строго 1 выходная жидкость!
                 .buildAndRegister();
 
-        //=============Нитрид галлия============
+        // =============Нитрид галлия============
         RecipeMaps.BLAST_RECIPES.recipeBuilder()
                 .duration(200).EUt(VA[HV])
                 .blastFurnaceTemp(1200)
@@ -60,17 +58,16 @@ public class ebfRecipes {
                 .fluidOutputs(Hydrogen.getFluid(6000)) // В EBF ровно 1 выходная жидкость — всё по лимитам!
                 .buildAndRegister();
 
-
         /*
-        // 16 пыли Нитрида галлия + 1 пыль Карбида кремния (затравка) + Азот -> 1 Буля GaN
-        RecipeMaps.BLAST_RECIPES.recipeBuilder()
-                .duration(800).EUt(VA[EV])
-                .blastFurnaceTemp(2400)
-                .input(dust, GalliumNitride, 16)
-                .input(dust, SiliconCarbide, 1) // Затравка SiC для эпитаксии
-                .fluidInputs(Nitrogen.getFluid(4000))
-                .output(GAN_BOULE) // Ваш предмет були
-                .buildAndRegister();
+         * // 16 пыли Нитрида галлия + 1 пыль Карбида кремния (затравка) + Азот -> 1 Буля GaN
+         * RecipeMaps.BLAST_RECIPES.recipeBuilder()
+         * .duration(800).EUt(VA[EV])
+         * .blastFurnaceTemp(2400)
+         * .input(dust, GalliumNitride, 16)
+         * .input(dust, SiliconCarbide, 1) // Затравка SiC для эпитаксии
+         * .fluidInputs(Nitrogen.getFluid(4000))
+         * .output(GAN_BOULE) // Ваш предмет були
+         * .buildAndRegister();
          */
     }
 }

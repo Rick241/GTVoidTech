@@ -3,9 +3,6 @@ package ricky.ceu.gtvoidtech.common;
 import java.util.Objects;
 import java.util.function.Function;
 
-import appeng.api.parts.IPart;
-import appeng.api.util.AEPartLocation;
-import appeng.tile.networking.TileCableBus;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -30,6 +27,9 @@ import gregtech.api.unification.material.event.MaterialEvent;
 import gregtech.api.unification.material.event.MaterialRegistryEvent;
 import gregtech.api.unification.material.event.PostMaterialEvent;
 
+import appeng.api.parts.IPart;
+import appeng.api.util.AEPartLocation;
+import appeng.tile.networking.TileCableBus;
 import ricky.ceu.gtvoidtech.GTVoidTech;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTAirCollectorRecipes;
@@ -40,10 +40,10 @@ import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
+import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
+import ricky.ceu.gtvoidtech.loaders.recipe.VTDisassemblerRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTComponentCasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTRecipes;
-import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
-
 
 @Mod.EventBusSubscriber(modid = GTVoidTech.MODID)
 public abstract class CommonProxy implements IGuiHandler {
@@ -55,18 +55,16 @@ public abstract class CommonProxy implements IGuiHandler {
         VTMetaTileEntities.init();
     }
 
-
     public void init() {
-        VTBedrockCrusherRecipes.init();         //Класс с инициализацией рецептов мультиблоков
-        VTAirCollectorRecipes.init();           //Класс с инициализацией рецептов мультиблоков
-        VTComponentCasingRecipes.init();        //Класс с инициализацией рецептов мультиблоков
+        VTBedrockCrusherRecipes.init();         // Класс с инициализацией рецептов мультиблоков
+        VTAirCollectorRecipes.init();           // Класс с инициализацией рецептов мультиблоков
+        VTComponentCasingRecipes.init();        // Класс с инициализацией рецептов мультиблоков
     }
 
     public void postInit() {
         VTMaterials.initLateChangers();
+        VTDisassemblerRecipes.init();
     }
-
-
 
     // ==================Регистрация Обшивок=================//
     @SubscribeEvent
@@ -137,7 +135,6 @@ public abstract class CommonProxy implements IGuiHandler {
             ConfigManager.sync(GTVoidTech.MODID, Config.Type.INSTANCE);
         }
     }
-
 
     @Override
     public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {

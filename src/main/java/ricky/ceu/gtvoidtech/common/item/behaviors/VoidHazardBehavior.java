@@ -1,18 +1,19 @@
 package ricky.ceu.gtvoidtech.common.item.behaviors;
 
-import gregtech.api.items.metaitem.stats.IItemBehaviour;
+import static com.cleanroommc.groovyscript.compat.vanilla.VanillaModule.player;
+
+import java.util.List;
+
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
+
+import gregtech.api.items.metaitem.stats.IItemBehaviour;
+
 import ricky.ceu.gtvoidtech.common.item.armor.ItemHazmatArmor;
-
-import java.util.List;
-
-import static com.cleanroommc.groovyscript.compat.vanilla.VanillaModule.player;
 
 public class VoidHazardBehavior implements IItemBehaviour {
 
@@ -53,7 +54,6 @@ public class VoidHazardBehavior implements IItemBehaviour {
             }
         }
     }
-
 
     @Override
     public void addInformation(ItemStack itemStack, List<String> lines) {

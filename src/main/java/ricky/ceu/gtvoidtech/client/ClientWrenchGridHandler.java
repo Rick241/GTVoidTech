@@ -1,6 +1,5 @@
 package ricky.ceu.gtvoidtech.client;
 
-import gregtech.api.items.toolitem.ToolClasses;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -18,7 +17,11 @@ import net.minecraftforge.client.event.DrawBlockHighlightEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
+
 import org.lwjgl.opengl.GL11;
+
+import gregtech.api.items.toolitem.ToolClasses;
+
 import ricky.ceu.gtvoidtech.common.block.blocks.BlockRotatableTierCasing;
 
 @Mod.EventBusSubscriber(modid = "gtvoidtech", value = Side.CLIENT)
@@ -44,9 +47,8 @@ public class ClientWrenchGridHandler {
         }
 
         TileEntity te = player.world.getTileEntity(pos);
-        EnumFacing blockFacing = (te instanceof BlockRotatableTierCasing.TileFacing)
-                ? ((BlockRotatableTierCasing.TileFacing) te).getFacing()
-                : EnumFacing.NORTH;
+        EnumFacing blockFacing = (te instanceof BlockRotatableTierCasing.TileFacing) ?
+                ((BlockRotatableTierCasing.TileFacing) te).getFacing() : EnumFacing.NORTH;
 
         // 1. Рисуем сетку 3x3
         drawWrenchGrid(player, pos, target.sideHit, event.getPartialTicks());
@@ -65,7 +67,8 @@ public class ClientWrenchGridHandler {
         return hitSide.getName().toUpperCase();
     }
 
-    private static void drawFacingText(EntityPlayer player, BlockPos pos, EnumFacing side, EnumFacing blockFacing, float partialTicks) {
+    private static void drawFacingText(EntityPlayer player, BlockPos pos, EnumFacing side, EnumFacing blockFacing,
+                                       float partialTicks) {
         double dx = player.lastTickPosX + (player.posX - player.lastTickPosX) * partialTicks;
         double dy = player.lastTickPosY + (player.posY - player.lastTickPosY) * partialTicks;
         double dz = player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * partialTicks;
@@ -120,7 +123,9 @@ public class ClientWrenchGridHandler {
         double dz = player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * partialTicks;
 
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE,
+                GlStateManager.DestFactor.ZERO);
         GlStateManager.glLineWidth(2.0F);
         GlStateManager.disableTexture2D();
         GlStateManager.depthMask(false);
@@ -178,7 +183,8 @@ public class ClientWrenchGridHandler {
         GlStateManager.disableBlend();
     }
 
-    private static void addLine(BufferBuilder buffer, double x1, double y1, double z1, double x2, double y2, double z2, float r, float g, float b, float a) {
+    private static void addLine(BufferBuilder buffer, double x1, double y1, double z1, double x2, double y2, double z2,
+                                float r, float g, float b, float a) {
         buffer.pos(x1, y1, z1).color(r, g, b, a).endVertex();
         buffer.pos(x2, y2, z2).color(r, g, b, a).endVertex();
     }

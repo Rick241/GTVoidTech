@@ -10,13 +10,12 @@ import gregtech.api.items.metaitem.StandardMetaItem;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.info.MaterialIconSet;
 import gregtech.api.unification.material.properties.BlastProperty;
+
 import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
-import scala.xml.dtd.MIXED;
 
 public class VTMatBaseElementMaterials extends StandardMetaItem {
-
 
     public VTMatBaseElementMaterials() {
         super();
@@ -28,10 +27,7 @@ public class VTMatBaseElementMaterials extends StandardMetaItem {
     public static final MaterialIconSet vda_icons = new MaterialIconSet("vda");
     public static final MaterialIconSet bd_icons = new MaterialIconSet("bd");
 
-
     public static void register() {
-
-
         VTMaterials.HiPressureAir = new Material.Builder(id++, vtid("hight_pressure_air"))
                 .color(0xFFFFFF)
                 .gas()
@@ -98,7 +94,8 @@ public class VTMatBaseElementMaterials extends StandardMetaItem {
         VTMaterials.Aluminum_oxide = new Material.Builder(id++, vtid("aluminum_oxide"))
                 .ingot()
                 .color(0xE8E0D8)
-                .flags(EXT2_METAL, GENERATE_FRAME, GENERATE_RING, GENERATE_GEAR, GENERATE_DENSE, DECOMPOSITION_BY_ELECTROLYZING)
+                .flags(EXT2_METAL, GENERATE_FRAME, GENERATE_RING, GENERATE_GEAR, GENERATE_DENSE,
+                        DECOMPOSITION_BY_ELECTROLYZING)
                 .components(Aluminium, 2, Oxygen, 3)
                 .build();
 
@@ -125,7 +122,7 @@ public class VTMatBaseElementMaterials extends StandardMetaItem {
                 .components(Silicon, 1, Chlorine, 4)
                 .build();
 
-        //===============Жидкости==============
+        // ===============Жидкости==============
         VTMaterials.Silane = new Material.Builder(id++, vtid("silane"))
                 .gas()
                 .color(0xC8D8E8)

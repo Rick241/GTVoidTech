@@ -39,6 +39,7 @@ public class VTBlockComponentCasing extends VariantBlock<VTBlockComponentCasing.
     }
 
     public enum CasingType implements IStringSerializable {
+
         // Motor
         MOTOR_LV("motor_lv", 1),
         MOTOR_MV("motor_mv", 2),

@@ -1,20 +1,20 @@
 package ricky.ceu.gtvoidtech.api;
 
-import gregtech.api.GregTechAPI;
-import gregtech.api.metatileentity.MetaTileEntity;
-import gregtech.api.unification.OreDictUnifier;
-import gregtech.api.unification.ore.OrePrefix;
-import gregtech.api.util.BaseCreativeTab;
-
-import gregtech.api.unification.material.Material;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import gregtech.api.GregTechAPI;
+import gregtech.api.metatileentity.MetaTileEntity;
+import gregtech.api.unification.OreDictUnifier;
+import gregtech.api.unification.material.Material;
+import gregtech.api.unification.ore.OrePrefix;
+import gregtech.api.util.BaseCreativeTab;
+
 import ricky.ceu.gtvoidtech.GTVoidTech;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
-
 
 public class GTApi {
 
@@ -31,7 +31,7 @@ public class GTApi {
             for (Material material : GregTechAPI.materialManager.getRegisteredMaterials()) {
                 if (GTVoidTech.MODID.equals(material.getModid())) {
                     // Добавляем основные формы материала (слиток, пыль, пластина, самоцвет и т.д.)
-                    for (OrePrefix prefix : new OrePrefix[]{
+                    for (OrePrefix prefix : new OrePrefix[] {
                             OrePrefix.dust,
                             OrePrefix.ingot,
                             OrePrefix.gem,
@@ -52,7 +52,7 @@ public class GTApi {
                 }
             }
 
-            for (MetaTileEntity mte : new MetaTileEntity[]{
+            for (MetaTileEntity mte : new MetaTileEntity[] {
                     VTMetaTileEntities.BRONZE_MUFFLER,
                     VTMetaTileEntities.STEEL_MUFFLER,
                     VTMetaTileEntities.PATTERN_HATCH,

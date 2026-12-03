@@ -1,9 +1,5 @@
 package ricky.ceu.gtvoidtech.recipes;
 
-import gregtech.api.items.metaitem.MetaItem;
-import gregtech.api.unification.ore.OrePrefix;
-import gregtech.common.items.MetaItems;
-
 import static gregtech.api.GTValues.LV;
 import static gregtech.api.GTValues.VA;
 import static gregtech.api.recipes.RecipeMaps.ASSEMBLER_RECIPES;

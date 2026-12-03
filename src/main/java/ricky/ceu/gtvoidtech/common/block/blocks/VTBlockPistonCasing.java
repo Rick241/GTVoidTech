@@ -36,6 +36,7 @@ public class VTBlockPistonCasing extends VariantBlock<VTBlockPistonCasing.Casing
     }
 
     public enum CasingType implements IStringSerializable {
+
         PISTON_LV("piston_lv", GTValues.LV),
         PISTON_MV("piston_mv", GTValues.MV),
         PISTON_HV("piston_hv", GTValues.HV),

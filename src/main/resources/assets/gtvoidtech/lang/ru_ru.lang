@@ -1,176 +1,62 @@
-#Названия предметов
+# ==========================================
+# Вкладка креативного меню
+# ==========================================
+itemGroup.GT:Void Tech=GT:Void Tech
+
+# ==========================================
+# Материалы и жидкости
+# ==========================================
+gtvoidtech.material.vda=VDA Сплав
+gtvoidtech.material.bedrock_dust=Пыль коренной породы
+gtvoidtech.material.silicon_carbide=Карбид кремния
+gtvoidtech.material.boron_doped_silicon_carbide=Легированный бором карбид кремния
+gtvoidtech.material.gallium_nitride=Нитрид галлия
+gtvoidtech.material.aluminium_nitride=Нитрид алюминия
+gtvoidtech.material.tantalum_pentoxide=Пентоксид тантала
+gtvoidtech.material.permendur=Пермендюр
+gtvoidtech.material.difluorobenzophenone=4,4-Дифторбензофенон
+gtvoidtech.material.diftorbenzenfenon=Дифторбензофенон
+gtvoidtech.material.fluorobenzene=Фторбензол
+gtvoidtech.material.hydro_hinon=Гидрохинон
+gtvoidtech.material.hydroquinone=Гидрохинон
+gtvoidtech.material.polyefirefirketon=Полиэфирэфиркетон
+gtvoidtech.material.polyether_ether_ketone=Полиэфирэфиркетон
+gtvoidtech.material.graphene_oxide=Оксид графена
+gtvoidtech.material.ethylanthraquinone=2-Этилантрахинон
+gtvoidtech.material.silane=Силан
+gtvoidtech.material.trimethylgallium=Триметилгаллий
+gtvoidtech.material.silicon_tetrachloride=Тетрахлорид кремния
+gtvoidtech.material.aluminum_oxide=Оксид алюминия
+gtvoidtech.material.hsla_steel_100=HSLA Сталь
+gtvoidtech.material.maraging_steel_300=Марагеновая сталь 300
+gtvoidtech.material.hight_pressure_air=Воздух высокого давления
+gtvoidtech.material.hipressure_argon=Аргон высокого давления
+gtvoidtech.material.dirty_argon=Загрязнённый аргон
+gtvoidtech.material.fluid_carbon=Жидкий углерод
+
+# ==========================================
+# Предметы, осколки бедрока и компоненты
+# ==========================================
 metaitem.void_core.name=Пустотное ядро
 metaitem.dustVda.name=VDA (Сплав пустотной пыли)
-
-# Защитный костюм (Hazmat)
-item.gtvoidtech.hazmat_helmet.name=Шлем химзащиты
-item.gtvoidtech.hazmat_chestplate.name=Нагрудник химзащиты
-item.gtvoidtech.hazmat_leggings.name=Поножи химзащиты
-item.gtvoidtech.hazmat_boots.name=Ботинки химзащиты
-
-item.gtvoidtech.hazmat.tooltip.protection=Полный комплект защищает от пыли Пустоты и абразивных облаков
-item.gtvoidtech.hazmat.tooltip.durability=Прочность:
-
-effect.gtvoidtech.abrasive_cloud=Абразивное облако
-death.attack.abrasive_cloud=%1$s вдохнул смертоносную абразивную пыль Пустоты
-
-
-gtvoidtech.multiblock.pattern.error.tiered_casing=Все тировые корпусные компоненты в структуре должны быть одного уровня!
-
-
-# GUI статистики многоблока
-gtvoidtech.gui.motor_tier=Уровень мотора
-gtvoidtech.gui.duration=длительности
-gtvoidtech.casing.tier=Уровень компонента: %s
-
-# Тултипы корпусных компонентов (Плюсы и Минусы)
-tile.motor_casing.tooltip.plus=Ускоряет выполнение рецептов на 10% за тир (мультипликативно)
-tile.motor_casing.tooltip.minus=Увеличивает потребление EU/t на 5% за тир
-
-tile.piston_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир
-tile.piston_casing.tooltip.minus=Увеличивает длительность рецепта на 8% за тир
-
-tile.pump_casing.tooltip.plus=Ускоряет жидкостные процессы на 10% за тир
-tile.pump_casing.tooltip.minus=Увеличивает потребление EU/t на 6% за тир
-
-tile.conveyor_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир
-tile.conveyor_casing.tooltip.minus=Увеличивает потребление EU/t на 5% за тир
-
-tile.robot_arm_casing.tooltip.plus=Ускоряет работу на 10% и даёт +1 параллель за тир
-tile.robot_arm_casing.tooltip.minus=Увеличивает потребление EU/t на 10% за тир
-
-tile.emitter_casing.tooltip.plus=Снижает потребление EU/t на 7% за тир
-tile.emitter_casing.tooltip.minus=Увеличивает длительность рецепта на 5% за тир
-
-tile.sensor_casing.tooltip.plus=Снижает длительность на 5% и EU/t на 4% за тир
-tile.sensor_casing.tooltip.minus=Ограничивает максимальную параллельность
-
-tile.field_gen_casing.tooltip.plus=Открывает высокотировые рецепты и снижает EU/t на 8% за тир
-tile.field_gen_casing.tooltip.minus=Требует стабилизации высокого напряжения
-
-gtvoidtech.gui.comp.summary=Модули: %s время, %s EU/t
-
-
-gtvoidtech.gui.comp.motor=Уровень мотора
-gtvoidtech.gui.comp.piston=Уровень поршня
-gtvoidtech.gui.comp.pump=Уровень помпы
-gtvoidtech.gui.comp.conveyor=Уровень конвейера
-gtvoidtech.gui.comp.robot_arm=Уровень роборуки
-gtvoidtech.gui.comp.emitter=Уровень излучателя
-gtvoidtech.gui.comp.sensor=Уровень сенсора
-gtvoidtech.gui.comp.field_gen=Уровень генератора поля
-gtvoidtech.gui.comp.summary=Итог модулей: %s время, %s EU/t
-
-
-
 metaitem.carbid_tungsten_grinder.name=Дробящий диск из карбида вольфрама
 
-#Осколки бедрока
+# Осколки и пыль коренной породы
 metaitem.macerated_bedrock_debris.name=Дробленая куча коренной породы
 metaitem.macerated_bedrock_debris.tooltip=§4§lОСТОРОЖНО! §cВ руки не брать, на землю не бросать. §cЕсли бросить, образует облако абразивной пыли!
 metaitem.bedrock_debris.name=Обломки коренной породы
 metaitem.bedrock_debris.tooltip=§4§lОСТОРОЖНО! §fОбломки очень острые
 metaitem.bedrock_shards.name=Бедроковые осколки
-metaitem.bedrock_shards.tooltip=§cВсе еще опасно для здоровья!
-death.attack.void_hazard=%1$s was consumed by unstable Void matter
+metaitem.bedrock_shards.tooltip=§cВсё ещё опасно для здоровья!
 metaitem.void_hazard.tooltip=Не брать в руки, опасно!
 
-#Названия материалов
-gtvoidtech.material.vda=VDA Сплав
-gtvoidtech.material.bedrock_dust=Пыль коренной породы
-gtvoidtech.material.silicon_carbide=Карбид кремния
-gtvoidtech.material.gallium_nitride=Нитрид галлия
-gtvoidtech.material.difluorobenzophenone=4,4 Дифторбензофенон
-gtvoidtech.material.hydro_hinon=Гидрохинон
-gtvoidtech.material.polyefirefirketon=Полиэфирэфиркетон
-gtvoidtech.material.graphene_oxide=Оксид графена
-gtvoidtech.material.ethylanthraquinone=2-Этилантрахинон
-gtvoidtech.material.silane=Силан
-gtvoidtech.material.trimethylgallium=Триметилгаллий
-
+# Були, пластины и чипы
 metaitem.gallium_nitride_boule.name=Буля из нитрида галлия
 metaitem.gallium_nitride_wafer.name=Пластина нитрида галлия
 metaitem.quantum_tunnel_wafer.name=Пластина с квантовым туннелированием
 metaitem.quantum_tunnel_chip.name=Кристалл с квантовым туннелированием
-gtvoidtech.material.fluorobenzene=Фторбензол
-gtvoidtech.material.hydroquinone=Гидрохинон
-gtvoidtech.material.polyether_ether_ketone=Полиэфирэфиркетон
-gtvoidtech.material.aluminium_nitride=Нитрид алюминия
-gtvoidtech.material.tantalum_pentoxide=Пентоксид тантала
-gtvoidtech.material.permendur=Пермендюр
-gtvoidtech.material.boron_doped_silicon_carbide=Легированный бором карбид кремния
 
-
-#Жидкости
-gtvoidtech.material.hight_pressure_air=Воздух высокого давления
-gtvoidtech.material.hsla_steel_100=HSLA Сталь
-gtvoidtech.material.aluminum_oxide=Оксид алюминия
-gtvoidtech.material.fluid_carbon=Жидкий углерод
-gtvoidtech.material.maraging_steel_300=Марагеновая сталь 300
-gtvoidtech.material.hipressure_argon=Аргон высокого давления
-gtvoidtech.material.dirty_argon=Загрязнённый аргон
-gtvoidtech.material.silicon_tetrachloride=Тетрахлорид кремния
-gtvoidtech.material.diftorbenzenfenon=Дифторбензолфенон
-
-
-
-#Названия вкладки мода в креативном меню
-itemGroup.GT:Void Tech=GT:Void Tech
-
-# Обшивки
-tile.multiblock_casing.vda_casing.name=VDA Корпус
-tile.multiblock_casing.plasma_injector.name=Корпус Инжектора плазмы
-tile.multiblock_casing.bedrock_crusher_casing.name=Корпус Крушителя коренной породы
-tile.multiblock_casing.bedrock_collector_casing.name=Корпус Пустотного коллектора
-tile.multiblock_casing.hot_isostatic_pressurization_casing.name=Высокотемпратурный изотостатический корпус
-tile.multiblock_casing.air_collector.name=Воздухозаборник
-tile.uniq_casint.frame.name=Каркас
-tile.multiblock_casing.maraging_steel.name=Сверх прочный каркас Марагентовой стали
-tile.multiblock_casing.hastelloy_x_casing.name=Каркас Хастеллой X
-tile.multiblock_casing.alumina_isolating_casing.name=Устойчивый изоляционный каркас
-tile.multiblock_casing.hsla_steel_casing.name=HSLA каркас
-
-#Уникальные блоки
-tile.uniq_casing.hydraulic_press.name=Блок Нагнетателя давления
-tile.uniq_casing.press_pipe.name=Труба Нагнетателя давления
-
-
-# Названия мультиблоков
-gtvoidtech.machine.bedrock_crusher.name=Крушитель коренной породы
-gtvoidtech.machine.air_compressor.name=Нагнетатель давления
-gtvoidtech.machine.pressure_booster.name=Нагнетатель давления
-gtvoidtech.machine.thermal_isostatic_furnace.name=Изостатическая печь
-gtvoidtech.machine.advanced_chemical_reactor.name=Усовершенствованный Химический Реактор
-gtvoidtech.machine.advanced_steam_large_oven.name=Усовершенствованная Бронзовая Паровая Печь
-gtvoidtech.machine.bronze_muffler.name= Бронзовый выпускной паровой люк
-
-#Названия всех рецептов в машинах
-recipemap.bedrock_crusher.name=Рецепты Крушителя коренной породы
-
-
-#Описание блоков
-gtvoidtech.machine.bedrock_crusher.description1=Ломает Коренную породу под собой. §cВНИМАНИЕ!§f После того как вся коренная порода сломается, работа прекратится! Дальше вам требуется структуру разобрать и на её месте установить Коллектор пустотной пыли.
-gtvoidtech.machine.bedrock_crusher.description2=§eПринимает§r только:§r §cZMP§r
-gtvoidtech.machine.bedrock_crusher.description3=Не принимает параллели!
-gtvoidtech.gui.bedrock.layers=Слоёв бедрока
-# Hot Isostatic Furnace GUI
-gtvoidtech.gui.hif.pressurize=Нагнетать
-gtvoidtech.gui.hif.pressurize.tooltip=Включить/выключить режим повышения давления
-gtvoidtech.gui.hif.pressure=Давление
-gtvoidtech.gui.hif.purity=Чистота
-gtvoidtech.gui.hif.argon_buffer=Буфер аргона
-gtvoidtech.gui.hif.pressurize_mode=Режим нагнетания
-gtvoidtech.gui.hif.mode.on=ВКЛ
-gtvoidtech.gui.hif.mode.off=ВЫКЛ
-gtvoidtech.gui.hif.dumping=Слив буфера в выход...
-gtvoidtech.gui.hif.purity_decaying=Чистота падает (нет давления)
-
-gtvoidtech.gui.bedrock.found=Бедрок найден:
-gtvoidtech.gui.bedrock.not_found=Бедрок не найден
-gtvoidtech.gui.bedrock.destroyed=Сломано
-gtvoidtech.gui.bedrock.need_fluid=Нужен Drilling Fluid (1000 mB) во входном люке
-
-# Circuits
+# Микросхемы (UHV)
 metaitem.uhv_circuit_processor.name=Энтропийный Процессор
 metaitem.uhv_circuit_processor.tooltip.1=Невероятная скорость вычисления. Может запустить что-то огромное
 metaitem.uhv_circuit_processor.tooltip.2=§6UHV Уровень
@@ -187,140 +73,124 @@ metaitem.uhv_circuit_mainframe.name=Энтропийный Мейнфрейм
 metaitem.uhv_circuit_mainframe.tooltip.1=Невероятная скорость вычисления. Может запустить что-то огромное!
 metaitem.uhv_circuit_mainframe.tooltip.2=§6UHV Уровень
 
-#SMD
+# SMD-компоненты
 metaitem.quantum_tonnel_smd_capacitor.name=Сверхъёмкий конденсатор
 metaitem.quantum_tonnel_smd_inductor.name=Сверхпроводящий индуктор
 metaitem.quantum_tonnel_smd_diode.name=Квантовый диод
 metaitem.quantum_tonnel_smd_resistor.name=Высокоомный термостойкий резистор
 metaitem.quantum_tonnel_smd_transistor.name=Квантово-туннельный транзистор
 
+# ==========================================
+# Броня (Hazmat), эффекты и сообщения о смерти
+# ==========================================
+item.gtvoidtech.hazmat_helmet.name=Шлем химзащиты
+item.gtvoidtech.hazmat_chestplate.name=Нагрудник химзащиты
+item.gtvoidtech.hazmat_leggings.name=Поножи химзащиты
+item.gtvoidtech.hazmat_boots.name=Ботинки химзащиты
+item.gtvoidtech.hazmat.tooltip.protection=Полный комплект защищает от пыли Пустоты и абразивных облаков
+item.gtvoidtech.hazmat.tooltip.durability=Прочность:
 
+effect.gtvoidtech.abrasive_cloud=Абразивное облако
+death.attack.abrasive_cloud=%1$s вдохнул смертоносную абразивную пыль Пустоты
+death.attack.void_hazard=%1$s был поглощён нестабильной материей Пустоты
 
-#Component Casings
+# ==========================================
+# Одноблочные машины и многоблоки
+# ==========================================
+# Разборщики (Disassemblers)
+gtvoidtech.machine.disassembler.lv.name=Базовый разборщик
+gtvoidtech.machine.disassembler.mv.name=Продвинутый разборщик
+gtvoidtech.machine.disassembler.hv.name=Продвинутый разборщик II
+gtvoidtech.machine.disassembler.ev.name=Продвинутый разборщик III
+gtvoidtech.machine.disassembler.iv.name=Элитный разборщик
+gtvoidtech.machine.disassembler.luv.name=Элитный разборщик II
+gtvoidtech.machine.disassembler.zpm.name=Элитный разборщик III
+gtvoidtech.machine.disassembler.uv.name=Совершенный разборщик
 
-#Motors
-tile.motor_casing.lv.name=Моторный каркас LV
-tile.motor_casing.mv.name=Моторный каркас MV
-tile.motor_casing.hv.name=Моторный каркас HV
-tile.motor_casing.ev.name=Моторный каркас EV
-tile.motor_casing.iv.name=Моторный каркас IV
-tile.motor_casing.luv.name=Моторный каркас LuV
-tile.motor_casing.zpm.name=Моторный каркас ZPM
-tile.motor_casing.uv.name=Моторный каркас UV
-tile.motor_casing.uhv.name=Моторный каркас UHV
-tile.motor_casing.uev.name=Моторный каркас UEV
-tile.motor_casing.uiv.name=Моторный каркас UIV
-tile.motor_casing.uxv.name=Моторный каркас UXV
-tile.motor_casing.opv.name=Моторный каркас OpV
-tile.motor_casing.max.name=Моторный каркас MAX
-#Pistons
-tile.piston_casing.lv.name=Поршневой каркас LV
-tile.piston_casing.mv.name=Поршневой каркас MV
-tile.piston_casing.hv.name=Поршневой каркас HV
-tile.piston_casing.ev.name=Поршневой каркас EV
-tile.piston_casing.iv.name=Поршневой каркас IV
-tile.piston_casing.luv.name=Поршневой каркас LuV
-tile.piston_casing.zpm.name=Поршневой каркас ZPM
-tile.piston_casing.uv.name=Поршневой каркас UV
-tile.piston_casing.uhv.name=Поршневой каркас UHV
-tile.piston_casing.uev.name=Поршневой каркас UEV
-tile.piston_casing.uiv.name=Поршневой каркас UIV
-tile.piston_casing.uxv.name=Поршневой каркас UXV
-tile.piston_casing.opv.name=Поршневой каркас OpV
-tile.piston_casing.max.name=Поршневой каркас MAX
+# Контроллеры и люки многоблоков
+gtvoidtech.machine.bedrock_crusher.name=Крушитель коренной породы
+gtvoidtech.machine.bedrock_crusher.description1=Ломает Коренную породу под собой. §cВНИМАНИЕ!§f После того как вся коренная порода сломается, работа прекратится! Дальше вам требуется структуру разобрать и на её месте установить Коллектор пустотной пыли.
+gtvoidtech.machine.bedrock_crusher.description2=§eПринимает§r только:§r §cZPM§r
+gtvoidtech.machine.bedrock_crusher.description3=Не принимает параллели!
 
-#Pumps
-tile.pump_casing.lv.name=Помповый каркас LV
-tile.pump_casing.mv.name=Помповый каркас MV
-tile.pump_casing.hv.name=Помповый каркас HV
-tile.pump_casing.ev.name=Помповый каркас EV
-tile.pump_casing.iv.name=Помповый каркас IV
-tile.pump_casing.luv.name=Помповый каркас LuV
-tile.pump_casing.zpm.name=Помповый каркас ZPM
-tile.pump_casing.uv.name=Помповый каркас UV
-tile.pump_casing.uhv.name=Помповый каркас UHV
-tile.pump_casing.uev.name=Помповый каркас UEV
-tile.pump_casing.uiv.name=Помповый каркас UIV
-tile.pump_casing.uxv.name=Помповый каркас UXV
-tile.pump_casing.opv.name=Помповый каркас OpV
-tile.pump_casing.max.name=Помповый каркас MAX
+gtvoidtech.machine.air_compressor.name=Нагнетатель давления
+gtvoidtech.machine.pressure_booster.name=Нагнетатель давления
+gtvoidtech.machine.thermal_isostatic_furnace.name=Изостатическая печь
+gtvoidtech.machine.advanced_chemical_reactor.name=Усовершенствованный Химический Реактор
+gtvoidtech.machine.advanced_steam_large_oven.name=Усовершенствованная Бронзовая Паровая Печь
+gtvoidtech.machine.bronze_muffler.name=Бронзовый выпускной паровой люк
 
-#Conveyors
-tile.conveyor_casing.lv.name=Конвейерный каркас LV
-tile.conveyor_casing.mv.name=Конвейерный каркас MV
-tile.conveyor_casing.hv.name=Конвейерный каркас HV
-tile.conveyor_casing.ev.name=Конвейерный каркас EV
-tile.conveyor_casing.iv.name=Конвейерный каркас IV
-tile.conveyor_casing.luv.name=Конвейерный каркас LuV
-tile.conveyor_casing.zpm.name=Конвейерный каркас ZPM
-tile.conveyor_casing.uv.name=Конвейерный каркас UV
-tile.conveyor_casing.uhv.name=Конвейерный каркас UHV
-tile.conveyor_casing.uev.name=Конвейерный каркас UEV
-tile.conveyor_casing.uiv.name=Конвейерный каркас UIV
-tile.conveyor_casing.uxv.name=Конвейерный каркас UXV
-tile.conveyor_casing.opv.name=Конвейерный каркас OpV
-tile.conveyor_casing.max.name=Конвейерный каркас MAX
+# Названия карт рецептов (JEI)
+vt_disassembler=Разборщик
+recipemap.vt_disassembler.name=Рецепты разборщика
+recipemap.bedrock_crusher.name=Рецепты Крушителя коренной породы
 
-#Robot arms
-tile.robot_arm_casing.lv.name=Манипуляторный каркас LV
-tile.robot_arm_casing.mv.name=Манипуляторный каркас MV
-tile.robot_arm_casing.hv.name=Манипуляторный каркас HV
-tile.robot_arm_casing.ev.name=Манипуляторный каркас EV
-tile.robot_arm_casing.iv.name=Манипуляторный каркас IV
-tile.robot_arm_casing.luv.name=Манипуляторный каркас LuV
-tile.robot_arm_casing.zpm.name=Манипуляторный каркас ZPM
-tile.robot_arm_casing.uv.name=Манипуляторный каркас UV
-tile.robot_arm_casing.uhv.name=Манипуляторный каркас UHV
-tile.robot_arm_casing.uev.name=Манипуляторный каркас UEV
-tile.robot_arm_casing.uiv.name=Манипуляторный каркас UIV
-tile.robot_arm_casing.uxv.name=Манипуляторный каркас UXV
-tile.robot_arm_casing.opv.name=Манипуляторный каркас OpV
-tile.robot_arm_casing.max.name=Манипуляторный каркас MAX
+# ==========================================
+# Интерфейс многоблоков (GUI) и ошибки сборки
+# ==========================================
+gtvoidtech.multiblock.pattern.error.tiered_casing=Все тировые корпусные компоненты в структуре должны быть одного уровня!
+gtvoidtech.casing.tier=Уровень компонента: %s
 
-#Emitters
-tile.emitter_casing.lv.name=Эмиттерный каркас LV
-tile.emitter_casing.mv.name=Эмиттерный каркас MV
-tile.emitter_casing.hv.name=Эмиттерный каркас HV
-tile.emitter_casing.ev.name=Эмиттерный каркас EV
-tile.emitter_casing.iv.name=Эмиттерный каркас IV
-tile.emitter_casing.luv.name=Эмиттерный каркас LuV
-tile.emitter_casing.zpm.name=Эмиттерный каркас ZPM
-tile.emitter_casing.uv.name=Эмиттерный каркас UV
-tile.emitter_casing.uhv.name=Эмиттерный каркас UHV
-tile.emitter_casing.uev.name=Эмиттерный каркас UEV
-tile.emitter_casing.uiv.name=Эмиттерный каркас UIV
-tile.emitter_casing.uxv.name=Эмиттерный каркас UXV
-tile.emitter_casing.opv.name=Эмиттерный каркас OpV
-tile.emitter_casing.max.name=Эмиттерный каркас MAX
+gtvoidtech.gui.motor_tier=Уровень мотора
+gtvoidtech.gui.duration=длительности
+gtvoidtech.gui.comp.motor=Уровень мотора
+gtvoidtech.gui.comp.piston=Уровень поршня
+gtvoidtech.gui.comp.pump=Уровень помпы
+gtvoidtech.gui.comp.conveyor=Уровень конвейера
+gtvoidtech.gui.comp.robot_arm=Уровень роборуки
+gtvoidtech.gui.comp.emitter=Уровень излучателя
+gtvoidtech.gui.comp.sensor=Уровень сенсора
+gtvoidtech.gui.comp.field_gen=Уровень генератора поля
+gtvoidtech.gui.comp.summary=Итог модулей: %s время, %s EU/t
 
-#Sensors
-tile.sensor_casing.lv.name=Сенсорный каркас LV
-tile.sensor_casing.mv.name=Сенсорный каркас MV
-tile.sensor_casing.hv.name=Сенсорный каркас HV
-tile.sensor_casing.ev.name=Сенсорный каркас EV
-tile.sensor_casing.iv.name=Сенсорный каркас IV
-tile.sensor_casing.luv.name=Сенсорный каркас LuV
-tile.sensor_casing.zpm.name=Сенсорный каркас ZPM
-tile.sensor_casing.uv.name=Сенсорный каркас UV
-tile.sensor_casing.uhv.name=Сенсорный каркас UHV
-tile.sensor_casing.uev.name=Сенсорный каркас UEV
-tile.sensor_casing.uiv.name=Сенсорный каркас UIV
-tile.sensor_casing.uxv.name=Сенсорный каркас UXV
-tile.sensor_casing.opv.name=Сенсорный каркас OpV
-tile.sensor_casing.max.name=Сенсорный каркас MAX
+# Bedrock Crusher GUI
+gtvoidtech.gui.bedrock.layers=Слоёв бедрока
+gtvoidtech.gui.bedrock.found=Бедрок найден:
+gtvoidtech.gui.bedrock.not_found=Бедрок не найден
+gtvoidtech.gui.bedrock.destroyed=Сломано
+gtvoidtech.gui.bedrock.need_fluid=Нужен Drilling Fluid (1000 mB) во входном люке
 
-#Field generators
-tile.field_gen_casing.lv.name=Поле-генераторный каркас LV
-tile.field_gen_casing.mv.name=Поле-генераторный каркас MV
-tile.field_gen_casing.hv.name=Поле-генераторный каркас HV
-tile.field_gen_casing.ev.name=Поле-генераторный каркас EV
-tile.field_gen_casing.iv.name=Поле-генераторный каркас IV
-tile.field_gen_casing.luv.name=Поле-генераторный каркас LuV
-tile.field_gen_casing.zpm.name=Поле-генераторный каркас ZPM
-tile.field_gen_casing.uv.name=Поле-генераторный каркас UV
-tile.field_gen_casing.uhv.name=Поле-генераторный каркас UHV
-tile.field_gen_casing.uev.name=Поле-генераторный каркас UEV
-tile.field_gen_casing.uiv.name=Поле-генераторный каркас UIV
-tile.field_gen_casing.uxv.name=Поле-генераторный каркас UXV
-tile.field_gen_casing.opv.name=Поле-генераторный каркас OpV
-tile.field_gen_casing.max.name=Поле-генераторный каркас MAX
+# Hot Isostatic Furnace GUI
+gtvoidtech.gui.hif.pressurize=Нагнетать
+gtvoidtech.gui.hif.pressurize.tooltip=Включить/выключить режим повышения давления
+gtvoidtech.gui.hif.pressure=Давление
+gtvoidtech.gui.hif.purity=Чистота
+gtvoidtech.gui.hif.argon_buffer=Буфер аргона
+gtvoidtech.gui.hif.pressurize_mode=Режим нагнетания
+gtvoidtech.gui.hif.mode.on=ВКЛ
+gtvoidtech.gui.hif.mode.off=ВЫКЛ
+gtvoidtech.gui.hif.dumping=Слив буфера в выход...
+gtvoidtech.gui.hif.purity_decaying=Чистота падает (нет давления)
+
+# ==========================================
+# Обшивки и уникальные блоки
+# ==========================================
+tile.multiblock_casing.vda_casing.name=VDA Корпус
+tile.multiblock_casing.plasma_injector.name=Корпус Инжектора плазмы
+tile.multiblock_casing.bedrock_crusher_casing.name=Корпус Крушителя коренной породы
+tile.multiblock_casing.bedrock_collector_casing.name=Корпус Пустотного коллектора
+tile.multiblock_casing.hot_isostatic_pressurization_casing.name=Высокотемпературный изостатический корпус
+tile.multiblock_casing.air_collector.name=Воздухозаборник
+tile.multiblock_casing.maraging_steel.name=Сверхпрочный каркас Марагеновой стали
+tile.multiblock_casing.hastelloy_x_casing.name=Каркас Хастеллой X
+tile.multiblock_casing.alumina_isolating_casing.name=Устойчивый изоляционный каркас
+tile.multiblock_casing.hsla_steel_casing.name=HSLA каркас
+
+tile.uniq_casint.frame.name=Каркас
+tile.uniq_casing.hydraulic_press.name=Блок Нагнетателя давления
+tile.uniq_casing.press_pipe.name=Труба Нагнетателя давления
+
+# ==========================================
+# Тировые корпусные компоненты и их свойства
+# ==========================================
+# Тултипы плюсов и минусов
+tile.motor_casing.tooltip.plus=Ускоряет выполнение рецептов на 10% за тир (мультипликативно)
+tile.motor_casing.tooltip.minus=Увеличивает потребление EU/t на 5% за тир
+
+tile.piston_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир
+tile.piston_casing.tooltip.minus=Увеличивает длительность рецепта на 8% за тир
+
+tile.pump_casing.tooltip.plus=Ускоряет жидкостные процессы на 10% за тир
+tile.pump_casing.tooltip.minus=Увеличивает потребление EU/t на 6% за тир
+
+tile.conveyor_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир

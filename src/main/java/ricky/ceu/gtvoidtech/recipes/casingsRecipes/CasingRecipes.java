@@ -1,13 +1,5 @@
 package ricky.ceu.gtvoidtech.recipes.casingsRecipes;
 
-import gregtech.api.unification.OreDictUnifier;
-import gregtech.api.unification.material.MarkerMaterials;
-import gregtech.api.unification.material.Materials;
-import gregtech.api.unification.ore.OrePrefix;
-import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
-
 import static gregtech.api.GTValues.VA;
 import static gregtech.api.GTValues.ZPM;
 import static gregtech.api.recipes.RecipeMaps.ASSEMBLER_RECIPES;
@@ -17,9 +9,16 @@ import static gregtech.api.unification.ore.OrePrefix.*;
 import static gregtech.common.items.MetaItems.*;
 import static ricky.ceu.gtvoidtech.recipes.VTRecipeHelper.getCircuitByTier;
 
-import ricky.ceu.gtvoidtech.recipes.VTRecipeHelper;
+import gregtech.api.unification.OreDictUnifier;
+import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.ore.OrePrefix;
+
+import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
+import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 
 public class CasingRecipes {
+
     public static void init() {
         bedrockCrusherCasing();
         bedrockCrusherController();
@@ -36,6 +35,7 @@ public class CasingRecipes {
                 .EUt(VA[ZPM]).duration(150)
                 .buildAndRegister();
     }
+
     private static void bedrockCrusherController() {
         ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(circuit, getCircuitByTier(ZPM), 4)

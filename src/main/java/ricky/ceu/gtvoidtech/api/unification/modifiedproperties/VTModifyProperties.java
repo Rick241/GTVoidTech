@@ -3,10 +3,8 @@ package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 import static gregtech.api.unification.material.properties.PropertyKey.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
-
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.properties.*;
-
 
 public final class VTModifyProperties {
 
@@ -15,8 +13,7 @@ public final class VTModifyProperties {
         dusts();
     }
 
-    public static void initLate() {
-    }
+    public static void initLate() {}
 
     private static void ingots() {
         Material[] materials = { vda };

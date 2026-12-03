@@ -36,6 +36,7 @@ public class VTBlockEmitterCasing extends VariantBlock<VTBlockEmitterCasing.Casi
     }
 
     public enum CasingType implements IStringSerializable {
+
         EMITTER_LV("emitter_lv", GTValues.LV),
         EMITTER_MV("emitter_mv", GTValues.MV),
         EMITTER_HV("emitter_hv", GTValues.HV),

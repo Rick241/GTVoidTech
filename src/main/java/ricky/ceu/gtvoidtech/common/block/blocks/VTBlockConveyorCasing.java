@@ -36,6 +36,7 @@ public class VTBlockConveyorCasing extends VariantBlock<VTBlockConveyorCasing.Ca
     }
 
     public enum CasingType implements IStringSerializable {
+
         CONVEYOR_LV("conveyor_lv", GTValues.LV),
         CONVEYOR_MV("conveyor_mv", GTValues.MV),
         CONVEYOR_HV("conveyor_hv", GTValues.HV),

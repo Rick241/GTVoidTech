@@ -4,20 +4,18 @@ import java.util.List;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
-import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 
 import org.jetbrains.annotations.NotNull;
 
-import gregtech.api.gui.widgets.ClickButtonWidget;
 import gregtech.api.gui.Widget;
+import gregtech.api.gui.widgets.ClickButtonWidget;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
@@ -38,7 +36,6 @@ import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
 
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
-import ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
@@ -48,9 +45,9 @@ import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
 /**
  * Hot Isostatic Furnace.
  * <ul>
- *   <li>GUI «Pressurize» — тратит Argon из IMPORT_FLUIDS, поднимает pressure и purity</li>
- *   <li>Рецепт только при purity == 100% и pressure ≥ требования рецепта</li>
- *   <li>После цикла purity падает (через HIFRecipeLogic.completeRecipe)</li>
+ * <li>GUI «Pressurize» — тратит Argon из IMPORT_FLUIDS, поднимает pressure и purity</li>
+ * <li>Рецепт только при purity == 100% и pressure ≥ требования рецепта</li>
+ * <li>После цикла purity падает (через HIFRecipeLogic.completeRecipe)</li>
  * </ul>
  */
 public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
@@ -323,9 +320,8 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         int toDump = Math.min(DUMP_PER_SECOND, argonBuffer);
 
         // < 95% purity → Dirty Argon, иначе обычный Argon
-        net.minecraftforge.fluids.Fluid outFluid = (purity < 95)
-                ? VTMaterials.DirtyArgon.getFluid()
-                : Materials.Argon.getFluid();
+        net.minecraftforge.fluids.Fluid outFluid = (purity < 95) ? VTMaterials.DirtyArgon.getFluid() :
+                Materials.Argon.getFluid();
         FluidStack stack = new FluidStack(outFluid, toDump);
 
         int filled = output.fill(stack, true);
@@ -464,7 +460,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         return new ClickButtonWidget(x, y, width, height,
                 I18n.format("gtvoidtech.gui.hif.pressurize"),
                 clickData -> togglePressurizingMode())
-                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
+                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
     }
 
     @Override
@@ -472,22 +468,19 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         super.addDisplayText(textList);
         if (isStructureFormed()) {
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressure") + ": "
-                            + TextFormatting.AQUA + pressure + "/" + MAX_PRESSURE));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressure") + ": " + TextFormatting.AQUA +
+                            pressure + "/" + MAX_PRESSURE));
             TextFormatting color = purity >= MAX_PURITY ? TextFormatting.GREEN : TextFormatting.RED;
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.purity") + ": "
-                            + color + purity + "%"));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.purity") + ": " + color + purity + "%"));
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.argon_buffer") + ": "
-                            + TextFormatting.WHITE + argonBuffer + " / " + getTargetBuffer() + " mB"));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.argon_buffer") + ": " + TextFormatting.WHITE +
+                            argonBuffer + " / " + getTargetBuffer() + " mB"));
             TextFormatting modeColor = pressurizingMode ? TextFormatting.GREEN : TextFormatting.DARK_GRAY;
-            String mode = pressurizingMode
-                    ? I18n.format("gtvoidtech.gui.hif.mode.on")
-                    : I18n.format("gtvoidtech.gui.hif.mode.off");
+            String mode = pressurizingMode ? I18n.format("gtvoidtech.gui.hif.mode.on") :
+                    I18n.format("gtvoidtech.gui.hif.mode.off");
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressurize_mode") + ": "
-                            + modeColor + mode));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressurize_mode") + ": " + modeColor + mode));
             if (!pressurizingMode && argonBuffer > 0) {
                 textList.add(new TextComponentString(
                         TextFormatting.YELLOW + I18n.format("gtvoidtech.gui.hif.dumping")));

@@ -1,5 +1,8 @@
 package ricky.ceu.gtvoidtech.recipes;
 
+import static gregtech.api.GTValues.*;
+import static gregtech.common.items.MetaItems.*;
+
 import net.minecraft.item.ItemStack;
 
 import gregtech.api.items.metaitem.MetaItem;
@@ -9,9 +12,6 @@ import gregtech.api.unification.material.Materials;
 import gregtech.common.metatileentities.MetaTileEntities;
 
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
-
-import static gregtech.api.GTValues.*;
-import static gregtech.common.items.MetaItems.*;
 
 /**
  * Хелперы для рецептов: компоненты, схемы, материалы и component casings по тиру.
@@ -186,7 +186,8 @@ public final class VTRecipeHelper {
             default -> Materials.Iron;
         };
     }
-    /**Каркас тира*/
+
+    /** Каркас тира */
     public static Material getFrameMetallMaterial(int tier) {
         return switch (tier) {
             case LV -> Materials.Steel;
@@ -201,7 +202,7 @@ public final class VTRecipeHelper {
         };
     }
 
-    /**Кольца тира*/
+    /** Кольца тира */
     public static Material getRingMetallMaterial(int tier) {
         return switch (tier) {
             case LV -> Materials.Steel;
@@ -215,8 +216,6 @@ public final class VTRecipeHelper {
             default -> Materials.Iron;
         };
     }
-
-
 
     // ======================== Component Casings ========================
     // meta = tier - 1 (LV=0, MV=1, HV=2, EV=3, IV=4)

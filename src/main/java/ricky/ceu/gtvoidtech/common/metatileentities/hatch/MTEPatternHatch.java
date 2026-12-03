@@ -2,7 +2,6 @@ package ricky.ceu.gtvoidtech.common.metatileentities.hatch;
 
 import java.util.List;
 
-import gregtech.api.capability.GregtechDataCodes;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.InventoryCrafting;
@@ -16,11 +15,8 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.pipeline.IVertexOperation;
-import codechicken.lib.vec.Matrix4;
-
 import gregtech.api.GTValues;
+import gregtech.api.capability.GregtechDataCodes;
 import gregtech.api.capability.impl.NotifiableItemStackHandler;
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
@@ -43,6 +39,9 @@ import appeng.api.util.AEPartLocation;
 import appeng.items.misc.ItemEncodedPattern;
 import appeng.me.GridAccessException;
 import appeng.me.helpers.AENetworkProxy;
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.render.pipeline.IVertexOperation;
+import codechicken.lib.vec.Matrix4;
 
 /**
  * ME Pattern Hatch — GTCEu 2.8.10 + AE2UEL.
@@ -51,7 +50,7 @@ import appeng.me.helpers.AENetworkProxy;
  * Нужен MixinMetaTileEntityHolderCrafting чтобы AE видел ICraftingProvider на holder.
  */
 public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
-        implements IMultiblockAbilityPart<IItemHandlerModifiable>, ICraftingProvider {
+                             implements IMultiblockAbilityPart<IItemHandlerModifiable>, ICraftingProvider {
 
     public static final int PATTERN_SLOTS = 9;
     public static final int INPUT_BUFFER_SLOTS = 16;
@@ -59,6 +58,7 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
     private boolean workingEnabled = true;
 
     private final ItemStackHandler patternInventory = new ItemStackHandler(PATTERN_SLOTS) {
+
         @Override
         protected void onContentsChanged(int slot) {
             markDirty();
@@ -182,9 +182,8 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
     protected ModularUI createUI(EntityPlayer player) {
         ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, 176, 186)
                 .label(8, 6, getMetaFullName());
-        builder.dynamicLabel(8, 16, () -> isOnline
-                ? I18n.format("gregtech.gui.me_network.online")
-                : I18n.format("gregtech.gui.me_network.offline"), 0x404040);
+        builder.dynamicLabel(8, 16, () -> isOnline ? I18n.format("gregtech.gui.me_network.online") :
+                I18n.format("gregtech.gui.me_network.offline"), 0x404040);
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 3; x++) {
                 int idx = y * 3 + x;
@@ -236,6 +235,7 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
         tooltip.add(I18n.format("gtvoidtech.machine.pattern_hatch.tooltip.2"));
         tooltip.add(I18n.format("gtvoidtech.machine.pattern_hatch.tooltip.3"));
     }
+
     @Override
     public boolean isWorkingEnabled() {
         return workingEnabled;

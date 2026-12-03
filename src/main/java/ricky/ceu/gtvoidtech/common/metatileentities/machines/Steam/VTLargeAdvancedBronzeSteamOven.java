@@ -1,7 +1,5 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam;
 
-import gregtech.api.capability.IMufflerHatch;
-import gregtech.api.util.GTTransferUtils;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
@@ -9,7 +7,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import org.jetbrains.annotations.NotNull;
 
-import gregtech.api.capability.impl.SteamMultiWorkable;
+import gregtech.api.capability.IMufflerHatch;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
@@ -19,6 +17,7 @@ import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.api.recipes.RecipeMaps;
 import gregtech.api.unification.material.Materials;
+import gregtech.api.util.GTTransferUtils;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.blocks.*;
@@ -35,6 +34,7 @@ public class VTLargeAdvancedBronzeSteamOven extends RecipeMapSteamMultiblockCont
     public VTLargeAdvancedBronzeSteamOven(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, RecipeMaps.FURNACE_RECIPES, CONVERSION_RATE);
         this.recipeMapWorkable = new VTSteamMultiWorkable(this, CONVERSION_RATE) {
+
             @Override
             public int getParallelLimit() {
                 return VTConfigHolder.steamMachines.maxLargeAdvSteamOvenParallel;
@@ -60,7 +60,6 @@ public class VTLargeAdvancedBronzeSteamOven extends RecipeMapSteamMultiblockCont
             }
         };
     }
-
 
     @Override
     public MetaTileEntity createMetaTileEntity(IGregTechTileEntity iGregTechTileEntity) {
@@ -158,5 +157,4 @@ public class VTLargeAdvancedBronzeSteamOven extends RecipeMapSteamMultiblockCont
         }
         super.invalidateStructure();
     }
-
 }

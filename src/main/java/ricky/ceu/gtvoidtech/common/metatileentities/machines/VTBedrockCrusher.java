@@ -2,8 +2,6 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
 import java.util.List;
 
-import gregtech.api.pattern.PatternMatchContext;
-import gregtech.api.recipes.recipeproperties.IRecipePropertyStorage;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
@@ -26,6 +24,8 @@ import gregtech.api.metatileentity.multiblock.IMultiblockPart;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
+import gregtech.api.pattern.PatternMatchContext;
+import gregtech.api.recipes.recipeproperties.IRecipePropertyStorage;
 import gregtech.api.unification.material.Materials;
 import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
 import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
@@ -35,7 +35,6 @@ import gregtech.common.blocks.BlockTurbineCasing;
 import gregtech.common.blocks.MetaBlocks;
 
 import gregicality.multiblocks.api.capability.impl.GCYMMultiblockRecipeLogic;
-import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
 
 import ricky.ceu.gtvoidtech.api.metatileentity.VTMultiblockController;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
@@ -52,6 +51,7 @@ public class VTBedrockCrusher extends VTMultiblockController {
     public VTBedrockCrusher(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.BEDROCK_CRUSHER_RECIPES);
         this.recipeMapWorkable = new GCYMMultiblockRecipeLogic(this) {
+
             @Override
             protected void modifyOverclockPre(@NotNull int[] values, @NotNull IRecipePropertyStorage storage) {
                 super.modifyOverclockPre(values, storage);
@@ -84,7 +84,6 @@ public class VTBedrockCrusher extends VTMultiblockController {
         return new VTBedrockCrusher(metaTileEntityId);
     }
 
-
     @Override
     protected void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
@@ -92,23 +91,21 @@ public class VTBedrockCrusher extends VTMultiblockController {
 
         if (nextBlockPos != null) {
             textList.add(new TextComponentString(
-                    TextFormatting.GREEN + I18n.format("gtvoidtech.gui.bedrock.found")
-                            + TextFormatting.WHITE + " " + nextBlockPos.getX() + ", "
-                            + nextBlockPos.getY() + ", " + nextBlockPos.getZ()));
+                    TextFormatting.GREEN + I18n.format("gtvoidtech.gui.bedrock.found") + TextFormatting.WHITE + " " +
+                            nextBlockPos.getX() + ", " + nextBlockPos.getY() + ", " + nextBlockPos.getZ()));
         } else {
-            String coords = lastScanStart != null
-                    ? (lastScanStart.getX() + ", " + lastScanStart.getY() + ", " + lastScanStart.getZ())
-                    : "?";
+            String coords = lastScanStart != null ?
+                    (lastScanStart.getX() + ", " + lastScanStart.getY() + ", " + lastScanStart.getZ()) : "?";
             textList.add(new TextComponentString(
-                    TextFormatting.RED + I18n.format("gtvoidtech.gui.bedrock.not_found")
-                            + TextFormatting.GRAY + " (" + coords + ")"));
+                    TextFormatting.RED + I18n.format("gtvoidtech.gui.bedrock.not_found") + TextFormatting.GRAY + " (" +
+                            coords + ")"));
         }
         textList.add(new TextComponentString(
-                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.bedrock.layers")
-                        + ": " + TextFormatting.AQUA + bedrockLayers));
+                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.bedrock.layers") + ": " + TextFormatting.AQUA +
+                        bedrockLayers));
         textList.add(new TextComponentString(
-                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.bedrock.destroyed")
-                        + ": " + destroyedCount + "/" + MAX_DEPTH));
+                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.bedrock.destroyed") + ": " + destroyedCount + "/" +
+                        MAX_DEPTH));
         if (!recipeMapWorkable.isActive() && recipeMapWorkable.isWorkingEnabled()) {
             textList.add(new TextComponentString(
                     TextFormatting.YELLOW + I18n.format("gtvoidtech.gui.bedrock.need_fluid")));
@@ -269,13 +266,13 @@ public class VTBedrockCrusher extends VTMultiblockController {
             if (currentProgress >= maxProgress && !wasAtMax) {
                 wasAtMax = true;
                 completionTicks = 0;
-                
+
             }
             // Если ожидание активно, считаем тики
             if (wasAtMax) {
                 completionTicks++;
                 if (completionTicks >= 2) {
-                    
+
                     destroyNextBlock();           // уничтожаем кэшированный блок
                     wasAtMax = false;
                     completionTicks = 0;
@@ -343,7 +340,7 @@ public class VTBedrockCrusher extends VTMultiblockController {
         World world = getWorld();
         if (world == null || world.isRemote) return;
         if (nextBlockPos == null) {
-            
+
             return;
         }
 
@@ -358,10 +355,10 @@ public class VTBedrockCrusher extends VTMultiblockController {
             destroyedCount++;
             totalDestroyed++;
             syncDestroyedCount();
-            
+
         } else {
             totalDestroyed++;
-            
+
         }
 
         // После разрушения обновляем кэш, чтобы найти следующий блок
@@ -379,7 +376,7 @@ public class VTBedrockCrusher extends VTMultiblockController {
             writeCustomData(100, buf -> {
                 buf.ensureWritable(1);
                 buf.writeByte(destroyedCount);
-            buf.writeByte(bedrockLayers);
+                buf.writeByte(bedrockLayers);
             });
         }
     }

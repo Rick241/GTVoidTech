@@ -1,15 +1,16 @@
 package ricky.ceu.gtvoidtech.recipes.chainRecipes;
 
-import gregtech.api.recipes.RecipeMaps;
-import gregtech.common.items.MetaItems;
-
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.*;
 
+import gregtech.api.recipes.RecipeMaps;
+import gregtech.common.items.MetaItems;
+
 public class chainBouleAndWafer {
+
     public static void init() {
         // ============= Тетрахлорид кремния (простой путь) =============
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
@@ -115,7 +116,6 @@ public class chainBouleAndWafer {
                 .output(GALLIUM_NITRIDE_BOULE)
                 .buildAndRegister();
 
-
         // ============= Нарезка були GaN на 16 пластин =============
         RecipeMaps.CUTTER_RECIPES.recipeBuilder()
                 .duration(400).EUt(VA[HV])
@@ -137,8 +137,6 @@ public class chainBouleAndWafer {
                 .input(QUANTUM_TUNNEL_WAFER)
                 .output(QUANTUM_TUNNEL_CHIP, 8)
                 .buildAndRegister();
-
-
 
         // ============= Линейка UHV микросхем (все через Assembly Line + Data Orb) =============
 

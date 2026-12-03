@@ -1,28 +1,30 @@
 package ricky.ceu.gtvoidtech.api.util;
 
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.function.Supplier;
+
+import net.minecraft.block.state.IBlockState;
+
 import gregtech.api.capability.IMufflerHatch;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
 import gregtech.api.pattern.PatternStringError;
 import gregtech.api.pattern.TraceabilityPredicate;
-import net.minecraft.block.state.IBlockState;
+
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.BlockRotatableTierCasing;
-
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
 public final class GTVoidTechTraceabilityPredicate {
 
     private GTVoidTechTraceabilityPredicate() {}
 
-    public static final MultiblockAbility<IMufflerHatch> BRONZE_MUFFLER_ABILITY =
-            new MultiblockAbility<>("vt_bronze_muffler");
+    public static final MultiblockAbility<IMufflerHatch> BRONZE_MUFFLER_ABILITY = new MultiblockAbility<>(
+            "vt_bronze_muffler");
 
-    public static final MultiblockAbility<IMufflerHatch> STEEL_MUFFLER_ABILITY =
-            new MultiblockAbility<>("vt_steel_muffler");
+    public static final MultiblockAbility<IMufflerHatch> STEEL_MUFFLER_ABILITY = new MultiblockAbility<>(
+            "vt_steel_muffler");
 
     // Ключи для чтения тиров внутри контроллера многоблока
     public static final String MOTOR_TIER_KEY = "VTMotorTier";
@@ -43,7 +45,8 @@ public final class GTVoidTechTraceabilityPredicate {
      * Универсальный предикат в стиле Gregicality Legacy:
      * принимает любой тир блока, проверяет совпадение тиров в структуре и записывает тир в контекст.
      */
-    public static TraceabilityPredicate tieredCasing(Supplier<BlockRotatableTierCasing> blockSupplier, String contextKey) {
+    public static TraceabilityPredicate tieredCasing(Supplier<BlockRotatableTierCasing> blockSupplier,
+                                                     String contextKey) {
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
             BlockRotatableTierCasing targetBlock = blockSupplier.get();
@@ -54,7 +57,8 @@ public final class GTVoidTechTraceabilityPredicate {
 
                 Object existingTier = blockWorldState.getMatchContext().getOrPut(contextKey, tier);
                 if (!existingTier.equals(tier)) {
-                    blockWorldState.setError(new PatternStringError("gtvoidtech.multiblock.pattern.error.tiered_casing"));
+                    blockWorldState
+                            .setError(new PatternStringError("gtvoidtech.multiblock.pattern.error.tiered_casing"));
                     return false;
                 }
                 return true;

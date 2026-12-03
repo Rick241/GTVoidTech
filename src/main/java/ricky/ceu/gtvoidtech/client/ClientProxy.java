@@ -1,8 +1,5 @@
 package ricky.ceu.gtvoidtech.client;
 
-import appeng.api.parts.IPart;
-import appeng.api.util.AEPartLocation;
-import appeng.tile.networking.TileCableBus;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
@@ -13,6 +10,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import appeng.api.parts.IPart;
+import appeng.api.util.AEPartLocation;
+import appeng.tile.networking.TileCableBus;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.client.gui.GuiPatternTerminal;
 import ricky.ceu.gtvoidtech.common.CommonProxy;

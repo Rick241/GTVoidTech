@@ -1,21 +1,21 @@
 package ricky.ceu.gtvoidtech.api.unification.material.materials;
 
-import gregtech.api.items.metaitem.StandardMetaItem;
-import gregtech.api.unification.material.Material;
-import ricky.ceu.gtvoidtech.api.GTApi;
-import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
-import ricky.ceu.gtvoidtech.common.VTConfigHolder;
-
 import static ricky.ceu.gtvoidtech.api.unification.VTElements.bd;
 import static ricky.ceu.gtvoidtech.api.unification.VTElements.vd;
 import static ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials.*;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
+import gregtech.api.items.metaitem.StandardMetaItem;
+import gregtech.api.unification.material.Material;
+
+import ricky.ceu.gtvoidtech.api.GTApi;
+import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
+
 public class VTNewUniqMaterials extends StandardMetaItem {
 
     public static int id = VTMaterials.id;
 
-    public VTNewUniqMaterials(){
+    public VTNewUniqMaterials() {
         super();
         setCreativeTab(GTApi.TAB_VT);
     }

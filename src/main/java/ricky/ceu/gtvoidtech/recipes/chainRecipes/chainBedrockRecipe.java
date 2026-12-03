@@ -1,9 +1,9 @@
 package ricky.ceu.gtvoidtech.recipes.chainRecipes;
 
-import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
-
 import static gregtech.api.recipes.RecipeMaps.FORGE_HAMMER_RECIPES;
 import static gregtech.api.recipes.RecipeMaps.MACERATOR_RECIPES;
+
+import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 
 public class chainBedrockRecipe {
 

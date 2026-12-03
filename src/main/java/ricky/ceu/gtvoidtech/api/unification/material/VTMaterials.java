@@ -3,7 +3,6 @@ package ricky.ceu.gtvoidtech.api.unification.material;
 import gregtech.api.unification.material.Material;
 import gregtech.common.items.MetaItems;
 
-import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.ore.VTOrePrefix;
 import ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials;
 import ricky.ceu.gtvoidtech.api.unification.material.materials.VTNewUniqMaterials;
@@ -15,9 +14,6 @@ import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 public class VTMaterials {
 
     public static int id = VTConfigHolder.startIDs.customMaterialId;
-
-
-
 
     public static Material HiPressureAir;
     public static Material LiquidCarbon;
@@ -44,8 +40,7 @@ public class VTMaterials {
     public static Material Permendur;
     public static Material BoronDopedSiliconCarbide;
 
-
-    //==============Жидкости==================
+    // ==============Жидкости==================
     public static Material Silane;
     public static Material Trimethylgallium;
 

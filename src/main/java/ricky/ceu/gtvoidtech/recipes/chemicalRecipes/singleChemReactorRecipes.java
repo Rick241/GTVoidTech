@@ -1,14 +1,16 @@
 package ricky.ceu.gtvoidtech.recipes.chemicalRecipes;
 
-import gregtech.api.recipes.RecipeMaps;
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
+import gregtech.api.recipes.RecipeMaps;
+
 public class singleChemReactorRecipes {
+
     public static void init() {
-        //==============Силан газ ============
+        // ==============Силан газ ============
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
                 .duration(160).EUt(VA[MV])
                 .input(dust, Silicon, 1)
@@ -35,7 +37,7 @@ public class singleChemReactorRecipes {
                 .fluidOutputs(Hydrogen.getFluid(8000))
                 .buildAndRegister();
 
-        //============Тетрахлорид кремния============
+        // ============Тетрахлорид кремния============
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
                 .duration(120).EUt(VA[MV])
                 .input(dust, Silicon, 1)
@@ -44,7 +46,7 @@ public class singleChemReactorRecipes {
                 .fluidOutputs(SiliconTetrachloride.getFluid(1000))
                 .buildAndRegister();
 
-        //============Карбид кремния============
+        // ============Карбид кремния============
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
                 .duration(140).EUt(VA[HV])
                 .input(dust, Silicon, 1)
@@ -80,7 +82,6 @@ public class singleChemReactorRecipes {
                 .fluidOutputs(DilutedSulfuricAcid.getFluid(1000))
                 .buildAndRegister();
 
-
         // Оксид графена + Водород -> Чистый Графен + Вода
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
                 .duration(120).EUt(VA[HV])
@@ -91,7 +92,7 @@ public class singleChemReactorRecipes {
                 .fluidOutputs(Water.getFluid(1000))
                 .buildAndRegister();
 
-        //============Получение триметилгаллия============
+        // ============Получение триметилгаллия============
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
                 .duration(160).EUt(VA[HV])
                 .input(dust, Gallium, 1)
@@ -109,6 +110,5 @@ public class singleChemReactorRecipes {
                 .output(dust, GalliumNitride, 2)
                 .fluidOutputs(Methane.getFluid(3000))
                 .buildAndRegister();
-
     }
 }

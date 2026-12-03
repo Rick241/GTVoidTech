@@ -41,7 +41,6 @@ public class VTConfigHolder {
         @Config.RangeInt(min = 0, max = 30000)
         public int customMaterialId = 12000;
 
-
         @Config.RangeInt(min = 0, max = 30000)
         public int uniqMaterialId = 13000;
     }

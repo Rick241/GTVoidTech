@@ -1,5 +1,9 @@
 package ricky.ceu.gtvoidtech.common.block;
 
+import java.util.Random;
+
+import javax.annotation.Nullable;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -15,11 +19,9 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import ricky.ceu.gtvoidtech.common.item.armor.ItemHazmatArmor;
-import ricky.ceu.gtvoidtech.common.potion.VTPotions; // ваш класс со ссылкой на эффект
 
-import javax.annotation.Nullable;
-import java.util.Random;
+import ricky.ceu.gtvoidtech.common.item.armor.ItemHazmatArmor;
+import ricky.ceu.gtvoidtech.common.potion.VTPotions;
 
 public class BlockAbrasiveCloud extends Block {
 
@@ -85,7 +87,8 @@ public class BlockAbrasiveCloud extends Block {
 
             EntityLivingBase living = (EntityLivingBase) entityIn;
             if (!living.isPotionActive(VTPotions.ABRAZIVE_CLOUD_BLOCK)) {
-                living.addPotionEffect(new PotionEffect(VTPotions.ABRAZIVE_CLOUD_BLOCK, Integer.MAX_VALUE, 0, false, true));
+                living.addPotionEffect(
+                        new PotionEffect(VTPotions.ABRAZIVE_CLOUD_BLOCK, Integer.MAX_VALUE, 0, false, true));
             }
         }
     }

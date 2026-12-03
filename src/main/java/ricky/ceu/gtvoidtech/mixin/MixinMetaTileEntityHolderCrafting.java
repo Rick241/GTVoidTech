@@ -1,17 +1,17 @@
 package ricky.ceu.gtvoidtech.mixin;
 
+import net.minecraft.inventory.InventoryCrafting;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
-import appeng.api.networking.crafting.ICraftingProvider;
-import appeng.api.networking.crafting.ICraftingProviderHelper;
-import appeng.api.networking.crafting.ICraftingPatternDetails;
-
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.MetaTileEntityHolder;
 
-import net.minecraft.inventory.InventoryCrafting;
+import appeng.api.networking.crafting.ICraftingPatternDetails;
+import appeng.api.networking.crafting.ICraftingProvider;
+import appeng.api.networking.crafting.ICraftingProviderHelper;
 
 /**
  * Makes the MetaTileEntityHolder expose ICraftingProvider when the hosted

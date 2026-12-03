@@ -11,6 +11,7 @@ import ricky.ceu.gtvoidtech.recipes.chemicalRecipes.lcrRecipes;
 import ricky.ceu.gtvoidtech.recipes.chemicalRecipes.singleChemReactorRecipes;
 import ricky.ceu.gtvoidtech.recipes.ebf.ebfRecipes;
 import ricky.ceu.gtvoidtech.recipes.mixer.mixerRecipes;
+import ricky.ceu.gtvoidtech.recipes.simpleTileEntityRecipes.simpleTileEntityRecipe;
 
 public class VTRecipes {
 
@@ -26,5 +27,6 @@ public class VTRecipes {
         autoclaveRecipes.init();
         chainBouleAndWafer.init();
         chainPEEK.init();
+        simpleTileEntityRecipe.init();
     }
 }

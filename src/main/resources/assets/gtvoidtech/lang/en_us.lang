@@ -1,0 +1,344 @@
+```properties
+# ==========================================
+# Creative Tab
+# ==========================================
+itemGroup.GT:Void Tech=GT:Void Tech
+
+# ==========================================
+# Materials & Fluids
+# ==========================================
+gtvoidtech.material.vda=VDA Alloy
+gtvoidtech.material.bedrock_dust=Bedrock Dust
+gtvoidtech.material.silicon_carbide=Silicon Carbide
+gtvoidtech.material.boron_doped_silicon_carbide=Boron-Doped Silicon Carbide
+gtvoidtech.material.gallium_nitride=Gallium Nitride
+gtvoidtech.material.aluminium_nitride=Aluminium Nitride
+gtvoidtech.material.tantalum_pentoxide=Tantalum Pentoxide
+gtvoidtech.material.permendur=Permendur
+gtvoidtech.material.difluorobenzophenone=4,4-Difluorobenzophenone
+gtvoidtech.material.diftorbenzenfenon=Difluorobenzophenone
+gtvoidtech.material.fluorobenzene=Fluorobenzene
+gtvoidtech.material.hydro_hinon=Hydroquinone
+gtvoidtech.material.hydroquinone=Hydroquinone
+gtvoidtech.material.polyefirefirketon=Polyether Ether Ketone
+gtvoidtech.material.polyether_ether_ketone=Polyether Ether Ketone
+gtvoidtech.material.graphene_oxide=Graphene Oxide
+gtvoidtech.material.ethylanthraquinone=2-Ethylanthraquinone
+gtvoidtech.material.silane=Silane
+gtvoidtech.material.trimethylgallium=Trimethylgallium
+gtvoidtech.material.silicon_tetrachloride=Silicon Tetrachloride
+gtvoidtech.material.aluminum_oxide=Aluminum Oxide
+gtvoidtech.material.hsla_steel_100=HSLA Steel
+gtvoidtech.material.maraging_steel_300=Maraging Steel 300
+gtvoidtech.material.hight_pressure_air=High Pressure Air
+gtvoidtech.material.hipressure_argon=High Pressure Argon
+gtvoidtech.material.dirty_argon=Dirty Argon
+gtvoidtech.material.fluid_carbon=Liquid Carbon
+
+# ==========================================
+# Items, Bedrock Debris & Components
+# ==========================================
+metaitem.void_core.name=Void Core
+metaitem.dustVda.name=VDA (Void Dust Alloy)
+metaitem.carbid_tungsten_grinder.name=Tungsten Carbide Grinding Disk
+
+# Bedrock Debris & Shards
+metaitem.macerated_bedrock_debris.name=Macerated Bedrock Debris
+metaitem.macerated_bedrock_debris.tooltip=§4§lWARNING! §cDo not hold in bare hands or drop on the ground. §cDropping creates an abrasive dust cloud!
+metaitem.bedrock_debris.name=Bedrock Debris
+metaitem.bedrock_debris.tooltip=§4§lWARNING! §fThe debris is extremely sharp
+metaitem.bedrock_shards.name=Bedrock Shards
+metaitem.bedrock_shards.tooltip=§cStill hazardous to your health!
+metaitem.void_hazard.tooltip=Do not hold in bare hands, hazardous!
+
+# Boules, Wafers & Chips
+metaitem.gallium_nitride_boule.name=Gallium Nitride Boule
+metaitem.gallium_nitride_wafer.name=Gallium Nitride Wafer
+metaitem.quantum_tunnel_wafer.name=Quantum Tunneling Wafer
+metaitem.quantum_tunnel_chip.name=Quantum Tunneling Chip
+
+# Circuits (UHV)
+metaitem.uhv_circuit_processor.name=Entropic Processor
+metaitem.uhv_circuit_processor.tooltip.1=Incredible computing speed. Capable of running something massive
+metaitem.uhv_circuit_processor.tooltip.2=§6UHV Tier
+
+metaitem.uhv_circuit_nano_assembly.name=Entropic Nano Processor
+metaitem.uhv_circuit_nano_assembly.tooltip.1=Incredible computing speed. Capable of running something massive
+metaitem.uhv_circuit_nano_assembly.tooltip.2=§6UHV Tier
+
+metaitem.uhv_circuit_nano_computer.name=Entropic Nano Computer
+metaitem.uhv_circuit_nano_computer.tooltip.1=Incredible computing speed. Capable of running something massive!
+metaitem.uhv_circuit_nano_computer.tooltip.2=§6UHV Tier
+
+metaitem.uhv_circuit_mainframe.name=Entropic Mainframe
+metaitem.uhv_circuit_mainframe.tooltip.1=Incredible computing speed. Capable of running something massive!
+metaitem.uhv_circuit_mainframe.tooltip.2=§6UHV Tier
+
+# SMD Components
+metaitem.quantum_tonnel_smd_capacitor.name=Ultra-High Capacity Capacitor
+metaitem.quantum_tonnel_smd_inductor.name=Superconducting Inductor
+metaitem.quantum_tonnel_smd_diode.name=Quantum Diode
+metaitem.quantum_tonnel_smd_resistor.name=High-Resistance Heatproof Resistor
+metaitem.quantum_tonnel_smd_transistor.name=Quantum Tunneling Transistor
+
+# ==========================================
+# Hazmat Armor, Effects & Death Messages
+# ==========================================
+item.gtvoidtech.hazmat_helmet.name=Hazmat Helmet
+item.gtvoidtech.hazmat_chestplate.name=Hazmat Chestplate
+item.gtvoidtech.hazmat_leggings.name=Hazmat Leggings
+item.gtvoidtech.hazmat_boots.name=Hazmat Boots
+item.gtvoidtech.hazmat.tooltip.protection=Full set protects against Void dust and Abrasive Clouds
+item.gtvoidtech.hazmat.tooltip.durability=Durability:
+
+effect.gtvoidtech.abrasive_cloud=Abrasive Cloud
+death.attack.abrasive_cloud=%1$s's lungs were shredded by abrasive Void dust
+death.attack.void_hazard=%1$s was consumed by unstable Void matter
+
+# ==========================================
+# Singleblock & Multiblock Machines
+# ==========================================
+# Disassemblers
+gtvoidtech.machine.disassembler.lv.name=Basic Disassembler
+gtvoidtech.machine.disassembler.mv.name=Advanced Disassembler
+gtvoidtech.machine.disassembler.hv.name=Advanced Disassembler II
+gtvoidtech.machine.disassembler.ev.name=Advanced Disassembler III
+gtvoidtech.machine.disassembler.iv.name=Elite Disassembler
+gtvoidtech.machine.disassembler.luv.name=Elite Disassembler II
+gtvoidtech.machine.disassembler.zpm.name=Elite Disassembler III
+gtvoidtech.machine.disassembler.uv.name=Ultimate Disassembler
+
+# Multiblock Controllers & Hatches
+gtvoidtech.machine.bedrock_crusher.name=Bedrock Crusher
+gtvoidtech.machine.bedrock_crusher.description1=Breaks the Bedrock underneath it. §cWARNING!§f Once all bedrock is broken, operation will stop! You must then disassemble the structure and build the Void Dust Collector in its place.
+gtvoidtech.machine.bedrock_crusher.description2=§eAccepts§r only:§r §cZPM§r
+gtvoidtech.machine.bedrock_crusher.description3=Does not accept parallels!
+
+gtvoidtech.machine.air_compressor.name=Pressure Booster
+gtvoidtech.machine.pressure_booster.name=Pressure Booster
+gtvoidtech.machine.thermal_isostatic_furnace.name=Hot Isostatic Furnace
+gtvoidtech.machine.advanced_chemical_reactor.name=Advanced Chemical Reactor
+gtvoidtech.machine.advanced_steam_large_oven.name=Advanced Bronze Steam Oven
+gtvoidtech.machine.bronze_muffler.name=Bronze Steam Muffler Hatch
+
+# Recipe Map Names (JEI)
+vt_disassembler=Disassembler
+recipemap.vt_disassembler.name=Disassembler Recipes
+recipemap.bedrock_crusher.name=Bedrock Crusher Recipes
+
+# ==========================================
+# Multiblock GUI & Pattern Errors
+# ==========================================
+gtvoidtech.multiblock.pattern.error.tiered_casing=All tiered component casings in the structure must be of the same tier!
+gtvoidtech.casing.tier=Component Tier: %s
+
+gtvoidtech.gui.motor_tier=Motor Tier
+gtvoidtech.gui.duration=duration
+gtvoidtech.gui.comp.motor=Motor Tier
+gtvoidtech.gui.comp.piston=Piston Tier
+gtvoidtech.gui.comp.pump=Pump Tier
+gtvoidtech.gui.comp.conveyor=Conveyor Tier
+gtvoidtech.gui.comp.robot_arm=Robot Arm Tier
+gtvoidtech.gui.comp.emitter=Emitter Tier
+gtvoidtech.gui.comp.sensor=Sensor Tier
+gtvoidtech.gui.comp.field_gen=Field Gen Tier
+gtvoidtech.gui.comp.summary=Modules Summary: %s duration, %s EU/t
+
+# Bedrock Crusher GUI
+gtvoidtech.gui.bedrock.layers=Bedrock Layers
+gtvoidtech.gui.bedrock.found=Bedrock found:
+gtvoidtech.gui.bedrock.not_found=Bedrock not found
+gtvoidtech.gui.bedrock.destroyed=Destroyed
+gtvoidtech.gui.bedrock.need_fluid=Requires Drilling Fluid (1000 mB) in input hatch
+
+# Hot Isostatic Furnace GUI
+gtvoidtech.gui.hif.pressurize=Pressurize
+gtvoidtech.gui.hif.pressurize.tooltip=Toggle pressurization mode
+gtvoidtech.gui.hif.pressure=Pressure
+gtvoidtech.gui.hif.purity=Purity
+gtvoidtech.gui.hif.argon_buffer=Argon Buffer
+gtvoidtech.gui.hif.pressurize_mode=Pressurization Mode
+gtvoidtech.gui.hif.mode.on=ON
+gtvoidtech.gui.hif.mode.off=OFF
+gtvoidtech.gui.hif.dumping=Dumping buffer to output...
+gtvoidtech.gui.hif.purity_decaying=Purity decaying (no pressure)
+
+# ==========================================
+# Casings & Unique Blocks
+# ==========================================
+tile.multiblock_casing.vda_casing.name=VDA Casing
+tile.multiblock_casing.plasma_injector.name=Plasma Injector Casing
+tile.multiblock_casing.bedrock_crusher_casing.name=Bedrock Crusher Casing
+tile.multiblock_casing.bedrock_collector_casing.name=Void Collector Casing
+tile.multiblock_casing.hot_isostatic_pressurization_casing.name=Hot Isostatic Pressurization Casing
+tile.multiblock_casing.air_collector.name=Air Intake Casing
+tile.multiblock_casing.maraging_steel.name=Heavy-Duty Maraging Steel Frame
+tile.multiblock_casing.hastelloy_x_casing.name=Hastelloy X Frame
+tile.multiblock_casing.alumina_isolating_casing.name=High-Strength Insulating Frame
+tile.multiblock_casing.hsla_steel_casing.name=HSLA Steel Frame
+
+tile.uniq_casint.frame.name=Frame
+tile.uniq_casing.hydraulic_press.name=Pressure Booster Block
+tile.uniq_casing.press_pipe.name=Pressure Booster Pipe
+
+# ==========================================
+# Tiered Component Casings & Properties
+# ==========================================
+# Plus & Minus Tooltips
+tile.motor_casing.tooltip.plus=Increases recipe speed by 10% per tier (multiplicative)
+tile.motor_casing.tooltip.minus=Increases EU/t consumption by 5% per tier
+
+tile.piston_casing.tooltip.plus=Grants +2 parallel recipes per tier
+tile.piston_casing.tooltip.minus=Increases recipe duration by 8% per tier
+
+tile.pump_casing.tooltip.plus=Increases fluid processing speed by 10% per tier
+tile.pump_casing.tooltip.minus=Increases EU/t consumption by 6% per tier
+
+tile.conveyor_casing.tooltip.plus=Grants +2 parallel recipes per tier
+tile.conveyor_casing.tooltip.minus=Increases EU/t consumption by 5% per tier
+
+tile.robot_arm_casing.tooltip.plus=Increases speed by 10% and +1 parallel per tier
+tile.robot_arm_casing.tooltip.minus=Increases EU/t consumption by 10% per tier
+
+tile.emitter_casing.tooltip.plus=Reduces EU/t consumption by 7% per tier
+tile.emitter_casing.tooltip.minus=Increases recipe duration by 5% per tier
+tile.sensor_casing.tooltip.plus=Reduces duration by 5% and EU/t by 4% per tier
+tile.sensor_casing.tooltip.minus=Limits parallel processing efficiency
+tile.field_gen_casing.tooltip.plus=Unlocks high-tier recipes and reduces EU/t by 8% per tier
+tile.field_gen_casing.tooltip.minus=Requires high-voltage energy containment
+
+Motors
+
+tile.motor_casing.lv.name=Motor Casing LV
+tile.motor_casing.mv.name=Motor Casing MV
+tile.motor_casing.hv.name=Motor Casing HV
+tile.motor_casing.ev.name=Motor Casing EV
+tile.motor_casing.iv.name=Motor Casing IV
+tile.motor_casing.luv.name=Motor Casing LuV
+tile.motor_casing.zpm.name=Motor Casing ZPM
+tile.motor_casing.uv.name=Motor Casing UV
+tile.motor_casing.uhv.name=Motor Casing UHV
+tile.motor_casing.uev.name=Motor Casing UEV
+tile.motor_casing.uiv.name=Motor Casing UIV
+tile.motor_casing.uxv.name=Motor Casing UXV
+tile.motor_casing.opv.name=Motor Casing OpV
+tile.motor_casing.max.name=Motor Casing MAX
+
+Pistons
+
+tile.piston_casing.lv.name=Piston Casing LV
+tile.piston_casing.mv.name=Piston Casing MV
+tile.piston_casing.hv.name=Piston Casing HV
+tile.piston_casing.ev.name=Piston Casing EV
+tile.piston_casing.iv.name=Piston Casing IV
+tile.piston_casing.luv.name=Piston Casing LuV
+tile.piston_casing.zpm.name=Piston Casing ZPM
+tile.piston_casing.uv.name=Piston Casing UV
+tile.piston_casing.uhv.name=Piston Casing UHV
+tile.piston_casing.uev.name=Piston Casing UEV
+tile.piston_casing.uiv.name=Piston Casing UIV
+tile.piston_casing.uxv.name=Piston Casing UXV
+tile.piston_casing.opv.name=Piston Casing OpV
+tile.piston_casing.max.name=Piston Casing MAX
+
+Pumps
+
+tile.pump_casing.lv.name=Pump Casing LV
+tile.pump_casing.mv.name=Pump Casing MV
+tile.pump_casing.hv.name=Pump Casing HV
+tile.pump_casing.ev.name=Pump Casing EV
+tile.pump_casing.iv.name=Pump Casing IV
+tile.pump_casing.luv.name=Pump Casing LuV
+tile.pump_casing.zpm.name=Pump Casing ZPM
+tile.pump_casing.uv.name=Pump Casing UV
+tile.pump_casing.uhv.name=Pump Casing UHV
+tile.pump_casing.uev.name=Pump Casing UEV
+tile.pump_casing.uiv.name=Pump Casing UIV
+tile.pump_casing.uxv.name=Pump Casing UXV
+tile.pump_casing.opv.name=Pump Casing OpV
+tile.pump_casing.max.name=Pump Casing MAX
+
+Conveyors
+
+tile.conveyor_casing.lv.name=Conveyor Casing LV
+tile.conveyor_casing.mv.name=Conveyor Casing MV
+tile.conveyor_casing.hv.name=Conveyor Casing HV
+tile.conveyor_casing.ev.name=Conveyor Casing EV
+tile.conveyor_casing.iv.name=Conveyor Casing IV
+tile.conveyor_casing.luv.name=Conveyor Casing LuV
+tile.conveyor_casing.zpm.name=Conveyor Casing ZPM
+tile.conveyor_casing.uv.name=Conveyor Casing UV
+tile.conveyor_casing.uhv.name=Conveyor Casing UHV
+tile.conveyor_casing.uev.name=Conveyor Casing UEV
+tile.conveyor_casing.uiv.name=Conveyor Casing UIV
+tile.conveyor_casing.uxv.name=Conveyor Casing UXV
+tile.conveyor_casing.opv.name=Conveyor Casing OpV
+tile.conveyor_casing.max.name=Conveyor Casing MAX
+
+Robot Arms
+
+tile.robot_arm_casing.lv.name=Robot Arm Casing LV
+tile.robot_arm_casing.mv.name=Robot Arm Casing MV
+tile.robot_arm_casing.hv.name=Robot Arm Casing HV
+tile.robot_arm_casing.ev.name=Robot Arm Casing EV
+tile.robot_arm_casing.iv.name=Robot Arm Casing IV
+tile.robot_arm_casing.luv.name=Robot Arm Casing LuV
+tile.robot_arm_casing.zpm.name=Robot Arm Casing ZPM
+tile.robot_arm_casing.uv.name=Robot Arm Casing UV
+tile.robot_arm_casing.uhv.name=Robot Arm Casing UHV
+tile.robot_arm_casing.uev.name=Robot Arm Casing UEV
+tile.robot_arm_casing.uiv.name=Robot Arm Casing UIV
+tile.robot_arm_casing.uxv.name=Robot Arm Casing UXV
+tile.robot_arm_casing.opv.name=Robot Arm Casing OpV
+tile.robot_arm_casing.max.name=Robot Arm Casing MAX
+
+Emitters
+
+tile.emitter_casing.lv.name=Emitter Casing LV
+tile.emitter_casing.mv.name=Emitter Casing MV
+tile.emitter_casing.hv.name=Emitter Casing HV
+tile.emitter_casing.ev.name=Emitter Casing EV
+tile.emitter_casing.iv.name=Emitter Casing IV
+tile.emitter_casing.luv.name=Emitter Casing LuV
+tile.emitter_casing.zpm.name=Emitter Casing ZPM
+tile.emitter_casing.uv.name=Emitter Casing UV
+tile.emitter_casing.uhv.name=Emitter Casing UHV
+tile.emitter_casing.uev.name=Emitter Casing UEV
+tile.emitter_casing.uiv.name=Emitter Casing UIV
+tile.emitter_casing.uxv.name=Emitter Casing UXV
+tile.emitter_casing.opv.name=Emitter Casing OpV
+tile.emitter_casing.max.name=Emitter Casing MAX
+
+Sensors
+
+tile.sensor_casing.lv.name=Sensor Casing LV
+tile.sensor_casing.mv.name=Sensor Casing MV
+tile.sensor_casing.hv.name=Sensor Casing HV
+tile.sensor_casing.ev.name=Sensor Casing EV
+tile.sensor_casing.iv.name=Sensor Casing IV
+tile.sensor_casing.luv.name=Sensor Casing LuV
+tile.sensor_casing.zpm.name=Sensor Casing ZPM
+tile.sensor_casing.uv.name=Sensor Casing UV
+tile.sensor_casing.uhv.name=Sensor Casing UHV
+tile.sensor_casing.uev.name=Sensor Casing UEV
+tile.sensor_casing.uiv.name=Sensor Casing UIV
+tile.sensor_casing.uxv.name=Sensor Casing UXV
+tile.sensor_casing.opv.name=Sensor Casing OpV
+tile.sensor_casing.max.name=Sensor Casing MAX
+
+Field Generators
+
+tile.field_gen_casing.lv.name=Field Generator Casing LV
+tile.field_gen_casing.mv.name=Field Generator Casing MV
+tile.field_gen_casing.hv.name=Field Generator Casing HV
+tile.field_gen_casing.ev.name=Field Generator Casing EV
+tile.field_gen_casing.iv.name=Field Generator Casing IV
+tile.field_gen_casing.luv.name=Field Generator Casing LuV
+tile.field_gen_casing.zpm.name=Field Generator Casing ZPM
+tile.field_gen_casing.uv.name=Field Generator Casing UV
+tile.field_gen_casing.uhv.name=Field Generator Casing UHV
+tile.field_gen_casing.uev.name=Field Generator Casing UEV
+tile.field_gen_casing.uiv.name=Field Generator Casing UIV
+tile.field_gen_casing.uxv.name=Field Generator Casing UXV
+tile.field_gen_casing.opv.name=Field Generator Casing OpV
+tile.field_gen_casing.max.name=Field Generator Casing MAX

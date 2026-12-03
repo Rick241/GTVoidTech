@@ -34,16 +34,12 @@ public class VTMetaBlocks {
 
     public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
 
-
-
-
     public static void init() {
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
         LARGE_MULTIBLOCK_CASING.setRegistryName("large_multiblock_casing");
 
         UNIQUE_CASINGS = new VTBlockUniqueCasings();
         UNIQUE_CASINGS.setRegistryName("unique_casing");
-
 
         MOTOR_CASING = new BlockMotorCasing();
         MOTOR_CASING.setRegistryName("motor_casing");
@@ -83,8 +79,7 @@ public class VTMetaBlocks {
 
         GameRegistry.registerTileEntity(
                 BlockRotatableTierCasing.TileFacing.class,
-                new ResourceLocation("gtvoidtech", "tile_facing")
-        );
+                new ResourceLocation("gtvoidtech", "tile_facing"));
     }
 
     @SideOnly(Side.CLIENT)
