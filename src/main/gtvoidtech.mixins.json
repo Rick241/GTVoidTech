@@ -3,8 +3,8 @@
   "package": "ricky.ceu.gtvoidtech.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
-    MixinMetaTileEntityHolderCrafting,
-    MixinContainerInterfaceTerminal
+    "MixinMetaTileEntityHolderCrafting",
+    "MixinContainerInterfaceTerminal"
   ],
   "client": [],
   "injectors": {
