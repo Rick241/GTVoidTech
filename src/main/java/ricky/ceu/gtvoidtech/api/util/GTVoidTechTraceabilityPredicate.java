@@ -15,6 +15,8 @@ import gregtech.api.pattern.TraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.BlockRotatableTierCasing;
 
+import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.abilities;
+
 @SuppressWarnings("unused")
 public final class GTVoidTechTraceabilityPredicate {
 
@@ -38,7 +40,7 @@ public final class GTVoidTechTraceabilityPredicate {
 
     @SafeVarargs
     public static TraceabilityPredicate vt_abilities(MultiblockAbility<?>... abilities) {
-        return MultiblockControllerBase.abilities(abilities);
+        return abilities(abilities);
     }
 
     /**
@@ -69,6 +71,36 @@ public final class GTVoidTechTraceabilityPredicate {
                 .map(tier -> new gregtech.api.util.BlockInfo(blockSupplier.get().getState(tier), null))
                 .toArray(gregtech.api.util.BlockInfo[]::new));
     }
+
+    public static TraceabilityPredicate minTempCoils(int minTemperature) {
+        return new TraceabilityPredicate(blockWorldState -> {
+            IBlockState state = blockWorldState.getBlockState();
+            if (state.getBlock() instanceof gregtech.common.blocks.BlockWireCoil) {
+                gregtech.api.block.IHeatingCoilBlockStats stats =
+                        ((gregtech.common.blocks.BlockWireCoil) state.getBlock()).getState(state);
+                if (stats.getCoilTemperature() >= minTemperature) {
+                    blockWorldState.getMatchContext().set("CoilType", stats);
+                    return true;
+                }
+            }
+            return false;
+        }, () -> Arrays.stream(gregtech.common.blocks.BlockWireCoil.CoilType.values())
+                .filter(c -> c.getCoilTemperature() >= minTemperature)
+                .map(c -> new gregtech.api.util.BlockInfo(
+                        gregtech.common.blocks.MetaBlocks.WIRE_COIL.getState(c), null))
+                .toArray(gregtech.api.util.BlockInfo[]::new));
+    }
+
+
+    // Способность для регистрации люка в многоблоках:
+    public static final MultiblockAbility<IFilterHatch> FILTER_HATCH_ABILITY =
+            new MultiblockAbility<>("vt_filter_hatch");
+
+    // Готовый предикат для паттерна многоблока:
+    public static TraceabilityPredicate filterHatches() {
+        return abilities(FILTER_HATCH_ABILITY);
+    }
+
 
     // Готовые методы для вставки в BlockPattern многоблоков
     public static TraceabilityPredicate motorCasings() {
@@ -101,5 +133,13 @@ public final class GTVoidTechTraceabilityPredicate {
 
     public static TraceabilityPredicate fieldGenCasings() {
         return tieredCasing(() -> VTMetaBlocks.FIELD_GEN_CASING, FIELD_GEN_TIER_KEY);
+    }
+    public interface IFilterHatch {
+        boolean hasValidFilter();
+        int getFilterTier();
+
+        double getFilterEfficiency();
+
+        void damageFilter(int amount);
     }
 }

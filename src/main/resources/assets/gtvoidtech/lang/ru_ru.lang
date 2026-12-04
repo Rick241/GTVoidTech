@@ -326,3 +326,13 @@ tile.field_gen_casing.max.name=Field Generator Casing MAX
 
 #ME Pattern Hatch
 gtvoidtech.machine.pattern_hatch.name=Люк кодированных шаблонов
+#Filter hatch
+gtvoidtech.machine.filter_hatch.name=Фильтрующий люк
+gtvoidtech.machine.filter_hatch.tooltip=Удерживает сменные фильтры для очистки газа и улавливания пустотной пыли
+gtvoidtech.gui.filter_hatch.empty=Фильтр не установлен
+gtvoidtech.gui.filter_hatch.status=Фильтр: Ур. %s (Эффективность: %s%%)
+
+
+gtvoidtech.recipe.hif.pressure=Требуемое давление: %s
+gtvoidtech.recipe.hif.quality=Чистота газа: %s
+gtvoidtech.recipe.hif.temperature=Температура: %sK

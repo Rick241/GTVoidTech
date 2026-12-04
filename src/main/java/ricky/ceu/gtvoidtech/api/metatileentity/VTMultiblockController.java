@@ -2,6 +2,7 @@ package ricky.ceu.gtvoidtech.api.metatileentity;
 
 import java.util.List;
 
+import gregtech.api.gui.Widget;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
@@ -97,6 +98,11 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         builder.widget(new ToggleButtonWidget(width - 25, 72, 18, 18,
                 GuiTextures.BUTTON_POWER, this.recipeMapWorkable::isWorkingEnabled,
                 this.recipeMapWorkable::setWorkingEnabled));
+
+        Widget flexButton = getFlexButton(width - 25, 50, 18, 18);
+        if (flexButton != null) {
+            builder.widget(flexButton);
+        }
 
         // Инвентарь игрока (ширина сетки инвентаря 162px -> центрируем отступом (216 - 162) / 2 = 27px по X)
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 27, 125);

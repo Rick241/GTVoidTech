@@ -31,13 +31,19 @@ public final class VTRecipeMaps {
                 new SimpleRecipeBuilder(),
                 false);
 
+        // В VTRecipeMaps.java:
         HOT_ISOSTATIC_FURNACE = new RecipeMap<>(
                 "hot_isostatic_furnace",
-                1, 2, 1, 2,
+                4, // maxInputs (до 3 ингредиентов + схема)
+                2, // maxOutputs
+                1, // maxFluidInputs
+                2, // maxFluidOutputs
                 new HIF_RecipeBuilder(),
                 false)
-                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
-                        .setSound(GTSoundEvents.ARC);
+                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
+                .setSound(GTSoundEvents.ARC);
+
+
 
         DISASSEMBLER_RECIPES = new RecipeMap<>(
                 "vt_disassembler",
@@ -50,5 +56,7 @@ public final class VTRecipeMaps {
                         .setSound(GTSoundEvents.ASSEMBLER)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_UNPACKER, ProgressWidget.MoveType.HORIZONTAL)
                         .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY);
+
+
     }
 }

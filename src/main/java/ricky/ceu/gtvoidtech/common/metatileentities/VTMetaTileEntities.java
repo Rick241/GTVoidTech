@@ -19,6 +19,7 @@ import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTBedrockCrusher;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTHotIsostaticFurnace;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTPressureBooster;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
+import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTFilterHatch;
 
 public final class VTMetaTileEntities {
 
@@ -31,6 +32,7 @@ public final class VTMetaTileEntities {
     public static VTHotIsostaticFurnace HOT_ISOSTATIC_FURNACE;
     public static VTAdvancedChemicalReactor ADVANCED_CHEMICAL_REACTOR;
     public static VTLargeAdvancedBronzeSteamOven ADVANCED_STEAM_BRONZE_OVEN;
+    public static VTFilterHatch FILTER_HATCH;
 
     public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
             1];
@@ -68,6 +70,8 @@ public final class VTMetaTileEntities {
                 new VTAdvancedChemicalReactor(vtid("advanced_chemical_reactor")));
         ADVANCED_STEAM_BRONZE_OVEN = registerMetaTileEntity(id++,
                 new VTLargeAdvancedBronzeSteamOven(vtid("advanced_steam_large_oven")));
+
+        FILTER_HATCH = registerMetaTileEntity(id++, new VTFilterHatch(vtid("filter_hatch"), GTValues.LuV));
 
         for (int i = GTValues.LV; i <= GTValues.UV; i++) {
             String tierName = GTValues.VN[i].toLowerCase();

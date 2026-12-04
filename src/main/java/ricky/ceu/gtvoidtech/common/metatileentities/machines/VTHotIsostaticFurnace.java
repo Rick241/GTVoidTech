@@ -2,12 +2,15 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
 import java.util.List;
 
+import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.pattern.PatternMatchContext;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
@@ -34,10 +37,14 @@ import gregicality.multiblocks.api.unification.GCYMMaterials;
 import gregicality.multiblocks.common.block.GCYMMetaBlocks;
 import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
 
+import ricky.ceu.gtvoidtech.api.metatileentity.VTMultiblockController;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
+import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_QualityProperty;
+import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_TemperatureProperty;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
+import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
@@ -50,7 +57,7 @@ import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
  * <li>После цикла purity падает (через HIFRecipeLogic.completeRecipe)</li>
  * </ul>
  */
-public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
+public class VTHotIsostaticFurnace extends VTMultiblockController {
 
     public static final int MAX_PRESSURE = 1000;
     public static final int MAX_PURITY = 100;
@@ -71,6 +78,7 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
     private int argonBuffer = 0; // mB of argon currently stored inside the structure
     private int purityDecayTimer = 0;
     private int dumpTimer = 0;
+    private int coilTemperature = 0;
 
     public static final int PRESSURIZE_INTERVAL = 20; // ticks
     public static final long ENERGY_PER_PRESSURIZE = 512; // EU per cycle
@@ -107,16 +115,17 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
     }
 
     public void onRecipeCompleted() {
-        boolean hasFilter = false; // optional UHV filter hatch — подключить позже
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = getAbilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        boolean hasFilter = !filters.isEmpty() && filters.get(0).hasValidFilter();
+        if (hasFilter) filters.get(0).damageFilter(1);
         purity = Math.max(0, purity - (hasFilter ? PURITY_LOSS_WITH_FILTER : PURITY_LOSS_AFTER_RECIPE));
-        markDirty();
     }
 
     /** Кнопка GUI: включает/выключает режим повышения давления */
     public void togglePressurizingMode() {
         if (getWorld() == null || getWorld().isRemote) return;
         if (!isStructureFormed()) {
-            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.no_structure"));
+            sendMessage("gtvoidtech.gui.hif.msg.no_structure");
             return;
         }
 
@@ -128,21 +137,21 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
             }
             pressurizingMode = true;
             pressurizeTimer = 0;
-            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.mode_on"));
+            sendMessage("gtvoidtech.gui.hif.msg.mode_on");
         } else {
             pressurizingMode = false;
             pressurizeTimer = 0;
             dumpTimer = 0;
-            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.mode_off", argonBuffer));
+            sendMessage("gtvoidtech.gui.hif.msg.mode_off", argonBuffer);
         }
         markDirty();
     }
 
-    private void sendMessage(String msg) {
-        if (getWorld() == null || getWorld().isRemote) return;
-        // Простое сообщение в чат ближайшим игрокам (для отладки)
-        getWorld().getMinecraftServer().getPlayerList().sendMessage(
-                new TextComponentString("[HIF] " + msg));
+    private void sendMessage(String langKey, Object... args) {
+        if (getWorld() == null || getWorld().isRemote || getWorld().getMinecraftServer() == null) return;
+        TextComponentTranslation prefix = new TextComponentTranslation("[HIF] ");
+        prefix.appendSibling(new TextComponentTranslation(langKey, args));
+        getWorld().getMinecraftServer().getPlayerList().sendMessage(prefix);
     }
 
     /** Возвращает причину отказа или null если всё ок */
@@ -351,49 +360,6 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
         return remaining <= 0;
     }
 
-    /**
-     * Слив аргона из IMPORT_FLUIDS (IFluidTank).
-     * Сначала simulate=true, потом false.
-     */
-
-    /**
-     * Сливает весь аргон из input fluid hatch в output fluid hatch.
-     * Требует, чтобы ёмкости hatch'ей совпадали.
-     */
-    private String dumpArgonToOutput() {
-        var inputs = getAbilities(MultiblockAbility.IMPORT_FLUIDS);
-        var outputs = getAbilities(MultiblockAbility.EXPORT_FLUIDS);
-        if (inputs.isEmpty() || outputs.isEmpty()) {
-            return "No fluid hatches";
-        }
-
-        IFluidTank input = null;
-        for (IFluidTank t : inputs) {
-            FluidStack c = t.getFluid();
-            if (c != null && c.getFluid() == Materials.Argon.getFluid()) {
-                input = t;
-                break;
-            }
-        }
-        if (input == null) return "No argon in input";
-
-        IFluidTank output = outputs.get(0);
-        if (input.getCapacity() != output.getCapacity()) {
-            return "Input/Output hatch capacity mismatch (" + input.getCapacity() + " vs " + output.getCapacity() + ")";
-        }
-
-        FluidStack content = input.getFluid();
-        if (content == null || content.amount <= 0) return "Input empty";
-
-        // Пытаемся залить весь объём в output
-        int filled = output.fill(content.copy(), true);
-        if (filled > 0) {
-            input.drain(filled, true);
-            return "Dumped " + filled + " mB Argon to output";
-        }
-        return "Output hatch full or cannot accept";
-    }
-
     private boolean drainArgon(int amount, boolean simulate) {
         int needed = amount;
         for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
@@ -416,16 +382,30 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
      */
     @Override
     public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
-        // Рецепт стартует только при Purity 100% и Pressure >= требуемого (обычно 100%)
-        if (purity < MAX_PURITY) {
+        // 1. Проверка чистоты газа (QualityProperty, по умолчанию 100%)
+        int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance())
+                ? recipe.getProperty(HIF_QualityProperty.getInstance(), MAX_PURITY)
+                : MAX_PURITY;
+        if (purity < requiredQuality) {
             return false;
         }
+
+        // 2. Проверка давления (PressureProperty)
         if (recipe.hasProperty(HIF_PressureProperty.getInstance())) {
-            int required = recipe.getProperty(HIF_PressureProperty.getInstance(), 0);
-            if (pressure < required) {
+            int requiredPressure = recipe.getProperty(HIF_PressureProperty.getInstance(), 0);
+            if (pressure < requiredPressure) {
                 return false;
             }
         }
+
+        // 3. Проверка температуры катушек (TemperatureProperty)
+        if (recipe.hasProperty(HIF_TemperatureProperty.getInstance())) {
+            int requiredTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(), 0);
+            if (coilTemperature < requiredTemp) {
+                return false;
+            }
+        }
+
         return super.checkRecipe(recipe, consumeIfSuccess);
     }
 
@@ -458,10 +438,11 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
     @Override
     protected Widget getFlexButton(int x, int y, int width, int height) {
         return new ClickButtonWidget(x, y, width, height,
-                I18n.format("gtvoidtech.gui.hif.pressurize"),
+                "gtvoidtech.gui.hif.pressurize",
                 clickData -> togglePressurizingMode())
-                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
+                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
     }
+
 
     @Override
     protected void addDisplayText(List<ITextComponent> textList) {
@@ -512,7 +493,9 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
                 .aisle(" CCCCC ", " CQQQC ", " CQSQC ", " CQQQC ", " CQQQC ", "  CCC  ", "       ", "       ",
                         "       ", "       ")
                 .where(' ', any())
-                .where('C', states(getCasingState1()))
+                .where('C', states(getCasingState1())
+                        .or(abilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY).setMaxGlobalLimited(1)))
+
                 .where('Q', states(getCasingState2()))
                 .where('H', states(getCasingState3()))
                 .where('E', abilities(MultiblockAbility.INPUT_ENERGY))
@@ -526,9 +509,26 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
                 .where('Y', states(getCasingState4()))
                 .where('J', states(getCasingState5()))
                 .where('S', selfPredicate())
-                .where('K', states(getCasingState6()))
+                .where('K', GTVoidTechTraceabilityPredicate.minTempCoils(4500))
                 .where('A', air())
                 .build();
+    }
+
+    @Override
+    protected void formStructure(PatternMatchContext context) {
+        super.formStructure(context);
+        Object coilType = context.get("CoilType");
+        if (coilType instanceof IHeatingCoilBlockStats) {
+            this.coilTemperature = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
+        } else {
+            this.coilTemperature = 4500; // Базовая температура для Molybdenum Disilicide
+        }
+    }
+
+    @Override
+    public void invalidateStructure() {
+        super.invalidateStructure();
+        this.coilTemperature = 0;
     }
 
     private static IBlockState getCasingState1() {
@@ -552,11 +552,6 @@ public class VTHotIsostaticFurnace extends GCYMRecipeMapMultiblockController {
 
     private static IBlockState getCasingState5() {
         return VTMetaBlocks.UNIQUE_CASINGS.getState(VTBlockUniqueCasings.CasingType.PRESS_PIPE);
-    }
-
-    private static IBlockState getCasingState6() {
-        return GCYMMetaBlocks.UNIQUE_CASING
-                .getState(BlockUniqueCasing.UniqueCasingType.MOLYBDENUM_DISILICIDE_COIL);
     }
 
     @Override
