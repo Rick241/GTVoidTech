@@ -1,10 +1,13 @@
 package ricky.ceu.gtvoidtech.api.render;
 
+import gregtech.api.gui.resources.TextureArea;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
 import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
+
+import net.minecraft.util.ResourceLocation;
 
 @SideOnly(Side.CLIENT)
 public final class VTTextures {
@@ -20,7 +23,11 @@ public final class VTTextures {
     public static OrientedOverlayRenderer PRESSURE_BOOSTER_OVERLAY;
     public static OrientedOverlayRenderer HOT_ISOSTATIC_FURNACE_OVERLAY;
 
-    // Если вам нужны другие текстуры, добавляйте их аналогично
+
+    public static final TextureArea PRESSURE_MODE = new TextureArea(
+            new ResourceLocation("gtvoidtech", "textures/gui/pressure_mode_switch_ico.png"),
+            0.0, 0.0, 1.0, 1.0
+    );
 
     public static void preInit() {
         // Если потребуется дополнительная инициализация, она здесь

@@ -2,6 +2,7 @@ package ricky.ceu.gtvoidtech;
 
 import java.io.IOException;
 
+import gregtech.api.GregTechAPI;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;

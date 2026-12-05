@@ -3,7 +3,7 @@ package ricky.ceu.gtvoidtech.api.unification.material.materials;
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
-import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.SiliconCarbide;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
 import gregtech.api.items.metaitem.StandardMetaItem;
@@ -44,7 +44,7 @@ public class VTMatBaseElementMaterials extends StandardMetaItem {
                 .build();
 
         VTMaterials.DirtyArgon = new Material.Builder(id++, vtid("dirty_argon"))
-                .color(0x0C5BE)
+                .color(0x12ff10)
                 .gas()
                 .build();
 

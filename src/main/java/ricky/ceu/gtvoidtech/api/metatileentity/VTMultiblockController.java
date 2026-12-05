@@ -71,15 +71,15 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         this.fieldGenTier = 0;
     }
 
-    // Внутри класса VTMultiblockController:
+
     @Override
     protected ModularUI.Builder createUITemplate(EntityPlayer entityPlayer) {
-        int width = 216;  // Было 176 (+40 пикселей в ширину)
+        int width = 216;
         int height = 208;
 
         ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, width, height);
 
-        // Расширенный тёмный дисплей (ширина 208 вместо 168)
+
         builder.image(4, 4, width - 8, 109, GuiTextures.DISPLAY);
 
         // Индикатор работы (шестерёнка) в правом нижнем углу расширенного дисплея

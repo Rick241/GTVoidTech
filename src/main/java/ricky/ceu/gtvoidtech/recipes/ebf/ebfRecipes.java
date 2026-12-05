@@ -4,8 +4,12 @@ import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
+import static ricky.ceu.gtvoidtech.common.block.VTMetaBlocks.LARGE_MULTIBLOCK_CASING;
 
+import gregtech.api.recipes.RecipeMap;
 import gregtech.api.recipes.RecipeMaps;
+import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 
 public class ebfRecipes {
 
@@ -69,5 +73,6 @@ public class ebfRecipes {
          * .output(GAN_BOULE) // Ваш предмет були
          * .buildAndRegister();
          */
+
     }
 }

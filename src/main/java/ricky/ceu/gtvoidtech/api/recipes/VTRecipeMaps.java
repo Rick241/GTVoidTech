@@ -41,7 +41,7 @@ public final class VTRecipeMaps {
                 new HIF_RecipeBuilder(),
                 false)
                 .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.ARC);
+                .setSound(GTSoundEvents.FURNACE);
 
 
 

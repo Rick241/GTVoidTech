@@ -3,6 +3,9 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 import java.util.List;
 
 import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.gui.GuiTextures;
+import gregtech.api.gui.ModularUI;
+import gregtech.api.gui.widgets.ToggleButtonWidget;
 import gregtech.api.pattern.PatternMatchContext;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
@@ -63,11 +66,12 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     public static final int MAX_PURITY = 100;
     public static final int ARGON_PER_SECOND = 1000;
     public static final int PURITY_PER_FULL_PRESSURE = 20;
-    public static final int PURITY_LOSS_AFTER_RECIPE = 25;
-    public static final int PURITY_LOSS_WITH_FILTER = 5;
+    public static final int PURITY_LOSS_AFTER_RECIPE = 1;
+    public static final int PURITY_LOSS_WITH_FILTER = 1;
     public static final int PURITY_DECAY_INTERVAL = 100;
     public static final int DUMP_PER_SECOND = 1000;
     public static final int PRESSURE_MULTIPLIER = 2; // buffer at 100% = hatchCapacity * 2
+
 
     private int pressure;
     private int purity;
@@ -75,13 +79,18 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     private boolean purityGrantedThisCycle = false;
     private boolean wasFullyDumped = false;
     private int pressurizeTimer = 0;
-    private int argonBuffer = 0; // mB of argon currently stored inside the structure
+    private int argonBuffer = 0;
     private int purityDecayTimer = 0;
     private int dumpTimer = 0;
     private int coilTemperature = 0;
 
-    public static final int PRESSURIZE_INTERVAL = 20; // ticks
+
+
+    public static final int PRESSURIZE_INTERVAL = 5; // ticks
     public static final long ENERGY_PER_PRESSURIZE = 512; // EU per cycle
+
+    public static final int FILTER_REGEN_INTERVAL = 100; // раз в 5 секунд (100 тиков) фильтр поднимает чистоту на +1%
+    private int filterRegenTimer = 0;
 
     public VTHotIsostaticFurnace(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.HOT_ISOSTATIC_FURNACE);
@@ -104,21 +113,30 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         return true;
     }
 
+
+    public boolean isPressurizingMode() {
+        return pressurizingMode;
+    }
     // ======================== Pressure / Purity ========================
 
+    /*
     public int getPressure() {
         return pressure;
     }
 
     public int getPurity() {
         return purity;
-    }
+    }*/
 
     public void onRecipeCompleted() {
         List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = getAbilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
         boolean hasFilter = !filters.isEmpty() && filters.get(0).hasValidFilter();
-        if (hasFilter) filters.get(0).damageFilter(1);
-        purity = Math.max(0, purity - (hasFilter ? PURITY_LOSS_WITH_FILTER : PURITY_LOSS_AFTER_RECIPE));
+        if (hasFilter) {
+            filters.get(0).damageFilter(1);
+        }
+        int loss = hasFilter ? PURITY_LOSS_WITH_FILTER : PURITY_LOSS_AFTER_RECIPE;
+        purity = Math.max(0, purity - loss);
+        markDirty();
     }
 
     /** Кнопка GUI: включает/выключает режим повышения давления */
@@ -130,9 +148,9 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         }
 
         if (!pressurizingMode) {
-            String reason = getPressurizeFailReason();
-            if (reason != null) {
-                sendMessage(I18n.format("gtvoidtech.gui.hif.msg.cannot_start", reason));
+            String reasonKey = getPressurizeFailReason();
+            if (reasonKey != null) {
+                sendMessage("gtvoidtech.gui.hif.msg.cannot_start", new TextComponentTranslation(reasonKey));
                 return;
             }
             pressurizingMode = true;
@@ -156,9 +174,9 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
 
     /** Возвращает причину отказа или null если всё ок */
     private String getPressurizeFailReason() {
-        if (!hasEnoughEnergy()) return I18n.format("gtvoidtech.gui.hif.fail.no_energy");
-        if (!hasAnyArgon()) return I18n.format("gtvoidtech.gui.hif.fail.no_argon");
-        if (!hasFullArgonHatch()) return I18n.format("gtvoidtech.gui.hif.fail.hatch_not_full");
+        if (!hasEnoughEnergy()) return "gtvoidtech.gui.hif.fail.no_energy";
+        if (!hasAnyArgon()) return "gtvoidtech.gui.hif.fail.no_argon";
+        if (!hasFullArgonHatch()) return "gtvoidtech.gui.hif.fail.hatch_not_full";
         return null;
     }
 
@@ -215,6 +233,26 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         if (getWorld() == null || getWorld().isRemote) return;
         if (!isStructureFormed()) return;
 
+        // Проверяем наличие рабочего фильтра в люке
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters =
+                getAbilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter =
+                (!filters.isEmpty() && filters.get(0).hasValidFilter()) ? filters.get(0) : null;
+
+        // Пассивное повышение чистоты на +1% от фильтра (если чистота ниже потолка катушек)
+        int maxPurity = getMaxPurity();
+        if (activeFilter != null && purity < maxPurity) {
+            filterRegenTimer++;
+            if (filterRegenTimer >= FILTER_REGEN_INTERVAL) {
+                filterRegenTimer = 0;
+                purity = Math.min(maxPurity, purity + 1);
+                activeFilter.damageFilter(1);
+                markDirty();
+            }
+        } else {
+            filterRegenTimer = 0;
+        }
+
         if (pressurizingMode) {
             pressurizeTimer++;
             if (pressurizeTimer >= PRESSURIZE_INTERVAL) {
@@ -228,10 +266,10 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
                 dumpTimer = 0;
                 dumpBufferToOutput();
             }
-            // Чистота падает только если в буфере меньше 50% газа
+            // Чистота падает только если в буфере меньше 50% газа И нет активного фильтра
             int target = getTargetBuffer();
             boolean hasHalfBuffer = target > 0 && argonBuffer >= target / 2;
-            if (!hasHalfBuffer && purity > 0) {
+            if (!hasHalfBuffer && activeFilter == null && purity > 0) {
                 purityDecayTimer++;
                 if (purityDecayTimer >= PURITY_DECAY_INTERVAL) {
                     purityDecayTimer = 0;
@@ -245,16 +283,18 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     }
 
     private void doPressurizeCycle() {
-        // Уже 100% — дальше не качаем. Чистота растёт только если перед этим был полный слив
-        if (pressure >= MAX_PRESSURE) {
-            if (wasFullyDumped && !purityGrantedThisCycle) {
-                purity = Math.min(MAX_PURITY, purity + PURITY_PER_FULL_PRESSURE);
+        int maxPurity = getMaxPurity();
+        if (pressure >= MAX_PRESSURE && wasFullyDumped && !purityGrantedThisCycle) {
+            if (purity < maxPurity) {
+                purity = Math.min(maxPurity, purity + PURITY_PER_FULL_PRESSURE);
                 purityGrantedThisCycle = true;
                 wasFullyDumped = false;
-                sendMessage(I18n.format("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity));
-                markDirty();
+                sendMessage("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity);
+            } else {
+                purityGrantedThisCycle = true;
+                wasFullyDumped = false;
             }
-            return;
+            markDirty();
         }
 
         if (!canPressurize()) {
@@ -275,20 +315,11 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
 
         argonBuffer += ARGON_PER_SECOND;
         updatePressureFromBuffer();
-        // Жёсткий потолок: буфер не больше целевого
         int target = getTargetBuffer();
         if (argonBuffer > target) {
             argonBuffer = target;
         }
         markDirty();
-
-        if (pressure >= MAX_PRESSURE && wasFullyDumped && !purityGrantedThisCycle) {
-            purity = Math.min(MAX_PURITY, purity + PURITY_PER_FULL_PRESSURE);
-            purityGrantedThisCycle = true;
-            wasFullyDumped = false;
-            sendMessage(I18n.format("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity));
-            markDirty();
-        }
     }
 
     /** Давление в % от целевого буфера (ёмкость hatch * 2) */
@@ -384,8 +415,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
         // 1. Проверка чистоты газа (QualityProperty, по умолчанию 100%)
         int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance())
-                ? recipe.getProperty(HIF_QualityProperty.getInstance(), MAX_PURITY)
-                : MAX_PURITY;
+                ? recipe.getProperty(HIF_QualityProperty.getInstance(), 80)
+                : getMaxPurity();
         if (purity < requiredQuality) {
             return false;
         }
@@ -409,16 +440,31 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         return super.checkRecipe(recipe, consumeIfSuccess);
     }
 
-    // ======================== Recipe Logic ========================
+    // ======================== Recipe Logic HIFRecipeLogic========================
 
-    /**
-     * completeRecipe() есть только у AbstractRecipeLogic / MultiblockRecipeLogic,
-     * не у контроллера — поэтому override здесь.
-     */
     private static class HIFRecipeLogic extends GCYMMultiblockRecipeLogic {
 
         public HIFRecipeLogic(RecipeMapMultiblockController tile) {
             super(tile);
+        }
+
+        @Override
+        protected void updateRecipeProgress() {
+            if (canRecipeProgress && drawEnergy(recipeEUt, true)) {
+                if (metaTileEntity instanceof VTHotIsostaticFurnace && previousRecipe != null) {
+                    VTHotIsostaticFurnace hif = (VTHotIsostaticFurnace) metaTileEntity;
+                    int requiredQuality = previousRecipe.hasProperty(HIF_QualityProperty.getInstance())
+                            ? previousRecipe.getProperty(HIF_QualityProperty.getInstance(), 80)
+                            : hif.getMaxPurity();
+
+                    // Если чистота упала ниже требования текущего рецепта — прерываем процесс!
+                    if (hif.purity < requiredQuality) {
+                        this.invalidate();
+                        return;
+                    }
+                }
+            }
+            super.updateRecipeProgress();
         }
 
         @Override
@@ -430,16 +476,12 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         }
     }
 
-    // ======================== GUI ========================
-    // Multiblock UI: 198x208, display 4,4..117, player inv y=125, side buttons x=173.
-    // Pressure/Purity — только в addDisplayText (без второго AdvancedTextWidget).
-    // Pressurize — flex-кнопка справа (173,125), не над инвентарём.
-
     @Override
     protected Widget getFlexButton(int x, int y, int width, int height) {
-        return new ClickButtonWidget(x, y, width, height,
-                "gtvoidtech.gui.hif.pressurize",
-                clickData -> togglePressurizingMode())
+        return new ToggleButtonWidget(x, y, width, height,
+                VTTextures.PRESSURE_MODE,
+                this::isPressurizingMode,
+                pressed -> togglePressurizingMode())
                 .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
     }
 
@@ -447,21 +489,30 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     @Override
     protected void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
+
         if (isStructureFormed()) {
             textList.add(new TextComponentString(
                     TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressure") + ": " + TextFormatting.AQUA +
                             pressure + "/" + MAX_PRESSURE));
-            TextFormatting color = purity >= MAX_PURITY ? TextFormatting.GREEN : TextFormatting.RED;
+
+            int maxPurity = getMaxPurity();
+
+            TextFormatting color = (maxPurity > 0 && purity >= maxPurity) ? TextFormatting.GREEN : TextFormatting.RED;
             textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.purity") + ": " + color + purity + "%"));
+                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.purity") + ": "
+                            + color + purity + "/" + maxPurity + "%"));
+
             textList.add(new TextComponentString(
                     TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.argon_buffer") + ": " + TextFormatting.WHITE +
                             argonBuffer + " / " + getTargetBuffer() + " mB"));
+
             TextFormatting modeColor = pressurizingMode ? TextFormatting.GREEN : TextFormatting.DARK_GRAY;
             String mode = pressurizingMode ? I18n.format("gtvoidtech.gui.hif.mode.on") :
                     I18n.format("gtvoidtech.gui.hif.mode.off");
+
             textList.add(new TextComponentString(
                     TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressurize_mode") + ": " + modeColor + mode));
+
             if (!pressurizingMode && argonBuffer > 0) {
                 textList.add(new TextComponentString(
                         TextFormatting.YELLOW + I18n.format("gtvoidtech.gui.hif.dumping")));
@@ -470,6 +521,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
                 textList.add(new TextComponentString(
                         TextFormatting.RED + I18n.format("gtvoidtech.gui.hif.purity_decaying")));
             }
+
         }
     }
 
@@ -480,18 +532,12 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         return FactoryBlockPattern.start()
                 .aisle(" CCCCC ", " CPEDC ", " CQMQC ", " CQQQC ", " CQQQC ", "  CCC  ", "       ", "       ",
                         "       ", "       ")
-                .aisle("CQQQQQC", "CHHHHHC", "CKKKKKC", "CKKKKKC", "CHHHHHC", " CQQQC ", "   F   ", "   F   ",
-                        "   F   ", "   C   ")
-                .aisle("CQQQQQC", "QHHHHHQ", "QKAAAKQ", "QKAAAKQ", "QHHHHHQ", "CQQQQQC", "       ", "       ",
-                        "       ", "   C   ")
-                .aisle("CQQQQQC", "QHHHHHQ", "IKAAAKO", "QKAAAKQ", "QHHJHHQ", "CQQJQQC", " F Y F ", " F J F ",
-                        " F J F ", " CCLCC ")
-                .aisle("CQQQQQC", "QHHHHHQ", "QKAAAKQ", "QKAAAKQ", "QHHHHHQ", "CQQQQQC", "       ", "       ",
-                        "       ", "   C   ")
-                .aisle("CQQQQQC", "CHHHHHC", "CKKKKKC", "CKKKKKC", "CHHHHHC", " CQQQC ", "   F   ", "   F   ",
-                        "   F   ", "   C   ")
-                .aisle(" CCCCC ", " CQQQC ", " CQSQC ", " CQQQC ", " CQQQC ", "  CCC  ", "       ", "       ",
-                        "       ", "       ")
+                .aisle("CQQQQQC", "CHHHHHC", "CKKKKKC", "CKKKKKC", "CHHHHHC", " CQQQC ", "   F   ", "   F   ", "   F   ", "   C   ")
+                .aisle("CQQQQQC", "QHHHHHQ", "QKAAAKQ", "QKAAAKQ", "QHHHHHQ", "CQQQQQC", "       ", "       ", "       ", "   C   ")
+                .aisle("CQQQQQC", "QHHHHHQ", "IKAAAKO", "QKAAAKQ", "QHHJHHQ", "CQQJQQC", " F Y F ", " F J F ", " F J F ", " CCLCC ")
+                .aisle("CQQQQQC", "QHHHHHQ", "QKAAAKQ", "QKAAAKQ", "QHHHHHQ", "CQQQQQC", "       ", "       ", "       ", "   C   ")
+                .aisle("CQQQQQC", "CHHHHHC", "CKKKKKC", "CKKKKKC", "CHHHHHC", " CQQQC ", "   C   ", "   C   ", "   C   ", "   C   ")
+                .aisle(" CCCCC ", " CQQQC ", " CQSQC ", " CQQQC ", " CQQQC ", "  CCC  ", "       ", "       ", "       ", "       ")
                 .where(' ', any())
                 .where('C', states(getCasingState1())
                         .or(abilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY).setMaxGlobalLimited(1)))
@@ -518,11 +564,21 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     protected void formStructure(PatternMatchContext context) {
         super.formStructure(context);
         Object coilType = context.get("CoilType");
+
         if (coilType instanceof IHeatingCoilBlockStats) {
             this.coilTemperature = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
         } else {
             this.coilTemperature = 4500; // Базовая температура для Molybdenum Disilicide
         }
+        if (this.purity > getMaxPurity()) { this.purity = getMaxPurity(); }
+
+    }
+    public int getMaxPurity() {
+        if (coilTemperature >= 9000) return 100; // Tritanium / Americium и выше
+        if (coilTemperature >= 7200) return 95;  // Trinium
+        if (coilTemperature >= 5400) return 90;  // Naquadah
+        if (coilTemperature >= 4500) return 80;  // Molybdenum Disilicide (минимальные катушки для печи)
+        return 0;
     }
 
     @Override

@@ -3,6 +3,7 @@ package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
+import gregicality.multiblocks.api.unification.GCYMMaterials;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlag;
@@ -49,7 +50,10 @@ public final class VTMaterialExtraFlags {
         setFlags(materials, GENERATE_DENSE);
     }
 
-    private static void screwsBolts() {}
+    private static void screwsBolts() {
+        Material[] materials = {GCYMMaterials.MaragingSteel300, GCYMMaterials.HastelloyX};
+        setFlags(materials, GENERATE_BOLT_SCREW);
+    }
 
     private static void frameBoxes() {
         Material[] materials = { vda, Materials.Electrum, Materials.Osmiridium };

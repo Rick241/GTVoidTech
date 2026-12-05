@@ -2,6 +2,8 @@ package ricky.ceu.gtvoidtech.recipes;
 
 import ricky.ceu.gtvoidtech.loaders.recipe.VTHIFRecipes;
 import ricky.ceu.gtvoidtech.recipes.alloyblast.alloyBlastRecipes;
+import ricky.ceu.gtvoidtech.recipes.assemblerRecipes.assemblerRecipes;
+import ricky.ceu.gtvoidtech.recipes.assemblyRecipes.assemblyLineRecipes;
 import ricky.ceu.gtvoidtech.recipes.autoclaveRecipes.autoclaveRecipes;
 import ricky.ceu.gtvoidtech.recipes.casingsRecipes.CasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.chainRecipes.chainBedrockRecipe;
@@ -30,5 +32,7 @@ public class VTRecipes {
         chainPEEK.init();
         simpleTileEntityRecipe.init();
         VTHIFRecipes.init();
+        assemblyLineRecipes.init();
+        assemblerRecipes.init();
     }
 }

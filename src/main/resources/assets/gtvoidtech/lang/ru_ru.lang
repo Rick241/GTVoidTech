@@ -124,6 +124,7 @@ gtvoidtech.machine.bronze_muffler.name=Бронзовый выпускной п�
 vt_disassembler=Разборщик
 recipemap.vt_disassembler.name=Рецепты разборщика
 recipemap.bedrock_crusher.name=Рецепты Крушителя коренной породы
+recipemap.hot_isostatic_furnace.name=Рецепты ИПП
 
 # ==========================================
 # Интерфейс многоблоков (GUI) и ошибки сборки
@@ -151,17 +152,32 @@ gtvoidtech.gui.bedrock.destroyed=Сломано
 gtvoidtech.gui.bedrock.need_fluid=Нужен Drilling Fluid (1000 mB) во входном люке
 
 # Hot Isostatic Furnace GUI
-gtvoidtech.gui.hif.pressurize=Нагнетать
-gtvoidtech.gui.hif.pressurize.tooltip=Включить/выключить режим повышения давления
-gtvoidtech.gui.hif.pressure=Давление
-gtvoidtech.gui.hif.purity=Чистота
-gtvoidtech.gui.hif.argon_buffer=Буфер аргона
-gtvoidtech.gui.hif.pressurize_mode=Режим нагнетания
-gtvoidtech.gui.hif.mode.on=ВКЛ
-gtvoidtech.gui.hif.mode.off=ВЫКЛ
-gtvoidtech.gui.hif.dumping=Слив буфера в выход...
-gtvoidtech.gui.hif.purity_decaying=Чистота падает (нет давления)
+gtvoidtech.gui.hif.pressurize=Pressurize
+gtvoidtech.gui.hif.pressurize.tooltip=Toggle pressurization mode
+gtvoidtech.gui.hif.pressure=Pressure
+gtvoidtech.gui.hif.purity=Purity
+gtvoidtech.gui.hif.argon_buffer=Argon Buffer
+gtvoidtech.gui.hif.pressurize_mode=Pressurization Mode
+gtvoidtech.gui.hif.mode.on=ON
+gtvoidtech.gui.hif.mode.off=OFF
+gtvoidtech.gui.hif.dumping=Dumping buffer to output...
+gtvoidtech.gui.hif.purity_decaying=Purity decaying (no pressure)
+gtvoidtech.recipe.hif.pressure=Требуемое давление: %s
+gtvoidtech.recipe.hif.quality=Чистота газа: %s
+gtvoidtech.recipe.hif.temperature=Температура: %sK
 
+gtvoidtech.gui.hif.pressurize.tooltip.enabled=Нагнетание давления: ВКЛ (нажмите, чтобы начать сброс газа)
+gtvoidtech.gui.hif.pressurize.tooltip.disabled=Нагнетание давления: ВЫКЛ (нажмите, чтобы закачивать аргон)
+
+
+gtvoidtech.machine.pattern_hatch.name=МЭ-люк шаблонов
+gtvoidtech.machine.pattern_hatch.tooltip.1=Позволяет заказывать рецепты многоблоков напрямую через МЭ-сеть
+gtvoidtech.machine.pattern_hatch.tooltip.2=Поддерживает до 16 закодированных шаблонов, предметы и жидкости
+gtvoidtech.machine.pattern_hatch.tooltip.3=Автоматически выставляет номер интегральной схемы из шаблона
+
+
+gtvoidtech.tooltip.quality.poor=Низкое качество
+gtvoidtech.tooltip.quality.good=Высокое качество
 # ==========================================
 # Обшивки и уникальные блоки
 # ==========================================
@@ -179,6 +195,8 @@ tile.multiblock_casing.hsla_steel_casing.name=HSLA каркас
 tile.uniq_casint.frame.name=Каркас
 tile.uniq_casing.hydraulic_press.name=Блок Нагнетателя давления
 tile.uniq_casing.press_pipe.name=Труба Нагнетателя давления
+
+gtvoidtech.gui.hif.dumping=Слив газа в выходной люк
 
 # ==========================================
 # Тировые корпусные компоненты и их свойства
@@ -333,6 +351,4 @@ gtvoidtech.gui.filter_hatch.empty=Фильтр не установлен
 gtvoidtech.gui.filter_hatch.status=Фильтр: Ур. %s (Эффективность: %s%%)
 
 
-gtvoidtech.recipe.hif.pressure=Требуемое давление: %s
-gtvoidtech.recipe.hif.quality=Чистота газа: %s
-gtvoidtech.recipe.hif.temperature=Температура: %sK
+
