@@ -70,7 +70,9 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
         HSLA_STEEL_CASING("hsla_steel_casing", true),
         MARAGING_STEEL("maraging_steel", true),
         HASTELLOY_X_CASING("hastelloy_x_casing", true),
-        ALUMINA_ISOLATING_CASING("alumina_isolating_casing", false);
+        ALUMINA_ISOLATING_CASING("alumina_isolating_casing", false),
+        TRINIUM_CASING("trinium_casing", true),
+        TRITANIUM_CASING("tritanium_casing", true);
 
         private final String name;
         private final boolean usesQuality;
@@ -84,12 +86,9 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
             return usesQuality;
         }
 
-
-
         @Override
         public @NotNull String getName() {
             return this.name;
         }
-
     }
 }

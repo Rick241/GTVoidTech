@@ -1,5 +1,7 @@
 package ricky.ceu.gtvoidtech.api.util;
 
+import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.abilities;
+
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.function.Supplier;
@@ -8,14 +10,14 @@ import net.minecraft.block.state.IBlockState;
 
 import gregtech.api.capability.IMufflerHatch;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
-import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
 import gregtech.api.pattern.PatternStringError;
 import gregtech.api.pattern.TraceabilityPredicate;
+import gregtech.common.blocks.BlockMetalCasing;
+import gregtech.common.blocks.MetaBlocks;
 
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.BlockRotatableTierCasing;
-
-import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.abilities;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 
 @SuppressWarnings("unused")
 public final class GTVoidTechTraceabilityPredicate {
@@ -73,34 +75,48 @@ public final class GTVoidTechTraceabilityPredicate {
     }
 
     public static TraceabilityPredicate minTempCoils(int minTemperature) {
+        IBlockState molyCoil = gregicality.multiblocks.common.block.GCYMMetaBlocks.UNIQUE_CASING
+                .getState(
+                        gregicality.multiblocks.common.block.blocks.BlockUniqueCasing.UniqueCasingType.MOLYBDENUM_DISILICIDE_COIL);
+
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
+            if (state.equals(molyCoil) && 4500 >= minTemperature) {
+                blockWorldState.getMatchContext().set("CoilType",
+                        (gregtech.api.block.IHeatingCoilBlockStats) gregtech.common.blocks.BlockWireCoil.CoilType.RTM_ALLOY);
+                return true;
+            }
             if (state.getBlock() instanceof gregtech.common.blocks.BlockWireCoil) {
-                gregtech.api.block.IHeatingCoilBlockStats stats =
-                        ((gregtech.common.blocks.BlockWireCoil) state.getBlock()).getState(state);
+                gregtech.api.block.IHeatingCoilBlockStats stats = ((gregtech.common.blocks.BlockWireCoil) state
+                        .getBlock()).getState(state);
                 if (stats.getCoilTemperature() >= minTemperature) {
                     blockWorldState.getMatchContext().set("CoilType", stats);
                     return true;
                 }
             }
             return false;
-        }, () -> Arrays.stream(gregtech.common.blocks.BlockWireCoil.CoilType.values())
-                .filter(c -> c.getCoilTemperature() >= minTemperature)
-                .map(c -> new gregtech.api.util.BlockInfo(
-                        gregtech.common.blocks.MetaBlocks.WIRE_COIL.getState(c), null))
-                .toArray(gregtech.api.util.BlockInfo[]::new));
+        }, () -> {
+            java.util.List<gregtech.api.util.BlockInfo> list = new java.util.ArrayList<>();
+            if (4500 >= minTemperature) {
+                list.add(new gregtech.api.util.BlockInfo(molyCoil, null));
+            }
+            Arrays.stream(gregtech.common.blocks.BlockWireCoil.CoilType.values())
+                    .filter(c -> c.getCoilTemperature() >= minTemperature)
+                    .map(c -> new gregtech.api.util.BlockInfo(
+                            gregtech.common.blocks.MetaBlocks.WIRE_COIL.getState(c), null))
+                    .forEach(list::add);
+            return list.toArray(new gregtech.api.util.BlockInfo[0]);
+        });
     }
 
-
     // Способность для регистрации люка в многоблоках:
-    public static final MultiblockAbility<IFilterHatch> FILTER_HATCH_ABILITY =
-            new MultiblockAbility<>("vt_filter_hatch");
+    public static final MultiblockAbility<IFilterHatch> FILTER_HATCH_ABILITY = new MultiblockAbility<>(
+            "vt_filter_hatch");
 
     // Готовый предикат для паттерна многоблока:
     public static TraceabilityPredicate filterHatches() {
         return abilities(FILTER_HATCH_ABILITY);
     }
-
 
     // Готовые методы для вставки в BlockPattern многоблоков
     public static TraceabilityPredicate motorCasings() {
@@ -134,12 +150,59 @@ public final class GTVoidTechTraceabilityPredicate {
     public static TraceabilityPredicate fieldGenCasings() {
         return tieredCasing(() -> VTMetaBlocks.FIELD_GEN_CASING, FIELD_GEN_TIER_KEY);
     }
+
     public interface IFilterHatch {
+
         boolean hasValidFilter();
+
         int getFilterTier();
 
         double getFilterEfficiency();
 
         void damageFilter(int amount);
+    }
+
+    // Ключ и пределы давления (в барах) по индексу обшивки:
+    // 0 = Сталь (5 бар), 1 = Alumina (50 бар), 2 = HSLA (150 бар),
+    // 3 = Maraging 300 (400 бар), 4 = Hastelloy X (700 бар), 5 = High-Temp Isostatic Casing (1000 бар)
+    public static final String HIF_CASING_TIER_KEY = "HIFCasingTier";
+    public static final int[] HIF_PRESSURE_LIMITS = { 50, 150, 400, 700, 1000 };
+
+    public static IBlockState[] getHIFPressureCasings() {
+        return new IBlockState[] {
+                MetaBlocks.METAL_CASING.getState(BlockMetalCasing.MetalCasingType.STEEL_SOLID),
+                VTMetaBlocks.LARGE_MULTIBLOCK_CASING
+                        .getState(VTBlockLargeMultiblockCasing.CasingType.ALUMINA_ISOLATING_CASING),
+                VTMetaBlocks.LARGE_MULTIBLOCK_CASING
+                        .getState(VTBlockLargeMultiblockCasing.CasingType.HSLA_STEEL_CASING),
+                VTMetaBlocks.LARGE_MULTIBLOCK_CASING.getState(VTBlockLargeMultiblockCasing.CasingType.MARAGING_STEEL),
+                VTMetaBlocks.LARGE_MULTIBLOCK_CASING
+                        .getState(VTBlockLargeMultiblockCasing.CasingType.HASTELLOY_X_CASING)
+        };
+    }
+
+    /**
+     * Предикат обшивок давления HIF: все обшивки в структуре должны быть одного тира,
+     * а индекс блока в массиве определяет максимальное давление в камере.
+     */
+    public static TraceabilityPredicate hifPressureCasings() {
+        IBlockState[] tiers = getHIFPressureCasings();
+        return new TraceabilityPredicate(blockWorldState -> {
+            IBlockState state = blockWorldState.getBlockState();
+            for (int i = 0; i < tiers.length; i++) {
+                if (state.equals(tiers[i])) {
+                    Object existing = blockWorldState.getMatchContext().getOrPut(HIF_CASING_TIER_KEY, i);
+                    if (!existing.equals(i)) {
+                        blockWorldState
+                                .setError(new PatternStringError("gtvoidtech.multiblock.pattern.error.tiered_casing"));
+                        return false;
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }, () -> Arrays.stream(tiers)
+                .map(s -> new gregtech.api.util.BlockInfo(s, null))
+                .toArray(gregtech.api.util.BlockInfo[]::new));
     }
 }

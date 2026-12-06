@@ -27,8 +27,8 @@ import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.api.pattern.PatternMatchContext;
 import gregtech.api.recipes.recipeproperties.IRecipePropertyStorage;
 import gregtech.api.unification.material.Materials;
+import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
-import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
 import gregtech.common.blocks.BlockBoilerCasing;
 import gregtech.common.blocks.BlockMultiblockCasing;
 import gregtech.common.blocks.BlockTurbineCasing;
@@ -183,7 +183,7 @@ public class VTBedrockCrusher extends VTMultiblockController {
     }
 
     @Override
-    public SimpleOverlayRenderer getBaseTexture(IMultiblockPart iMultiblockPart) {
+    public ICubeRenderer getBaseTexture(IMultiblockPart iMultiblockPart) {
         return VTTextures.BEDROCK_CRUSHER_CASING;
     }
 

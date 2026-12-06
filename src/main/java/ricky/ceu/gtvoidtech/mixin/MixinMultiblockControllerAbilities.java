@@ -1,20 +1,23 @@
 package ricky.ceu.gtvoidtech.mixin;
 
-import gregtech.api.metatileentity.multiblock.IMultiblockPart;
-import gregtech.api.metatileentity.multiblock.MultiblockAbility;
-import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
-import gregtech.api.pattern.PatternMatchContext;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import net.minecraftforge.fluids.IFluidTank;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEPatternHatch;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import gregtech.api.metatileentity.multiblock.IMultiblockPart;
+import gregtech.api.metatileentity.multiblock.MultiblockAbility;
+import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
+import gregtech.api.pattern.PatternMatchContext;
+
+import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEPatternHatch;
 
 @Mixin(value = MultiblockControllerBase.class, remap = false)
 public abstract class MixinMultiblockControllerAbilities {

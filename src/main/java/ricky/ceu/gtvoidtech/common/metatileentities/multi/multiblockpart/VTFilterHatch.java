@@ -1,8 +1,18 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart;
 
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.pipeline.IVertexOperation;
-import codechicken.lib.vec.Matrix4;
+import java.util.List;
+
+import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import net.minecraftforge.items.ItemStackHandler;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.gui.widgets.SlotWidget;
@@ -12,24 +22,18 @@ import gregtech.api.metatileentity.multiblock.IMultiblockAbilityPart;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityMultiblockPart;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraftforge.items.ItemStackHandler;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.render.pipeline.IVertexOperation;
+import codechicken.lib.vec.Matrix4;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 
-import java.util.List;
-
 public class VTFilterHatch extends MetaTileEntityMultiblockPart
-        implements IMultiblockAbilityPart<GTVoidTechTraceabilityPredicate.IFilterHatch>,
-        GTVoidTechTraceabilityPredicate.IFilterHatch {
+                           implements IMultiblockAbilityPart<GTVoidTechTraceabilityPredicate.IFilterHatch>,
+                           GTVoidTechTraceabilityPredicate.IFilterHatch {
 
     private final ItemStackHandler filterSlot = new ItemStackHandler(1) {
+
         @Override
         protected void onContentsChanged(int slot) {
             markDirty();
@@ -61,7 +65,8 @@ public class VTFilterHatch extends MetaTileEntityMultiblockPart
     public static boolean isValidFilterItem(ItemStack stack) {
         if (stack.isEmpty()) return false;
         String regName = String.valueOf(stack.getItem().getRegistryName());
-        // Принимаем любой предмет со словом "filter" в registryName или unlocalizedName, либо повреждаемый предмет-фильтр
+        // Принимаем любой предмет со словом "filter" в registryName или unlocalizedName, либо повреждаемый
+        // предмет-фильтр
         return regName.contains("filter") || stack.getTranslationKey().toLowerCase().contains("filter");
     }
 
@@ -88,9 +93,8 @@ public class VTFilterHatch extends MetaTileEntityMultiblockPart
         if (!hasValidFilter()) return 0.0;
         ItemStack stack = filterSlot.getStackInSlot(0);
         int maxDamage = stack.getMaxDamage();
-        double condition = (stack.isItemStackDamageable() && maxDamage > 0)
-                ? 1.0 - ((double) stack.getItemDamage() / maxDamage)
-                : 1.0;
+        double condition = (stack.isItemStackDamageable() && maxDamage > 0) ?
+                1.0 - ((double) stack.getItemDamage() / maxDamage) : 1.0;
 
         double tierFactor = Math.min(1.0, 0.4 + getFilterTier() * 0.15);
         return Math.max(0.1, tierFactor * condition);
@@ -165,7 +169,8 @@ public class VTFilterHatch extends MetaTileEntityMultiblockPart
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.filter_hatch.tooltip"));
     }

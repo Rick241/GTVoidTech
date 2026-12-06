@@ -1,47 +1,62 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
+import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
+
+import java.util.ArrayList;
 import java.util.List;
 
-import gregtech.api.block.IHeatingCoilBlockStats;
-import gregtech.api.gui.GuiTextures;
-import gregtech.api.gui.ModularUI;
-import gregtech.api.gui.widgets.ToggleButtonWidget;
-import gregtech.api.pattern.PatternMatchContext;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
+import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.IFluidTank;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import gregtech.api.gui.Widget;
-import gregtech.api.gui.widgets.ClickButtonWidget;
+import gregtech.api.GTValues;
+import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.capability.IMultipleTankHandler;
+import gregtech.api.gui.GuiTextures;
+import gregtech.api.gui.ModularUI;
+import gregtech.api.gui.widgets.AdvancedTextWidget;
+import gregtech.api.gui.widgets.IndicatorImageWidget;
+import gregtech.api.gui.widgets.ScrollableListWidget;
+import gregtech.api.gui.widgets.SliderWidget;
+import gregtech.api.gui.widgets.ToggleButtonWidget;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
-import gregtech.api.metatileentity.multiblock.MultiblockAbility;
-import gregtech.api.metatileentity.multiblock.RecipeMapMultiblockController;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
+import gregtech.api.pattern.MultiblockShapeInfo;
+import gregtech.api.pattern.PatternMatchContext;
 import gregtech.api.recipes.Recipe;
 import gregtech.api.unification.material.Materials;
-import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
-import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
+import gregtech.client.renderer.ICubeRenderer;
+import gregtech.client.renderer.texture.Textures;
+import gregtech.common.blocks.BlockWireCoil;
+import gregtech.common.blocks.MetaBlocks;
+import gregtech.common.metatileentities.MetaTileEntities;
 
-import gregicality.multiblocks.api.capability.impl.GCYMMultiblockRecipeLogic;
-import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
-import gregicality.multiblocks.api.unification.GCYMMaterials;
 import gregicality.multiblocks.common.block.GCYMMetaBlocks;
 import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
 
 import ricky.ceu.gtvoidtech.api.metatileentity.VTMultiblockController;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
+import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureDeviationProperty;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_QualityProperty;
 import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_TemperatureProperty;
@@ -49,52 +64,65 @@ import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
+import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 
-/**
- * Hot Isostatic Furnace.
- * <ul>
- * <li>GUI «Pressurize» — тратит Argon из IMPORT_FLUIDS, поднимает pressure и purity</li>
- * <li>Рецепт только при purity == 100% и pressure ≥ требования рецепта</li>
- * <li>После цикла purity падает (через HIFRecipeLogic.completeRecipe)</li>
- * </ul>
- */
 public class VTHotIsostaticFurnace extends VTMultiblockController {
 
-    public static final int MAX_PRESSURE = 1000;
-    public static final int MAX_PURITY = 100;
-    public static final int ARGON_PER_SECOND = 1000;
+    public static final int ARGON_PER_PRESSURE = 1000;
+    public static final int PRESSURIZE_INTERVAL = 20;
+    public static final int ARGON_PER_SECOND = 10000;
     public static final int PURITY_PER_FULL_PRESSURE = 20;
-    public static final int PURITY_LOSS_AFTER_RECIPE = 1;
-    public static final int PURITY_LOSS_WITH_FILTER = 1;
-    public static final int PURITY_DECAY_INTERVAL = 100;
-    public static final int DUMP_PER_SECOND = 1000;
-    public static final int PRESSURE_MULTIPLIER = 2; // buffer at 100% = hatchCapacity * 2
+    public static final int PURITY_DECAY_INTERVAL = 40;
+    public static final int FILTER_REGEN_INTERVAL = 100;
+    public static final int AMBIENT_TEMP = 300;
+    public static final long ENERGY_PER_PRESSURIZE = GTValues.VA[GTValues.EV];
 
+    // Характеристики рабочих газов камеры
+    public enum GasProfile {
 
-    private int pressure;
-    private int purity;
-    private boolean pressurizingMode = false;
-    private boolean purityGrantedThisCycle = false;
-    private boolean wasFullyDumped = false;
-    private int pressurizeTimer = 0;
-    private int argonBuffer = 0;
-    private int purityDecayTimer = 0;
-    private int dumpTimer = 0;
+        NONE("None", 1.0, 0),
+        NITROGEN("Nitrogen", 1.0, 85),
+        ARGON("Argon", 1.25, 100),
+        HI_PRESSURE_ARGON("High-Pressure Argon", 1.4, 100),
+        HELIUM("Helium", 1.6, 100),
+        XENON("Xenon", 1.8, 100);
+
+        public final String displayName;
+        public final double thermalMultiplier;
+        public final int maxGasPurity;
+
+        GasProfile(String displayName, double thermalMultiplier, int maxGasPurity) {
+            this.displayName = displayName;
+            this.thermalMultiplier = thermalMultiplier;
+            this.maxGasPurity = maxGasPurity;
+        }
+    }
+
+    private int casingTier = 0;
     private int coilTemperature = 0;
 
+    // Текущие и целевые значения (регулируются слайдерами)
+    private int targetPressure = 5;
+    private int currentPressure = 5;
+    private int targetTemperature = AMBIENT_TEMP;
+    private int currentTemperature = AMBIENT_TEMP;
 
+    private int purity = 0;
+    private int argonBuffer = 0;
+    private boolean pressurizingMode = false;
+    private GasProfile activeGas = GasProfile.NONE;
 
-    public static final int PRESSURIZE_INTERVAL = 5; // ticks
-    public static final long ENERGY_PER_PRESSURIZE = 512; // EU per cycle
+    private boolean wasFullyDumped = true;
+    private boolean purityGrantedThisCycle = false;
 
-    public static final int FILTER_REGEN_INTERVAL = 100; // раз в 5 секунд (100 тиков) фильтр поднимает чистоту на +1%
+    private int pressurizeTimer = 0;
+    private int dumpTimer = 0;
+    private int purityDecayTimer = 0;
     private int filterRegenTimer = 0;
 
     public VTHotIsostaticFurnace(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.HOT_ISOSTATIC_FURNACE);
-        // GCYM ставит GCYMMultiblockRecipeLogic в super — подменяем своей
         this.recipeMapWorkable = new HIFRecipeLogic(this);
     }
 
@@ -103,66 +131,398 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         return new VTHotIsostaticFurnace(metaTileEntityId);
     }
 
-    @Override
-    public boolean isParallel() {
-        return false;
+    public int getMaxPressure() {
+        int idx = Math.max(0, Math.min(casingTier, GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS.length - 1));
+        return GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS[idx];
+    }
+
+    public int getMaxPurity() {
+        int coilCap = 0;
+        if (coilTemperature >= 9000) coilCap = 100;
+        else if (coilTemperature >= 7200) coilCap = 95;
+        else if (coilTemperature >= 5400) coilCap = 90;
+        else if (coilTemperature >= 4500) coilCap = 80;
+
+        if (activeGas != GasProfile.NONE) {
+            return Math.min(coilCap, activeGas.maxGasPurity);
+        }
+        return coilCap;
     }
 
     @Override
-    public boolean isTiered() {
+    protected void formStructure(PatternMatchContext context) {
+        super.formStructure(context);
+        this.casingTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.HIF_CASING_TIER_KEY, 0);
+
+        Object coilType = context.get("CoilType");
+        if (coilType instanceof IHeatingCoilBlockStats) {
+            this.coilTemperature = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
+        } else {
+            this.coilTemperature = 4500;
+        }
+
+        if (this.targetPressure > getMaxPressure()) this.targetPressure = getMaxPressure();
+        if (this.currentPressure > getMaxPressure()) this.currentPressure = getMaxPressure();
+        if (this.targetTemperature > this.coilTemperature) this.targetTemperature = this.coilTemperature;
+        if (this.purity > getMaxPurity()) this.purity = getMaxPurity();
+        if (getWorld() != null && !getWorld().isRemote) {
+            writeCustomData(SYNC_CASING_TIER, buf -> {
+                buf.writeInt(this.casingTier);
+                buf.writeInt(this.coilTemperature);
+            });
+        }
+    }
+
+    @Override
+    public void receiveCustomData(int dataId, PacketBuffer buf) {
+        super.receiveCustomData(dataId, buf);
+        if (dataId == SYNC_CASING_TIER) {
+            this.casingTier = buf.readInt();
+            this.coilTemperature = buf.readInt();
+            scheduleRenderUpdate();
+        }
+    }
+
+    @Override
+    public void invalidateStructure() {
+        super.invalidateStructure();
+        this.coilTemperature = 0;
+        this.casingTier = 0;
+        this.pressurizingMode = false;
+    }
+
+    // ======================== Логика камеры (Давление, Температура, Газы) ========================
+
+    @Override
+    public void update() {
+        super.update();
+        if (getWorld() == null || getWorld().isRemote) return;
+        if (!isStructureFormed()) return;
+
+        // Проверяем наличие рабочего фильтра в люке
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = getAbilities(
+                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter = (!filters.isEmpty() &&
+                filters.get(0).hasValidFilter()) ? filters.get(0) : null;
+
+        boolean hasGasAndPressure = argonBuffer > 0 && currentPressure > 5 && activeGas != GasProfile.NONE;
+
+        int maxPurity = getMaxPurity();
+        if (activeFilter != null && hasGasAndPressure && purity < maxPurity) {
+            filterRegenTimer++;
+            if (filterRegenTimer >= FILTER_REGEN_INTERVAL) {
+                filterRegenTimer = 1;
+                purity = Math.min(maxPurity, purity + 1);
+                activeFilter.damageFilter(1);
+                markDirty();
+            }
+        } else {
+            filterRegenTimer = 0;
+        }
+
+        // 2. Плавный нагрев и остывание камеры к targetTemperature
+        if (getOffsetTimer() % 20 == 0) {
+            updateChamberTemperature();
+        }
+
+        // 3. Нагнетание или сброс давления
+        if (pressurizingMode) {
+            pressurizeTimer++;
+            if (pressurizeTimer >= PRESSURIZE_INTERVAL) {
+                pressurizeTimer = 0;
+                doPressurizeCycle();
+            }
+        } else {
+            dumpTimer++;
+            if (dumpTimer >= PRESSURIZE_INTERVAL) {
+                dumpTimer = 0;
+                dumpBufferToOutput();
+            }
+        }
+
+        // 4. Падение чистоты, если НЕТ газа и давления И НЕТ активного фильтра
+        if (!hasGasAndPressure && activeFilter == null && purity > 0) {
+            purityDecayTimer++;
+            if (purityDecayTimer >= PURITY_DECAY_INTERVAL) {
+                purityDecayTimer = 0;
+                purity = Math.max(0, purity - 1);
+                markDirty();
+            }
+        } else {
+            purityDecayTimer = 0;
+        }
+    }
+
+    private void updateChamberTemperature() {
+        if (currentTemperature == targetTemperature) return;
+
+        double gasMult = activeGas != GasProfile.NONE ? activeGas.thermalMultiplier : 1.0;
+        int step = Math.max(5, (int) Math.round(15 * gasMult));
+
+        if (currentTemperature < targetTemperature) {
+            if (consumeEnergy(GTValues.VA[GTValues.HV])) {
+                currentTemperature = Math.min(targetTemperature, currentTemperature + step);
+                markDirty();
+            }
+        } else {
+            int coolStep = Math.max(3, step / 2);
+            currentTemperature = Math.max(targetTemperature, currentTemperature - coolStep);
+            markDirty();
+        }
+    }
+
+    private void doPressurizeCycle() {
+        int targetBuf = targetPressure * ARGON_PER_PRESSURE;
+        if (argonBuffer >= targetBuf) {
+            argonBuffer = targetBuf;
+            currentPressure = targetPressure;
+            grantPurityIfEligible();
+            markDirty();
+            return;
+        }
+        GasProfile detected = detectInputGas();
+        if (detected == GasProfile.NONE || !consumeEnergy(ENERGY_PER_PRESSURIZE)) {
+            pressurizingMode = false;
+            markDirty();
+            return;
+        }
+        if (drainWorkingGas(ARGON_PER_SECOND, detected)) {
+            this.activeGas = detected;
+            argonBuffer = Math.min(targetBuf, argonBuffer + ARGON_PER_SECOND);
+            currentPressure = Math.max(5, argonBuffer / ARGON_PER_PRESSURE);
+            grantPurityIfEligible();
+            markDirty();
+        } else {
+            pressurizingMode = false;
+            markDirty();
+        }
+    }
+
+    private void grantPurityIfEligible() {
+        int maxPurity = getMaxPurity();
+        if (currentPressure >= targetPressure && targetPressure >= 150 && wasFullyDumped && !purityGrantedThisCycle) {
+            if (purity < maxPurity) {
+                purity = Math.min(maxPurity, purity + PURITY_PER_FULL_PRESSURE);
+                sendMessage("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity);
+            }
+            purityGrantedThisCycle = true;
+            wasFullyDumped = false;
+        }
+    }
+
+    private void dumpBufferToOutput() {
+        if (argonBuffer <= 0) {
+            if (currentPressure > 5) {
+                currentPressure = 5;
+                markDirty();
+            }
+            if (!wasFullyDumped) {
+                wasFullyDumped = true;
+                purityGrantedThisCycle = false;
+                activeGas = GasProfile.NONE;
+                markDirty();
+            }
+            return;
+        }
+        int toDump = Math.min(ARGON_PER_SECOND, argonBuffer);
+        int filled = fillDirtyGasToOutput(toDump);
+        if (filled > 0) {
+            argonBuffer -= filled;
+            currentPressure = Math.max(5, argonBuffer / ARGON_PER_PRESSURE);
+            if (argonBuffer <= 0) {
+                argonBuffer = 0;
+                currentPressure = 5;
+                wasFullyDumped = true;
+                purityGrantedThisCycle = false;
+                activeGas = GasProfile.NONE;
+            }
+            markDirty();
+        }
+    }
+
+    private GasProfile detectInputGas() {
+        IMultipleTankHandler inputs = getInputFluidInventory();
+        if (inputs == null) return GasProfile.NONE;
+        for (int i = 0; i < inputs.getTanks(); i++) {
+            FluidStack fs = inputs.getTankAt(i).getFluid();
+            if (fs == null || fs.amount <= 0) continue;
+            if (fs.isFluidEqual(VTMaterials.HiPressureArgon.getFluid(1))) return GasProfile.HI_PRESSURE_ARGON;
+            if (fs.isFluidEqual(Materials.Argon.getFluid(1))) return GasProfile.ARGON;
+            if (fs.isFluidEqual(Materials.Helium.getFluid(1))) return GasProfile.HELIUM;
+            if (fs.isFluidEqual(Materials.Xenon.getFluid(1))) return GasProfile.XENON;
+            if (fs.isFluidEqual(Materials.Nitrogen.getFluid(1))) return GasProfile.NITROGEN;
+        }
+        return GasProfile.NONE;
+    }
+
+    private boolean drainWorkingGas(int amount, GasProfile profile) {
+        IMultipleTankHandler inputs = getInputFluidInventory();
+        if (inputs == null) return false;
+        FluidStack targetFluid = getFluidForProfile(profile, amount);
+        if (targetFluid == null) return false;
+        FluidStack drained = inputs.drain(targetFluid, true);
+        return drained != null && drained.amount >= amount;
+    }
+
+    @Nullable
+    private FluidStack getFluidForProfile(GasProfile profile, int amount) {
+        switch (profile) {
+            case HI_PRESSURE_ARGON:
+                return VTMaterials.HiPressureArgon.getFluid(amount);
+            case ARGON:
+                return Materials.Argon.getFluid(amount);
+            case HELIUM:
+                return Materials.Helium.getFluid(amount);
+            case XENON:
+                return Materials.Xenon.getFluid(amount);
+            case NITROGEN:
+                return Materials.Nitrogen.getFluid(amount);
+            default:
+                return null;
+        }
+    }
+
+    private int fillDirtyGasToOutput(int amount) {
+        IMultipleTankHandler outputs = getOutputFluidInventory();
+        if (outputs == null) return 0;
+        return outputs.fill(VTMaterials.DirtyArgon.getFluid(amount), true);
+    }
+
+    private boolean consumeEnergy(long amount) {
+        if (energyContainer == null || energyContainer.getEnergyStored() < amount) return false;
+        energyContainer.changeEnergy(-amount);
         return true;
     }
 
-
-    public boolean isPressurizingMode() {
-        return pressurizingMode;
-    }
-    // ======================== Pressure / Purity ========================
-
-    /*
-    public int getPressure() {
-        return pressure;
-    }
-
-    public int getPurity() {
-        return purity;
-    }*/
-
-    public void onRecipeCompleted() {
-        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = getAbilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
-        boolean hasFilter = !filters.isEmpty() && filters.get(0).hasValidFilter();
-        if (hasFilter) {
-            filters.get(0).damageFilter(1);
-        }
-        int loss = hasFilter ? PURITY_LOSS_WITH_FILTER : PURITY_LOSS_AFTER_RECIPE;
-        purity = Math.max(0, purity - loss);
-        markDirty();
-    }
-
-    /** Кнопка GUI: включает/выключает режим повышения давления */
     public void togglePressurizingMode() {
         if (getWorld() == null || getWorld().isRemote) return;
         if (!isStructureFormed()) {
             sendMessage("gtvoidtech.gui.hif.msg.no_structure");
             return;
         }
-
-        if (!pressurizingMode) {
-            String reasonKey = getPressurizeFailReason();
-            if (reasonKey != null) {
-                sendMessage("gtvoidtech.gui.hif.msg.cannot_start", new TextComponentTranslation(reasonKey));
-                return;
-            }
-            pressurizingMode = true;
-            pressurizeTimer = 0;
-            sendMessage("gtvoidtech.gui.hif.msg.mode_on");
-        } else {
-            pressurizingMode = false;
-            pressurizeTimer = 0;
-            dumpTimer = 0;
-            sendMessage("gtvoidtech.gui.hif.msg.mode_off", argonBuffer);
-        }
+        pressurizingMode = !pressurizingMode;
+        pressurizeTimer = 0;
+        dumpTimer = 0;
         markDirty();
+    }
+
+    public boolean isPressurizingMode() {
+        return pressurizingMode;
+    }
+
+    // ======================== Проверка рецептов и механика рисков ========================
+    @Override
+    public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
+        // 1. Проверка чистоты газа
+        int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance()) ?
+                recipe.getProperty(HIF_QualityProperty.getInstance(), 80) : getMaxPurity();
+        if (purity < requiredQuality) return false;
+        // 2. Проверка текущей температуры камеры (должна соответствовать требованию рецепта ±25K)
+        if (recipe.hasProperty(HIF_TemperatureProperty.getInstance())) {
+            int requiredTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(), AMBIENT_TEMP);
+            if (Math.abs(currentTemperature - requiredTemp) > 25) {
+                return false;
+            }
+        }
+        // 3. Проверка давления (точное или с допустимым отклонением до 30%)
+        if (recipe.hasProperty(HIF_PressureProperty.getInstance())) {
+            int reqP = recipe.getProperty(HIF_PressureProperty.getInstance(), 5);
+            boolean allowDev = Boolean.TRUE.equals(
+                    recipe.getProperty(HIF_PressureDeviationProperty.getInstance(), false));
+            double diffRatio = Math.abs(currentPressure - reqP) / (double) Math.max(1, reqP);
+            if (!allowDev) {
+                // Без флага отклонения допускаем только погрешность ±2%
+                if (diffRatio > 0.02) return false;
+            } else {
+                // С флагом отклонения допускаем разницу до 30%
+                if (diffRatio > 0.30) return false;
+            }
+        }
+        return super.checkRecipe(recipe, consumeIfSuccess);
+    }
+
+    public void onRecipeCompleted() {
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = getAbilities(
+                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        boolean hasFilter = !filters.isEmpty() && filters.get(0).hasValidFilter();
+        if (hasFilter) {
+            filters.get(0).damageFilter(1);
+        }
+        purity = Math.max(0, purity - 1);
+        markDirty();
+    }
+
+    // ======================== GUI со слайдерами ========================
+    @Override
+    protected ModularUI.Builder createUITemplate(EntityPlayer entityPlayer) {
+        int width = 216;
+        int height = 250;
+
+        ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, width, height);
+
+        // Дисплей статуса сверху (как в VTMultiblockController)
+        builder.image(4, 4, width - 8, 105, GuiTextures.DISPLAY);
+
+        // Индикатор работы (шестерёнка) в правом нижнем углу дисплея
+        builder.widget(new IndicatorImageWidget(width - 24, 89, 17, 17, getLogo())
+                .setWarningStatus(getWarningLogo(), this::addWarningText)
+                .setErrorStatus(getErrorLogo(), this::addErrorText));
+
+        ScrollableListWidget scrollList = new ScrollableListWidget(8, 8, width - 32, 97);
+        scrollList.addWidget(new AdvancedTextWidget(0, 0, this::addDisplayText, 0xFFFFFF)
+                .setMaxWidthLimit(width - 36)
+                .setClickHandler(this::handleDisplayClick));
+        builder.widget(scrollList);
+
+        // Кнопка питания справа
+        builder.widget(new ToggleButtonWidget(width - 25, 68, 18, 18,
+                GuiTextures.BUTTON_POWER, this.recipeMapWorkable::isWorkingEnabled,
+                this.recipeMapWorkable::setWorkingEnabled));
+
+        // Кнопка переключения нагнетания давления над кнопкой питания
+        builder.widget(new ToggleButtonWidget(width - 25, 46, 18, 18,
+                VTTextures.PRESSURE_MODE,
+                this::isPressurizingMode,
+                pressed -> togglePressurizingMode())
+                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
+
+        // Слайдер целевого давления (от 5 до maxPressure)
+        builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.pressure", 8, 113, width - 16, 18,
+                5.0f, (float) Math.max(5, getMaxPressure()), (float) targetPressure,
+                val -> {
+                    this.targetPressure = Math.round(val);
+                    markDirty();
+                }));
+
+        // Слайдер целевой температуры (от 300K до coilTemperature)
+        builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.temp", 8, 134, width - 16, 18,
+                (float) AMBIENT_TEMP, (float) Math.max(AMBIENT_TEMP, coilTemperature), (float) targetTemperature,
+                val -> {
+                    this.targetTemperature = Math.round(val);
+                    markDirty();
+                }));
+
+        // Инвентарь игрока снизу (центрированный)
+        builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 27, 166);
+
+        return builder;
+    }
+
+    @Override
+    protected void addDisplayText(List textList) {
+        super.addDisplayText(textList);
+        if (!isStructureFormed()) return;
+        textList.add(new TextComponentString(
+                TextFormatting.GRAY + "Давление: " + TextFormatting.AQUA + currentPressure + " / " + targetPressure +
+                        TextFormatting.DARK_GRAY + " (Макс: " + getMaxPressure() + " бар)"));
+        textList.add(new TextComponentString(
+                TextFormatting.GRAY + "Температура: " + TextFormatting.GOLD + currentTemperature + "K / " +
+                        targetTemperature + "K" + TextFormatting.DARK_GRAY + " (Катушка: " + coilTemperature + "K)"));
+        int maxP = getMaxPurity();
+        TextFormatting pColor = (maxP > 0 && purity >= maxP) ? TextFormatting.GREEN : TextFormatting.YELLOW;
+        textList.add(new TextComponentString(
+                TextFormatting.GRAY + "Чистота: " + pColor + purity + "/" + maxP + "%" + TextFormatting.GRAY +
+                        " | Газ: " + TextFormatting.AQUA + activeGas.displayName));
     }
 
     private void sendMessage(String langKey, Object... args) {
@@ -172,280 +532,51 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         getWorld().getMinecraftServer().getPlayerList().sendMessage(prefix);
     }
 
-    /** Возвращает причину отказа или null если всё ок */
-    private String getPressurizeFailReason() {
-        if (!hasEnoughEnergy()) return "gtvoidtech.gui.hif.fail.no_energy";
-        if (!hasAnyArgon()) return "gtvoidtech.gui.hif.fail.no_argon";
-        if (!hasFullArgonHatch()) return "gtvoidtech.gui.hif.fail.hatch_not_full";
-        return null;
-    }
+    // ======================== Логика выполнения рецепта (Экономия EU + Риски) ========================
+    private static class HIFRecipeLogic extends VTMultiblockRecipeLogic {
 
-    private boolean hasAnyArgon() {
-        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
-            FluidStack content = tank.getFluid();
-            if (content != null && content.amount > 0 && content.getFluid() == Materials.Argon.getFluid()) {
-                return true;
-            }
-        }
-        return false;
-    }
+        private boolean ruinOutputsThisCycle = false;
 
-    /** Проверка: есть энергия, есть аргон и hatch с аргоном полностью полон */
-    private boolean canPressurize() {
-        if (!isStructureFormed()) return false;
-        if (!hasEnoughEnergy()) return false;
-        return hasFullArgonHatch();
-    }
-
-    private boolean hasEnoughEnergy() {
-        long total = 0;
-        var hatches = getAbilities(MultiblockAbility.INPUT_ENERGY);
-        if (hatches.isEmpty()) return false;
-        for (var energy : hatches) {
-            if (energy == null) continue;
-            try {
-                total += energy.getEnergyStored();
-            } catch (Exception ignored) {
-                // fallback: если метод недоступен, считаем что энергия есть
-                return true;
-            }
-        }
-        return total >= ENERGY_PER_PRESSURIZE;
-    }
-
-    /** Hatch с аргоном должен быть полностью заполнен (capacity == amount) */
-    private boolean hasFullArgonHatch() {
-        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
-            FluidStack content = tank.getFluid();
-            if (content == null || content.amount <= 0) continue;
-            if (content.getFluid() != Materials.Argon.getFluid()) continue;
-            // Объём не важен — важно, что hatch полон
-            if (content.amount >= tank.getCapacity()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public void update() {
-        super.update();
-        if (getWorld() == null || getWorld().isRemote) return;
-        if (!isStructureFormed()) return;
-
-        // Проверяем наличие рабочего фильтра в люке
-        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters =
-                getAbilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
-        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter =
-                (!filters.isEmpty() && filters.get(0).hasValidFilter()) ? filters.get(0) : null;
-
-        // Пассивное повышение чистоты на +1% от фильтра (если чистота ниже потолка катушек)
-        int maxPurity = getMaxPurity();
-        if (activeFilter != null && purity < maxPurity) {
-            filterRegenTimer++;
-            if (filterRegenTimer >= FILTER_REGEN_INTERVAL) {
-                filterRegenTimer = 0;
-                purity = Math.min(maxPurity, purity + 1);
-                activeFilter.damageFilter(1);
-                markDirty();
-            }
-        } else {
-            filterRegenTimer = 0;
-        }
-
-        if (pressurizingMode) {
-            pressurizeTimer++;
-            if (pressurizeTimer >= PRESSURIZE_INTERVAL) {
-                pressurizeTimer = 0;
-                doPressurizeCycle();
-            }
-        } else {
-            // Режим выключен — сливаем буфер в output
-            dumpTimer++;
-            if (dumpTimer >= PRESSURIZE_INTERVAL) {
-                dumpTimer = 0;
-                dumpBufferToOutput();
-            }
-            // Чистота падает только если в буфере меньше 50% газа И нет активного фильтра
-            int target = getTargetBuffer();
-            boolean hasHalfBuffer = target > 0 && argonBuffer >= target / 2;
-            if (!hasHalfBuffer && activeFilter == null && purity > 0) {
-                purityDecayTimer++;
-                if (purityDecayTimer >= PURITY_DECAY_INTERVAL) {
-                    purityDecayTimer = 0;
-                    purity = Math.max(0, purity - 1);
-                    markDirty();
-                }
-            } else {
-                purityDecayTimer = 0;
-            }
-        }
-    }
-
-    private void doPressurizeCycle() {
-        int maxPurity = getMaxPurity();
-        if (pressure >= MAX_PRESSURE && wasFullyDumped && !purityGrantedThisCycle) {
-            if (purity < maxPurity) {
-                purity = Math.min(maxPurity, purity + PURITY_PER_FULL_PRESSURE);
-                purityGrantedThisCycle = true;
-                wasFullyDumped = false;
-                sendMessage("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity);
-            } else {
-                purityGrantedThisCycle = true;
-                wasFullyDumped = false;
-            }
-            markDirty();
-        }
-
-        if (!canPressurize()) {
-            pressurizingMode = false;
-            markDirty();
-            return;
-        }
-        if (!consumeEnergy(ENERGY_PER_PRESSURIZE)) {
-            pressurizingMode = false;
-            markDirty();
-            return;
-        }
-        if (!drainArgon(ARGON_PER_SECOND, false)) {
-            pressurizingMode = false;
-            markDirty();
-            return;
-        }
-
-        argonBuffer += ARGON_PER_SECOND;
-        updatePressureFromBuffer();
-        int target = getTargetBuffer();
-        if (argonBuffer > target) {
-            argonBuffer = target;
-        }
-        markDirty();
-    }
-
-    /** Давление в % от целевого буфера (ёмкость hatch * 2) */
-    private void updatePressureFromBuffer() {
-        int target = getTargetBuffer();
-        if (target <= 0) {
-            pressure = 0;
-            return;
-        }
-        long p = (long) argonBuffer * MAX_PRESSURE / target;
-        pressure = (int) Math.min(MAX_PRESSURE, p);
-    }
-
-    /** Целевой буфер при 100% = ёмкость argon input hatch * 2 */
-    private int getTargetBuffer() {
-        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
-            FluidStack content = tank.getFluid();
-            if (content != null && content.getFluid() == Materials.Argon.getFluid()) {
-                return tank.getCapacity() * PRESSURE_MULTIPLIER;
-            }
-            // Даже пустой hatch с аргоном (после слива) — берём первый подходящий по ёмкости
-        }
-        // Fallback: первый fluid hatch
-        var inputs = getAbilities(MultiblockAbility.IMPORT_FLUIDS);
-        if (!inputs.isEmpty()) {
-            return inputs.get(0).getCapacity() * PRESSURE_MULTIPLIER;
-        }
-        return 16000 * PRESSURE_MULTIPLIER;
-    }
-
-    /** Сливает порцию буфера в output hatch. Останавливается, если нет места. */
-    private void dumpBufferToOutput() {
-        if (argonBuffer <= 0) return;
-        var outputs = getAbilities(MultiblockAbility.EXPORT_FLUIDS);
-        if (outputs.isEmpty()) return;
-
-        IFluidTank output = outputs.get(0);
-        int toDump = Math.min(DUMP_PER_SECOND, argonBuffer);
-
-        // < 95% purity → Dirty Argon, иначе обычный Argon
-        net.minecraftforge.fluids.Fluid outFluid = (purity < 95) ? VTMaterials.DirtyArgon.getFluid() :
-                Materials.Argon.getFluid();
-        FluidStack stack = new FluidStack(outFluid, toDump);
-
-        int filled = output.fill(stack, true);
-        if (filled > 0) {
-            argonBuffer -= filled;
-            updatePressureFromBuffer();
-            if (argonBuffer <= 0) {
-                wasFullyDumped = true;
-                purityGrantedThisCycle = false; // разрешаем следующий прирост при повторном 100%
-            }
-            markDirty();
-        }
-    }
-
-    private boolean consumeEnergy(long amount) {
-        long remaining = amount;
-        for (var energy : getAbilities(MultiblockAbility.INPUT_ENERGY)) {
-            if (energy == null) continue;
-            long stored = energy.getEnergyStored();
-            long take = Math.min(stored, remaining);
-            if (take > 0) {
-                energy.removeEnergy(take);
-                remaining -= take;
-                if (remaining <= 0) return true;
-            }
-        }
-        return remaining <= 0;
-    }
-
-    private boolean drainArgon(int amount, boolean simulate) {
-        int needed = amount;
-        for (IFluidTank tank : getAbilities(MultiblockAbility.IMPORT_FLUIDS)) {
-            FluidStack content = tank.getFluid();
-            if (content == null || content.amount <= 0) continue;
-            if (content.getFluid() != Materials.Argon.getFluid()) continue;
-
-            int canTake = Math.min(needed, content.amount);
-            FluidStack drained = tank.drain(canTake, !simulate);
-            if (drained != null && drained.amount > 0) {
-                needed -= drained.amount;
-                if (needed <= 0) return true;
-            }
-        }
-        return needed <= 0;
-    }
-
-    /**
-     * Доп. проверки перед стартом рецепта (вызывается из MultiblockRecipeLogic).
-     */
-    @Override
-    public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
-        // 1. Проверка чистоты газа (QualityProperty, по умолчанию 100%)
-        int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance())
-                ? recipe.getProperty(HIF_QualityProperty.getInstance(), 80)
-                : getMaxPurity();
-        if (purity < requiredQuality) {
-            return false;
-        }
-
-        // 2. Проверка давления (PressureProperty)
-        if (recipe.hasProperty(HIF_PressureProperty.getInstance())) {
-            int requiredPressure = recipe.getProperty(HIF_PressureProperty.getInstance(), 0);
-            if (pressure < requiredPressure) {
-                return false;
-            }
-        }
-
-        // 3. Проверка температуры катушек (TemperatureProperty)
-        if (recipe.hasProperty(HIF_TemperatureProperty.getInstance())) {
-            int requiredTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(), 0);
-            if (coilTemperature < requiredTemp) {
-                return false;
-            }
-        }
-
-        return super.checkRecipe(recipe, consumeIfSuccess);
-    }
-
-    // ======================== Recipe Logic HIFRecipeLogic========================
-
-    private static class HIFRecipeLogic extends GCYMMultiblockRecipeLogic {
-
-        public HIFRecipeLogic(RecipeMapMultiblockController tile) {
+        public HIFRecipeLogic(VTMultiblockController tile) {
             super(tile);
+        }
+
+        @Override
+        protected void setupRecipe(Recipe recipe) {
+            super.setupRecipe(recipe);
+            this.ruinOutputsThisCycle = false;
+            if (!(metaTileEntity instanceof VTHotIsostaticFurnace)) return;
+            VTHotIsostaticFurnace hif = (VTHotIsostaticFurnace) metaTileEntity;
+            World world = hif.getWorld();
+            // 1. Скидка на энергию, если катушка выше требуемой температуры рецепта
+            if (recipe.hasProperty(HIF_TemperatureProperty.getInstance())) {
+                int reqTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(), AMBIENT_TEMP);
+                if (hif.coilTemperature > reqTemp) {
+                    int bonusTiers = (hif.coilTemperature - reqTemp) / 900;
+                    double discount = Math.max(0.60, 1.0 - bonusTiers * 0.05);
+                    this.recipeEUt = Math.max(1, (int) Math.round(this.recipeEUt * discount));
+                }
+            }
+
+            // 2. Расчёт риска при отклонении давления
+            if (recipe.hasProperty(HIF_PressureProperty.getInstance()) && world != null && !world.isRemote) {
+                int reqP = recipe.getProperty(HIF_PressureProperty.getInstance(), 5);
+                double diffRatio = Math.abs(hif.currentPressure - reqP) / (double) Math.max(1, reqP);
+                if (diffRatio > 0.10) {
+                    // Сильное отклонение (>10%): шанс 30% уничтожить предмет и прервать рецепт
+                    if (world.rand.nextFloat() < 0.30f) {
+                        world.playSound(null, hif.getPos(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.BLOCKS, 1.0f,
+                                0.8f);
+                        this.invalidate();
+                        return;
+                    }
+                } else if (diffRatio >= 0.05) {
+                    // Небольшое отклонение (5% - 10%): рецепт идёт, но риск 80% не получить готовый продукт
+                    if (world.rand.nextFloat() < 0.80f) {
+                        this.ruinOutputsThisCycle = true;
+                    }
+                }
+            }
         }
 
         @Override
@@ -453,11 +584,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
             if (canRecipeProgress && drawEnergy(recipeEUt, true)) {
                 if (metaTileEntity instanceof VTHotIsostaticFurnace && previousRecipe != null) {
                     VTHotIsostaticFurnace hif = (VTHotIsostaticFurnace) metaTileEntity;
-                    int requiredQuality = previousRecipe.hasProperty(HIF_QualityProperty.getInstance())
-                            ? previousRecipe.getProperty(HIF_QualityProperty.getInstance(), 80)
-                            : hif.getMaxPurity();
-
-                    // Если чистота упала ниже требования текущего рецепта — прерываем процесс!
+                    int requiredQuality = previousRecipe.hasProperty(HIF_QualityProperty.getInstance()) ?
+                            previousRecipe.getProperty(HIF_QualityProperty.getInstance(), 80) : hif.getMaxPurity();
                     if (hif.purity < requiredQuality) {
                         this.invalidate();
                         return;
@@ -469,6 +597,12 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
 
         @Override
         protected void completeRecipe() {
+            if (this.ruinOutputsThisCycle) {
+                // Продукт испорчен из-за отклонения давления: очищаем выходные списки перед выдачей
+                if (this.itemOutputs != null) this.itemOutputs.clear();
+                if (this.fluidOutputs != null) this.fluidOutputs.clear();
+                this.ruinOutputsThisCycle = false;
+            }
             super.completeRecipe();
             if (metaTileEntity instanceof VTHotIsostaticFurnace) {
                 ((VTHotIsostaticFurnace) metaTileEntity).onRecipeCompleted();
@@ -476,168 +610,173 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         }
     }
 
-    @Override
-    protected Widget getFlexButton(int x, int y, int width, int height) {
-        return new ToggleButtonWidget(x, y, width, height,
-                VTTextures.PRESSURE_MODE,
-                this::isPressurizingMode,
-                pressed -> togglePressurizingMode())
-                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip");
-    }
-
-
-    @Override
-    protected void addDisplayText(List<ITextComponent> textList) {
-        super.addDisplayText(textList);
-
-        if (isStructureFormed()) {
-            textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressure") + ": " + TextFormatting.AQUA +
-                            pressure + "/" + MAX_PRESSURE));
-
-            int maxPurity = getMaxPurity();
-
-            TextFormatting color = (maxPurity > 0 && purity >= maxPurity) ? TextFormatting.GREEN : TextFormatting.RED;
-            textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.purity") + ": "
-                            + color + purity + "/" + maxPurity + "%"));
-
-            textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.argon_buffer") + ": " + TextFormatting.WHITE +
-                            argonBuffer + " / " + getTargetBuffer() + " mB"));
-
-            TextFormatting modeColor = pressurizingMode ? TextFormatting.GREEN : TextFormatting.DARK_GRAY;
-            String mode = pressurizingMode ? I18n.format("gtvoidtech.gui.hif.mode.on") :
-                    I18n.format("gtvoidtech.gui.hif.mode.off");
-
-            textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.hif.pressurize_mode") + ": " + modeColor + mode));
-
-            if (!pressurizingMode && argonBuffer > 0) {
-                textList.add(new TextComponentString(
-                        TextFormatting.YELLOW + I18n.format("gtvoidtech.gui.hif.dumping")));
-            }
-            if (pressure <= 0 && purity > 0) {
-                textList.add(new TextComponentString(
-                        TextFormatting.RED + I18n.format("gtvoidtech.gui.hif.purity_decaying")));
-            }
-
-        }
-    }
-
-    // ======================== Structure (как в репозитории) ========================
-
+    // ======================== Паттерн структуры и NBT ========================
     @Override
     protected @NotNull BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start()
-                .aisle(" CCCCC ", " CPEDC ", " CQMQC ", " CQQQC ", " CQQQC ", "  CCC  ", "       ", "       ",
-                        "       ", "       ")
-                .aisle("CQQQQQC", "CHHHHHC", "CKKKKKC", "CKKKKKC", "CHHHHHC", " CQQQC ", "   F   ", "   F   ", "   F   ", "   C   ")
-                .aisle("CQQQQQC", "QHHHHHQ", "QKAAAKQ", "QKAAAKQ", "QHHHHHQ", "CQQQQQC", "       ", "       ", "       ", "   C   ")
-                .aisle("CQQQQQC", "QHHHHHQ", "IKAAAKO", "QKAAAKQ", "QHHJHHQ", "CQQJQQC", " F Y F ", " F J F ", " F J F ", " CCLCC ")
-                .aisle("CQQQQQC", "QHHHHHQ", "QKAAAKQ", "QKAAAKQ", "QHHHHHQ", "CQQQQQC", "       ", "       ", "       ", "   C   ")
-                .aisle("CQQQQQC", "CHHHHHC", "CKKKKKC", "CKKKKKC", "CHHHHHC", " CQQQC ", "   C   ", "   C   ", "   C   ", "   C   ")
-                .aisle(" CCCCC ", " CQQQC ", " CQSQC ", " CQQQC ", " CQQQC ", "  CCC  ", "       ", "       ", "       ", "       ")
-                .where(' ', any())
-                .where('C', states(getCasingState1())
-                        .or(abilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY).setMaxGlobalLimited(1)))
-
-                .where('Q', states(getCasingState2()))
-                .where('H', states(getCasingState3()))
-                .where('E', abilities(MultiblockAbility.INPUT_ENERGY))
-                .where('I', abilities(MultiblockAbility.IMPORT_ITEMS))
-                .where('O', abilities(MultiblockAbility.EXPORT_ITEMS))
-                .where('L', abilities(MultiblockAbility.MUFFLER_HATCH))
-                .where('P', abilities(MultiblockAbility.IMPORT_FLUIDS))
-                .where('D', abilities(MultiblockAbility.EXPORT_FLUIDS))
-                .where('M', abilities(MultiblockAbility.MAINTENANCE_HATCH))
-                .where('F', frames(GCYMMaterials.MaragingSteel300))
-                .where('Y', states(getCasingState4()))
-                .where('J', states(getCasingState5()))
+                .aisle("CCCCC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
+                .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
+                .aisle("CCCCC", "GK#KG", "G#H#G", "GK#KG", "CCCCC")
+                .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
+                .aisle("CCSCC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
                 .where('S', selfPredicate())
+                .where('C', GTVoidTechTraceabilityPredicate.hifPressureCasings()
+                        .setMinGlobalLimited(40)
+                        .or(autoAbilities(true, true, true, true, true, true, false))
+                        .or(abilities(GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY).setMaxGlobalLimited(1)))
+                .where('G', states(getGlassState()))
+                .where('H', states(getHydraulicPressState()))
+                .where('P', states(getPressPipeState()))
                 .where('K', GTVoidTechTraceabilityPredicate.minTempCoils(4500))
-                .where('A', air())
+                .where('#', air())
                 .build();
     }
 
-    @Override
-    protected void formStructure(PatternMatchContext context) {
-        super.formStructure(context);
-        Object coilType = context.get("CoilType");
-
-        if (coilType instanceof IHeatingCoilBlockStats) {
-            this.coilTemperature = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
-        } else {
-            this.coilTemperature = 4500; // Базовая температура для Molybdenum Disilicide
-        }
-        if (this.purity > getMaxPurity()) { this.purity = getMaxPurity(); }
-
-    }
-    public int getMaxPurity() {
-        if (coilTemperature >= 9000) return 100; // Tritanium / Americium и выше
-        if (coilTemperature >= 7200) return 95;  // Trinium
-        if (coilTemperature >= 5400) return 90;  // Naquadah
-        if (coilTemperature >= 4500) return 80;  // Molybdenum Disilicide (минимальные катушки для печи)
-        return 0;
+    private static IBlockState getGlassState() {
+        return MetaBlocks.TRANSPARENT_CASING.getDefaultState();
     }
 
-    @Override
-    public void invalidateStructure() {
-        super.invalidateStructure();
-        this.coilTemperature = 0;
-    }
-
-    private static IBlockState getCasingState1() {
-        return VTMetaBlocks.LARGE_MULTIBLOCK_CASING
-                .getState(VTBlockLargeMultiblockCasing.CasingType.MARAGING_STEEL);
-    }
-
-    private static IBlockState getCasingState2() {
-        return VTMetaBlocks.LARGE_MULTIBLOCK_CASING
-                .getState(VTBlockLargeMultiblockCasing.CasingType.ALUMINA_ISOLATING_CASING);
-    }
-
-    private static IBlockState getCasingState3() {
-        return VTMetaBlocks.LARGE_MULTIBLOCK_CASING
-                .getState(VTBlockLargeMultiblockCasing.CasingType.HSLA_STEEL_CASING);
-    }
-
-    private static IBlockState getCasingState4() {
+    private static IBlockState getHydraulicPressState() {
         return VTMetaBlocks.UNIQUE_CASINGS.getState(VTBlockUniqueCasings.CasingType.HYDRAULIC_PRESS);
     }
 
-    private static IBlockState getCasingState5() {
+    private static IBlockState getPressPipeState() {
         return VTMetaBlocks.UNIQUE_CASINGS.getState(VTBlockUniqueCasings.CasingType.PRESS_PIPE);
     }
 
+    @SideOnly(Side.CLIENT)
     @Override
-    public SimpleOverlayRenderer getBaseTexture(IMultiblockPart iMultiblockPart) {
-        return VTTextures.HOT_ISOSTATIC_FURNACE_CASING;
+    public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
+        switch (casingTier) {
+            case 0:
+                return VTTextures.HIF_CASING_1;     // STEEL_SOLID (серый)
+            case 1:
+                return VTTextures.HIF_CASING_2;     // ALUMINA_ISOLATING_CASING (бежевый)
+            case 2:
+                return VTTextures.HIF_CASING_3;     // HSLA_STEEL_CASING (зелёный)
+            case 3:
+                return VTTextures.HIF_CASING_4;     // MARAGING_STEEL (тёмно-синий)
+            case 4:
+                return VTTextures.HIF_CASING_5;     // HASTELLOY_X_CASING (ярко-синий)
+            default:
+                return VTTextures.HIF_CASING_1;
+        }
     }
 
+    @SideOnly(Side.CLIENT)
+    @NotNull
     @Override
-    protected @NotNull OrientedOverlayRenderer getFrontOverlay() {
-        return VTTextures.HOT_ISOSTATIC_FURNACE_OVERLAY;
+    protected ICubeRenderer getFrontOverlay() {
+        return Textures.ELECTRIC_FURNACE_OVERLAY;
     }
-
-    // ======================== NBT ========================
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound data) {
         super.writeToNBT(data);
-        data.setInteger("HIFPressure", pressure);
-        data.setInteger("HIFPurity", purity);
-        data.setBoolean("HIFPressurizing", pressurizingMode);
-        data.setInteger("HIFArgonBuffer", argonBuffer);
+        data.setInteger("TargetPressure", targetPressure);
+        data.setInteger("CurrentPressure", currentPressure);
+        data.setInteger("TargetTemp", targetTemperature);
+        data.setInteger("CurrentTemp", currentTemperature);
+        data.setInteger("Purity", purity);
+        data.setInteger("ArgonBuffer", argonBuffer);
+        data.setBoolean("PressurizingMode", pressurizingMode);
+        data.setString("ActiveGas", activeGas.name());
+        data.setBoolean("WasFullyDumped", wasFullyDumped);
+        data.setBoolean("PurityGranted", purityGrantedThisCycle);
         return data;
     }
 
     @Override
     public void readFromNBT(NBTTagCompound data) {
         super.readFromNBT(data);
-        this.pressure = data.getInteger("HIFPressure");
-        this.purity = data.getInteger("HIFPurity");
-        this.pressurizingMode = data.getBoolean("HIFPressurizing");
-        this.argonBuffer = data.getInteger("HIFArgonBuffer");
+        if (data.hasKey("TargetPressure")) targetPressure = data.getInteger("TargetPressure");
+        if (data.hasKey("CurrentPressure")) currentPressure = data.getInteger("CurrentPressure");
+        if (data.hasKey("TargetTemp")) targetTemperature = data.getInteger("TargetTemp");
+        if (data.hasKey("CurrentTemp")) currentTemperature = data.getInteger("CurrentTemp");
+        if (data.hasKey("Purity")) purity = data.getInteger("Purity");
+        if (data.hasKey("ArgonBuffer")) argonBuffer = data.getInteger("ArgonBuffer");
+        if (data.hasKey("PressurizingMode")) pressurizingMode = data.getBoolean("PressurizingMode");
+        if (data.hasKey("ActiveGas")) {
+            try {
+                activeGas = GasProfile.valueOf(data.getString("ActiveGas"));
+            } catch (Exception ignored) {}
+        }
+        if (data.hasKey("WasFullyDumped")) wasFullyDumped = data.getBoolean("WasFullyDumped");
+        if (data.hasKey("PurityGranted")) purityGrantedThisCycle = data.getBoolean("PurityGranted");
+    }
+
+    @Override
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {
+        super.addInformation(stack, world, tooltip, advanced);
+        tooltip.add(I18n.format("gtvoidtech.machine.thermal_isostatic_furnace.tooltip.1"));
+        tooltip.add(I18n.format("gtvoidtech.machine.thermal_isostatic_furnace.tooltip.2"));
+    }
+
+    @Override
+    public void writeInitialSyncData(PacketBuffer buf) {
+        super.writeInitialSyncData(buf);
+        buf.writeInt(casingTier);
+        buf.writeInt(coilTemperature);
+        buf.writeInt(targetPressure);
+        buf.writeInt(targetTemperature);
+    }
+
+    @Override
+    public void receiveInitialSyncData(PacketBuffer buf) {
+        super.receiveInitialSyncData(buf);
+        this.casingTier = buf.readInt();
+        this.coilTemperature = buf.readInt();
+        this.targetPressure = buf.readInt();
+        this.targetTemperature = buf.readInt();
+        if (getWorld() != null) {
+            scheduleRenderUpdate();
+        }
+    }
+
+    @Override
+    public List<MultiblockShapeInfo> getMatchingShapes() {
+        ArrayList<MultiblockShapeInfo> shapeInfo = new ArrayList<>();
+        IBlockState[] casingTiers = GTVoidTechTraceabilityPredicate.getHIFPressureCasings();
+
+        // Внутри getMatchingShapes():
+        IBlockState molyCoil = GCYMMetaBlocks.UNIQUE_CASING.getState(
+                BlockUniqueCasing.UniqueCasingType.MOLYBDENUM_DISILICIDE_COIL);
+
+        IBlockState[] coils = {
+                molyCoil,
+                molyCoil,
+                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.HSS_G),
+                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.NAQUADAH),
+                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.TRINIUM),
+                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.TRITANIUM)
+        };
+
+        for (int i = 0; i < casingTiers.length; i++) {
+            IBlockState casing = casingTiers[i];
+            IBlockState coil = coils[Math.min(i, coils.length - 1)];
+
+            assert net.minecraft.init.Blocks.AIR != null;
+            MultiblockShapeInfo.Builder builder = MultiblockShapeInfo.builder()
+                    .aisle("CCCCC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
+                    .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
+                    .aisle("CCCCC", "GK#KG", "G#H#G", "GK#KG", "CCCCC")
+                    .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
+                    .aisle("EISOF", "CGGGC", "CGGGC", "CGGGC", "CMCCC")
+                    .where('S', VTMetaTileEntities.HOT_ISOSTATIC_FURNACE, EnumFacing.SOUTH)
+                    .where('C', casing)
+                    .where('G', getGlassState())
+                    .where('H', getHydraulicPressState())
+                    .where('P', getPressPipeState())
+                    .where('K', coil)
+                    .where('#', net.minecraft.init.Blocks.AIR.getDefaultState())
+                    .where('E', MetaTileEntities.ENERGY_INPUT_HATCH[GTValues.EV + Math.min(i, 4)], EnumFacing.SOUTH)
+                    .where('I', MetaTileEntities.ITEM_IMPORT_BUS[GTValues.EV], EnumFacing.SOUTH)
+                    .where('O', MetaTileEntities.ITEM_EXPORT_BUS[GTValues.EV], EnumFacing.SOUTH)
+                    .where('F', MetaTileEntities.FLUID_IMPORT_HATCH[GTValues.EV], EnumFacing.SOUTH)
+                    .where('M', MetaTileEntities.MAINTENANCE_HATCH, EnumFacing.SOUTH);
+
+            shapeInfo.add(builder.build());
+        }
+        return shapeInfo;
     }
 }

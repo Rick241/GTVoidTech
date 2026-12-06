@@ -1,7 +1,10 @@
 package ricky.ceu.gtvoidtech.loaders.recipe;
 
 import gregtech.api.GTValues;
+import gregtech.api.unification.ore.OrePrefix;
+
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
+import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 
 public class VTHIFRecipes {
@@ -41,6 +44,45 @@ public class VTHIFRecipes {
                 .Temperature(7200)
                 .duration(360)
                 .EUt(GTValues.VA[GTValues.ZPM])
+                .buildAndRegister();
+
+        // Прокаливание пластины HSLA стали (Quality 0 -> Quality 1)
+        VTRecipeMaps.HOT_ISOSTATIC_FURNACE.recipeBuilder()
+                .inputQualityMaterial(OrePrefix.plate, VTMaterials.HSLA_Steel, 1, 0)
+                .circuitMeta(2)
+                .outputQualityMaterial(OrePrefix.plate, VTMaterials.HSLA_Steel, 1, 1)
+                .Pressure(150)
+                .Quality(80)
+                .Temperature(4500)
+                .allowPressureDeviation(true)
+                .duration(120)
+                .EUt(GTValues.VA[GTValues.EV])
+                .buildAndRegister();
+
+        // Прокаливание слитка Пермендюра (Quality 0 -> Quality 1)
+        VTRecipeMaps.HOT_ISOSTATIC_FURNACE.recipeBuilder()
+                .inputQualityMaterial(OrePrefix.ingot, VTMaterials.Permendur, 1, 0)
+                .circuitMeta(2)
+                .outputQualityMaterial(OrePrefix.ingot, VTMaterials.Permendur, 1, 1)
+                .Pressure(400)
+                .Quality(90)
+                .Temperature(5400)
+                .allowPressureDeviation(true)
+                .duration(160)
+                .EUt(GTValues.VA[GTValues.IV])
+                .buildAndRegister();
+
+        // Спекание пластины Карбида кремния (Quality 0 -> Quality 1)
+        VTRecipeMaps.HOT_ISOSTATIC_FURNACE.recipeBuilder()
+                .inputQualityMaterial(OrePrefix.plate, VTMaterials.SiliconCarbide, 1, 0)
+                .circuitMeta(2)
+                .outputQualityMaterial(OrePrefix.plate, VTMaterials.SiliconCarbide, 1, 1)
+                .Pressure(700)
+                .Quality(95)
+                .Temperature(7200)
+                .allowPressureDeviation(true)
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.LuV])
                 .buildAndRegister();
     }
 }

@@ -1,9 +1,9 @@
 package ricky.ceu.gtvoidtech.mixin;
 
-import zone.rong.mixinbooter.ILateMixinLoader;
-
 import java.util.Collections;
 import java.util.List;
+
+import zone.rong.mixinbooter.ILateMixinLoader;
 
 public class VTLateMixinLoader implements ILateMixinLoader {
 

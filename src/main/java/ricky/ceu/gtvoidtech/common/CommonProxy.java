@@ -3,13 +3,6 @@ package ricky.ceu.gtvoidtech.common;
 import java.util.Objects;
 import java.util.function.Function;
 
-import gregtech.api.metatileentity.MetaTileEntity;
-import gregtech.api.util.GTUtility;
-import mcjty.theoneprobe.TheOneProbe;
-import mcjty.theoneprobe.api.IProbeHitData;
-import mcjty.theoneprobe.api.IProbeInfo;
-import mcjty.theoneprobe.api.IProbeInfoProvider;
-import mcjty.theoneprobe.api.ProbeMode;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -33,13 +26,20 @@ import net.minecraftforge.registries.IForgeRegistry;
 
 import gregtech.api.GregTechAPI;
 import gregtech.api.block.VariantItemBlock;
+import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.unification.material.event.MaterialEvent;
 import gregtech.api.unification.material.event.MaterialRegistryEvent;
 import gregtech.api.unification.material.event.PostMaterialEvent;
+import gregtech.api.util.GTUtility;
 
 import appeng.api.parts.IPart;
 import appeng.api.util.AEPartLocation;
 import appeng.tile.networking.TileCableBus;
+import mcjty.theoneprobe.TheOneProbe;
+import mcjty.theoneprobe.api.IProbeHitData;
+import mcjty.theoneprobe.api.IProbeInfo;
+import mcjty.theoneprobe.api.IProbeInfoProvider;
+import mcjty.theoneprobe.api.ProbeMode;
 import ricky.ceu.gtvoidtech.GTVoidTech;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTAirCollectorRecipes;
@@ -72,6 +72,7 @@ public abstract class CommonProxy implements IGuiHandler {
         // Регистрация в CommonProxy.init() (если установлен The One Probe):
         if (Loader.isModLoaded("theoneprobe")) {
             TheOneProbe.theOneProbeImp.registerProvider(new IProbeInfoProvider() {
+
                 @Override
                 public String getID() {
                     return "gtvoidtech:mte_mod_name";

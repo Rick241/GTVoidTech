@@ -2,6 +2,8 @@ package ricky.ceu.gtvoidtech.common.item;
 
 import gregtech.api.items.metaitem.MetaItem;
 
+import ricky.ceu.gtvoidtech.common.item.sealedCanisters.sealedCanister;
+
 public class VTMetaItems {
 
     // =========Test item
@@ -35,8 +37,13 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem QUANTUM_TUNNEL_WAFER; // Необязательно: пластина с чипами после лазера
     public static MetaItem<?>.MetaValueItem QUANTUM_TUNNEL_CHIP;  // Необязательно: нарезанный чип для UHV схем
 
+    public static MetaItem<?>.MetaValueItem SEALED_STEEL_CANISTER;
+    public static MetaItem<?>.MetaValueItem SEALED_TUNGSTEN_CELL;
+    public static MetaItem<?>.MetaValueItem SEALED_VDA_CAPSULE;
+
     public static void init() {
         VTMetaItem item = new VTMetaItem();
         item.setRegistryName("vt_meta_item");
+        sealedCanister.init(item);
     }
 }

@@ -47,6 +47,30 @@
         "textures": {
           "all": "gtvoidtech:blocks/alumina_isolating_casing"
         }
+      },
+      "trinium_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/trinium_casing"
+        }
+      },
+      "tritanium_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/tritanium_casing"
+        }
+      },
+      "void_vent": {
+        "model": "gregtech:cube_2_layer/all",
+        "textures": {
+          "bot_all": "gtvoidtech:blocks/casings/tritanium_casing",
+          "top_all": "gtvoidtech:blocks/cooler/overlay_front"
+        }
+      },
+      "void_vent_active": {
+        "model": "gregtech:cube_2_layer/all",
+        "textures": {
+          "bot_all": "gtvoidtech:blocks/casings/tritanium_casing",
+          "top_all": "gtvoidtech:blocks/cooler/overlay_front_active"
+        }
       }
     }
   }

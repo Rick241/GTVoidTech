@@ -13,11 +13,9 @@ import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEPatternHatch;
+import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.*;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTAdvancedChemicalReactor;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTBedrockCrusher;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTHotIsostaticFurnace;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.VTPressureBooster;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTFilterHatch;
 
@@ -33,6 +31,8 @@ public final class VTMetaTileEntities {
     public static VTAdvancedChemicalReactor ADVANCED_CHEMICAL_REACTOR;
     public static VTLargeAdvancedBronzeSteamOven ADVANCED_STEAM_BRONZE_OVEN;
     public static VTFilterHatch FILTER_HATCH;
+    public static VTVoidDustCollector VOID_DUST_COLLECTOR;
+    public static MTEVoidFilterBlock VOID_FILTER_BLOCK;
 
     public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
             1];
@@ -72,6 +72,11 @@ public final class VTMetaTileEntities {
                 new VTLargeAdvancedBronzeSteamOven(vtid("advanced_steam_large_oven")));
 
         FILTER_HATCH = registerMetaTileEntity(id++, new VTFilterHatch(vtid("filter_hatch"), GTValues.LuV));
+
+        VOID_DUST_COLLECTOR = registerMetaTileEntity(id++,
+                new VTVoidDustCollector(vtid("void_dust_collector")));
+        VOID_FILTER_BLOCK = registerMetaTileEntity(id++,
+                new MTEVoidFilterBlock(vtid("void_filter_block")));
 
         for (int i = GTValues.LV; i <= GTValues.UV; i++) {
             String tierName = GTValues.VN[i].toLowerCase();

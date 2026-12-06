@@ -61,7 +61,9 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
     public enum CasingType implements IStringSerializable {
 
         HYDRAULIC_PRESS("hydraulic_press", false),
-        PRESS_PIPE("press_pipe", true);
+        PRESS_PIPE("press_pipe", true),
+        VOID_VENT("void_vent", false),
+        VOID_VENT_ACTIVE("void_vent_active", false);
 
         private final String name;
         private final boolean usesQuality;

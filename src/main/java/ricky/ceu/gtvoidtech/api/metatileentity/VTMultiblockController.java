@@ -2,7 +2,6 @@ package ricky.ceu.gtvoidtech.api.metatileentity;
 
 import java.util.List;
 
-import gregtech.api.gui.Widget;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
@@ -15,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import gregtech.api.GTValues;
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
+import gregtech.api.gui.Widget;
 import gregtech.api.gui.widgets.AdvancedTextWidget;
 import gregtech.api.gui.widgets.IndicatorImageWidget;
 import gregtech.api.gui.widgets.ScrollableListWidget;
@@ -71,14 +71,12 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         this.fieldGenTier = 0;
     }
 
-
     @Override
     protected ModularUI.Builder createUITemplate(EntityPlayer entityPlayer) {
         int width = 216;
         int height = 208;
 
         ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, width, height);
-
 
         builder.image(4, 4, width - 8, 109, GuiTextures.DISPLAY);
 

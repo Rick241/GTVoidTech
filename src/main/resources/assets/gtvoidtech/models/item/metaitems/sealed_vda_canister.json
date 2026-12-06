@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "gtvoidtech:items/metaitems/sealed_steel_canister",
+    "layer1": "gtvoidtech:items/metaitems/sealed_steel_canister_overlay"
+  }
+}

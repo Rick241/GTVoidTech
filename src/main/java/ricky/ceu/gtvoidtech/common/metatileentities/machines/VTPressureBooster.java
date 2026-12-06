@@ -12,8 +12,8 @@ import gregtech.api.metatileentity.multiblock.IMultiblockPart;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
+import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
-import gregtech.client.renderer.texture.cube.SimpleOverlayRenderer;
 
 import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
 import gregicality.multiblocks.api.unification.GCYMMaterials;
@@ -72,7 +72,7 @@ public class VTPressureBooster extends GCYMRecipeMapMultiblockController {
     }
 
     @Override
-    public SimpleOverlayRenderer getBaseTexture(IMultiblockPart iMultiblockPart) {
+    public ICubeRenderer getBaseTexture(IMultiblockPart iMultiblockPart) {
         return VTTextures.PRESSURE_BOOSTER_CASING;
     }
 

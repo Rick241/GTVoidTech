@@ -3,10 +3,11 @@ package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
-import gregicality.multiblocks.api.unification.GCYMMaterials;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlag;
+
+import gregicality.multiblocks.api.unification.GCYMMaterials;
 
 public final class VTMaterialExtraFlags {
 
@@ -51,7 +52,7 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void screwsBolts() {
-        Material[] materials = {GCYMMaterials.MaragingSteel300, GCYMMaterials.HastelloyX};
+        Material[] materials = { GCYMMaterials.MaragingSteel300, GCYMMaterials.HastelloyX };
         setFlags(materials, GENERATE_BOLT_SCREW);
     }
 

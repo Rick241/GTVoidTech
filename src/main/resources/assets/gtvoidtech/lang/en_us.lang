@@ -1,4 +1,4 @@
-```properties
+properties
 # ==========================================
 # Creative Tab
 # ==========================================
@@ -108,7 +108,7 @@ gtvoidtech.machine.disassembler.luv.name=Elite Disassembler II
 gtvoidtech.machine.disassembler.zpm.name=Elite Disassembler III
 gtvoidtech.machine.disassembler.uv.name=Ultimate Disassembler
 
-# Multiblock Controllers & Hatches
+# Multiblock Controllers
 gtvoidtech.machine.bedrock_crusher.name=Bedrock Crusher
 gtvoidtech.machine.bedrock_crusher.description1=Breaks the Bedrock underneath it. §cWARNING!§f Once all bedrock is broken, operation will stop! You must then disassemble the structure and build the Void Dust Collector in its place.
 gtvoidtech.machine.bedrock_crusher.description2=§eAccepts§r only:§r §cZPM§r
@@ -119,12 +119,23 @@ gtvoidtech.machine.pressure_booster.name=Pressure Booster
 gtvoidtech.machine.thermal_isostatic_furnace.name=Hot Isostatic Furnace
 gtvoidtech.machine.advanced_chemical_reactor.name=Advanced Chemical Reactor
 gtvoidtech.machine.advanced_steam_large_oven.name=Advanced Bronze Steam Oven
+
+# Hatches
 gtvoidtech.machine.bronze_muffler.name=Bronze Steam Muffler Hatch
+
+gtvoidtech.machine.pattern_hatch.name=ME Pattern Hatch
+gtvoidtech.machine.pattern_hatch.tooltip.1=Allows ordering multiblock recipes directly through the ME Network
+gtvoidtech.machine.pattern_hatch.tooltip.2=Supports up to 16 encoded patterns, items, and fluids
+gtvoidtech.machine.pattern_hatch.tooltip.3=Automatically sets the integrated circuit configuration from the pattern
+
+gtvoidtech.machine.filter_hatch.name=Filter Hatch
+gtvoidtech.machine.filter_hatch.tooltip=Holds replaceable filter cartridges for gas purification and Void Dust collection
 
 # Recipe Map Names (JEI)
 vt_disassembler=Disassembler
 recipemap.vt_disassembler.name=Disassembler Recipes
 recipemap.bedrock_crusher.name=Bedrock Crusher Recipes
+recipemap.hot_isostatic_furnace.name=Hot Isostatic Furnace Recipes
 
 # ==========================================
 # Multiblock GUI & Pattern Errors
@@ -144,6 +155,10 @@ gtvoidtech.gui.comp.sensor=Sensor Tier
 gtvoidtech.gui.comp.field_gen=Field Gen Tier
 gtvoidtech.gui.comp.summary=Modules Summary: %s duration, %s EU/t
 
+# Filter Hatch GUI
+gtvoidtech.gui.filter_hatch.empty=No filter installed
+gtvoidtech.gui.filter_hatch.status=Filter: Tier %s (Efficiency: %s%%)
+
 # Bedrock Crusher GUI
 gtvoidtech.gui.bedrock.layers=Bedrock Layers
 gtvoidtech.gui.bedrock.found=Bedrock found:
@@ -151,9 +166,11 @@ gtvoidtech.gui.bedrock.not_found=Bedrock not found
 gtvoidtech.gui.bedrock.destroyed=Destroyed
 gtvoidtech.gui.bedrock.need_fluid=Requires Drilling Fluid (1000 mB) in input hatch
 
-# Hot Isostatic Furnace GUI
+# Hot Isostatic Furnace GUI & Recipes
 gtvoidtech.gui.hif.pressurize=Pressurize
 gtvoidtech.gui.hif.pressurize.tooltip=Toggle pressurization mode
+gtvoidtech.gui.hif.pressurize.tooltip.enabled=Pressurization Mode: ON (Click to vent argon)
+gtvoidtech.gui.hif.pressurize.tooltip.disabled=Pressurization Mode: OFF (Click to pressurize argon)
 gtvoidtech.gui.hif.pressure=Pressure
 gtvoidtech.gui.hif.purity=Purity
 gtvoidtech.gui.hif.argon_buffer=Argon Buffer
@@ -163,9 +180,16 @@ gtvoidtech.gui.hif.mode.off=OFF
 gtvoidtech.gui.hif.dumping=Dumping buffer to output...
 gtvoidtech.gui.hif.purity_decaying=Purity decaying (no pressure)
 
+gtvoidtech.recipe.hif.pressure=Required Pressure: %s
+gtvoidtech.recipe.hif.quality=Gas Purity: %s
+gtvoidtech.recipe.hif.temperature=Temperature: %sK
+
 # ==========================================
 # Casings & Unique Blocks
 # ==========================================
+gtvoidtech.tooltip.quality.poor=Poor Quality
+gtvoidtech.tooltip.quality.good=High Quality
+
 tile.multiblock_casing.vda_casing.name=VDA Casing
 tile.multiblock_casing.plasma_injector.name=Plasma Injector Casing
 tile.multiblock_casing.bedrock_crusher_casing.name=Bedrock Crusher Casing
@@ -176,30 +200,31 @@ tile.multiblock_casing.maraging_steel.name=Heavy-Duty Maraging Steel Frame
 tile.multiblock_casing.hastelloy_x_casing.name=Hastelloy X Frame
 tile.multiblock_casing.alumina_isolating_casing.name=High-Strength Insulating Frame
 tile.multiblock_casing.hsla_steel_casing.name=HSLA Steel Frame
-
 tile.uniq_casint.frame.name=Frame
 tile.uniq_casing.hydraulic_press.name=Pressure Booster Block
 tile.uniq_casing.press_pipe.name=Pressure Booster Pipe
 
-# ==========================================
-# Tiered Component Casings & Properties
-# ==========================================
-# Plus & Minus Tooltips
+==========================================
+
+
+Tiered Component Casings & Properties
+
+
+==========================================
+
+
+Plus & Minus Tooltips
+
 tile.motor_casing.tooltip.plus=Increases recipe speed by 10% per tier (multiplicative)
 tile.motor_casing.tooltip.minus=Increases EU/t consumption by 5% per tier
-
 tile.piston_casing.tooltip.plus=Grants +2 parallel recipes per tier
 tile.piston_casing.tooltip.minus=Increases recipe duration by 8% per tier
-
 tile.pump_casing.tooltip.plus=Increases fluid processing speed by 10% per tier
 tile.pump_casing.tooltip.minus=Increases EU/t consumption by 6% per tier
-
 tile.conveyor_casing.tooltip.plus=Grants +2 parallel recipes per tier
 tile.conveyor_casing.tooltip.minus=Increases EU/t consumption by 5% per tier
-
 tile.robot_arm_casing.tooltip.plus=Increases speed by 10% and +1 parallel per tier
 tile.robot_arm_casing.tooltip.minus=Increases EU/t consumption by 10% per tier
-
 tile.emitter_casing.tooltip.plus=Reduces EU/t consumption by 7% per tier
 tile.emitter_casing.tooltip.minus=Increases recipe duration by 5% per tier
 tile.sensor_casing.tooltip.plus=Reduces duration by 5% and EU/t by 4% per tier

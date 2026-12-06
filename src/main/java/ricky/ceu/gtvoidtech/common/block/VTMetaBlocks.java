@@ -1,5 +1,7 @@
 package ricky.ceu.gtvoidtech.common.block;
 
+import static ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing.CasingType.TRINIUM_CASING;
+
 import java.util.Objects;
 
 import net.minecraft.block.Block;
@@ -31,6 +33,8 @@ public class VTMetaBlocks {
     public static BlockEmitterCasing EMITTER_CASING;
     public static BlockSensorCasing SENSOR_CASING;
     public static BlockFieldGenCasing FIELD_GEN_CASING;
+    public static VTBlockLargeMultiblockCasing TRINIUM_CASING;
+    public static VTBlockLargeMultiblockCasing TRITANIUM_CASING;
 
     public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
 
@@ -76,6 +80,13 @@ public class VTMetaBlocks {
         ABRAZIVE_CLOUD_BLOCK = new BlockAbrasiveCloud();
         ABRAZIVE_CLOUD_BLOCK.setRegistryName("block_abrazive_cloud");
         ABRAZIVE_CLOUD_BLOCK.setCreativeTab(GTApi.TAB_VT);
+
+        TRINIUM_CASING = new VTBlockLargeMultiblockCasing();
+        TRINIUM_CASING.setRegistryName("trinium_casing");
+        TRINIUM_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        TRITANIUM_CASING = new VTBlockLargeMultiblockCasing();
+        TRITANIUM_CASING.setRegistryName("tritanium_casing");
 
         GameRegistry.registerTileEntity(
                 BlockRotatableTierCasing.TileFacing.class,

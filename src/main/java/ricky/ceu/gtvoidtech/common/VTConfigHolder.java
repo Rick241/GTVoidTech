@@ -34,7 +34,7 @@ public class VTConfigHolder {
         @Config.Comment({ "Start ID for custom meta machines (MTE)",
                 "Default: 25500" })
         @Config.RangeInt(min = 0, max = 30000)
-        public int metaMachineId = 14000;
+        public int metaMachineId = 19000;
 
         @Config.Comment({ "Start ID for custom materials",
                 "Default: 9000" })

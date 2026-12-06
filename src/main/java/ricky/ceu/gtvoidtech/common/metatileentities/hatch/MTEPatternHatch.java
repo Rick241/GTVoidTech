@@ -1,12 +1,11 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.hatch;
 
+import static appeng.fluids.helper.DualityFluidInterface.TANK_CAPACITY;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import gregtech.api.capability.impl.*;
-import gregtech.api.gui.widgets.TankWidget;
-import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.InventoryCrafting;
@@ -26,15 +25,18 @@ import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.GTValues;
 import gregtech.api.capability.GregtechDataCodes;
+import gregtech.api.capability.impl.*;
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.gui.widgets.GhostCircuitSlotWidget;
 import gregtech.api.gui.widgets.ImageWidget;
 import gregtech.api.gui.widgets.SlotWidget;
+import gregtech.api.gui.widgets.TankWidget;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockAbilityPart;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
+import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
 import gregtech.api.recipes.ingredients.IntCircuitIngredient;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.metatileentities.multi.multiblockpart.appeng.MetaTileEntityAEHostablePart;
@@ -54,10 +56,8 @@ import codechicken.lib.render.CCRenderState;
 import codechicken.lib.render.pipeline.IVertexOperation;
 import codechicken.lib.vec.Matrix4;
 
-import static appeng.fluids.helper.DualityFluidInterface.TANK_CAPACITY;
-
 public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
-        implements IMultiblockAbilityPart<IItemHandlerModifiable>, ICraftingProvider {
+                             implements IMultiblockAbilityPart<IItemHandlerModifiable>, ICraftingProvider {
 
     public static final int PATTERN_SLOTS = 16;
     public static final int INPUT_BUFFER_SLOTS = 16;
@@ -99,7 +99,8 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
         ItemStack patternStack = patternInventory.getStackInSlot(slot);
         if (patternStack.isEmpty() || !(patternStack.getItem() instanceof ItemEncodedPattern)) return;
 
-        ICraftingPatternDetails details = ((ItemEncodedPattern) patternStack.getItem()).getPatternForItem(patternStack, getWorld());
+        ICraftingPatternDetails details = ((ItemEncodedPattern) patternStack.getItem()).getPatternForItem(patternStack,
+                getWorld());
         if (details == null) return;
 
         for (IAEItemStack input : details.getCondensedInputs()) {
@@ -185,22 +186,21 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
         }
     }
 
-
     @Nullable
     private static FluidStack extractAEFluid(ItemStack stack) {
         if (stack.isEmpty()) return null;
 
         String regName = String.valueOf(stack.getItem().getRegistryName());
-        boolean isPacketItem = regName.contains("fluid_drop")
-                || regName.contains("fluid_packet")
-                || regName.contains("fluid_dummy");
+        boolean isPacketItem = regName.contains("fluid_drop") || regName.contains("fluid_packet") ||
+                regName.contains("fluid_dummy");
 
         if (!isPacketItem) {
             return null;
         }
 
         // 1. Через стандартное IFluidHandlerItem capability (AE2UEL)
-        IFluidHandlerItem fluidHandler = stack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY, null);
+        IFluidHandlerItem fluidHandler = stack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY,
+                null);
         if (fluidHandler != null) {
             FluidStack drained = fluidHandler.drain(Integer.MAX_VALUE, false);
             if (drained != null && drained.amount > 0) {
@@ -358,7 +358,6 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
         // Центральная колонка: декоративная иконка стрелок сверху и слот интегральной схемы снизу (как на скриншоте)
         builder.widget(new ImageWidget(80, 48, 16, 16, GuiTextures.ARROW_DOUBLE));
 
-
         GhostCircuitSlotWidget circuitSlot = new GhostCircuitSlotWidget(circuitInventory, 0, 79, 84);
         circuitSlot.setBackgroundTexture(GuiTextures.SLOT, GuiTextures.INT_CIRCUIT_OVERLAY);
         builder.widget(circuitSlot.setConsumer(this::getCircuitSlotTooltip));
@@ -378,7 +377,6 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
                     .setAlwaysShowFull(true)
                     .setContainerClicking(true, true));
         }
-
 
         // Инвентарь игрока снизу
         builder.bindPlayerInventory(player.inventory, GuiTextures.SLOT, 8, 140);
@@ -459,6 +457,7 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
             writeCustomData(GregtechDataCodes.WORKING_ENABLED, buf -> buf.writeBoolean(workingEnabled));
         }
     }
+
     private static class CircuitStrippedPattern implements ICraftingPatternDetails {
 
         private final ICraftingPatternDetails delegate;
@@ -495,17 +494,60 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
             this.circuitConfig = foundCircuit;
         }
 
-        @Override public ItemStack getPattern() { return delegate.getPattern(); }
-        @Override public boolean isValidItemForSlot(int slotIndex, ItemStack itemStack, World world) { return delegate.isValidItemForSlot(slotIndex, itemStack, world); }
-        @Override public boolean isCraftable() { return delegate.isCraftable(); }
-        @Override public IAEItemStack[] getInputs() { return filteredInputs; }
-        @Override public IAEItemStack[] getCondensedInputs() { return filteredCondensedInputs; }
-        @Override public IAEItemStack[] getCondensedOutputs() { return delegate.getCondensedOutputs(); }
-        @Override public IAEItemStack[] getOutputs() { return delegate.getOutputs(); }
-        @Override public boolean canSubstitute() { return delegate.canSubstitute(); }
-        @Override public ItemStack getOutput(InventoryCrafting craftingInv, World world) { return delegate.getOutput(craftingInv, world); }
-        @Override public int getPriority() { return delegate.getPriority(); }
-        @Override public void setPriority(int priority) { delegate.setPriority(priority); }
+        @Override
+        public ItemStack getPattern() {
+            return delegate.getPattern();
+        }
+
+        @Override
+        public boolean isValidItemForSlot(int slotIndex, ItemStack itemStack, World world) {
+            return delegate.isValidItemForSlot(slotIndex, itemStack, world);
+        }
+
+        @Override
+        public boolean isCraftable() {
+            return delegate.isCraftable();
+        }
+
+        @Override
+        public IAEItemStack[] getInputs() {
+            return filteredInputs;
+        }
+
+        @Override
+        public IAEItemStack[] getCondensedInputs() {
+            return filteredCondensedInputs;
+        }
+
+        @Override
+        public IAEItemStack[] getCondensedOutputs() {
+            return delegate.getCondensedOutputs();
+        }
+
+        @Override
+        public IAEItemStack[] getOutputs() {
+            return delegate.getOutputs();
+        }
+
+        @Override
+        public boolean canSubstitute() {
+            return delegate.canSubstitute();
+        }
+
+        @Override
+        public ItemStack getOutput(InventoryCrafting craftingInv, World world) {
+            return delegate.getOutput(craftingInv, world);
+        }
+
+        @Override
+        public int getPriority() {
+            return delegate.getPriority();
+        }
+
+        @Override
+        public void setPriority(int priority) {
+            delegate.setPriority(priority);
+        }
 
         @Override
         public boolean equals(Object obj) {
@@ -521,5 +563,4 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
             return delegate.hashCode();
         }
     }
-
 }

@@ -40,10 +40,8 @@ public final class VTRecipeMaps {
                 2, // maxFluidOutputs
                 new HIF_RecipeBuilder(),
                 false)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.FURNACE);
-
-
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.FURNACE);
 
         DISASSEMBLER_RECIPES = new RecipeMap<>(
                 "vt_disassembler",
@@ -56,7 +54,5 @@ public final class VTRecipeMaps {
                         .setSound(GTSoundEvents.ASSEMBLER)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_UNPACKER, ProgressWidget.MoveType.HORIZONTAL)
                         .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY);
-
-
     }
 }
