@@ -1,0 +1,196 @@
+GTVoidTech Repository Structure
+https://github.com/Rick241/GTVoidTech
+
+============================================================
+ROOT
+============================================================
+.gitignore
+README.md
+build.gradle
+buildscript.properties
+dependencies.gradle
+gradle.properties
+gradlew
+gradlew.bat
+repositories.gradle
+settings.gradle
+Groovy.7z
+(various screenshots .png)
+
+============================================================
+src/main/java/ricky/ceu/gtvoidtech/
+============================================================
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/GTVoidTech.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/GTVoidTechConfig.java
+
+------------------------------------------------------------
+api/
+------------------------------------------------------------
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/GTApi.java
+
+capability/impl/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/capability/impl/PressureTank.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/capability/impl/VTSteamMultiWorkable.java
+
+gui/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/gui/VTGuiTextures.java
+
+metatileentity/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/metatileentity/VTMultiblockController.java
+
+multiblock/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/multiblock/IPressureTank.java
+abilities/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/multiblock/abilities/VTMultiblockAbility.java
+
+ore/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/ore/VTOrePrefix.java
+
+recipes/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/VDX_AProperty.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/VTRecipeMaps.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/VTRecipeWorkableHandler.java
+builders/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/builders/HIF_RecipeBuilder.java
+multiblock/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/multiblock/VTAirCollectorRecipes.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/multiblock/VTBedrockCrusherRecipes.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/multiblock/VTHotIsostaticFurnaceRecipes.java
+properties/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/properties/HIF_PressureProperty.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/properties/HIF_QualityProperty.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/recipes/properties/HIF_TemperatureProperty.java
+
+render/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/render/VTTextures.java
+
+unification/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/VTElements.java
+material/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/material/VTMaterials.java
+materialinfo/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/material/materialinfo/VTMatIconType.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/material/materialinfo/VTMaterialFlags.java
+materials/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/material/materials/VTMatBaseElementMaterials.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/material/materials/VTNewUniqMaterials.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/material/materials/VTSecondaryMaterials.java
+modifiedproperties/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/modifiedproperties/VTMaterialExtraFlags.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/unification/modifiedproperties/VTModifyProperties.java
+
+util/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/util/GTVTLog.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/util/GTVoidTechTraceabilityPredicate.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/util/GTVoidTechUtil.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/util/GTVoidTechValues.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/api/util/VTDataCodes.java
+
+------------------------------------------------------------
+client/
+------------------------------------------------------------
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/client/ClientProxy.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/client/ClientWrenchGridHandler.java
+gui/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/client/gui/GuiPatternTerminal.java
+
+------------------------------------------------------------
+common/
+------------------------------------------------------------
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/CommonProxy.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/VTConfigHolder.java
+
+block/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/BlockAbrasiveCloud.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/VTMetaBlocks.java
+blocks/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockConveyorCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockEmitterCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockFieldGenCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockMotorCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockPistonCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockPumpCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockRobotArmCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockRotatableTierCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/BlockSensorCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/VTBlockComponentCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/VTBlockLargeMultiblockCasing.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/block/blocks/VTBlockUniqueCasings.java
+
+container/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/container/ContainerPatternTerminal.java
+
+item/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/item/VTMetaItem.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/item/VTMetaItems.java
+armor/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/item/armor/ItemHazmatArmor.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/item/armor/VTArmor.java
+behaviors/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/item/behaviors/AbrasiveDropBehavior.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/item/behaviors/VoidHazardBehavior.java
+
+metatileentities/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/metatileentities/VTMetaTileEntities.java
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/metatileentities/VTSimpleMachineMetaTileEntity.java
+abilities/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/metatileentities/abilities/MultiBlockAbilities.java
+hatch/
+https://github.com/Rick241/GTVoidTech/blob/main/src/main/java/ricky/ceu/gtvoidtech/common/metatileentities/hatch/MTEPatternHatch.java
+
+------------------------------------------------------------
+loaders/recipe/
+------------------------------------------------------------
+(recipe loaders)
+
+------------------------------------------------------------
+mixin/
+------------------------------------------------------------
+(mixins)
+
+------------------------------------------------------------
+recipes/
+------------------------------------------------------------
+(recipes)
+
+============================================================
+src/main/resources/
+============================================================
+gtvoidtech.mixins.json
+gtvoidtech_at.cfg
+mcmod.info
+pack.mcmeta
+
+assets/gtvoidtech/
+  blockstates/
+  lang/
+    en_us.lang
+    ru_ru.lang
+  models/
+    block/
+    casings/
+    item/
+      metaitems/
+  textures/
+    blocks/
+      casings/
+      material_sets/
+        dull/
+    gui/
+    items/
+      metaitems/
+      boule/
+      circuits/
+      smd/
+    material_sets/
+      bd/
+        dust.png, gear.png, ingot.png, plate.png, plate_dense.png, plate_double.png, ring.png, screw.png, stick.png, stick_long.png, wire_fine.png, wire_fine_overlay.png
+      vda/
+        dust.png, gear.png, ingot.png, plate.png, plate_dense.png, plate_double.png, ring.png, screw.png, stick.png, stick_long.png, wire_fine.png, wire_fine_overlay.png
+    models/armor/
+
+assets/gregtech/textures/  (legacy / shared textures)
+
+============================================================
+Конец структуры
+============================================================
