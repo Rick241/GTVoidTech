@@ -1,17 +1,26 @@
 {
   "forge_marker": 1,
   "defaults": {
-    "model": "gtvoidtech:cube_2_layer_side",
-    "textures": {
-      "bottom": "gtvoidtech:blocks/casings/tritanium_casing",
-      "top": "gtvoidtech:blocks/casings/tritanium_casing",
-      "side": "gtvoidtech:blocks/casings/tritanium_casing",
-      "overlay_side": "gtvoidtech:blocks/cooler/overlay_front"
-    }
+    "model": "gtvoidtech:cube_2_layer_side"
   },
   "variants": {
     "variant": {
-      "vent_casing_1": {}
+      "vent_casing_1": {
+        "textures": {
+          "bottom": "gtvoidtech:blocks/casings/tritanium_casing",
+          "top": "gtvoidtech:blocks/casings/tritanium_casing",
+          "side": "gtvoidtech:blocks/casings/tritanium_casing",
+          "overlay_side": "gtvoidtech:blocks/cooler/overlay_front"
+        }
+      },
+      "vent_casing_1_active": {
+        "textures": {
+          "bottom": "gtvoidtech:blocks/casings/tritanium_casing",
+          "top": "gtvoidtech:blocks/casings/tritanium_casing",
+          "side": "gtvoidtech:blocks/casings/tritanium_casing",
+          "overlay_side": "gtvoidtech:blocks/cooler/overlay_front_active"
+        }
+      }
     }
   }
 }

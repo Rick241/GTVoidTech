@@ -407,3 +407,5 @@ metaitem.void_pollen_filter.tooltip.1=Улавливает мельчайшие 
 gtvoidtech.material.vd=Эфир пустоты
 
 metaitem.void_pollen_filter.durability=Прочность: §a%s§7 / %s
+
+gtvoidtech.gui.void_collector.no_energy=Недостаточно энергии!

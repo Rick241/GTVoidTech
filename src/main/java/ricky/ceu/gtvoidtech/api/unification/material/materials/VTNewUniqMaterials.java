@@ -25,7 +25,7 @@ public class VTNewUniqMaterials extends StandardMetaItem {
                 .dust(7)
                 .iconSet(vda_icons)
                 .color(0x504045)
-                .element(vd)
+                .element(vda)
                 .build();
 
         VTMaterials.bedrock_dust = new Material.Builder(id++, vtid("bedrock_dust"))

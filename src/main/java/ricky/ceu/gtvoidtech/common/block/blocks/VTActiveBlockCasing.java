@@ -44,7 +44,8 @@ public class VTActiveBlockCasing extends VariantBlock<VTActiveBlockCasing.Casing
 
     public enum CasingType implements IStringSerializable {
 
-        VENT_CASING("vent_casing_1");
+        VENT_CASING("vent_casing_1"),
+        VENT_CASING_ACTIVE("vent_casing_1_active");
 
         private final String name;
 
