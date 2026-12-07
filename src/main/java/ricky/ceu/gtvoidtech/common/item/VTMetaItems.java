@@ -41,6 +41,8 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem SEALED_TUNGSTEN_CELL;
     public static MetaItem<?>.MetaValueItem SEALED_VDA_CAPSULE;
 
+    public static MetaItem<?>.MetaValueItem VOID_POLLEN_FILTER;
+
     public static void init() {
         VTMetaItem item = new VTMetaItem();
         item.setRegistryName("vt_meta_item");

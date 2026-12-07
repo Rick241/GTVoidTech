@@ -74,5 +74,45 @@ public class VTMetaItem extends StandardMetaItem {
         GALLIUM_NITRIDE_WAFER = addItem(id++, "gallium_nitride_wafer");
         QUANTUM_TUNNEL_WAFER = addItem(id++, "quantum_tunnel_wafer");
         QUANTUM_TUNNEL_CHIP = addItem(id++, "quantum_tunnel_chip");
+
+        // Фильтр пустотной пыльцы
+        VOID_POLLEN_FILTER = addItem(id++, "void_pollen_filter")
+                .addComponents(new gregtech.api.items.metaitem.stats.IItemDurabilityManager() {
+
+                    @Override
+                    public double getDurabilityForDisplay(net.minecraft.item.ItemStack itemStack) {
+                        int damage = itemStack.hasTagCompound() && itemStack.getTagCompound() != null ?
+                                itemStack.getTagCompound().getInteger("Damage") : 0;
+                        // В GTCEu 1.0 = полный запас прочности, 0.0 = сломан
+                        return Math.max(0.0, (64.0 - damage) / 64.0);
+                    }
+
+                    public int getRGBDurabilityForDisplay(net.minecraft.item.ItemStack itemStack) {
+                        double durability = getDurabilityForDisplay(itemStack);
+                        return net.minecraft.util.math.MathHelper.hsvToRGB((float) (durability / 3.0), 1.0F, 1.0F);
+                    }
+
+                    @Override
+                    public boolean showEmptyBar(net.minecraft.item.ItemStack itemStack) {
+                        return true;
+                    }
+
+                    @Override
+                    public boolean showFullBar(net.minecraft.item.ItemStack itemStack) {
+                        return false;
+                    }
+                }, new gregtech.api.items.metaitem.stats.IItemBehaviour() {
+
+                    @Override
+                    public void addInformation(net.minecraft.item.ItemStack itemStack, java.util.List<String> lines) {
+                        int damage = itemStack.hasTagCompound() && itemStack.getTagCompound() != null ?
+                                itemStack.getTagCompound().getInteger("Damage") : 0;
+                        int remaining = Math.max(0, 64 - damage);
+                        lines.add(net.minecraft.client.resources.I18n.format("metaitem.void_pollen_filter.tooltip.1"));
+                        lines.add(net.minecraft.client.resources.I18n.format("metaitem.void_pollen_filter.durability",
+                                remaining, 64));
+                    }
+                })
+                .setMaxStackSize(1);
     }
 }

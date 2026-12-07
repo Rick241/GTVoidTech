@@ -9,16 +9,21 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.IStringSerializable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.block.VariantBlock;
+
+import ricky.ceu.gtvoidtech.api.GTApi;
 
 public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.CasingType> {
 
@@ -30,6 +35,13 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
         setSoundType(SoundType.METAL);
         setHarvestLevel("wrench", 2);
         setDefaultState(getState(CasingType.HYDRAULIC_PRESS));
+        setCreativeTab(GTApi.TAB_VT);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean canRenderInLayer(@NotNull IBlockState state, @NotNull BlockRenderLayer layer) {
+        return layer == BlockRenderLayer.CUTOUT_MIPPED;
     }
 
     @Override
@@ -61,9 +73,7 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
     public enum CasingType implements IStringSerializable {
 
         HYDRAULIC_PRESS("hydraulic_press", false),
-        PRESS_PIPE("press_pipe", true),
-        VOID_VENT("void_vent", false),
-        VOID_VENT_ACTIVE("void_vent_active", false);
+        PRESS_PIPE("press_pipe", true);
 
         private final String name;
         private final boolean usesQuality;

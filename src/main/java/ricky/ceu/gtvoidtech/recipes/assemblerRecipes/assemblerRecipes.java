@@ -144,5 +144,16 @@ public class assemblerRecipes {
                 .duration(240)
                 .EUt(GTValues.VA[GTValues.LuV])
                 .buildAndRegister();
+        // Сбор фильтра пустотной пыльцы
+        RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
+                .input(OrePrefix.frameGt, Materials.Trinium, 1)
+                .input(OrePrefix.foil, Materials.Tritanium, 4)
+                .input(OrePrefix.plate, VTMaterials.BoronDopedSiliconCarbide, 2)
+                .input(OrePrefix.wireFine, Materials.NaquadahAlloy, 8)
+                .fluidInputs(Materials.Polytetrafluoroethylene.getFluid(288))
+                .outputs(VTMetaItems.VOID_POLLEN_FILTER.getStackForm())
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .buildAndRegister();
     }
 }

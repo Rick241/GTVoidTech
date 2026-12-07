@@ -39,6 +39,7 @@ public class VTMaterials {
     public static Material TantalumPentoxide;
     public static Material Permendur;
     public static Material BoronDopedSiliconCarbide;
+    public static Material vd;
 
     // ==============Жидкости==================
     public static Material Silane;

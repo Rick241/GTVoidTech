@@ -14,6 +14,7 @@ import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEPatternHatch;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
+import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.*;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
@@ -33,6 +34,7 @@ public final class VTMetaTileEntities {
     public static VTFilterHatch FILTER_HATCH;
     public static VTVoidDustCollector VOID_DUST_COLLECTOR;
     public static MTEVoidFilterBlock VOID_FILTER_BLOCK;
+    public static MTEVoidRiftScanner VOID_RIFT_SCANNER;
 
     public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
             1];
@@ -77,6 +79,9 @@ public final class VTMetaTileEntities {
                 new VTVoidDustCollector(vtid("void_dust_collector")));
         VOID_FILTER_BLOCK = registerMetaTileEntity(id++,
                 new MTEVoidFilterBlock(vtid("void_filter_block")));
+
+        VOID_RIFT_SCANNER = registerMetaTileEntity(id++,
+                new MTEVoidRiftScanner(vtid("void_rift_scanner")));
 
         for (int i = GTValues.LV; i <= GTValues.UV; i++) {
             String tierName = GTValues.VN[i].toLowerCase();

@@ -6,9 +6,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.items.ItemStackHandler;
+
+import org.jetbrains.annotations.NotNull;
 
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
@@ -18,8 +18,8 @@ import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockAbilityPart;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.client.renderer.ICubeRenderer;
-import gregtech.client.renderer.texture.Textures;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityMultiblockPart;
+
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 
 public class MTEVoidFilterBlock extends MetaTileEntityMultiblockPart
@@ -28,7 +28,17 @@ public class MTEVoidFilterBlock extends MetaTileEntityMultiblockPart
     public static final MultiblockAbility<MTEVoidFilterBlock> VOID_FILTER_ABILITY = new MultiblockAbility<>(
             "void_filter_block");
 
-    private final ItemStackHandler filterInventory = new ItemStackHandler(6) {
+    private final ItemStackHandler filterInventory = new ItemStackHandler(1) {
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+            return isFilterItem(stack);
+        }
 
         @Override
         protected void onContentsChanged(int slot) {
@@ -45,32 +55,39 @@ public class MTEVoidFilterBlock extends MetaTileEntityMultiblockPart
         return new MTEVoidFilterBlock(metaTileEntityId);
     }
 
-    public boolean hasValidFilter() {
-        for (int i = 0; i < filterInventory.getSlots(); i++) {
-            ItemStack stack = filterInventory.getStackInSlot(i);
-            if (!stack.isEmpty() && (!stack.isItemStackDamageable() || stack.getItemDamage() < stack.getMaxDamage())) {
-                return true;
-            }
+    /**
+     * Проверяет, подходит ли предмет на роль фильтра (можно уточнить под ваши предметы фильтров из VTMetaItems)
+     */
+    public static boolean isFilterItem(ItemStack stack) {
+        if (stack.isEmpty() || ricky.ceu.gtvoidtech.common.item.VTMetaItems.VOID_POLLEN_FILTER == null) {
+            return false;
         }
-        return false;
+        return ricky.ceu.gtvoidtech.common.item.VTMetaItems.VOID_POLLEN_FILTER.isItemEqual(stack);
+    }
+
+    public boolean hasValidFilter() {
+        ItemStack stack = filterInventory.getStackInSlot(0);
+        if (stack.isEmpty() || !isFilterItem(stack)) return false;
+        int damage = stack.hasTagCompound() && stack.getTagCompound() != null ?
+                stack.getTagCompound().getInteger("Damage") : 0;
+        return damage < 64;
     }
 
     public void damageFilter(int amount) {
-        for (int i = 0; i < filterInventory.getSlots(); i++) {
-            ItemStack stack = filterInventory.getStackInSlot(i);
-            if (!stack.isEmpty()) {
-                if (stack.isItemStackDamageable()) {
-                    stack.setItemDamage(stack.getItemDamage() + amount);
-                    if (stack.getItemDamage() >= stack.getMaxDamage()) {
-                        filterInventory.setStackInSlot(i, ItemStack.EMPTY);
-                    }
-                } else {
-                    stack.shrink(1);
-                }
-                markDirty();
-                return;
-            }
+        ItemStack stack = filterInventory.getStackInSlot(0);
+        if (stack.isEmpty() || !isFilterItem(stack)) return;
+
+        net.minecraft.nbt.NBTTagCompound tag = stack.hasTagCompound() && stack.getTagCompound() != null ?
+                stack.getTagCompound() : new net.minecraft.nbt.NBTTagCompound();
+        int newDamage = tag.getInteger("Damage") + amount;
+
+        if (newDamage >= 64) {
+            filterInventory.setStackInSlot(0, ItemStack.EMPTY);
+        } else {
+            tag.setInteger("Damage", newDamage);
+            stack.setTagCompound(tag);
         }
+        markDirty();
     }
 
     @Override
@@ -78,13 +95,9 @@ public class MTEVoidFilterBlock extends MetaTileEntityMultiblockPart
         ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, 176, 166)
                 .label(10, 5, getMetaFullName());
 
-        int slotIndex = 0;
-        for (int row = 0; row != 2; row++) {
-            for (int col = 0; col != 3; col++) {
-                builder.widget(new SlotWidget(filterInventory, slotIndex++, 61 + col * 18, 26 + row * 18)
-                        .setBackgroundTexture(GuiTextures.SLOT));
-            }
-        }
+        // Ровно 1 слот по центру (x = 79, y = 34)
+        builder.widget(new SlotWidget(filterInventory, 0, 79, 34)
+                .setBackgroundTexture(GuiTextures.SLOT));
 
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 7, 83);
         return builder.build(getHolder(), entityPlayer);
@@ -100,13 +113,11 @@ public class MTEVoidFilterBlock extends MetaTileEntityMultiblockPart
         abilityList.add(this);
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
     public ICubeRenderer getBaseTexture() {
         return VTTextures.VOID_FILTER_CASING;
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
     public void renderMetaTileEntity(codechicken.lib.render.CCRenderState renderState,
                                      codechicken.lib.vec.Matrix4 translation,

@@ -11,7 +11,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
@@ -57,10 +56,11 @@ import gregtech.common.metatileentities.MetaTileEntities;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTActiveBlockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
+import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
 
 public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
@@ -99,7 +99,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
     @Override
     public void invalidateStructure() {
-        setVentsActive(false);
         super.invalidateStructure();
         this.energyContainer = null;
         this.isActive = false;
@@ -115,20 +114,12 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         }
 
         if (!workingEnabled || !voidRiftOpen || !areAllFiltersValid() || !canFitOutput() || !hasEnoughEnergy()) {
-            if (isActive) {
-                isActive = false;
-                setVentsActive(false);
-                markDirty();
-            }
+            setCollectorActive(false);
             return;
         }
 
         energyContainer.changeEnergy(-EU_PER_TICK);
-        if (!isActive) {
-            isActive = true;
-            setVentsActive(true);
-            markDirty();
-        }
+        setCollectorActive(true);
 
         progressTicks++;
         if (progressTicks >= CYCLE_DURATION) {
@@ -138,8 +129,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     }
 
     private void completeCollectionCycle() {
-        ItemStack tinyVoidDust = OreDictUnifier.get(OrePrefix.dustTiny, VTMaterials.bedrock_dust, 1);
-        ItemStack remainder = ItemHandlerHelper.insertItemStacked(outputBuffer, tinyVoidDust, false);
+        ItemStack tinyVoidEther = OreDictUnifier.get(OrePrefix.dustTiny, VTMaterials.vd, 1);
+        ItemStack remainder = ItemHandlerHelper.insertItemStacked(outputBuffer, tinyVoidEther, false);
         if (remainder.isEmpty()) {
             for (MTEVoidFilterBlock filterBlock : getAbilities(MTEVoidFilterBlock.VOID_FILTER_ABILITY)) {
                 filterBlock.damageFilter(1);
@@ -158,8 +149,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     }
 
     private boolean canFitOutput() {
-        ItemStack test = OreDictUnifier.get(OrePrefix.dustTiny, VTMaterials.bedrock_dust, 1);
-        return ItemHandlerHelper.insertItemStacked(outputBuffer, test, true).isEmpty();
+        ItemStack test = OreDictUnifier.get(OrePrefix.dustTiny, VTMaterials.vd, 1);
+        return !test.isEmpty() && ItemHandlerHelper.insertItemStacked(outputBuffer, test, true).isEmpty();
     }
 
     private boolean hasEnoughEnergy() {
@@ -167,41 +158,12 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     }
 
     private void checkVoidRift() {
-        World world = getWorld();
-        if (world == null) {
-            voidRiftOpen = false;
+        List<MTEVoidRiftScanner> scanners = getAbilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY);
+        if (scanners.isEmpty()) {
+            this.voidRiftOpen = false;
             return;
         }
-        EnumFacing back = getFrontFacing().getOpposite();
-        BlockPos center = getPos().offset(back, 3);
-        int bedrockCount = 0;
-        int maxY = Math.min(5, center.getY() - 1);
-        for (int dx = -1; dx != 2; dx++) {
-            for (int dz = -1; dz != 2; dz++) {
-                for (int y = 0; y != maxY + 1; y++) {
-                    if (world.getBlockState(new BlockPos(center.getX() + dx, y, center.getZ() + dz)).getBlock() ==
-                            Blocks.BEDROCK) {
-                        bedrockCount++;
-                    }
-                }
-            }
-        }
-        voidRiftOpen = (bedrockCount == 0);
-    }
-
-    private void setVentsActive(boolean active) {
-        World world = getWorld();
-        if (world == null || world.isRemote || !isStructureFormed()) return;
-
-        IBlockState fromState = getVentCasingState(!active);
-        IBlockState toState = getVentCasingState(active);
-
-        BlockPos pos = getPos();
-        for (BlockPos checkPos : BlockPos.getAllInBoxMutable(pos.add(-6, -1, -6), pos.add(6, 9, 6))) {
-            if (world.getBlockState(checkPos).equals(fromState)) {
-                world.setBlockState(checkPos, toState, 2);
-            }
-        }
+        this.voidRiftOpen = scanners.get(0).scanBelow();
     }
 
     @Override
@@ -226,7 +188,7 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         builder.widget(new ProgressWidget(
                 () -> (double) progressTicks / CYCLE_DURATION,
                 26, 102, 22, 22,
-                GuiTextures.PROGRESS_BAR_EXTRACT, ProgressWidget.MoveType.VERTICAL_INVERTED));
+                GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL));
 
         int slotIdx = 0;
         for (int row = 0; row != 3; row++) {
@@ -272,7 +234,9 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                 // Z = 2
                 .aisle("CCCCCCC", "W#####W", "C#####C", "#G###G#", "#GV#VG#", "#G###G#", "#C###C#", "##CCC##")
                 // Z = 3 (в центре по оси X=3, Z=3 идёт внутренняя труба T из триниевых каркасов от Y=1 до Y=6)
-                .aisle("CCCCCCC", "W##T##W", "C##T##C", "#G#T#G#", "#G#T#G#", "#G#T#G#", "#C#T#C#", "##CCC##")
+                // Z = 3 (центр пола Y=0 — блок-сканер разлома R)
+                .aisle("CCCRCCC", "W##T##W", "C##T##C", "#G#T#G#", "#G#T#G#", "#G#T#G#", "#C#T#C#", "##CCC##")
+
                 // Z = 4
                 .aisle("CCCCCCC", "W#####W", "C#####C", "#G###G#", "#GV#VG#", "#G###G#", "#C###C#", "##CCC##")
                 // Z = 5
@@ -286,8 +250,11 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                         .or(abilities(MultiblockAbility.MAINTENANCE_HATCH).setExactLimit(1)))
                 .where('T', states(getTriniumCasingState()).setExactLimit(6))
                 .where('G', states(getGlassState()))
-                .where('V', states(getVentCasingState(false), getVentCasingState(true)).setExactLimit(6))
+                .where('V', states(getVentCasingState()).setExactLimit(6))
+
                 .where('W', abilities(MTEVoidFilterBlock.VOID_FILTER_ABILITY).setExactLimit(6))
+                .where('R', abilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY).setExactLimit(1))
+
                 .where('#', air())
                 .where(' ', any())
                 .build();
@@ -331,9 +298,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                 VTBlockLargeMultiblockCasing.CasingType.TRITANIUM_CASING);
     }
 
-    private static IBlockState getVentCasingState(boolean active) {
-        return VTMetaBlocks.UNIQUE_CASINGS.getState(
-                active ? VTBlockUniqueCasings.CasingType.VOID_VENT_ACTIVE : VTBlockUniqueCasings.CasingType.VOID_VENT);
+    private static IBlockState getVentCasingState() {
+        return VTMetaBlocks.ACTIVE_BLOCK_CASING.getState(VTActiveBlockCasing.CasingType.VENT_CASING);
     }
 
     private static IBlockState getGlassState() {
@@ -383,8 +349,9 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                 .aisle("CCCCCCC", "C#####C", "C#####C", "#CGGGC#", "#CGVGC#", "#CGGGC#", "#CCCCC#", "#######")
                 // Z = 2
                 .aisle("CCCCCCC", "W#####W", "C#####C", "#G###G#", "#GV#VG#", "#G###G#", "#C###C#", "##CCC##")
-                // Z = 3 (в центре по оси X=3, Z=3 идёт внутренняя труба T из триниевых каркасов от Y=1 до Y=6)
-                .aisle("CCCCCCC", "W##T##W", "C##T##C", "#G#T#G#", "#G#T#G#", "#G#T#G#", "#C#T#C#", "##CCC##")
+                // Z = 3 (центр пола Y=0 — блок-сканер разлома R)
+                .aisle("CCCRCCC", "W##T##W", "C##T##C", "#G#T#G#", "#G#T#G#", "#G#T#G#", "#C#T#C#", "##CCC##")
+
                 // Z = 4
                 .aisle("CCCCCCC", "W#####W", "C#####C", "#G###G#", "#GV#VG#", "#G###G#", "#C###C#", "##CCC##")
                 // Z = 5
@@ -396,14 +363,50 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                 .where('C', getCollectorCasingState())
                 .where('F', triniumFrame)
                 .where('G', getGlassState())
-                .where('V', getVentCasingState(false))
+                .where('V', getVentCasingState())
                 .where('W', VTMetaTileEntities.VOID_FILTER_BLOCK, EnumFacing.WEST)
                 .where('E', MetaTileEntities.ENERGY_INPUT_HATCH[GTValues.UV], EnumFacing.SOUTH)
                 .where('M', MetaTileEntities.MAINTENANCE_HATCH, EnumFacing.SOUTH)
                 .where('#', Blocks.AIR.getDefaultState())
                 .where('T', getTriniumCasingState())
+                .where('R', VTMetaTileEntities.VOID_RIFT_SCANNER, EnumFacing.DOWN)
                 .build());
         return shapes;
+    }
+
+    private void setCollectorActive(boolean active) {
+        if (this.isActive != active) {
+            this.isActive = active;
+            if (getWorld() != null && !getWorld().isRemote && getOffsetTimer() > 0) {
+                replaceVariantBlocksActive(active);
+                writeCustomData(gregtech.api.capability.GregtechDataCodes.WORKABLE_ACTIVE,
+                        buf -> buf.writeBoolean(active));
+                markDirty();
+            }
+        }
+    }
+
+    @Override
+    public void receiveInitialSyncData(net.minecraft.network.PacketBuffer buf) {
+        super.receiveInitialSyncData(buf);
+        this.isActive = buf.readBoolean();
+        scheduleRenderUpdate();
+    }
+
+    @Override
+    public void receiveCustomData(int dataId, net.minecraft.network.PacketBuffer buf) {
+        super.receiveCustomData(dataId, buf);
+        if (dataId == gregtech.api.capability.GregtechDataCodes.WORKABLE_ACTIVE) {
+            this.isActive = buf.readBoolean();
+            replaceVariantBlocksActive(this.isActive);
+            scheduleRenderUpdate();
+        }
+    }
+
+    @Override
+    public void writeInitialSyncData(net.minecraft.network.PacketBuffer buf) {
+        super.writeInitialSyncData(buf);
+        buf.writeBoolean(this.isActive);
     }
 
     @Override

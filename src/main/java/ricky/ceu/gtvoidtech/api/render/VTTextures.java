@@ -30,6 +30,7 @@ public final class VTTextures {
     public static OrientedOverlayRenderer HOT_ISOSTATIC_FURNACE_OVERLAY;
     public static VTOrientedOverlayRenderer VOID_DUST_COLLECTOR_OVERLAY;
     public static VTOrientedOverlayRenderer VOID_FILTER_OVERLAY;
+    public static VTSimpleOverlayRenderer VOID_SCANNER_OVERLAY;
 
     public static final TextureArea PRESSURE_MODE = new TextureArea(
             new ResourceLocation("gtvoidtech", "textures/gui/pressure_mode_switch_ico.png"),
@@ -61,5 +62,7 @@ public final class VTTextures {
 
         VOID_FILTER_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/tritanium_casing");
         VOID_FILTER_OVERLAY = new VTOrientedOverlayRenderer("gtvoidtech", "cooler");
+
+        VOID_SCANNER_OVERLAY = new VTSimpleOverlayRenderer("gtvoidtech", "overlays/filter_overlay2");
     }
 }

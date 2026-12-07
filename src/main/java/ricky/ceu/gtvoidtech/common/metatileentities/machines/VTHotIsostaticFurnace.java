@@ -166,10 +166,12 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         if (this.targetTemperature > this.coilTemperature) this.targetTemperature = this.coilTemperature;
         if (this.purity > getMaxPurity()) this.purity = getMaxPurity();
         if (getWorld() != null && !getWorld().isRemote) {
-            writeCustomData(SYNC_CASING_TIER, buf -> {
-                buf.writeInt(this.casingTier);
-                buf.writeInt(this.coilTemperature);
-            });
+            if (getWorld() != null && !getWorld().isRemote && getOffsetTimer() > 0) {
+                writeCustomData(SYNC_CASING_TIER, buf -> {
+                    buf.writeInt(this.casingTier);
+                    buf.writeInt(this.coilTemperature);
+                });
+            }
         }
     }
 

@@ -103,6 +103,7 @@ public abstract class CommonProxy implements IGuiHandler {
         IForgeRegistry<Block> registry = event.getRegistry();
         registry.register(VTMetaBlocks.LARGE_MULTIBLOCK_CASING);
         registry.register(VTMetaBlocks.UNIQUE_CASINGS);
+        registry.register(VTMetaBlocks.ACTIVE_BLOCK_CASING);
         registry.register(VTMetaBlocks.MOTOR_CASING);
         registry.register(VTMetaBlocks.PISTON_CASING);
         registry.register(VTMetaBlocks.PUMP_CASING);
@@ -120,6 +121,7 @@ public abstract class CommonProxy implements IGuiHandler {
         IForgeRegistry<Item> registry = event.getRegistry();
         registry.register(createItemBlock(VTMetaBlocks.LARGE_MULTIBLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.UNIQUE_CASINGS, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.ACTIVE_BLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.MOTOR_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.PISTON_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.PUMP_CASING, VariantItemBlock::new));

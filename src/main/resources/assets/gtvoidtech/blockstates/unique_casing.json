@@ -20,20 +20,6 @@
           "side": "gtvoidtech:blocks/casings/press_pipe/side",
           "bottom": "gtvoidtech:blocks/casings/press_pipe/bottom"
         }
-      },
-      "void_vent": {
-        "model": "gregtech:cube_2_layer_all",
-        "textures": {
-          "bot_all": "gtvoidtech:blocks/casings/tritanium_casing",
-          "top_all": "gtvoidtech:blocks/cooler/overlay_front"
-        }
-      },
-      "void_vent_active": {
-        "model": "gregtech:cube_2_layer_all",
-        "textures": {
-          "bot_all": "gtvoidtech:blocks/casings/tritanium_casing",
-          "top_all": "gtvoidtech:blocks/cooler/overlay_front_active"
-        }
       }
     }
   }

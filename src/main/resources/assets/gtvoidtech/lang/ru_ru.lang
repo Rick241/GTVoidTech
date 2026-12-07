@@ -375,6 +375,11 @@ gtvoidtech.machine.thermal_isostatic_furnace.tooltip.1=Спекает и про�
 gtvoidtech.machine.thermal_isostatic_furnace.tooltip.2=Максимальное давление зависит от тира обшивки (от 5 до 1000 бар), а чистота — от катушек
 
 
+gtvoidtech.machine.void_rift_scanner.name=Сканер пустотного разлома
+gtvoidtech.machine.void_rift_scanner.tooltip.1=Сканирует 5 блоков строго под собой на наличие сквозного прохода в Пустоту
+gtvoidtech.machine.void_rift_scanner.tooltip.2=Используется в Крушителе коренной породы и Коллекторе пустотной пыли
+
+
 metaitem.sealed_steel_canister.name=Герметичный стальной баллон
 metaitem.sealed_tungsten_canister.name=Карбид-вольфрамовый криоконтейнер
 metaitem.sealed_vda_canister.name=Контейнер из Vda
@@ -382,27 +387,23 @@ gtvoidtech.msg.toxic_leak=УТЕЧКА! Опасный газ прожигает
 death.attack.gtvoidtech.toxic_leak=%1$s погиб от утечки ядовитого газа из негерметичной ёмкости
 
 
-gtvoidtech.machine.void_dust_collector.name=Коллектор пустотной пыли
+gtvoidtech.machine.void_dust_collector.name=Коллектор эфира пустоты
 gtvoidtech.machine.void_dust_collector.tooltip.1=Вытягивает крошку пустотной пыли из открытого разлома коренной породы (1 крошка / 60 сек, UV)
 gtvoidtech.machine.void_dust_collector.tooltip.2=Требует 6 блоков фильтров, 6 вентиляционных блоков и свободное место в накопителе (3x3)
 gtvoidtech.machine.void_filter_block.name=Блок пустотного фильтра
-tile.uniq_casing.void_vent.name=Пустотный вентиляционный блок
+tile.active_component_casing.vent_casing_1.name=Тританиевый Блок Воздуходува
 
 gtvoidtech.gui.void_collector.rift_open=Разлом Пустоты открыт
 gtvoidtech.gui.void_collector.rift_blocked=Ошибка: под структурой осталась коренная порода!
 gtvoidtech.gui.void_collector.filter_ok=Все 6 блоков фильтров активны
 gtvoidtech.gui.void_collector.filter_missing=Ошибка: в одном из 6 блоков закончились фильтры!
 
-properties=
-=
-Tiered Component Casings & Properties=
-=
-Plus & Minus Tooltips=
-Motors=
-Pistons=
-Pumps=
-Conveyors=
-Robot Arms=
-Emitters=
-Sensors=
+
 Field Generators=gtvoidtech.gui.void_collector.buffer_full=Ожидание: накопитель пустотной пыли заполнен!
+
+metaitem.void_pollen_filter.name=Фильтр сбора пустотной пыльцы
+metaitem.void_pollen_filter.tooltip.1=Улавливает мельчайшие частицы пустотной пыльцы из разлома коренной породы
+
+gtvoidtech.material.vd=Эфир пустоты
+
+metaitem.void_pollen_filter.durability=Прочность: §a%s§7 / %s
