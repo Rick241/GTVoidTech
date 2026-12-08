@@ -5,7 +5,8 @@
   "mixins": [
     "MixinMetaTileEntityHolderCrafting",
     "MixinContainerInterfaceTerminal",
-    "MixinMultiblockControllerAbilities"
+    "MixinMultiblockControllerAbilities",
+    "gcym.MixinLargeMaterialPress"
   ],
   "client": [],
   "injectors": {

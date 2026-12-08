@@ -17,6 +17,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<SimpleRecipeBuilder> DISASSEMBLER_RECIPES;
     public static RecipeMap<ComputationRecipeBuilder> MASS_SPECTROMETER_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> CHEMICAL_PLANT_RECIPES;
+    public static RecipeMap<SimpleRecipeBuilder> NEUTRON_COLLECTOR_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -88,5 +89,21 @@ public final class VTRecipeMaps {
                         .setSlotOverlay(true, true, GuiTextures.VIAL_OVERLAY_2)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
                         .setSound(GTSoundEvents.CHEMICAL_REACTOR);
+
+        NEUTRON_COLLECTOR_RECIPES = new RecipeMap<>(
+                "neutron_collector",
+                1, // 1 входной слот (для интегрированной схемы .circuitMeta(1) или линзы/фокусировщика)
+                2, // 2 выходных слота (основная пыль + побочные экзотические частицы)
+                1, // 1 входная жидкость (например, криогенный хладагент для стабилизации приёмника)
+                1, // 1 выходная жидкость (например, жидкий Heavy Lepton или нейтронная плазма)
+                new SimpleRecipeBuilder(),
+                false)
+                .setSlotOverlay(false, false, GuiTextures.INT_CIRCUIT_OVERLAY)
+                .setSlotOverlay(true, false, GuiTextures.DUST_OVERLAY)
+                .setSlotOverlay(false, true, GuiTextures.VIAL_OVERLAY_1)
+                .setSlotOverlay(true, true, GuiTextures.VIAL_OVERLAY_2)
+                .setProgressBar(GuiTextures.PROGRESS_BAR_FUSION, ProgressWidget.MoveType.HORIZONTAL)
+                .setSound(GTSoundEvents.COMPUTATION);
+
     }
 }

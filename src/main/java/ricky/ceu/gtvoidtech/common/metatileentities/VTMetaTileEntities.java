@@ -36,6 +36,7 @@ public final class VTMetaTileEntities {
     public static MTEVoidFilterBlock VOID_FILTER_BLOCK;
     public static MTEVoidRiftScanner VOID_RIFT_SCANNER;
     public static VTMassSpectrometer MASS_SPECTROMETER;
+    public static VTNeutronCollector NEUTRON_COLLECTOR;
 
     public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
             1];
@@ -73,6 +74,9 @@ public final class VTMetaTileEntities {
                 new VTAdvancedChemicalReactor(vtid("advanced_chemical_reactor")));
         ADVANCED_STEAM_BRONZE_OVEN = registerMetaTileEntity(id++,
                 new VTLargeAdvancedBronzeSteamOven(vtid("advanced_steam_large_oven")));
+
+        NEUTRON_COLLECTOR = registerMetaTileEntity(id++,
+        new VTNeutronCollector(vtid("neutronium_collector")));
 
         FILTER_HATCH = registerMetaTileEntity(id++, new VTFilterHatch(vtid("filter_hatch"), GTValues.LuV));
 
