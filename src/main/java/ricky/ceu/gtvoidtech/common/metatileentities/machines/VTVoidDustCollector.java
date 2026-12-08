@@ -1,12 +1,10 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
+import static gregtech.api.GTValues.UV;
+
 import java.util.ArrayList;
 import java.util.List;
 
-import gregtech.api.GregTechAPI;
-import gregtech.api.unification.material.Materials;
-import gregtech.core.sound.GTSoundEvents;
-import gregtech.core.sound.internal.SoundManager;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
@@ -46,10 +44,12 @@ import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.api.pattern.MultiblockShapeInfo;
 import gregtech.api.pattern.PatternMatchContext;
+import gregtech.api.unification.material.Materials;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.common.blocks.BlockGlassCasing;
 import gregtech.common.blocks.MetaBlocks;
 import gregtech.common.metatileentities.MetaTileEntities;
+import gregtech.core.sound.GTSoundEvents;
 
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
@@ -60,8 +60,6 @@ import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
-
-import static gregtech.api.GTValues.UV;
 
 public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
@@ -91,8 +89,10 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     protected void formStructure(PatternMatchContext context) {
         super.formStructure(context);
         this.energyContainer = new EnergyContainerList(getAbilities(MultiblockAbility.INPUT_ENERGY));
-        this.inputFluidInventory = new gregtech.api.capability.impl.FluidTankList(true, getAbilities(MultiblockAbility.IMPORT_FLUIDS));
-        this.outputFluidInventory = new gregtech.api.capability.impl.FluidTankList(true, getAbilities(MultiblockAbility.EXPORT_FLUIDS));
+        this.inputFluidInventory = new gregtech.api.capability.impl.FluidTankList(true,
+                getAbilities(MultiblockAbility.IMPORT_FLUIDS));
+        this.outputFluidInventory = new gregtech.api.capability.impl.FluidTankList(true,
+                getAbilities(MultiblockAbility.EXPORT_FLUIDS));
 
         BlockPos controllerPos = getPos();
         EnumFacing controllerFront = getFrontFacing();
@@ -138,8 +138,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         }
     }
 
-
-
     @Override
     public void invalidateStructure() {
         super.invalidateStructure();
@@ -150,13 +148,10 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         this.progressTicks = 0;
     }
 
-
     @Override
     public SoundEvent getSound() {
         return GTSoundEvents.COOLING;
     }
-
-
 
     @Override
     protected void updateFormedValid() {
@@ -167,12 +162,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
             this.energyContainer = new EnergyContainerList(getAbilities(MultiblockAbility.INPUT_ENERGY));
         }
 
-        boolean canWork = workingEnabled
-                && voidRiftOpen
-                && areAllFiltersValid()
-                && hasInputGel()
-                && canFitOutput()
-                && hasEnoughEnergy();
+        boolean canWork = workingEnabled && voidRiftOpen && areAllFiltersValid() && hasInputGel() && canFitOutput() &&
+                hasEnoughEnergy();
 
         if (!canWork) {
             setCollectorActive(false);
@@ -186,7 +177,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         }
 
         setCollectorActive(true);
-
 
         progressTicks++;
         if (progressTicks >= CYCLE_DURATION) {
@@ -235,8 +225,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
     private static IBlockState getVentCasingState(boolean active) {
         return VTMetaBlocks.ACTIVE_BLOCK_CASING.getState(
-                active ? VTActiveBlockCasing.CasingType.VENT_CASING_ACTIVE
-                        : VTActiveBlockCasing.CasingType.VENT_CASING);
+                active ? VTActiveBlockCasing.CasingType.VENT_CASING_ACTIVE :
+                        VTActiveBlockCasing.CasingType.VENT_CASING);
     }
 
     private static IBlockState getVentCasingState() {
@@ -301,9 +291,9 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
         builder.widget(new ToggleButtonWidget(173, 99, 18, 18,
                 GuiTextures.BUTTON_POWER, () -> workingEnabled, val -> {
-            workingEnabled = val;
-            markDirty();
-        }));
+                    workingEnabled = val;
+                    markDirty();
+                }));
 
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 18, 144);
         return builder;
@@ -339,8 +329,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
     @Override
     protected @NotNull BlockPattern createStructurePattern() {
-        gregtech.api.pattern.TraceabilityPredicate hatches =
-                metaTileEntities(MetaTileEntities.ENERGY_INPUT_HATCH[GTValues.UV])
+        gregtech.api.pattern.TraceabilityPredicate hatches = metaTileEntities(
+                MetaTileEntities.ENERGY_INPUT_HATCH[GTValues.UV])
                         .setMinGlobalLimited(1).setMaxGlobalLimited(3).setPreviewCount(1)
                         .or(abilities(MultiblockAbility.MAINTENANCE_HATCH).setExactLimit(1).setPreviewCount(1))
                         .or(abilities(MultiblockAbility.IMPORT_FLUIDS).setExactLimit(1).setPreviewCount(1))
@@ -509,8 +499,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         super.receiveInitialSyncData(buf);
         this.isActive = buf.readBoolean();
     }
-
-
 
     @Override
     public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {

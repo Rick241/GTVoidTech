@@ -18,9 +18,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<ComputationRecipeBuilder> MASS_SPECTROMETER_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> CHEMICAL_PLANT_RECIPES;
 
-
-    private VTRecipeMaps() {
-    }
+    private VTRecipeMaps() {}
 
     public static void init() {
         BEDROCK_CRUSHER_RECIPES = new RecipeMap<>(
@@ -28,7 +26,7 @@ public final class VTRecipeMaps {
                 1, 1, 1, 0,
                 new SimpleRecipeBuilder(),
                 false)
-                .setSound(GTSoundEvents.MOTOR);
+                        .setSound(GTSoundEvents.MOTOR);
 
         AIR_COLLECTOR_RECIPES = new RecipeMap<>(
                 "air_collector",
@@ -45,8 +43,8 @@ public final class VTRecipeMaps {
                 2, // maxFluidOutputs
                 new HIF_RecipeBuilder(),
                 false)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.FURNACE);
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.FURNACE);
 
         DISASSEMBLER_RECIPES = new RecipeMap<>(
                 "vt_disassembler",
@@ -56,9 +54,9 @@ public final class VTRecipeMaps {
                 0, // maxFluidOutputs
                 new SimpleRecipeBuilder(),
                 false)
-                .setSound(GTSoundEvents.ASSEMBLER)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_UNPACKER, ProgressWidget.MoveType.HORIZONTAL)
-                .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY);
+                        .setSound(GTSoundEvents.ASSEMBLER)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_UNPACKER, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY);
 
         MASS_SPECTROMETER_RECIPES = new RecipeMap<>(
                 "mass_spectrometer",
@@ -67,21 +65,21 @@ public final class VTRecipeMaps {
                 1, // 1 входная жидкость: плазма из Plasma Input Hatch
                 0,
                 new ComputationRecipeBuilder(), false)
-                .setSlotOverlay(false, false, false, GuiTextures.DUST_OVERLAY)
-                .setSlotOverlay(false, false, true, GuiTextures.DATA_ORB_OVERLAY)
-                .setSlotOverlay(true, false, false, GuiTextures.DUST_OVERLAY)
-                .setSlotOverlay(true, false, true, GuiTextures.DATA_ORB_OVERLAY)
-                .setSlotOverlay(false, true, GuiTextures.MOLECULAR_OVERLAY_3)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.COMPUTATION);
+                        .setSlotOverlay(false, false, false, GuiTextures.DUST_OVERLAY)
+                        .setSlotOverlay(false, false, true, GuiTextures.DATA_ORB_OVERLAY)
+                        .setSlotOverlay(true, false, false, GuiTextures.DUST_OVERLAY)
+                        .setSlotOverlay(true, false, true, GuiTextures.DATA_ORB_OVERLAY)
+                        .setSlotOverlay(false, true, GuiTextures.MOLECULAR_OVERLAY_3)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.COMPUTATION);
 
         CHEMICAL_PLANT_RECIPES = new RecipeMap<>(
                 "chemical_plant",
-                        9, // макс. предметных входов
-                        9, // макс. предметных выходов
-                        6, // макс. жидкостных входов
-                        6, // макс. жидкостных выходов
-                        new SimpleRecipeBuilder(), false)
+                9, // макс. предметных входов
+                9, // макс. предметных выходов
+                6, // макс. жидкостных входов
+                6, // макс. жидкостных выходов
+                new SimpleRecipeBuilder(), false)
                         .setSlotOverlay(false, false, false, GuiTextures.MOLECULAR_OVERLAY_1)
                         .setSlotOverlay(false, false, true, GuiTextures.MOLECULAR_OVERLAY_2)
                         .setSlotOverlay(false, true, false, GuiTextures.MOLECULAR_OVERLAY_3)

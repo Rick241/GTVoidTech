@@ -164,7 +164,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         this.casingTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.HIF_CASING_TIER_KEY, 0);
 
         Object coilType = context.get("CoilType");
-        this.hasGraphiteCoil = (coilType == ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil.CoilType.GRAPHITE_COIL);
+        this.hasGraphiteCoil = (coilType ==
+                ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil.CoilType.GRAPHITE_COIL);
         if (coilType instanceof IHeatingCoilBlockStats) {
             this.coilTemperature = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
         } else {

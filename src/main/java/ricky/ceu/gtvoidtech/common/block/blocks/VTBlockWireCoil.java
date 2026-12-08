@@ -148,5 +148,4 @@ public class VTBlockWireCoil extends VariantBlock<VTBlockWireCoil.CoilType> {
             return getName();
         }
     }
-
 }

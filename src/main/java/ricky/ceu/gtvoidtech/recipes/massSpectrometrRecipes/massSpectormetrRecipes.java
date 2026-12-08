@@ -1,11 +1,13 @@
 package ricky.ceu.gtvoidtech.recipes.massSpectrometrRecipes;
 
+import net.minecraft.item.ItemStack;
+
 import gregtech.api.GTValues;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.ore.OrePrefix;
 import gregtech.api.util.AssemblyLineManager;
 import gregtech.common.items.MetaItems;
-import net.minecraft.item.ItemStack;
+
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 
@@ -24,7 +26,6 @@ public class massSpectormetrRecipes {
         return orb;
     }
 
-
     public static void init() {
         VTRecipeMaps.MASS_SPECTROMETER_RECIPES.recipeBuilder()
                 .input(OrePrefix.dust, VTMaterials.Unknown, 1)
@@ -37,5 +38,4 @@ public class massSpectormetrRecipes {
                 .EUt(GTValues.VA[GTValues.UV])
                 .buildAndRegister();
     }
-
 }

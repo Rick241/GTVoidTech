@@ -81,8 +81,8 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
         ALUMINA_ISOLATING_CASING("alumina_isolating_casing", false),
         TRINIUM_CASING("trinium_casing", true),
         TRITANIUM_CASING("tritanium_casing", true),
-        SPECTROMETER_CASING("spectrometer_casing",false),
-        MAGNETIC_SECTOR_CASING("magnetic_sector_casing",false);
+        SPECTROMETER_CASING("spectrometer_casing", false),
+        MAGNETIC_SECTOR_CASING("magnetic_sector_casing", false);
 
         private final String name;
         private final boolean usesQuality;

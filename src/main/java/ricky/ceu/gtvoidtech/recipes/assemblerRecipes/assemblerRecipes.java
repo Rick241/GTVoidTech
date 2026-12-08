@@ -1,6 +1,5 @@
 package ricky.ceu.gtvoidtech.recipes.assemblerRecipes;
 
-import gregtech.common.metatileentities.MetaTileEntities;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -170,7 +169,7 @@ public class assemblerRecipes {
                 .EUt(GTValues.VA[GTValues.ZPM])
                 .buildAndRegister();
 
-// Обмотка магнитного сектора (1 шт.)
+        // Обмотка магнитного сектора (1 шт.)
         RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
                 .input(OrePrefix.frameGt, Materials.Trinium, 1)
                 .input(OrePrefix.wireFine, Materials.UraniumRhodiumDinaquadide, 16)

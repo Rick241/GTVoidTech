@@ -14,7 +14,6 @@ import gregtech.api.unification.material.info.MaterialIconSet;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
-import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTNewUniqMaterials extends StandardMetaItem {
 

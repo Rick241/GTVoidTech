@@ -6,18 +6,16 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.function.Supplier;
 
-import gregicality.multiblocks.common.block.GCYMMetaBlocks;
-import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
-import gregtech.api.block.IHeatingCoilBlockStats;
-import gregtech.api.util.BlockInfo;
-import gregtech.common.blocks.BlockWireCoil;
 import net.minecraft.block.state.IBlockState;
 
+import gregtech.api.block.IHeatingCoilBlockStats;
 import gregtech.api.capability.IMufflerHatch;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.pattern.PatternStringError;
 import gregtech.api.pattern.TraceabilityPredicate;
+import gregtech.api.util.BlockInfo;
 import gregtech.common.blocks.BlockMetalCasing;
+import gregtech.common.blocks.BlockWireCoil;
 import gregtech.common.blocks.MetaBlocks;
 
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
@@ -155,8 +153,6 @@ public final class GTVoidTechTraceabilityPredicate {
     public static TraceabilityPredicate fieldGenCasings() {
         return tieredCasing(() -> VTMetaBlocks.FIELD_GEN_CASING, FIELD_GEN_TIER_KEY);
     }
-
-
 
     public interface IFilterHatch {
 

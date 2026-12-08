@@ -109,9 +109,9 @@ public class VTAdvancedChemicalReactor extends VTMultiblockController {
         super.addDisplayText(textList);
         if (isStructureFormed()) {
             RecipeMap<?> activeMap = getRecipeMap();
-            String modeName = (activeMap == VTRecipeMaps.CHEMICAL_PLANT_RECIPES)
-                    ? I18n.format("gtvoidtech.machine.advanced_chemical_reactor.plant")
-                    : I18n.format("gtvoidtech.machine.advanced_chemical_reactor.large");
+            String modeName = (activeMap == VTRecipeMaps.CHEMICAL_PLANT_RECIPES) ?
+                    I18n.format("gtvoidtech.machine.advanced_chemical_reactor.plant") :
+                    I18n.format("gtvoidtech.machine.advanced_chemical_reactor.large");
 
             ITextComponent modeLine = new TextComponentString(TextFormatting.WHITE + modeName);
             if (!textList.isEmpty()) {

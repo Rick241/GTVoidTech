@@ -1,10 +1,11 @@
 package ricky.ceu.gtvoidtech.common.item.behaviors;
 
-import gregtech.api.items.metaitem.stats.IItemCapabilityProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
+
+import gregtech.api.items.metaitem.stats.IItemCapabilityProvider;
 
 public class SealedContainerBehavior implements IItemCapabilityProvider {
 
@@ -19,6 +20,7 @@ public class SealedContainerBehavior implements IItemCapabilityProvider {
     @Override
     public ICapabilityProvider createProvider(ItemStack stack) {
         return new FluidHandlerItemStack(stack, capacity) {
+
             @Override
             public boolean canFillFluidType(FluidStack fluid) {
                 // Разрешаем заливать любые жидкости/газы, но защищаем игрока от VoidHazardBehavior!

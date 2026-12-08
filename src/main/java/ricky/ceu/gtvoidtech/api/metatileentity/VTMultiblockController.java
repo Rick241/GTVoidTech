@@ -226,7 +226,8 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
             super.modifyOverclockPost(resultOverclock, storage);
             // resultOverclock[0] = итоговый EUt, resultOverclock[1] = итоговая длительность (в тиках)
             resultOverclock[0] = Math.max(1, (int) Math.round(resultOverclock[0] * vtController.getEnergyMultiplier()));
-            resultOverclock[1] = Math.max(1, (int) Math.round(resultOverclock[1] * vtController.getDurationMultiplier()));
+            resultOverclock[1] = Math.max(1,
+                    (int) Math.round(resultOverclock[1] * vtController.getDurationMultiplier()));
         }
     }
 }

@@ -37,8 +37,8 @@ public final class VTMetaTileEntities {
     public static MTEVoidRiftScanner VOID_RIFT_SCANNER;
     public static VTMassSpectrometer MASS_SPECTROMETER;
 
-    public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length - 1];
-
+    public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
+            1];
 
     /**
      * Бронзовый steam muffler (один, не массив тиров)
@@ -98,6 +98,5 @@ public final class VTMetaTileEntities {
 
         MASS_SPECTROMETER = registerMetaTileEntity(id++,
                 new VTMassSpectrometer(vtid("mass_spectrometer")));
-
     }
 }

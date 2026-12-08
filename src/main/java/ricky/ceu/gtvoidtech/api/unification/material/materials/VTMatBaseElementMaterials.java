@@ -1,19 +1,14 @@
 package ricky.ceu.gtvoidtech.api.unification.material.materials;
 
 import static gregtech.api.GTValues.*;
-import static gregtech.api.recipes.RecipeMaps.BLAST_RECIPES;
-import static gregtech.api.recipes.RecipeMaps.DISTILLATION_RECIPES;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
-import static ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps.HOT_ISOSTATIC_FURNACE;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
 import gregtech.api.fluids.FluidBuilder;
 import gregtech.api.items.metaitem.StandardMetaItem;
-import gregtech.api.recipes.GTRecipeHandler;
-import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlags;
@@ -342,6 +337,5 @@ public class VTMatBaseElementMaterials extends StandardMetaItem {
                 .components(Materials.Osmium, 1)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
     }
 }

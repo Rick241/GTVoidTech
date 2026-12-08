@@ -1,14 +1,14 @@
 package ricky.ceu.gtvoidtech.recipes.assemblyRecipes;
 
-import gregtech.api.unification.OreDictUnifier;
-import gregtech.common.items.MetaItems;
 import net.minecraft.item.ItemStack;
 
 import gregtech.api.GTValues;
 import gregtech.api.recipes.RecipeMaps;
+import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.ore.OrePrefix;
+import gregtech.common.items.MetaItems;
 import gregtech.common.metatileentities.MetaTileEntities;
 
 import appeng.api.AEApi;
@@ -17,7 +17,6 @@ import appeng.api.definitions.IParts;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.recipes.massSpectrometrRecipes.massSpectormetrRecipes;
 
@@ -82,21 +81,21 @@ public class assemblyLineRecipes {
                 .EUt(GTValues.VA[GTValues.UV])
                 .buildAndRegister();
 
-/*
-        RecipeMaps.ASSEMBLY_LINE_RECIPES.recipeBuilder()
-                .input(OrePrefix.dust, VTMaterials.Vd, 4)
-                // ... остальные ингредиенты вашего рецепта Сборочной линии ...
-                .outputs(VTMetaItems.VOID_CORE.getStackForm())
-                .stationResearch(b -> b
-                        .researchStack(OreDictUnifier.get(OrePrefix.dust, VTMaterials.Vd, 1))
-                        .researchId(massSpectormetrRecipes.VOID_ETHER_RESEARCH_ID)
-                        .dataStack(MetaItems.TOOL_DATA_ORB.getStackForm())
-                        .CWUt(512)
-                        .EUt(GTValues.VA[GTValues.UV]))
-                .duration(800)
-                .EUt(GTValues.VA[GTValues.UHV])
-                .buildAndRegister();
-                */
+        /*
+         * RecipeMaps.ASSEMBLY_LINE_RECIPES.recipeBuilder()
+         * .input(OrePrefix.dust, VTMaterials.Vd, 4)
+         * // ... остальные ингредиенты вашего рецепта Сборочной линии ...
+         * .outputs(VTMetaItems.VOID_CORE.getStackForm())
+         * .stationResearch(b -> b
+         * .researchStack(OreDictUnifier.get(OrePrefix.dust, VTMaterials.Vd, 1))
+         * .researchId(massSpectormetrRecipes.VOID_ETHER_RESEARCH_ID)
+         * .dataStack(MetaItems.TOOL_DATA_ORB.getStackForm())
+         * .CWUt(512)
+         * .EUt(GTValues.VA[GTValues.UV]))
+         * .duration(800)
+         * .EUt(GTValues.VA[GTValues.UHV])
+         * .buildAndRegister();
+         */
 
         ItemStack identifiedVoidDust = OreDictUnifier.get(OrePrefix.dust, VTMaterials.Vd, 1);
         ItemStack analyzedOrb = massSpectormetrRecipes.getAnalyzedVoidEtherOrb();
