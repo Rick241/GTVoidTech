@@ -6,7 +6,6 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ResourceLocation;
 
 import gregtech.api.items.metaitem.MetaItem;
-import gregtech.api.items.metaitem.StandardMetaItem;
 import gregtech.common.items.behaviors.TooltipBehavior;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
@@ -14,18 +13,30 @@ import ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 
-public class VTMetaItem extends StandardMetaItem {
+public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
 
     public static int id = VTConfigHolder.startIDs.customMaterialId;
 
     public VTMetaItem() {
-        super();
+        super((short) 0);
         setCreativeTab(GTApi.TAB_VT);
     }
 
     @Override
-    public ResourceLocation createItemModelPath(MetaItem<?>.MetaValueItem metaValueItem, String postfix) {
+    protected VTMetaValueItem constructMetaValueItem(short metaValue, String unlocalizedName) {
+        return new VTMetaValueItem(metaValue, unlocalizedName);
+    }
+
+    @Override
+    public ResourceLocation createItemModelPath(VTMetaValueItem metaValueItem, String postfix) {
         return GTVoidTechUtil.vtid(this.formatModelPath(metaValueItem) + postfix);
+    }
+
+    public class VTMetaValueItem extends MetaItem<VTMetaValueItem>.MetaValueItem {
+
+        protected VTMetaValueItem(int metaValue, String unlocalizedName) {
+            super(metaValue, unlocalizedName);
+        }
     }
 
     @Override

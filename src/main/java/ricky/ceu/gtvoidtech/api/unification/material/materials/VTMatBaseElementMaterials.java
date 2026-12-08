@@ -3,28 +3,20 @@ package ricky.ceu.gtvoidtech.api.unification.material.materials;
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
-import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
 import gregtech.api.fluids.FluidBuilder;
-import gregtech.api.items.metaitem.StandardMetaItem;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.info.MaterialIconSet;
 import gregtech.api.unification.material.properties.BlastProperty;
 
-import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
-public class VTMatBaseElementMaterials extends StandardMetaItem {
-
-    public VTMatBaseElementMaterials() {
-        super();
-        setCreativeTab(GTApi.TAB_VT);
-    }
+public class VTMatBaseElementMaterials {
 
     public static int id = VTConfigHolder.startIDs.uniqMaterialId;
 

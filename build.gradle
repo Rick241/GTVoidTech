@@ -365,7 +365,14 @@ minecraft {
         extraRunJvmArguments.addAll([
                 '-Dmixin.hotSwap=true',
                 '-Dmixin.checks.interfaces=true',
-                '-Dmixin.debug.export=true'
+                '-Dmixin.debug.export=true',
+                '-XX:+UseG1GC',
+                '-XX:+AlwaysPreTouch',
+                '-XX:+DisableExplicitGC',
+                '-Dfml.ignorePatchDiscrepancies=true',
+                '-XX:+UnlockExperimentalVMOptions',
+                '-XX:G1NewSizePercent=20',
+                '-XX:MaxGCPauseMillis=50',
         ])
     }
 

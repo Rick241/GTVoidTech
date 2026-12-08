@@ -389,8 +389,18 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     @Override
     public List<MultiblockShapeInfo> getMatchingShapes() {
         ArrayList<MultiblockShapeInfo> shapes = new ArrayList<>();
-        IBlockState triniumFrame = MetaBlocks.FRAMES.get(Materials.Trinium).getBlock(Materials.Trinium);
-        IBlockState tritaniumFrame = MetaBlocks.FRAMES.get(Materials.Tritanium).getBlock(Materials.Tritanium);
+
+        // Безопасное получение фреймов
+        IBlockState triniumFrame = Blocks.AIR.getDefaultState();
+        IBlockState tritaniumFrame = Blocks.AIR.getDefaultState();
+
+        if (MetaBlocks.FRAMES.get(Materials.Trinium) != null) {
+            triniumFrame = MetaBlocks.FRAMES.get(Materials.Trinium).getBlock(Materials.Trinium);
+        }
+        if (MetaBlocks.FRAMES.get(Materials.Tritanium) != null) {
+            tritaniumFrame = MetaBlocks.FRAMES.get(Materials.Tritanium).getBlock(Materials.Tritanium);
+        }
+
         shapes.add(MultiblockShapeInfo.builder()
                 .aisle("FNNNNNNNNF", "FNCCCNGGGF", "FNCCCNGGGF", "FNVVVNGGGF", "FNNNNNNNNF", "N  N N N N")
                 .aisle("NCCCCNCCCN", "N    C   G", "N    C   G", "NCMMMC   G", "NCCCCNCCCN", "NNNNNNNNNN")
@@ -414,7 +424,7 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                 .where('M', VTMetaBlocks.MOTOR_CASING.getState(BlockRotatableTierCasing.CasingTier.LV))
                 .where('P', VTMetaBlocks.PUMP_CASING.getState(BlockRotatableTierCasing.CasingTier.LV))
                 .where('B', getTungstensteelPipeState())
-                .where('#', Blocks.AIR.getDefaultState())
+                .where(' ', Blocks.AIR.getDefaultState())
                 .where('E', MetaTileEntities.ENERGY_INPUT_HATCH[UV], EnumFacing.SOUTH)
                 .where('H', MetaTileEntities.MAINTENANCE_HATCH, EnumFacing.SOUTH)
                 .build());

@@ -57,7 +57,8 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void frameBoxes() {
-        Material[] materials = { vda, Materials.Electrum, Materials.Osmiridium };
+        Material[] materials = { vda, Materials.Electrum, Materials.Osmiridium, Materials.Trinium,
+                Materials.Tritanium };
 
         setFlags(materials, GENERATE_FRAME);
     }

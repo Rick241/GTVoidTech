@@ -6,23 +6,16 @@ import static ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseE
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
 import gregtech.api.fluids.FluidBuilder;
-import gregtech.api.items.metaitem.StandardMetaItem;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.info.MaterialIconSet;
 
-import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 
-public class VTNewUniqMaterials extends StandardMetaItem {
+public class VTNewUniqMaterials {
 
     public static int id = VTMaterials.id;
-
-    public VTNewUniqMaterials() {
-        super();
-        setCreativeTab(GTApi.TAB_VT);
-    }
 
     public static void register() {
         VTMaterials.vda = new Material.Builder(id++, vtid("vda"))

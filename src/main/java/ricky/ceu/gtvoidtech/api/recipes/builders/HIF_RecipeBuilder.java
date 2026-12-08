@@ -77,11 +77,11 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
             // Принимаем как каркас без NBT, так и с Quality == 0 (и запрещаем Quality > 0)
             this.inputs(new GTRecipeItemInput(stack).setNBTMatchingCondition(
                     NBTMatcher.ANY,
-                    NBTCondition.create(NBTCondition.ANY.tagType, "Quality", 1L)));
+                    NBTCondition.create(NBTTagType.NUMBER, "Quality", 1L)));
         } else {
             this.inputs(new GTRecipeItemInput(stack).setNBTMatchingCondition(
                     NBTMatcher.EQUAL_TO,
-                    NBTCondition.create(NBTCondition.ANY.tagType, "Quality", (long) requiredQuality)));
+                    NBTCondition.create(NBTTagType.NUMBER, "Quality", (long) requiredQuality)));
         }
         return this;
     }
