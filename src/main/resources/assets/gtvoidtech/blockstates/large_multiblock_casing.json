@@ -57,6 +57,16 @@
         "textures": {
           "all": "gtvoidtech:blocks/tritanium_casing"
         }
+      },
+      "spectrometer_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/spectrometer_casing"
+        }
+      },
+      "magnetic_sector_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/magnetic_sector_casing"
+        }
       }
     }
   }

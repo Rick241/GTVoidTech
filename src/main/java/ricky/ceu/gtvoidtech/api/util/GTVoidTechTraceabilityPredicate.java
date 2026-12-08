@@ -6,6 +6,11 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.function.Supplier;
 
+import gregicality.multiblocks.common.block.GCYMMetaBlocks;
+import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
+import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.util.BlockInfo;
+import gregtech.common.blocks.BlockWireCoil;
 import net.minecraft.block.state.IBlockState;
 
 import gregtech.api.capability.IMufflerHatch;
@@ -18,11 +23,14 @@ import gregtech.common.blocks.MetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.BlockRotatableTierCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 
 @SuppressWarnings("unused")
 public final class GTVoidTechTraceabilityPredicate {
 
     private GTVoidTechTraceabilityPredicate() {}
+
+    public static int coilTemperature = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
 
     public static final MultiblockAbility<IMufflerHatch> BRONZE_MUFFLER_ABILITY = new MultiblockAbility<>(
             "vt_bronze_muffler");
@@ -75,19 +83,16 @@ public final class GTVoidTechTraceabilityPredicate {
     }
 
     public static TraceabilityPredicate minTempCoils(int minTemperature) {
-        IBlockState molyCoil = gregicality.multiblocks.common.block.GCYMMetaBlocks.UNIQUE_CASING
-                .getState(
-                        gregicality.multiblocks.common.block.blocks.BlockUniqueCasing.UniqueCasingType.MOLYBDENUM_DISILICIDE_COIL);
+        IBlockState graphite = VTMetaBlocks.VT_WIRE_COIL.getState(VTBlockWireCoil.CoilType.GRAPHITE_COIL);
 
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
-            if (state.equals(molyCoil) && 4500 >= minTemperature) {
-                blockWorldState.getMatchContext().set("CoilType",
-                        (gregtech.api.block.IHeatingCoilBlockStats) gregtech.common.blocks.BlockWireCoil.CoilType.RTM_ALLOY);
+            if (state.equals(graphite) && coilTemperature >= minTemperature) {
+                blockWorldState.getMatchContext().set("CoilType", BlockWireCoil.CoilType.RTM_ALLOY);
                 return true;
             }
-            if (state.getBlock() instanceof gregtech.common.blocks.BlockWireCoil) {
-                gregtech.api.block.IHeatingCoilBlockStats stats = ((gregtech.common.blocks.BlockWireCoil) state
+            if (state.getBlock() instanceof BlockWireCoil) {
+                IHeatingCoilBlockStats stats = ((BlockWireCoil) state
                         .getBlock()).getState(state);
                 if (stats.getCoilTemperature() >= minTemperature) {
                     blockWorldState.getMatchContext().set("CoilType", stats);
@@ -96,14 +101,14 @@ public final class GTVoidTechTraceabilityPredicate {
             }
             return false;
         }, () -> {
-            java.util.List<gregtech.api.util.BlockInfo> list = new java.util.ArrayList<>();
-            if (4500 >= minTemperature) {
-                list.add(new gregtech.api.util.BlockInfo(molyCoil, null));
+            java.util.List<BlockInfo> list = new java.util.ArrayList<>();
+            if (coilTemperature >= minTemperature) {
+                list.add(new BlockInfo(graphite, null));
             }
-            Arrays.stream(gregtech.common.blocks.BlockWireCoil.CoilType.values())
+            Arrays.stream(BlockWireCoil.CoilType.values())
                     .filter(c -> c.getCoilTemperature() >= minTemperature)
-                    .map(c -> new gregtech.api.util.BlockInfo(
-                            gregtech.common.blocks.MetaBlocks.WIRE_COIL.getState(c), null))
+                    .map(c -> new BlockInfo(
+                            MetaBlocks.WIRE_COIL.getState(c), null))
                     .forEach(list::add);
             return list.toArray(new gregtech.api.util.BlockInfo[0]);
         });
@@ -150,6 +155,8 @@ public final class GTVoidTechTraceabilityPredicate {
     public static TraceabilityPredicate fieldGenCasings() {
         return tieredCasing(() -> VTMetaBlocks.FIELD_GEN_CASING, FIELD_GEN_TIER_KEY);
     }
+
+
 
     public interface IFilterHatch {
 

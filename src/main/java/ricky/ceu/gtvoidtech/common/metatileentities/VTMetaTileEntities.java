@@ -35,9 +35,10 @@ public final class VTMetaTileEntities {
     public static VTVoidDustCollector VOID_DUST_COLLECTOR;
     public static MTEVoidFilterBlock VOID_FILTER_BLOCK;
     public static MTEVoidRiftScanner VOID_RIFT_SCANNER;
+    public static VTMassSpectrometer MASS_SPECTROMETER;
 
-    public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
-            1];
+    public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length - 1];
+
 
     /**
      * Бронзовый steam muffler (один, не массив тиров)
@@ -94,5 +95,9 @@ public final class VTMetaTileEntities {
                             true,
                             GTUtility.defaultTankSizeFunction));
         }
+
+        MASS_SPECTROMETER = registerMetaTileEntity(id++,
+                new VTMassSpectrometer(vtid("mass_spectrometer")));
+
     }
 }

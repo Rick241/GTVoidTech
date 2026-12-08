@@ -57,6 +57,7 @@ public class VTBedrockCrusher extends VTMultiblockController {
     private int bedrockLayers = 0;
     private boolean voidBreachOpen = false;
 
+
     public VTBedrockCrusher(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.BEDROCK_CRUSHER_RECIPES);
         this.recipeMapWorkable = new GCYMMultiblockRecipeLogic(this) {

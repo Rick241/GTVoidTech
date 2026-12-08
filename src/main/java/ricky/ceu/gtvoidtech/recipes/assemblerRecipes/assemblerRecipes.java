@@ -1,5 +1,6 @@
 package ricky.ceu.gtvoidtech.recipes.assemblerRecipes;
 
+import gregtech.common.metatileentities.MetaTileEntities;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -19,6 +20,7 @@ import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 
@@ -154,6 +156,40 @@ public class assemblerRecipes {
                 .outputs(VTMetaItems.VOID_POLLEN_FILTER.getStackForm())
                 .duration(200)
                 .EUt(GTValues.VA[GTValues.ZPM])
+                .buildAndRegister();
+
+        // Вакуумный корпус спектрометра (2 шт.)
+        RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
+                .input(OrePrefix.frameGt, Materials.Tritanium, 1)
+                .input(OrePrefix.plate, GCYMMaterials.HastelloyX, 4)
+                .input(OrePrefix.plate, VTMaterials.BoronDopedSiliconCarbide, 2)
+                .circuitMeta(6)
+                .outputs(VTMetaBlocks.LARGE_MULTIBLOCK_CASING.getItemVariant(
+                        VTBlockLargeMultiblockCasing.CasingType.SPECTROMETER_CASING, 2))
+                .duration(100)
+                .EUt(GTValues.VA[GTValues.ZPM])
+                .buildAndRegister();
+
+// Обмотка магнитного сектора (1 шт.)
+        RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
+                .input(OrePrefix.frameGt, Materials.Trinium, 1)
+                .input(OrePrefix.wireFine, Materials.UraniumRhodiumDinaquadide, 16)
+                .input(OrePrefix.plate, VTMaterials.Permendur, 4)
+                .fluidInputs(Materials.Helium.getFluid(1000))
+                .circuitMeta(6)
+                .outputs(VTMetaBlocks.LARGE_MULTIBLOCK_CASING.getItemVariant(
+                        VTBlockLargeMultiblockCasing.CasingType.MAGNETIC_SECTOR_CASING, 1))
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.UV])
+                .buildAndRegister();
+
+        RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
+                .input(OrePrefix.wireGtDouble, Materials.Graphite, 8)
+                .input(OrePrefix.foil, VTMaterials.SiliconCarbide, 8)
+                .fluidInputs(Materials.Argon.getFluid(1000))
+                .outputs(VTMetaBlocks.VT_WIRE_COIL.getItemVariant(VTBlockWireCoil.CoilType.GRAPHITE_COIL, 1))
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.HV])
                 .buildAndRegister();
     }
 }

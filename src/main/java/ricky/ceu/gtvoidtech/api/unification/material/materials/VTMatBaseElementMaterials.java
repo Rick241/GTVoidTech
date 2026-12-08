@@ -1,13 +1,22 @@
 package ricky.ceu.gtvoidtech.api.unification.material.materials;
 
 import static gregtech.api.GTValues.*;
+import static gregtech.api.recipes.RecipeMaps.BLAST_RECIPES;
+import static gregtech.api.recipes.RecipeMaps.DISTILLATION_RECIPES;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
+import static gregtech.api.unification.ore.OrePrefix.*;
+import static ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps.HOT_ISOSTATIC_FURNACE;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 
+import gregtech.api.fluids.FluidBuilder;
 import gregtech.api.items.metaitem.StandardMetaItem;
+import gregtech.api.recipes.GTRecipeHandler;
+import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.Material;
+import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.info.MaterialIconSet;
 import gregtech.api.unification.material.properties.BlastProperty;
 
@@ -203,8 +212,136 @@ public class VTMatBaseElementMaterials extends StandardMetaItem {
                 .dust()
                 .color(0x36424E)
                 .iconSet(MaterialIconSet.SHINY)
-                .flags(DISABLE_DECOMPOSITION)
+                .flags(DISABLE_DECOMPOSITION, GENERATE_PLATE)
                 .components(SiliconCarbide, 1, Boron, 1)
                 .build();
+
+        VTMaterials.platinum_group_leach = new Material.Builder(id++, vtid("platinum_group_leach"))
+                .liquid(new FluidBuilder().temperature(350))
+                .color(0xD4A017)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.palladium_enriched_solution = new Material.Builder(id++, vtid("palladium_enriched_solution"))
+                .liquid(new FluidBuilder().temperature(320))
+                .color(0xB85D19)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.rhodium_iridium_leach = new Material.Builder(id++, vtid("rhodium_iridium_leach"))
+                .liquid(new FluidBuilder().temperature(340))
+                .color(0x8B2635)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.ruthenium_tetroxide_gas = new Material.Builder(id++, vtid("ruthenium_tetroxide_gas"))
+                .gas(new FluidBuilder().temperature(380))
+                .color(0xC29B0C)
+                .components(Materials.Ruthenium, 1, Materials.Oxygen, 4)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.osmium_tetroxide_gas = new Material.Builder(id++, vtid("osmium_tetroxide_gas"))
+                .gas(new FluidBuilder().temperature(403))
+                .color(0x9BB0C1)
+                .components(Materials.Osmium, 1, Materials.Oxygen, 4)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.pgm_insoluble_residue = new Material.Builder(id++, vtid("pgm_insoluble_residue"))
+                .dust()
+                .color(0x3B3838)
+                .iconSet(MaterialIconSet.DULL)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.ammonium_hexachloroplatinate = new Material.Builder(id++, vtid("ammonium_hexachloroplatinate"))
+                .dust()
+                .color(0xF4D03F)
+                .iconSet(MaterialIconSet.FINE)
+                .components(Materials.Nitrogen, 2, Materials.Hydrogen, 8, Materials.Platinum, 1, Materials.Chlorine, 6)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.diamminedichloropalladium = new Material.Builder(id++, vtid("diamminedichloropalladium"))
+                .dust()
+                .color(0xE67E22)
+                .iconSet(MaterialIconSet.FINE)
+                .components(Materials.Palladium, 1, Materials.Nitrogen, 2, Materials.Hydrogen, 6, Materials.Chlorine, 2)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.ammonium_hexachloroiridate = new Material.Builder(id++, vtid("ammonium_hexachloroiridate"))
+                .dust()
+                .color(0x7B241C)
+                .iconSet(MaterialIconSet.FINE)
+                .components(Materials.Nitrogen, 2, Materials.Hydrogen, 8, Materials.Iridium, 1, Materials.Chlorine, 6)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.ammonium_hexachlororhodate = new Material.Builder(id++, vtid("ammonium_hexachlororhodate"))
+                .dust()
+                .color(0xC0392B)
+                .iconSet(MaterialIconSet.FINE)
+                .components(Materials.Nitrogen, 3, Materials.Hydrogen, 12, Materials.Rhodium, 1, Materials.Chlorine, 6)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.ammonium_hexachlororuthenate = new Material.Builder(id++, vtid("ammonium_hexachlororuthenate"))
+                .dust()
+                .color(0x5B2C6F)
+                .iconSet(MaterialIconSet.FINE)
+                .components(Materials.Nitrogen, 2, Materials.Hydrogen, 8, Materials.Ruthenium, 1, Materials.Chlorine, 6)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.sodium_osmate = new Material.Builder(id++, vtid("sodium_osmate"))
+                .dust()
+                .color(0x2E4053)
+                .iconSet(MaterialIconSet.FINE)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.NickelSulfate = new Material.Builder(id++, vtid("nickel_sulfate"))
+                .dust()
+                .fluid()
+                .color(0x27AE60)
+                .iconSet(MaterialIconSet.SHINY)
+                .components(Nickel, 1, Sulfur, 1, Oxygen, 4)
+                .flags(DECOMPOSITION_BY_ELECTROLYZING)
+                .build();
+
+        VTMaterials.platinum_sponge = new Material.Builder(id++, vtid("platinum_sponge"))
+                .dust()
+                .color(0xE5E7E9)
+                .iconSet(MaterialIconSet.SAND)
+                .components(Materials.Platinum, 1)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.iridium_sponge = new Material.Builder(id++, vtid("iridium_sponge"))
+                .dust()
+                .color(0xD5DBDB)
+                .iconSet(MaterialIconSet.SAND)
+                .components(Materials.Iridium, 1)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.rhodium_sponge = new Material.Builder(id++, vtid("rhodium_sponge"))
+                .dust()
+                .color(0xEAEDED)
+                .iconSet(MaterialIconSet.SAND)
+                .components(Materials.Rhodium, 1)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.osmium_sponge = new Material.Builder(id++, vtid("osmium_sponge"))
+                .dust()
+                .color(0x85929E)
+                .iconSet(MaterialIconSet.SAND)
+                .components(Materials.Osmium, 1)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
     }
 }

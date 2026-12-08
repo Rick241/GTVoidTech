@@ -39,7 +39,27 @@ public class VTMaterials {
     public static Material TantalumPentoxide;
     public static Material Permendur;
     public static Material BoronDopedSiliconCarbide;
-    public static Material vd;
+    public static Material Vd;
+    public static Material Unknown;
+    public static Material void_capture_gel;
+    public static Material void_saturated_gel;
+    public static Material platinum_group_leach;
+    public static Material palladium_enriched_solution;
+    public static Material rhodium_iridium_leach;
+    public static Material ruthenium_tetroxide_gas;
+    public static Material osmium_tetroxide_gas;
+    public static Material pgm_insoluble_residue;
+    public static Material ammonium_hexachloroplatinate;
+    public static Material diamminedichloropalladium;
+    public static Material ammonium_hexachloroiridate;
+    public static Material ammonium_hexachlororhodate;
+    public static Material ammonium_hexachlororuthenate;
+    public static Material sodium_osmate;
+    public static Material NickelSulfate;
+    public static Material platinum_sponge;
+    public static Material iridium_sponge;
+    public static Material rhodium_sponge;
+    public static Material osmium_sponge;
 
     // ==============Жидкости==================
     public static Material Silane;
@@ -49,8 +69,8 @@ public class VTMaterials {
         MetaItems.addOrePrefix(VTOrePrefix.vt_nanites);
 
         VTMatBaseElementMaterials.register();
-        VTNewUniqMaterials.register();
         VTSecondaryMaterials.register();
+        VTNewUniqMaterials.register();
     }
 
     public static void initChanges() {

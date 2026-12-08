@@ -1,5 +1,6 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
+import static gregtech.common.blocks.MetaBlocks.WIRE_COIL;
 import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 
 import java.util.ArrayList;
@@ -65,6 +66,7 @@ import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 
 public class VTHotIsostaticFurnace extends VTMultiblockController {
@@ -77,6 +79,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     public static final int FILTER_REGEN_INTERVAL = 100;
     public static final int AMBIENT_TEMP = 300;
     public static final long ENERGY_PER_PRESSURIZE = GTValues.VA[GTValues.EV];
+    public static int graphiteCoilTemperature = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
 
     // Характеристики рабочих газов камеры
     public enum GasProfile {
@@ -121,6 +124,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     private int purityDecayTimer = 0;
     private int filterRegenTimer = 0;
 
+    private boolean hasGraphiteCoil = false;
+
     public VTHotIsostaticFurnace(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.HOT_ISOSTATIC_FURNACE);
         this.recipeMapWorkable = new HIFRecipeLogic(this);
@@ -141,10 +146,14 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         if (coilTemperature >= 9000) coilCap = 100;
         else if (coilTemperature >= 7200) coilCap = 95;
         else if (coilTemperature >= 5400) coilCap = 90;
-        else if (coilTemperature >= 4500) coilCap = 80;
+        else if (coilTemperature >= graphiteCoilTemperature) coilCap = hasGraphiteCoil ? 85 : 80;
 
         if (activeGas != GasProfile.NONE) {
-            return Math.min(coilCap, activeGas.maxGasPurity);
+            int gasCap = activeGas.maxGasPurity;
+            if (hasGraphiteCoil && activeGas == GasProfile.NITROGEN) {
+                gasCap -= 10; // Графит при нагреве в азоте теряет чистоту атмосферы
+            }
+            return Math.min(coilCap, gasCap);
         }
         return coilCap;
     }
@@ -155,10 +164,11 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         this.casingTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.HIF_CASING_TIER_KEY, 0);
 
         Object coilType = context.get("CoilType");
+        this.hasGraphiteCoil = (coilType == ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil.CoilType.GRAPHITE_COIL);
         if (coilType instanceof IHeatingCoilBlockStats) {
             this.coilTemperature = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
         } else {
-            this.coilTemperature = 4500;
+            this.coilTemperature = graphiteCoilTemperature;
         }
 
         if (this.targetPressure > getMaxPressure()) this.targetPressure = getMaxPressure();
@@ -191,6 +201,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         this.coilTemperature = 0;
         this.casingTier = 0;
         this.pressurizingMode = false;
+        this.hasGraphiteCoil = false;
     }
 
     // ======================== Логика камеры (Давление, Температура, Газы) ========================
@@ -259,6 +270,9 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         if (currentTemperature == targetTemperature) return;
 
         double gasMult = activeGas != GasProfile.NONE ? activeGas.thermalMultiplier : 1.0;
+        if (hasGraphiteCoil && activeGas != GasProfile.NONE && activeGas != GasProfile.NITROGEN) {
+            gasMult *= 1.25;
+        }
         int step = Math.max(5, (int) Math.round(15 * gasMult));
 
         if (currentTemperature < targetTemperature) {
@@ -629,7 +643,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
                 .where('G', states(getGlassState()))
                 .where('H', states(getHydraulicPressState()))
                 .where('P', states(getPressPipeState()))
-                .where('K', GTVoidTechTraceabilityPredicate.minTempCoils(4500))
+                .where('K', GTVoidTechTraceabilityPredicate.minTempCoils(graphiteCoilTemperature))
                 .where('#', air())
                 .build();
     }
@@ -721,6 +735,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         buf.writeInt(coilTemperature);
         buf.writeInt(targetPressure);
         buf.writeInt(targetTemperature);
+        buf.writeBoolean(this.hasGraphiteCoil);
     }
 
     @Override
@@ -730,6 +745,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         this.coilTemperature = buf.readInt();
         this.targetPressure = buf.readInt();
         this.targetTemperature = buf.readInt();
+        this.hasGraphiteCoil = buf.readBoolean();
         if (getWorld() != null) {
             scheduleRenderUpdate();
         }
@@ -740,17 +756,18 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
         ArrayList<MultiblockShapeInfo> shapeInfo = new ArrayList<>();
         IBlockState[] casingTiers = GTVoidTechTraceabilityPredicate.getHIFPressureCasings();
 
-        // Внутри getMatchingShapes():
+        IBlockState graphiteCoil = VTMetaBlocks.VT_WIRE_COIL.getState(
+                ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil.CoilType.GRAPHITE_COIL);
         IBlockState molyCoil = GCYMMetaBlocks.UNIQUE_CASING.getState(
                 BlockUniqueCasing.UniqueCasingType.MOLYBDENUM_DISILICIDE_COIL);
 
         IBlockState[] coils = {
-                molyCoil,
-                molyCoil,
-                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.HSS_G),
-                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.NAQUADAH),
-                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.TRINIUM),
-                MetaBlocks.WIRE_COIL.getState(BlockWireCoil.CoilType.TRITANIUM)
+                VTMetaBlocks.VT_WIRE_COIL.getState(VTBlockWireCoil.CoilType.GRAPHITE_COIL),
+                WIRE_COIL.getState(BlockWireCoil.CoilType.RTM_ALLOY),
+                WIRE_COIL.getState(BlockWireCoil.CoilType.HSS_G),
+                WIRE_COIL.getState(BlockWireCoil.CoilType.NAQUADAH),
+                WIRE_COIL.getState(BlockWireCoil.CoilType.TRINIUM),
+                WIRE_COIL.getState(BlockWireCoil.CoilType.TRITANIUM)
         };
 
         for (int i = 0; i < casingTiers.length; i++) {
@@ -771,10 +788,10 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
                     .where('P', getPressPipeState())
                     .where('K', coil)
                     .where('#', net.minecraft.init.Blocks.AIR.getDefaultState())
-                    .where('E', MetaTileEntities.ENERGY_INPUT_HATCH[GTValues.EV + Math.min(i, 4)], EnumFacing.SOUTH)
-                    .where('I', MetaTileEntities.ITEM_IMPORT_BUS[GTValues.EV], EnumFacing.SOUTH)
-                    .where('O', MetaTileEntities.ITEM_EXPORT_BUS[GTValues.EV], EnumFacing.SOUTH)
-                    .where('F', MetaTileEntities.FLUID_IMPORT_HATCH[GTValues.EV], EnumFacing.SOUTH)
+                    .where('E', MetaTileEntities.ENERGY_INPUT_HATCH[GTValues.LV + Math.min(i, 4)], EnumFacing.SOUTH)
+                    .where('I', MetaTileEntities.ITEM_IMPORT_BUS[GTValues.LV], EnumFacing.SOUTH)
+                    .where('O', MetaTileEntities.ITEM_EXPORT_BUS[GTValues.LV], EnumFacing.SOUTH)
+                    .where('F', MetaTileEntities.FLUID_IMPORT_HATCH[GTValues.LV], EnumFacing.SOUTH)
                     .where('M', MetaTileEntities.MAINTENANCE_HATCH, EnumFacing.SOUTH);
 
             shapeInfo.add(builder.build());

@@ -21,6 +21,7 @@ import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.network.IGuiHandler;
 import net.minecraftforge.registries.IForgeRegistry;
 
@@ -47,29 +48,46 @@ import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
+import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 import ricky.ceu.gtvoidtech.loaders.recipe.VTDisassemblerRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTComponentCasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTRecipes;
 
-@Mod.EventBusSubscriber(modid = GTVoidTech.MODID)
+@Mod.EventBusSubscriber(modid = "gtvoidtech")
 public abstract class CommonProxy implements IGuiHandler {
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        // Проверяем только в конце серверного тика и раз в секунду (каждые 20 тиков)
+        if (event.phase != TickEvent.Phase.END || event.player.world.isRemote) {
+            return;
+        }
+        if (event.player.ticksExisted % 20 == 0) {
+            VoidHazardBehavior.checkPlayerInventory(event.player);
+        }
+    }
 
     public void preInit() {
         VTMetaItems.init();
         VTRecipeMaps.init();
         VTMetaBlocks.init();
         VTMetaTileEntities.init();
+
+        for (VTBlockWireCoil.CoilType type : VTBlockWireCoil.CoilType.values()) {
+            gregtech.api.GregTechAPI.HEATING_COILS.put(VTMetaBlocks.VT_WIRE_COIL.getState(type), type);
+        }
     }
 
     public void init() {
-        VTBedrockCrusherRecipes.init();         // Класс с инициализацией рецептов мультиблоков
-        VTAirCollectorRecipes.init();           // Класс с инициализацией рецептов мультиблоков
-        VTComponentCasingRecipes.init();        // Класс с инициализацией рецептов мультиблоков
-        // Регистрация в CommonProxy.init() (если установлен The One Probe):
+        VTBedrockCrusherRecipes.init();
+        VTAirCollectorRecipes.init();
+        VTComponentCasingRecipes.init();
+
         if (Loader.isModLoaded("theoneprobe")) {
             TheOneProbe.theOneProbeImp.registerProvider(new IProbeInfoProvider() {
 
@@ -112,6 +130,7 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(VTMetaBlocks.EMITTER_CASING);
         registry.register(VTMetaBlocks.SENSOR_CASING);
         registry.register(VTMetaBlocks.FIELD_GEN_CASING);
+        event.getRegistry().register(VTMetaBlocks.VT_WIRE_COIL);
     }
 
     // ==================Регистрация блоков типа ItemBlock===//
@@ -130,6 +149,7 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(createItemBlock(VTMetaBlocks.EMITTER_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.SENSOR_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.FIELD_GEN_CASING, VariantItemBlock::new));
+        event.getRegistry().register(createItemBlock(VTMetaBlocks.VT_WIRE_COIL, VariantItemBlock::new));
     }
 
     @SubscribeEvent
@@ -149,7 +169,7 @@ public abstract class CommonProxy implements IGuiHandler {
         GregTechAPI.materialManager.createRegistry(GTVoidTech.MODID);
     }
 
-    @SubscribeEvent()
+    @SubscribeEvent(priority = EventPriority.LOW)
     public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
         GTVTLog.info("GTVoidTech debug - Registering Recipes");
         VTRecipes.init();

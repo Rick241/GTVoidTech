@@ -40,7 +40,7 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void foils() {
-        Material[] materials = { Materials.Graphene };
+        Material[] materials = { Materials.Graphene, SiliconCarbide };
 
         setFlags(materials, GENERATE_FOIL);
     }

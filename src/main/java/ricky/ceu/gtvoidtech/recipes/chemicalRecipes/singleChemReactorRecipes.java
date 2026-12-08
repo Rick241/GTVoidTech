@@ -5,7 +5,11 @@ import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
+import gregtech.api.GTValues;
 import gregtech.api.recipes.RecipeMaps;
+import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.ore.OrePrefix;
+import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 
 public class singleChemReactorRecipes {
 
@@ -63,7 +67,8 @@ public class singleChemReactorRecipes {
                 .buildAndRegister();
 
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
-                .duration(200).EUt(VA[HV])
+                .duration(200)
+                .EUt(VA[HV])
                 .input(dust, Graphite, 4)
                 .input(dust, SodiumBisulfate, 2)
                 .fluidInputs(SulfuricAcid.getFluid(2000))
@@ -74,7 +79,8 @@ public class singleChemReactorRecipes {
                 .buildAndRegister();
 
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
-                .duration(160).EUt(VA[HV])
+                .duration(160)
+                .EUt(VA[HV])
                 .input(dust, Graphite, 2)
                 .fluidInputs(NitrationMixture.getFluid(2000))
                 .circuitMeta(1)
@@ -84,7 +90,8 @@ public class singleChemReactorRecipes {
 
         // Оксид графена + Водород -> Чистый Графен + Вода
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
-                .duration(120).EUt(VA[HV])
+                .duration(120)
+                .EUt(VA[HV])
                 .input(dust, GrapheneOxide, 1)
                 .fluidInputs(Hydrogen.getFluid(2000))
                 .circuitMeta(1)
@@ -94,7 +101,8 @@ public class singleChemReactorRecipes {
 
         // ============Получение триметилгаллия============
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
-                .duration(160).EUt(VA[HV])
+                .duration(160)
+                .EUt(VA[HV])
                 .input(dust, Gallium, 1)
                 .fluidInputs(Chloromethane.getFluid(3000))
                 .circuitMeta(1)
@@ -103,12 +111,24 @@ public class singleChemReactorRecipes {
                 .buildAndRegister();
 
         RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
-                .duration(140).EUt(VA[EV])
+                .duration(140)
+                .EUt(VA[EV])
                 .fluidInputs(Trimethylgallium.getFluid(1000))
                 .fluidInputs(Ammonia.getFluid(1000))
                 .circuitMeta(1)
                 .output(dust, GalliumNitride, 2)
                 .fluidOutputs(Methane.getFluid(3000))
+                .buildAndRegister();
+
+        // Синтез Улавливающего геля пустоты (1000 мБ)
+        RecipeMaps.CHEMICAL_RECIPES.recipeBuilder()
+                .input(OrePrefix.dust, Materials.SiliconeRubber, 1)
+                .fluidInputs(Materials.Glycerol.getFluid(1000))
+                .fluidInputs(Materials.DistilledWater.getFluid(1000))
+                .circuitMeta(4)
+                .fluidOutputs(VTMaterials.void_capture_gel.getFluid(1000))
+                .duration(200)
+                .EUt(GTValues.VA[GTValues.EV])
                 .buildAndRegister();
     }
 }

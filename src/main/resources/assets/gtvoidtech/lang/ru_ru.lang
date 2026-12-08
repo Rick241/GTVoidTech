@@ -1,12 +1,15 @@
-
 # ==========================================
 # Вкладка креативного меню
 # ==========================================
+itemGroup.gtvoidtech=GT:Void Tech
 itemGroup.GT:Void Tech=GT:Void Tech
 
 # ==========================================
 # Материалы и жидкости
 # ==========================================
+gtvoidtech.material.vd=Эфир пустоты
+gtvoidtech.material.vd_identified=Стабилизированный эфир пустоты
+gtvoidtech.material.unknown=Неизвестная пустотная пыль
 gtvoidtech.material.vda=VDA Сплав
 gtvoidtech.material.bedrock_dust=Пыль коренной породы
 gtvoidtech.material.silicon_carbide=Карбид кремния
@@ -34,6 +37,28 @@ gtvoidtech.material.hight_pressure_air=Воздух высокого давле�
 gtvoidtech.material.hipressure_argon=Аргон высокого давления
 gtvoidtech.material.dirty_argon=Загрязнённый аргон
 gtvoidtech.material.fluid_carbon=Жидкий углерод
+gtvoidtech.material.void_capture_gel=Улавливающий гель пустоты
+gtvoidtech.material.void_saturated_gel=Насыщенный пустотный гель
+gtvoidtech.material.nickel_sulfate=Сульфат никеля
+gtvoidtech.material.platinum_sponge=Платиновая губка
+gtvoidtech.material.iridium_sponge=Иридиевая губка
+gtvoidtech.material.rhodium_sponge=Родиевая губка
+gtvoidtech.material.osmium_sponge=Осмиевая губка
+
+
+# Платиновая линия (МПГ)
+gtvoidtech.material.platinum_group_leach=Выщелачивающий раствор МПГ
+gtvoidtech.material.palladium_enriched_solution=Палладиевый маточный раствор
+gtvoidtech.material.rhodium_iridium_leach=Родиево-иридиевый раствор
+gtvoidtech.material.ruthenium_tetroxide_gas=Тетроксид рутения
+gtvoidtech.material.osmium_tetroxide_gas=Тетроксид осмия
+gtvoidtech.material.pgm_insoluble_residue=Нерастворимый остаток МПГ
+gtvoidtech.material.ammonium_hexachloroplatinate=Гексахлороплатинат аммония
+gtvoidtech.material.diamminedichloropalladium=Дихлородиамминпалладий
+gtvoidtech.material.ammonium_hexachloroiridate=Гексахлороиридат аммония
+gtvoidtech.material.ammonium_hexachlororhodate=Гексахлорородат аммония
+gtvoidtech.material.ammonium_hexachlororuthenate=Гексахлорорутенат аммония
+gtvoidtech.material.sodium_osmate=Осмат натрия
 
 # ==========================================
 # Предметы, осколки бедрока и компоненты
@@ -41,6 +66,16 @@ gtvoidtech.material.fluid_carbon=Жидкий углерод
 metaitem.void_core.name=Пустотное ядро
 metaitem.dustVda.name=VDA (Сплав пустотной пыли)
 metaitem.carbid_tungsten_grinder.name=Дробящий диск из карбида вольфрама
+
+# Фильтр пустотной пыльцы
+metaitem.void_pollen_filter.name=Фильтр сбора пустотной пыльцы
+metaitem.void_pollen_filter.tooltip.1=Улавливает мельчайшие частицы пустотной пыльцы из разлома коренной породы
+metaitem.void_pollen_filter.durability=Прочность: §a%s§7 / %s
+
+# Герметичные контейнеры
+metaitem.sealed_steel_canister.name=Герметичный стальной баллон
+metaitem.sealed_tungsten_canister.name=Карбид-вольфрамовый криоконтейнер
+metaitem.sealed_vda_canister.name=Контейнер из VDA
 
 # Осколки и пыль коренной породы
 metaitem.macerated_bedrock_debris.name=Дробленая куча коренной породы
@@ -94,6 +129,8 @@ item.gtvoidtech.hazmat.tooltip.durability=Прочность:
 effect.gtvoidtech.abrasive_cloud=Абразивное облако
 death.attack.abrasive_cloud=%1$s вдохнул смертоносную абразивную пыль Пустоты
 death.attack.void_hazard=%1$s был поглощён нестабильной материей Пустоты
+gtvoidtech.msg.toxic_leak=УТЕЧКА! Опасный газ прожигает обычную капсулу — используйте герметичный контейнер!
+death.attack.gtvoidtech.toxic_leak=%1$s погиб от утечки ядовитого газа из негерметичной ёмкости
 
 # ==========================================
 # Одноблочные машины и многоблоки
@@ -110,17 +147,30 @@ gtvoidtech.machine.disassembler.uv.name=Совершенный разборщи�
 
 # Контроллеры многоблоков
 gtvoidtech.machine.bedrock_crusher.name=Крушитель коренной породы
-gtvoidtech.machine.bedrock_crusher.description1=Ломает Коренную породу под собой. §cВНИМАНИЕ!§f После того как вся коренная порода сломается, работа прекратится! Дальше вам требуется структуру разобрать и на её месте установить Коллектор пустотной пыли.
+gtvoidtech.machine.bedrock_crusher.description1=Ломает Коренную породу под собой. §cВНИМАНИЕ!§f После того как вся коренная порода сломается, работа прекратится! Дальше вам требуется структуру разобрать и на её месте установить Коллектор пыли пустоты.
 gtvoidtech.machine.bedrock_crusher.description2=§eПринимает§r только:§r §cZPM§r
 gtvoidtech.machine.bedrock_crusher.description3=Не принимает параллели!
 
+gtvoidtech.machine.void_dust_collector.name=Коллектор пыли пустоты
+gtvoidtech.machine.void_dust_collector.tooltip.1=Насыщает улавливающий гель частицами из открытого разлома коренной породы (1000 мБ / 60 сек, UV)
+gtvoidtech.machine.void_dust_collector.tooltip.2=Требует 6 блоков фильтров, 12 вентиляционных блоков и Улавливающий гель пустоты
+
 gtvoidtech.machine.air_compressor.name=Нагнетатель давления
 gtvoidtech.machine.pressure_booster.name=Нагнетатель давления
+
 gtvoidtech.machine.thermal_isostatic_furnace.name=Изостатическая печь
+gtvoidtech.machine.thermal_isostatic_furnace.tooltip.1=Спекает и прокаливает материалы под сверхвысоким давлением и температурой
+gtvoidtech.machine.thermal_isostatic_furnace.tooltip.2=Максимальное давление зависит от тира обшивки (от 50 до 1000 бар), а чистота — от катушек
+
 gtvoidtech.machine.advanced_chemical_reactor.name=Усовершенствованный Химический Реактор
 gtvoidtech.machine.advanced_steam_large_oven.name=Усовершенствованная Бронзовая Паровая Печь
 
-# Люки (Hatches)
+gtvoidtech.machine.mass_spectrometer.name=Масс-спектрометр
+gtvoidtech.machine.mass_spectrometer.tooltip.1=Ионизирует неизвестные образцы в плазме аргона и разделяет изотопы в магнитном секторе
+gtvoidtech.machine.mass_spectrometer.tooltip.2=Требует Сферу данных и вычислительную мощность 450 CWU/t для деконволюции спектра
+gtvoidtech.machine.mass_spectrometer.tooltip.3=Преобразует неопознанные пустотные материалы в стабильные элементы
+
+# Люки и части многоблоков
 gtvoidtech.machine.bronze_muffler.name=Бронзовый выпускной паровой люк
 
 gtvoidtech.machine.pattern_hatch.name=МЭ-люк шаблонов
@@ -131,18 +181,28 @@ gtvoidtech.machine.pattern_hatch.tooltip.3=Автоматически выста
 gtvoidtech.machine.filter_hatch.name=Фильтрующий люк
 gtvoidtech.machine.filter_hatch.tooltip=Удерживает сменные фильтры для очистки газа и улавливания пустотной пыли
 
-# Названия карт рецептов (JEI)
+gtvoidtech.machine.void_filter_block.name=Блок пустотного фильтра
+gtvoidtech.machine.void_rift_scanner.name=Сканер пустотного разлома
+gtvoidtech.machine.void_rift_scanner.tooltip.1=Сканирует 5 блоков строго под собой на наличие сквозного прохода в Пустоту
+gtvoidtech.machine.void_rift_scanner.tooltip.2=Используется в Крушителе коренной породы и Коллекторе пыли пустоты
+
+#Названия карт рецептов (JEI)
+
 vt_disassembler=Разборщик
 recipemap.vt_disassembler.name=Рецепты разборщика
 recipemap.bedrock_crusher.name=Рецепты Крушителя коренной породы
 recipemap.hot_isostatic_furnace.name=Рецепты Изостатической печи
+recipemap.mass_spectrometer.name=Рецепты Масс-спектрометра
+recipemap.chemical_plant.name=Химический завод
 
-# ==========================================
-# Интерфейс многоблоков (GUI) и ошибки сборки
-# ==========================================
+
+#Интерфейс многоблоков (GUI) и ошибки сборки
+
+
 gtvoidtech.multiblock.pattern.error.tiered_casing=Все тировые корпусные компоненты в структуре должны быть одного уровня!
 gtvoidtech.casing.tier=Уровень компонента: %s
 
+#Тиры модулей
 gtvoidtech.gui.motor_tier=Уровень мотора
 gtvoidtech.gui.duration=длительности
 gtvoidtech.gui.comp.motor=Уровень мотора
@@ -155,18 +215,29 @@ gtvoidtech.gui.comp.sensor=Уровень сенсора
 gtvoidtech.gui.comp.field_gen=Уровень генератора поля
 gtvoidtech.gui.comp.summary=Итог модулей: %s время, %s EU/t
 
-# Filter Hatch GUI
+#Filter Hatch GUI
 gtvoidtech.gui.filter_hatch.empty=Фильтр не установлен
 gtvoidtech.gui.filter_hatch.status=Фильтр: Ур. %s (Эффективность: %s%%)
 
-# Bedrock Crusher GUI
+#Bedrock Crusher GUI
 gtvoidtech.gui.bedrock.layers=Слоёв бедрока
 gtvoidtech.gui.bedrock.found=Бедрок найден:
 gtvoidtech.gui.bedrock.not_found=Бедрок не найден
 gtvoidtech.gui.bedrock.destroyed=Сломано
 gtvoidtech.gui.bedrock.need_fluid=Нужен Drilling Fluid (1000 mB) во входном люке
+gtvoidtech.gui.void_collector.rift_open=Разлом Пустоты открыт
+gtvoidtech.gui.void_collector.rift_blocked=Ошибка: под структурой осталась коренная порода!
+gtvoidtech.gui.void_collector.filter_ok=Все 6 блоков фильтров активны
+gtvoidtech.gui.void_collector.filter_missing=Ошибка: в одном из 6 блоков закончились фильтры!
+gtvoidtech.gui.void_collector.no_gel=Ожидание: требуется 1000 мБ Улавливающего геля пустоты!
+gtvoidtech.gui.void_collector.buffer_full=Ожидание: выходной жидкостный люк заполнен!
+gtvoidtech.gui.void_collector.no_energy=Недостаточно энергии!
 
-# Hot Isostatic Furnace GUI & Recipes
+#Mass Spectrometer GUI
+gtvoidtech.gui.mass_spectrometer.cwut=Вычисления: %s / %s CWU/t
+gtvoidtech.gui.mass_spectrometer.no_computation=Нет входящего потока CWU/t от оптической сети!
+
+#Hot Isostatic Furnace GUI & Recipes
 gtvoidtech.gui.hif.pressurize=Нагнетать
 gtvoidtech.gui.hif.pressurize.tooltip=Переключить режим нагнетания давления
 gtvoidtech.gui.hif.pressurize.tooltip.enabled=Нагнетание давления: ВКЛ (нажмите, чтобы начать сброс газа)
@@ -179,33 +250,38 @@ gtvoidtech.gui.hif.mode.on=ВКЛ
 gtvoidtech.gui.hif.mode.off=ВЫКЛ
 gtvoidtech.gui.hif.dumping=Слив газа в выходной люк...
 gtvoidtech.gui.hif.purity_decaying=Чистота падает (нет давления)
-
+gtvoidtech.gui.hif.slider.pressure=Целевое давление: %s бар
+gtvoidtech.gui.hif.slider.temp=Целевая температура: %s K
+gtvoidtech.gui.hif.msg.no_structure=Структура не собрана!
+gtvoidtech.gui.hif.msg.purity_gain=Полный цикл давления завершён! Чистота повышена на +%s%% (текущая: %s%%)
 gtvoidtech.recipe.hif.pressure=Требуемое давление: %s
 gtvoidtech.recipe.hif.quality=Чистота газа: %s
 gtvoidtech.recipe.hif.temperature=Температура: %sK
+gtvoidtech.recipe.hif.deviation_allowed=Допускается отклонение давления (до 30%%)
+#Обшивки, катушки и уникальные блоки
 
-# ==========================================
-# Обшивки и уникальные блоки
-# ==========================================
 gtvoidtech.tooltip.quality.poor=Низкое качество
 gtvoidtech.tooltip.quality.good=Высокое качество
-
+gtvoidtech.tooltip.quality.ultra=Сверхвысокое качество (Ур. %s)
 tile.multiblock_casing.vda_casing.name=VDA Корпус
 tile.multiblock_casing.plasma_injector.name=Корпус Инжектора плазмы
 tile.multiblock_casing.bedrock_crusher_casing.name=Корпус Крушителя коренной породы
 tile.multiblock_casing.bedrock_collector_casing.name=Корпус Пустотного коллектора
-tile.multiblock_casing.hot_isostatic_pressurization_casing.name=Высокотемпературный изостатический корпусИспользуйте код с осторожностью.
+tile.multiblock_casing.hot_isostatic_pressurization_casing.name=Высокотемпературный изостатический корпус
 tile.multiblock_casing.air_collector.name=Воздухозаборник
 tile.multiblock_casing.maraging_steel.name=Сверхпрочный каркас Марагеновой стали
 tile.multiblock_casing.hastelloy_x_casing.name=Каркас Хастеллой X
 tile.multiblock_casing.alumina_isolating_casing.name=Устойчивый изоляционный каркас
 tile.multiblock_casing.hsla_steel_casing.name=HSLA каркас
+tile.multiblock_casing.spectrometer_casing.name=Вакуумный корпус спектрометра
+tile.multiblock_casing.magnetic_sector_casing.name=Обмотка магнитного сектора
 tile.uniq_casint.frame.name=Каркас
 tile.uniq_casing.hydraulic_press.name=Блок Нагнетателя давления
 tile.uniq_casing.press_pipe.name=Труба Нагнетателя давления
+tile.active_component_casing.vent_casing_1.name=Тританиевый Блок Воздуходува
+tile.vt_wire_coil.graphite_coil.name=Графитовая нагревательная катушка
 
-
-
+#Подсказки тировых модульных каркасов
 tile.motor_casing.tooltip.plus=Ускоряет выполнение рецептов на 10% за тир (мультипликативно)
 tile.motor_casing.tooltip.minus=Увеличивает потребление EU/t на 5% за тир
 tile.piston_casing.tooltip.plus=Даёт +2 параллельных рецепта за тир
@@ -223,8 +299,7 @@ tile.sensor_casing.tooltip.minus=Ограничивает максимальну
 tile.field_gen_casing.tooltip.plus=Открывает высокотировые рецепты и снижает EU/t на 8% за тир
 tile.field_gen_casing.tooltip.minus=Требует стабилизации высокого напряжения
 
-
-
+#Моторные каркасы
 tile.motor_casing.lv.name=Моторный каркас LV
 tile.motor_casing.mv.name=Моторный каркас MV
 tile.motor_casing.hv.name=Моторный каркас HV
@@ -240,8 +315,7 @@ tile.motor_casing.uxv.name=Моторный каркас UXV
 tile.motor_casing.opv.name=Моторный каркас OpV
 tile.motor_casing.max.name=Моторный каркас MAX
 
-
-
+#Поршневые каркасы
 tile.piston_casing.lv.name=Поршневой каркас LV
 tile.piston_casing.mv.name=Поршневой каркас MV
 tile.piston_casing.hv.name=Поршневой каркас HV
@@ -257,8 +331,7 @@ tile.piston_casing.uxv.name=Поршневой каркас UXV
 tile.piston_casing.opv.name=Поршневой каркас OpV
 tile.piston_casing.max.name=Поршневой каркас MAX
 
-
-
+#Помповые каркасы
 tile.pump_casing.lv.name=Помповый каркас LV
 tile.pump_casing.mv.name=Помповый каркас MV
 tile.pump_casing.hv.name=Помповый каркас HV
@@ -274,8 +347,7 @@ tile.pump_casing.uxv.name=Помповый каркас UXV
 tile.pump_casing.opv.name=Помповый каркас OpV
 tile.pump_casing.max.name=Помповый каркас MAX
 
-
-
+#Конвейерные каркасы
 tile.conveyor_casing.lv.name=Конвейерный каркас LV
 tile.conveyor_casing.mv.name=Конвейерный каркас MV
 tile.conveyor_casing.hv.name=Конвейерный каркас HV
@@ -291,8 +363,7 @@ tile.conveyor_casing.uxv.name=Конвейерный каркас UXV
 tile.conveyor_casing.opv.name=Конвейерный каркас OpV
 tile.conveyor_casing.max.name=Конвейерный каркас MAX
 
-
-
+#Манипуляторные каркасы
 tile.robot_arm_casing.lv.name=Манипуляторный каркас LV
 tile.robot_arm_casing.mv.name=Манипуляторный каркас MV
 tile.robot_arm_casing.hv.name=Манипуляторный каркас HV
@@ -308,8 +379,7 @@ tile.robot_arm_casing.uxv.name=Манипуляторный каркас UXV
 tile.robot_arm_casing.opv.name=Манипуляторный каркас OpV
 tile.robot_arm_casing.max.name=Манипуляторный каркас MAX
 
-
-
+#Эмиттерные каркасы
 tile.emitter_casing.lv.name=Эмиттерный каркас LV
 tile.emitter_casing.mv.name=Эмиттерный каркас MV
 tile.emitter_casing.hv.name=Эмиттерный каркас HV
@@ -325,8 +395,7 @@ tile.emitter_casing.uxv.name=Эмиттерный каркас UXV
 tile.emitter_casing.opv.name=Эмиттерный каркас OpV
 tile.emitter_casing.max.name=Эмиттерный каркас MAX
 
-
-
+#Сенсорные каркасы
 tile.sensor_casing.lv.name=Сенсорный каркас LV
 tile.sensor_casing.mv.name=Сенсорный каркас MV
 tile.sensor_casing.hv.name=Сенсорный каркас HV
@@ -342,8 +411,7 @@ tile.sensor_casing.uxv.name=Сенсорный каркас UXV
 tile.sensor_casing.opv.name=Сенсорный каркас OpV
 tile.sensor_casing.max.name=Сенсорный каркас MAX
 
-
-
+#Поле-генераторные каркасы
 tile.field_gen_casing.lv.name=Поле-генераторный каркас LV
 tile.field_gen_casing.mv.name=Поле-генераторный каркас MV
 tile.field_gen_casing.hv.name=Поле-генераторный каркас HV
@@ -358,54 +426,3 @@ tile.field_gen_casing.uiv.name=Поле-генераторный каркас UI
 tile.field_gen_casing.uxv.name=Поле-генераторный каркас UXV
 tile.field_gen_casing.opv.name=Поле-генераторный каркас OpV
 tile.field_gen_casing.max.name=Поле-генераторный каркас MAX
-
-# Слайдеры и свойства рецептов Изостатической печи (HIF)
-gtvoidtech.gui.hif.slider.pressure=Целевое давление: %s бар
-gtvoidtech.gui.hif.slider.temp=Целевая температура: %s K
-gtvoidtech.recipe.hif.deviation_allowed=Допускается отклонение давления (до 30%%)
-
-
-gtvoidtech.tooltip.quality.ultra=Сверхвысокое качество (Ур. %s)
-
-
-# Сообщения чата HIF
-gtvoidtech.gui.hif.msg.no_structure=Структура не собрана!
-gtvoidtech.gui.hif.msg.purity_gain=Полный цикл давления завершён! Чистота повышена на +%s%% (текущая: %s%%)
-gtvoidtech.machine.thermal_isostatic_furnace.tooltip.1=Спекает и прокаливает материалы под сверхвысоким давлением и температурой
-gtvoidtech.machine.thermal_isostatic_furnace.tooltip.2=Максимальное давление зависит от тира обшивки (от 5 до 1000 бар), а чистота — от катушек
-
-
-gtvoidtech.machine.void_rift_scanner.name=Сканер пустотного разлома
-gtvoidtech.machine.void_rift_scanner.tooltip.1=Сканирует 5 блоков строго под собой на наличие сквозного прохода в Пустоту
-gtvoidtech.machine.void_rift_scanner.tooltip.2=Используется в Крушителе коренной породы и Коллекторе пустотной пыли
-
-
-metaitem.sealed_steel_canister.name=Герметичный стальной баллон
-metaitem.sealed_tungsten_canister.name=Карбид-вольфрамовый криоконтейнер
-metaitem.sealed_vda_canister.name=Контейнер из Vda
-gtvoidtech.msg.toxic_leak=УТЕЧКА! Опасный газ прожигает обычную капсулу — используйте герметичный контейнер!
-death.attack.gtvoidtech.toxic_leak=%1$s погиб от утечки ядовитого газа из негерметичной ёмкости
-
-
-gtvoidtech.machine.void_dust_collector.name=Коллектор эфира пустоты
-gtvoidtech.machine.void_dust_collector.tooltip.1=Вытягивает крошку пустотной пыли из открытого разлома коренной породы (1 крошка / 60 сек, UV)
-gtvoidtech.machine.void_dust_collector.tooltip.2=Требует 6 блоков фильтров, 6 вентиляционных блоков и свободное место в накопителе (3x3)
-gtvoidtech.machine.void_filter_block.name=Блок пустотного фильтра
-tile.active_component_casing.vent_casing_1.name=Тританиевый Блок Воздуходува
-
-gtvoidtech.gui.void_collector.rift_open=Разлом Пустоты открыт
-gtvoidtech.gui.void_collector.rift_blocked=Ошибка: под структурой осталась коренная порода!
-gtvoidtech.gui.void_collector.filter_ok=Все 6 блоков фильтров активны
-gtvoidtech.gui.void_collector.filter_missing=Ошибка: в одном из 6 блоков закончились фильтры!
-
-
-Field Generators=gtvoidtech.gui.void_collector.buffer_full=Ожидание: накопитель пустотной пыли заполнен!
-
-metaitem.void_pollen_filter.name=Фильтр сбора пустотной пыльцы
-metaitem.void_pollen_filter.tooltip.1=Улавливает мельчайшие частицы пустотной пыльцы из разлома коренной породы
-
-gtvoidtech.material.vd=Эфир пустоты
-
-metaitem.void_pollen_filter.durability=Прочность: §a%s§7 / %s
-
-gtvoidtech.gui.void_collector.no_energy=Недостаточно энергии!

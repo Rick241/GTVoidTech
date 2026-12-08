@@ -37,6 +37,10 @@ public class VTMetaBlocks {
     // Каркасы
     public static VTBlockLargeMultiblockCasing TRINIUM_CASING;
     public static VTBlockLargeMultiblockCasing TRITANIUM_CASING;
+    public static VTBlockLargeMultiblockCasing SPECTROMETER_CASING;
+    public static VTBlockLargeMultiblockCasing MAGNETIC_SECTOR_CASING;
+
+    public static VTBlockWireCoil VT_WIRE_COIL;
     // Блок Абразивной пыли
     public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
 
@@ -89,11 +93,22 @@ public class VTMetaBlocks {
 
         TRITANIUM_CASING = new VTBlockLargeMultiblockCasing();
         TRITANIUM_CASING.setRegistryName("tritanium_casing");
-        TRINIUM_CASING.setCreativeTab(GTApi.TAB_VT);
+        TRITANIUM_CASING.setCreativeTab(GTApi.TAB_VT);
 
         ACTIVE_BLOCK_CASING = new VTActiveBlockCasing();
         ACTIVE_BLOCK_CASING.setRegistryName("active_component_casing");
-        TRINIUM_CASING.setCreativeTab(GTApi.TAB_VT);
+        ACTIVE_BLOCK_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        SPECTROMETER_CASING = new VTBlockLargeMultiblockCasing();
+        SPECTROMETER_CASING.setRegistryName("spectrometer_casing");
+        SPECTROMETER_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        MAGNETIC_SECTOR_CASING = new VTBlockLargeMultiblockCasing();
+        MAGNETIC_SECTOR_CASING.setRegistryName("magnetic_sector_casing");
+        MAGNETIC_SECTOR_CASING.setCreativeTab(GTApi.TAB_VT);
+
+        VT_WIRE_COIL = new VTBlockWireCoil();
+        VT_WIRE_COIL.setRegistryName("vt_wire_coil");
 
         GameRegistry.registerTileEntity(
                 BlockRotatableTierCasing.TileFacing.class,
@@ -113,6 +128,7 @@ public class VTMetaBlocks {
         registerItemModel(EMITTER_CASING);
         registerItemModel(SENSOR_CASING);
         registerItemModel(FIELD_GEN_CASING);
+        registerItemModel(VT_WIRE_COIL);
     }
 
     @SideOnly(Side.CLIENT)

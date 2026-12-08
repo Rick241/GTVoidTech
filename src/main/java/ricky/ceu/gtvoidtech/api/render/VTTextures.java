@@ -23,6 +23,7 @@ public final class VTTextures {
     public static VTSimpleOverlayRenderer HIF_CASING_5;
     public static VTSimpleOverlayRenderer VOID_DUST_COLLECTOR_CASING;
     public static VTSimpleOverlayRenderer VOID_FILTER_CASING;
+    public static VTSimpleOverlayRenderer SPECTROMETER_CASING;
 
     // Фронтальный оверлей (показывает состояние машины)
     public static OrientedOverlayRenderer BEDROCK_CRUSHER_OVERLAY;
@@ -64,5 +65,7 @@ public final class VTTextures {
         VOID_FILTER_OVERLAY = new VTOrientedOverlayRenderer("gtvoidtech", "cooler");
 
         VOID_SCANNER_OVERLAY = new VTSimpleOverlayRenderer("gtvoidtech", "overlays/filter_overlay2");
+
+        SPECTROMETER_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/spectrometer_casing");
     }
 }

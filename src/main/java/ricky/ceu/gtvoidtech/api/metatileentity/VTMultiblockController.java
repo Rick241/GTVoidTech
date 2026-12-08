@@ -40,8 +40,8 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
     protected int sensorTier = 0;
     protected int fieldGenTier = 0;
 
-    public VTMultiblockController(ResourceLocation metaTileEntityId, RecipeMap<?> recipeMap) {
-        super(metaTileEntityId, recipeMap);
+    public VTMultiblockController(ResourceLocation metaTileEntityId, RecipeMap<?>... recipeMaps) {
+        super(metaTileEntityId, recipeMaps);
         this.recipeMapWorkable = new VTMultiblockRecipeLogic(this);
     }
 
@@ -72,6 +72,16 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
     }
 
     @Override
+    public void setRecipeMapIndex(int index) {
+        if (getWorld() != null && !getWorld().isRemote && getRecipeMapIndex() != index) {
+            if (this.recipeMapWorkable != null) {
+                this.recipeMapWorkable.invalidate();
+            }
+        }
+        super.setRecipeMapIndex(index);
+    }
+
+    @Override
     protected ModularUI.Builder createUITemplate(EntityPlayer entityPlayer) {
         int width = 216;
         int height = 208;
@@ -80,19 +90,16 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
 
         builder.image(4, 4, width - 8, 109, GuiTextures.DISPLAY);
 
-        // Индикатор работы (шестерёнка) в правом нижнем углу расширенного дисплея
         builder.widget(new IndicatorImageWidget(width - 24, 93, 17, 17, getLogo())
                 .setWarningStatus(getWarningLogo(), this::addWarningText)
                 .setErrorStatus(getErrorLogo(), this::addErrorText));
 
-        // Прокручиваемый текстовый виджет с увеличенной максимальной шириной строки (180px вместо 140px)
         ScrollableListWidget scrollList = new ScrollableListWidget(8, 8, width - 32, 101);
         scrollList.addWidget(new AdvancedTextWidget(0, 0, this::addDisplayText, 0xFFFFFF)
                 .setMaxWidthLimit(width - 36)
                 .setClickHandler(this::handleDisplayClick));
         builder.widget(scrollList);
 
-        // Кнопка включения/паузы работы справа
         builder.widget(new ToggleButtonWidget(width - 25, 72, 18, 18,
                 GuiTextures.BUTTON_POWER, this.recipeMapWorkable::isWorkingEnabled,
                 this.recipeMapWorkable::setWorkingEnabled));
@@ -102,7 +109,6 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
             builder.widget(flexButton);
         }
 
-        // Инвентарь игрока (ширина сетки инвентаря 162px -> центрируем отступом (216 - 162) / 2 = 27px по X)
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 27, 125);
 
         return builder;
@@ -113,12 +119,12 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
      */
     public double getDurationMultiplier() {
         double mult = 1.0;
-        if (motorTier > 0) mult *= Math.pow(0.90, motorTier);    // -10% за тир
-        if (pistonTier > 0) mult *= Math.pow(1.08, pistonTier);   // +8% за тир (инерция)
-        if (pumpTier > 0) mult *= Math.pow(0.90, pumpTier);     // -10% за тир
-        if (robotArmTier > 0) mult *= Math.pow(0.90, robotArmTier); // -10% за тир
-        if (emitterTier > 0) mult *= Math.pow(1.05, emitterTier);  // +5% за тир (фокусировка)
-        if (sensorTier > 0) mult *= Math.pow(0.95, sensorTier);   // -5% за тир
+        if (motorTier > 0) mult *= Math.pow(0.90, motorTier);
+        if (pistonTier > 0) mult *= Math.pow(1.08, pistonTier);
+        if (pumpTier > 0) mult *= Math.pow(0.90, pumpTier);
+        if (robotArmTier > 0) mult *= Math.pow(0.90, robotArmTier);
+        if (emitterTier > 0) mult *= Math.pow(1.05, emitterTier);
+        if (sensorTier > 0) mult *= Math.pow(0.95, sensorTier);
         return mult;
     }
 
@@ -127,13 +133,13 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
      */
     public double getEnergyMultiplier() {
         double mult = 1.0;
-        if (motorTier > 0) mult *= Math.pow(1.05, motorTier);    // +5% за тир
-        if (pumpTier > 0) mult *= Math.pow(1.06, pumpTier);     // +6% за тир
-        if (conveyorTier > 0) mult *= Math.pow(1.05, conveyorTier); // +5% за тир
-        if (robotArmTier > 0) mult *= Math.pow(1.10, robotArmTier); // +10% за тир
-        if (emitterTier > 0) mult *= Math.pow(0.93, emitterTier);  // -7% за тир (экономия)
-        if (sensorTier > 0) mult *= Math.pow(0.96, sensorTier);   // -4% за тир
-        if (fieldGenTier > 0) mult *= Math.pow(0.92, fieldGenTier); // -8% за тир
+        if (motorTier > 0) mult *= Math.pow(1.05, motorTier);
+        if (pumpTier > 0) mult *= Math.pow(1.06, pumpTier);
+        if (conveyorTier > 0) mult *= Math.pow(1.05, conveyorTier);
+        if (robotArmTier > 0) mult *= Math.pow(1.10, robotArmTier);
+        if (emitterTier > 0) mult *= Math.pow(0.93, emitterTier);
+        if (sensorTier > 0) mult *= Math.pow(0.96, sensorTier);
+        if (fieldGenTier > 0) mult *= Math.pow(0.92, fieldGenTier);
         return mult;
     }
 
@@ -153,7 +159,7 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
             parallel = Math.max(parallel, 1) + bonusParallel;
         }
         if (sensorTier > 0 && parallel > 1) {
-            parallel = Math.max(1, (int) Math.floor(parallel * 0.75)); // Сенсор ограничивает параллель на 25%
+            parallel = Math.max(1, (int) Math.floor(parallel * 0.75));
         }
         return parallel;
     }
@@ -168,7 +174,6 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         super.addDisplayText(textList);
         if (!isStructureFormed()) return;
 
-        // Выводим в GUI только те компоненты, которые реально есть в конструкции этого многоблока
         addComponentLine(textList, "gtvoidtech.gui.comp.motor", motorTier);
         addComponentLine(textList, "gtvoidtech.gui.comp.piston", pistonTier);
         addComponentLine(textList, "gtvoidtech.gui.comp.pump", pumpTier);
@@ -178,7 +183,6 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         addComponentLine(textList, "gtvoidtech.gui.comp.sensor", sensorTier);
         addComponentLine(textList, "gtvoidtech.gui.comp.field_gen", fieldGenTier);
 
-        // Итоговая сводка модификаторов, если установлен хотя бы один компонент
         if (hasAnyComponent()) {
             int durPct = (int) Math.round((getDurationMultiplier() - 1.0) * 100);
             int euPct = (int) Math.round((getEnergyMultiplier() - 1.0) * 100);
@@ -218,11 +222,11 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         }
 
         @Override
-        protected void modifyOverclockPre(@NotNull int[] values, @NotNull IRecipePropertyStorage storage) {
-            super.modifyOverclockPre(values, storage);
-            // values[0] = EUt, values[1] = duration
-            values[0] = Math.max(1, (int) Math.round(values[0] * vtController.getEnergyMultiplier()));
-            values[1] = Math.max(1, (int) Math.round(values[1] * vtController.getDurationMultiplier()));
+        protected void modifyOverclockPost(@NotNull int[] resultOverclock, @NotNull IRecipePropertyStorage storage) {
+            super.modifyOverclockPost(resultOverclock, storage);
+            // resultOverclock[0] = итоговый EUt, resultOverclock[1] = итоговая длительность (в тиках)
+            resultOverclock[0] = Math.max(1, (int) Math.round(resultOverclock[0] * vtController.getEnergyMultiplier()));
+            resultOverclock[1] = Math.max(1, (int) Math.round(resultOverclock[1] * vtController.getDurationMultiplier()));
         }
     }
 }
