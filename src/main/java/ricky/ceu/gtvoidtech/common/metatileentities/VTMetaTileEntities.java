@@ -76,7 +76,7 @@ public final class VTMetaTileEntities {
                 new VTLargeAdvancedBronzeSteamOven(vtid("advanced_steam_large_oven")));
 
         NEUTRON_COLLECTOR = registerMetaTileEntity(id++,
-        new VTNeutronCollector(vtid("neutronium_collector")));
+                new VTNeutronCollector(vtid("neutronium_collector")));
 
         FILTER_HATCH = registerMetaTileEntity(id++, new VTFilterHatch(vtid("filter_hatch"), GTValues.LuV));
 

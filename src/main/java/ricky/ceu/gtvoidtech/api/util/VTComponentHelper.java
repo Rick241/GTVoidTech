@@ -1,13 +1,14 @@
 package ricky.ceu.gtvoidtech.api.util;
 
-import gregtech.api.GTValues;
-import gregtech.api.pattern.PatternMatchContext;
+import java.util.List;
+
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 
-import java.util.List;
+import gregtech.api.GTValues;
+import gregtech.api.pattern.PatternMatchContext;
 
 public final class VTComponentHelper {
 
@@ -35,8 +36,10 @@ public final class VTComponentHelper {
             int durPct = (int) Math.round((durMult - 1.0) * 100);
             int euPct = (int) Math.round((euMult - 1.0) * 100);
 
-            String durStr = (durPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (durPct > 0 ? "+" : "") + durPct + "%";
-            String euStr = (euPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (euPct > 0 ? "+" : "") + euPct + "%";
+            String durStr = (durPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (durPct > 0 ? "+" : "") +
+                    durPct + "%";
+            String euStr = (euPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (euPct > 0 ? "+" : "") + euPct +
+                    "%";
 
             textList.add(new TextComponentString(
                     TextFormatting.GRAY + I18n.format("gtvoidtech.gui.comp.summary", durStr, euStr)));

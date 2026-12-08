@@ -1,9 +1,19 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
+import java.util.List;
+
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.world.World;
+
+import org.jetbrains.annotations.NotNull;
+
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
-import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.api.pattern.TraceabilityPredicate;
@@ -13,18 +23,10 @@ import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.blocks.BlockMetalCasing;
 import gregtech.common.blocks.MetaBlocks;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
-import org.jetbrains.annotations.NotNull;
+
 import ricky.ceu.gtvoidtech.api.metatileentity.VTMultiblockController;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
-
-import java.util.List;
 
 public class VTNeutronCollector extends VTMultiblockController {
 
@@ -48,7 +50,8 @@ public class VTNeutronCollector extends VTMultiblockController {
     @Override
     protected @NotNull BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.FRONT, RelativeDirection.UP)
-                // Слой 0 (Y=0, низ): Опорная база (7x7 со скошенными углами) + Контроллер S на ПЕРЕДНЕЙ стенке (строка 4)
+                // Слой 0 (Y=0, низ): Опорная база (7x7 со скошенными углами) + Контроллер S на ПЕРЕДНЕЙ стенке (строка
+                // 4)
                 .aisle(
                         "               ",
                         "               ",
@@ -154,7 +157,9 @@ public class VTNeutronCollector extends VTMultiblockController {
                 .where('C', states(getCasingState()).setMinGlobalLimited(110))
                 .where('E', GTVoidTechTraceabilityPredicate.sensorCasings())
                 .where('F', getFramePredicate())
-                .where('I', states(getCasingState()).setMinGlobalLimited(110).or(autoAbilities(true, true, true, true, true, true, false)))
+                .where('I',
+                        states(getCasingState()).setMinGlobalLimited(110)
+                                .or(autoAbilities(true, true, true, true, true, true, false)))
                 .where(' ', any())
                 .build();
     }
@@ -166,7 +171,6 @@ public class VTNeutronCollector extends VTMultiblockController {
     protected TraceabilityPredicate getFramePredicate() {
         return frames(Materials.Neutronium);
     }
-
 
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
@@ -181,7 +185,8 @@ public class VTNeutronCollector extends VTMultiblockController {
         super.updateFormedValid();
         World world = getWorld();
         if (!world.isRemote && getOffsetTimer() % 20 == 0) {
-// Центр чаши на 3 блока глубже контроллера S (т.к. S на 10-й строке из 15, центр на 7-й -> сдвиг на 3 блока назад)
+            // Центр чаши на 3 блока глубже контроллера S (т.к. S на 10-й строке из 15, центр на 7-й -> сдвиг на 3 блока
+            // назад)
             BlockPos topReceiverAir = getPos().offset(getFrontFacing().getOpposite(), 3).up(8);
             this.canSeeSky = world.canSeeSky(topReceiverAir);
             int y = getPos().getY();
