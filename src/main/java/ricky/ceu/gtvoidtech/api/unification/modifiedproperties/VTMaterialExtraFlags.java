@@ -100,7 +100,7 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void rings() {
-        Material[] materials = { vda };
+        Material[] materials = { vda, Materials.Tungsten };
 
         setFlags(materials, GENERATE_RING);
     }
