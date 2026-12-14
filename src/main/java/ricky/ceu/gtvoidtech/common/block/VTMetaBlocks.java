@@ -26,6 +26,11 @@ public class VTMetaBlocks {
     public static VTBlockLargeMultiblockCasing LARGE_MULTIBLOCK_CASING;
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
     public static VTActiveBlockCasing ACTIVE_BLOCK_CASING;
+
+    // Новые блоки стекла
+    public static VTBlockGlassCasing VT_GLASS_CASING;
+
+
     // Компонентные блоки
     public static BlockMotorCasing MOTOR_CASING;
     public static BlockPistonCasing PISTON_CASING;
@@ -52,6 +57,11 @@ public class VTMetaBlocks {
 
         UNIQUE_CASINGS = new VTBlockUniqueCasings();
         UNIQUE_CASINGS.setRegistryName("unique_casing");
+
+
+        VT_GLASS_CASING = new VTBlockGlassCasing();
+        VT_GLASS_CASING.setRegistryName("vt_glass_casing");
+
 
         MOTOR_CASING = new BlockMotorCasing();
         MOTOR_CASING.setRegistryName("motor_casing");
@@ -131,6 +141,7 @@ public class VTMetaBlocks {
     public static void registerItemModels() {
         registerItemModel(LARGE_MULTIBLOCK_CASING);
         registerItemModel(UNIQUE_CASINGS);
+        registerItemModel(VT_GLASS_CASING);
         registerItemModel(ACTIVE_BLOCK_CASING);
         registerItemModel(MOTOR_CASING);
         registerItemModel(PISTON_CASING);

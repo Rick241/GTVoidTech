@@ -67,6 +67,16 @@
         "textures": {
           "all": "gtvoidtech:blocks/casings/magnetic_sector_casing"
         }
+      },
+      "biologically_sterile_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/biologically_sterile_casing"
+        }
+      },
+      "bio_reactor_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/bio_reactor_casing"
+        }
       }
     }
   }

@@ -594,3 +594,34 @@ metaitem.bioware_smd_diode.name=Bio SMD Diode
 metaitem.bioware_smd_inductor.name=Bio SMD Inductor
 metaitem.bioware_smd_resistor.name=Bio SMD Resistor
 metaitem.bioware_smd_transistor.name=Bio SMD Transistor
+
+gtvoidtech.machine.bio_reactor.name=Bio Reactor
+gtvoidtech.machine.bio_reactor.tooltip.1=Sterile bioreactor for culturing microorganisms and growing neural tissues.
+gtvoidtech.machine.bio_reactor.tooltip.2=Requires a Sterile Cleanroom for advanced bio-electronic recipes.
+tile.multiblock_casing.biologically_sterile_casing.name=Biologically Sterile Casing
+tile.multiblock_casing.bio_reactor_casing.name=Bio Reactor Casing
+
+tile.vt_glass_casing.osmiridium_reinforced_glass.name=Osmiridium Reinforced Glass
+
+# ==========================================
+# Gregicality Bioware Materials & Fluids
+# ==========================================
+gtvoidtech.material.shewanella_bacteria=Shewanella Bacteria
+gtvoidtech.material.nutrient_agar=Nutrient Agar
+gtvoidtech.material.bioware_growth_medium=Bioware Growth Medium
+gtvoidtech.material.enzymatic_solution=Enzymatic Solution
+gtvoidtech.material.neural_stem_culture=Neural Stem Culture
+
+# ==========================================
+# Gregicality Bioware Items
+# ==========================================
+metaitem.sterile_bio_wafer.name=Sterile Bio Wafer
+metaitem.bio_sensor_matrix.name=Bio Sensor Matrix
+metaitem.neuro_support_unit.name=Neuro Support Unit
+metaitem.artificial_neuron.name=Artificial Neuron
+
+metaitem.bioware_board.name=Bioware Circuit Board
+metaitem.bioware_printed_board.name=Bioware Printed Circuit Board
+metaitem.su8_coated_polyimide.name=SU-8 Coated Polyimide Sheet
+gtvoidtech.material.adamantium=Adamantium
+metaitem.unstable_star.name=Unstable Star

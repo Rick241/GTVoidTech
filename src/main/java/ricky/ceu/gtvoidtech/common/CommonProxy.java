@@ -48,6 +48,7 @@ import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockGlassCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
@@ -123,6 +124,7 @@ public abstract class CommonProxy implements IGuiHandler {
         IForgeRegistry<Block> registry = event.getRegistry();
         registry.register(VTMetaBlocks.LARGE_MULTIBLOCK_CASING);
         registry.register(VTMetaBlocks.UNIQUE_CASINGS);
+        registry.register(VTMetaBlocks.VT_GLASS_CASING);
         registry.register(VTMetaBlocks.ACTIVE_BLOCK_CASING);
         registry.register(VTMetaBlocks.MOTOR_CASING);
         registry.register(VTMetaBlocks.PISTON_CASING);
@@ -143,6 +145,7 @@ public abstract class CommonProxy implements IGuiHandler {
         IForgeRegistry<Item> registry = event.getRegistry();
         registry.register(createItemBlock(VTMetaBlocks.LARGE_MULTIBLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.UNIQUE_CASINGS, VariantItemBlock::new));
+        registry.register(createItemBlock(VTMetaBlocks.VT_GLASS_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.ACTIVE_BLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.MOTOR_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.PISTON_CASING, VariantItemBlock::new));

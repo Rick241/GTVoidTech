@@ -517,3 +517,35 @@ metaitem.bioware_smd_diode.name=Био-SMD диод
 metaitem.bioware_smd_inductor.name=Био-SMD катушка индуктивности
 metaitem.bioware_smd_resistor.name=Био-SMD резистор
 metaitem.bioware_smd_transistor.name=Био-SMD транзистор
+
+gtvoidtech.machine.bio_reactor.name=Биореактор
+gtvoidtech.machine.bio_reactor.tooltip.1=Стерильный биореактор для культивирования микроорганизмов и выращивания нейротканей.
+gtvoidtech.machine.bio_reactor.tooltip.2=Требует стерильную чистую комнату для высокоуровневых биорецептов.
+tile.multiblock_casing.biologically_sterile_casing.name=Биологически стерильная обшивка
+tile.multiblock_casing.bio_reactor_casing.name=Обшивка биореактора
+
+tile.vt_glass_casing.osmiridium_reinforced_glass.name=Осмиридиевое укреплённое стело
+
+
+# ==========================================
+# Gregicality Био-материалы и среды
+# ==========================================
+gtvoidtech.material.shewanella_bacteria=Бактерии Shewanella
+gtvoidtech.material.nutrient_agar=Питательный агар
+gtvoidtech.material.bioware_growth_medium=Обогащённая нейро-среда
+gtvoidtech.material.enzymatic_solution=Ферментный раствор
+gtvoidtech.material.neural_stem_culture=Нейрональная клеточная культура
+
+# ==========================================
+# Gregicality Био-компоненты
+# ==========================================
+metaitem.sterile_bio_wafer.name=Стерильная био-пластина
+metaitem.bio_sensor_matrix.name=Биосенсорная матрица
+metaitem.neuro_support_unit.name=Блок нейро-поддержки
+metaitem.artificial_neuron.name=Искусственный нейрон
+
+metaitem.bioware_board.name=Био-печатная плата
+metaitem.bioware_printed_board.name=Травленая био-печатная плата
+metaitem.su8_coated_polyimide.name=Полиимид с покрытием SU-8
+gtvoidtech.material.adamantium=Адамантий
+metaitem.unstable_star.name=Нестабильная звезда

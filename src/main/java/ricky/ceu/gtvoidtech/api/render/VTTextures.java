@@ -15,6 +15,7 @@ public final class VTTextures {
     public static VTSimpleOverlayRenderer PRESSURE_BOOSTER_CASING;
     public static VTSimpleOverlayRenderer HOT_ISOSTATIC_FURNACE_CASING;
     public static VTSimpleOverlayRenderer PRESSURE_HATCH_MP;
+    public static VTSimpleOverlayRenderer BIO_REACTOR;
 
     public static VTSimpleOverlayRenderer HIF_CASING_1;
     public static VTSimpleOverlayRenderer HIF_CASING_2;
@@ -57,6 +58,8 @@ public final class VTTextures {
         HIF_CASING_3 = new VTSimpleOverlayRenderer("gtvoidtech", "casings/hif/hif_casing3");
         HIF_CASING_4 = new VTSimpleOverlayRenderer("gtvoidtech", "casings/hif/hif_casing4");
         HIF_CASING_5 = new VTSimpleOverlayRenderer("gtvoidtech", "casings/hif/hif_casing5");
+
+        BIO_REACTOR = new VTSimpleOverlayRenderer("gtvoidtech", "casings/bio_reactor_casing");
 
         VOID_DUST_COLLECTOR_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/tritanium_casing");
         VOID_DUST_COLLECTOR_OVERLAY = new VTOrientedOverlayRenderer("gtvoidtech", "multiblock");

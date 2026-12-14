@@ -62,6 +62,13 @@ public class VTMaterials {
     public static Material rhodium_sponge;
     public static Material osmium_sponge;
     public static Material Antimatter;
+    public static Material ShewanellaBacteria;
+    public static Material NutrientAgar;
+    public static Material BiowareGrowthMedium; // Обогащённая нейро-питательная среда (Gregicality)
+    public static Material EnzymaticSolution;   // Ферментный раствор для выделения и сборки ДНК
+    public static Material NeuralStemCulture;
+    public static Material Adamantium;
+
 
     // ==============Жидкости==================
     public static Material Silane;

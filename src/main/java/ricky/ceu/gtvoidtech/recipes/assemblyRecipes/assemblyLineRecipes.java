@@ -30,6 +30,7 @@ import static gregtech.api.unification.material.Materials.SamariumMagnetic;
 import static gregtech.api.unification.ore.OrePrefix.stickLong;
 import static gregtech.common.items.MetaItems.EMITTER_UHV;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.PolyetherEtherKetone;
+import static ricky.ceu.gtvoidtech.common.block.VTMetaBlocks.SENSOR_CASING;
 
 public class assemblyLineRecipes {
 
@@ -266,6 +267,20 @@ public class assemblyLineRecipes {
                         .CWUt(64)
                         .EUt(VA[UHV]))
                 .duration(600).EUt(VA[UHV]).buildAndRegister();
+
+        RecipeMaps.ASSEMBLY_LINE_RECIPES.recipeBuilder()
+                .input(OrePrefix.plate, Graphene, 16)
+                .input(circuit, MarkerMaterials.Tier.LuV, 4)
+                .input(SENSOR_ZPM, 2)
+                .input(EMITTER_ZPM,4)
+                .input(cableGtSingle, NaquadahAlloy, 16)
+                .input(frameGt, NaquadahAlloy)
+                .output(VTMetaTileEntities.VOID_RIFT_SCANNER)
+                .stationResearch(b -> b
+                        .researchStack(new ItemStack(VTMetaBlocks.SENSOR_CASING, 1, 5))
+                        .CWUt(32)
+                        .EUt(VA[ZPM]))
+                .duration(600).EUt(VA[ZPM]).buildAndRegister();
 
         /*
          * // 1. Входной энергетический люк UIV (2A)

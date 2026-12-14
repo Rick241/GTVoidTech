@@ -1,5 +1,6 @@
 package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 
+import static gregicality.multiblocks.api.unification.GCYMMaterials.*;
 import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
@@ -7,8 +8,6 @@ import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlag;
-
-import gregicality.multiblocks.api.unification.GCYMMaterials;
 
 public final class VTMaterialExtraFlags {
 
@@ -38,7 +37,9 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void doublePlates() {
-        Material[] materials = { vda };
+        Material[] materials = {
+                vda
+        };
         setFlags(materials, GENERATE_DOUBLE_PLATE);
     }
 
@@ -52,78 +53,117 @@ public final class VTMaterialExtraFlags {
                 Nickel,
                 Americium,
                 Naquadria,
-                GalliumNitride
+                GalliumNitride,
+                SiliconCarbide,
+                Seaborgium
         };
         setFlags(materials, GENERATE_FOIL);
     }
 
     private static void densePlates() {
-        Material[] materials = { vda };
+        Material[] materials = {
+                vda
+        };
         setFlags(materials, GENERATE_DENSE);
     }
 
     private static void screwsBolts() {
-        Material[] materials = { GCYMMaterials.MaragingSteel300, GCYMMaterials.HastelloyX, Baryonic_Bedrock_Alloy };
+        Material[] materials = {
+                MaragingSteel300,
+                HastelloyX,
+                Baryonic_Bedrock_Alloy,
+                Dubnium,
+                Seaborgium
+        };
         setFlags(materials, GENERATE_BOLT_SCREW);
     }
 
     private static void frameBoxes() {
         Material[] materials = {
                 vda,
-                Materials.Electrum,
-                Materials.Osmiridium,
-                Materials.Trinium,
-                Materials.Tritanium,
-                GCYMMaterials.TitaniumCarbide,
-                Baryonic_Bedrock_Alloy
+                Electrum,
+                Osmiridium,
+                Trinium,
+                Tritanium,
+                TitaniumCarbide,
+                Baryonic_Bedrock_Alloy,
+                Dubnium,
+                Seaborgium
         };
         setFlags(materials, GENERATE_FRAME);
     }
 
     private static void smallGears() {
-        Material[] materials = { vda, Materials.Neutronium };
+        Material[] materials = {
+                vda,
+                Neutronium
+        };
         setFlags(materials, GENERATE_SMALL_GEAR);
     }
 
     private static void fineWire() {
         // Убрали Baryonic_Bedrock_Alloy, если у него нет .cableProperties(...)
         // Добавили Silver для рецепта мемристорной матрицы
-        Material[] materials = { vda, RutheniumTriniumAmericiumNeutronate, Materials.Silver };
+        Material[] materials = {
+                vda,
+                RutheniumTriniumAmericiumNeutronate,
+                Silver
+        };
         setFlags(materials, GENERATE_FINE_WIRE);
     }
 
     private static void longRods() {
-        Material[] materials = { vda };
+        Material[] materials = {
+                vda
+        };
         setFlags(materials, GENERATE_LONG_ROD);
     }
 
     private static void rotors() {
-        Material[] materials = { vda, Neutronium };
+        Material[] materials = {
+                vda,
+                Neutronium,
+                Seaborgium
+        };
         setFlags(materials, GENERATE_ROTOR);
     }
 
     private static void plates() {
-        Material[] materials = { vda, Baryonic_Bedrock_Alloy };
+        Material[] materials = {
+                vda,
+                Baryonic_Bedrock_Alloy,
+                Seaborgium
+        };
         setFlags(materials, GENERATE_PLATE);
     }
 
     private static void gears() {
-        Material[] materials = { vda };
+        Material[] materials = {
+                vda
+        };
         setFlags(materials, GENERATE_GEAR);
     }
 
     private static void rings() {
-        Material[] materials = { vda, Tungsten, Neutronium };
+        Material[] materials = {
+                vda,
+                Tungsten,
+                Neutronium };
         setFlags(materials, GENERATE_RING);
     }
 
     private static void rods() {
-        Material[] materials = { vda, Baryonic_Bedrock_Alloy };
+        Material[] materials = {
+                vda,
+                Baryonic_Bedrock_Alloy
+        };
         setFlags(materials, GENERATE_ROD);
     }
 
     private static void rounds() {
-        Material[] materials = { Materials.Neutronium };
+        Material[] materials = {
+                Neutronium
+        };
         setFlags(materials, GENERATE_ROUND);
     }
 }

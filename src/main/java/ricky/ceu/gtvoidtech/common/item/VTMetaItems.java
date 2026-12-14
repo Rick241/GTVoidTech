@@ -91,7 +91,10 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem MEMRISTOR_CROSSBAR_MATRIX;
     public static MetaItem<?>.MetaValueItem DNA_ORIGAMI_SCAFFOLD;
     public static MetaItem<?>.MetaValueItem CU_DIAMOND_HEATSINK;
-
+    public static MetaItem<?>.MetaValueItem BIOWARE_BOARD;
+    public static MetaItem<?>.MetaValueItem BIOWARE_PRINTED_BOARD;
+    public static MetaItem<?>.MetaValueItem SU8_COATED_POLYIMIDE;
+    public static MetaItem<?>.MetaValueItem UNSTABLE_STAR;
 
     public static void init() {
         VT_META_ITEM = new VTMetaItem();

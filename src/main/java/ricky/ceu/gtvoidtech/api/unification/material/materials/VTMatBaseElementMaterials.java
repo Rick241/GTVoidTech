@@ -13,6 +13,7 @@ import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.info.MaterialIconSet;
 import gregtech.api.unification.material.properties.BlastProperty;
 
+import ricky.ceu.gtvoidtech.api.unification.VTElements;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
@@ -464,5 +465,59 @@ public class VTMatBaseElementMaterials {
                 .color(0xF9E79F)
                 .flags(DISABLE_DECOMPOSITION)
                 .build();
+
+        // Бактерия Shewanella (электрогенная культура)
+        VTMaterials.ShewanellaBacteria = new Material.Builder(id++, vtid("shewanella_bacteria"))
+                .dust()
+                .color(0xC896C8)
+                .iconSet(MaterialIconSet.FINE)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Питательный агар
+        VTMaterials.NutrientAgar = new Material.Builder(id++, vtid("nutrient_agar"))
+                .liquid(new FluidBuilder().temperature(310))
+                .color(0xD8E4A8)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Обогащённая био-среда (Gregicality Bioware Medium)
+        VTMaterials.BiowareGrowthMedium = new Material.Builder(id++, vtid("bioware_growth_medium"))
+                .liquid(new FluidBuilder().temperature(310))
+                .color(0x52BE80)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Ферментный раствор (для сборки ДНК-чипов и ДНК-оригами)
+        VTMaterials.EnzymaticSolution = new Material.Builder(id++, vtid("enzymatic_solution"))
+                .liquid(new FluidBuilder().temperature(310))
+                .color(0xF7DC6F)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Нейрональная клеточная культура
+        VTMaterials.NeuralStemCulture = new Material.Builder(id++, vtid("neural_stem_culture"))
+                .liquid(new FluidBuilder().temperature(310))
+                .color(0x5DADE2)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+
+        // Адамантий (Ad) — сверхпрочный металл со скриншотов Gregicality
+        VTMaterials.Adamantium = new Material.Builder(id++, vtid("adamantium"))
+                .ingot()
+                .dust()
+                .fluid()
+                .color(0xD8E8F0) // Светло-стальной ледяной оттенок со скриншота 5
+                .iconSet(MaterialIconSet.SHINY)
+                .element(VTElements.Ad)
+                .flags(EXT2_METAL)
+                .flags(GENERATE_PLATE, GENERATE_ROD, GENERATE_FRAME, GENERATE_FOIL, DISABLE_DECOMPOSITION)
+                .blast(b -> b
+                        .temp(9500, BlastProperty.GasTier.HIGHEST)
+                        .blastStats(VA[UHV], 1200)
+                        .vacuumStats(VA[UV], 300))
+                .build();
+
     }
 }

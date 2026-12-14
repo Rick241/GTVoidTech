@@ -82,7 +82,8 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
         TRINIUM_CASING("trinium_casing", true),
         TRITANIUM_CASING("tritanium_casing", true),
         SPECTROMETER_CASING("spectrometer_casing", false),
-        MAGNETIC_SECTOR_CASING("magnetic_sector_casing", false);
+        MAGNETIC_SECTOR_CASING("magnetic_sector_casing", false),
+        BIO_REACTOR_CASING("bio_reactor_casing", true);
 
         private final String name;
         private final boolean usesQuality;

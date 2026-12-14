@@ -20,6 +20,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<SimpleRecipeBuilder> CHEMICAL_PLANT_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> NEUTRON_COLLECTOR_RECIPES;
     public static RecipeMap<CollapsarRecipeBuilder> COLLAPSAR_RECIPES;
+    public static RecipeMap<SimpleRecipeBuilder> BIO_REACTOR_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -117,5 +118,22 @@ public final class VTRecipeMaps {
                 false)
                         .setSlotOverlay(false, false, GuiTextures.EXTRACTOR_OVERLAY)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_FUSION, ProgressWidget.MoveType.HORIZONTAL);
+
+        BIO_REACTOR_RECIPES = new RecipeMap<>(
+                "bio_reactor",
+                3, // макс. входов предметов (бактерии, стволовые клетки, подложки, чашка Петри)
+                3, // макс. выходов предметов
+                5, // макс. входов жидкостей (питательная среда, PBS, газы)
+                2, // макс. выходов жидкостей
+                new SimpleRecipeBuilder(),
+                false
+        )
+                .setSlotOverlay(false, false, GuiTextures.MOLECULAR_OVERLAY_1)
+                .setSlotOverlay(false, true, GuiTextures.MOLECULAR_OVERLAY_3)
+                .setSlotOverlay(true, false, GuiTextures.MOLECULAR_OVERLAY_2)
+                .setSlotOverlay(true, true, GuiTextures.MOLECULAR_OVERLAY_4)
+                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
+                .setSound(GTSoundEvents.CHEMICAL_REACTOR);
+
     }
 }

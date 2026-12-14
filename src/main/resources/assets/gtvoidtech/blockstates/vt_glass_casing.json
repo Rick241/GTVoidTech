@@ -1,0 +1,18 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "minecraft:cube_all",
+    "textures": {
+      "all": "gtvoidtech:blocks/rendering_error"
+    }
+  },
+  "variants": {
+    "variant": {
+      "osmiridium_reinforced_glass": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/transparent/osmiridium_reinforced_glass"
+        }
+      }
+    }
+  }
+}

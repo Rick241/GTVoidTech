@@ -48,6 +48,8 @@ public final class VTMetaTileEntities {
     public static MetaTileEntityEnergyHatch ENERGY_OUTPUT_HATCH_4A_UIV;
     public static MetaTileEntityEnergyHatch ENERGY_INPUT_HATCH_16A_UIV;
     public static MetaTileEntityEnergyHatch ENERGY_OUTPUT_HATCH_16A_UIV;
+    public static VTBioReactor BIO_REACTOR;
+
 
     public static MetaTileEntityCollapsarReactor COLLAPSAR_REACTOR;
 
@@ -100,6 +102,10 @@ public final class VTMetaTileEntities {
 
         VOID_RIFT_SCANNER = registerMetaTileEntity(id++,
                 new MTEVoidRiftScanner(vtid("void_rift_scanner")));
+
+        BIO_REACTOR = registerMetaTileEntity(id++,
+                new VTBioReactor(vtid("bio_reactor")));
+
 
         for (int i = GTValues.LV; i <= GTValues.UV; i++) {
             String tierName = GTValues.VN[i].toLowerCase();

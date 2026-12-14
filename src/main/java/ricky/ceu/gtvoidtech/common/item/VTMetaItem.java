@@ -57,6 +57,7 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
         SEALED_VDA_CAPSULE = addItem(id++, "sealed_vda_canister");
 
         // =========UEV Bio & Hybrid Intermediates
+        // =========UEV Bio & Hybrid Intermediates
         MOLECULAR_NEUROMORPHIC_CHIP = addItem(id++, "molecular_neuromorphic_chip");
         DNA_MEMORY_CHIP = addItem(id++, "dna_memory_chip");
         SU8_OPTICAL_WAVEGUIDE = addItem(id++, "su8_optical_waveguide");
@@ -64,6 +65,10 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
         MEMRISTOR_CROSSBAR_MATRIX = addItem(id++, "memristor_crossbar_matrix");
         DNA_ORIGAMI_SCAFFOLD = addItem(id++, "dna_origami_scaffold");
         CU_DIAMOND_HEATSINK = addItem(id++, "cu_diamond_heatsink");
+        BIOWARE_BOARD = addItem(id++, "bioware_board");
+        BIOWARE_PRINTED_BOARD = addItem(id++, "bioware_printed_board");
+        SU8_COATED_POLYIMIDE = addItem(id++, "su8_coated_polyimide");
+        UNSTABLE_STAR = addItem(id++, "unstable_star");
 
 
         // =========Circuits
