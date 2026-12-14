@@ -42,7 +42,7 @@ public class sealedCanister {
 
         SEALED_VDA_CAPSULE = item.addItem(102, "sealed_vda_canister")
                 .addComponents(
-                        new FilteredFluidStats(64000, 15000, true, true, true, true, true),
+                        new FilteredFluidStats(64000, 100000, true, true, true, true, true),
                         (IItemContainerItemProvider) stack -> SEALED_VDA_CAPSULE.getStackForm(),
                         FLUID_OVERLAY_COLOR)
                 .setMaxStackSize(16);

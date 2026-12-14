@@ -59,6 +59,7 @@ gtvoidtech.material.ammonium_hexachloroiridate=Гексахлороиридат 
 gtvoidtech.material.ammonium_hexachlororhodate=Гексахлорородат аммония
 gtvoidtech.material.ammonium_hexachlororuthenate=Гексахлорорутенат аммония
 gtvoidtech.material.sodium_osmate=Осмат натрия
+gtvoidtech.material.antimatter=Антиматерия
 
 # ==========================================
 # Предметы, осколки бедрока и компоненты
@@ -95,11 +96,11 @@ metaitem.quantum_tunnel_chip.name=Кристалл с квантовым тун�
 # Микросхемы (UHV)
 metaitem.uhv_circuit_processor.name=Энтропийный Процессор
 metaitem.uhv_circuit_processor.tooltip.1=Невероятная скорость вычисления. Может запустить что-то огромное
-metaitem.uhv_circuit_processor.tooltip.2=§6UHV Уровень
+metaitem.uhv_circuit_processor.tooltip.2=§6ZPM Уровень
 
 metaitem.uhv_circuit_nano_assembly.name=Энтропийный Нано Процессор
 metaitem.uhv_circuit_nano_assembly.tooltip.1=Невероятная скорость вычисления. Может запустить что-то огромное
-metaitem.uhv_circuit_nano_assembly.tooltip.2=§6UHV Уровень
+metaitem.uhv_circuit_nano_assembly.tooltip.2=§6UV Уровень
 
 metaitem.uhv_circuit_nano_computer.name=Энтропийный Нано Компьютер
 metaitem.uhv_circuit_nano_computer.tooltip.1=Невероятная скорость вычисления. Может запустить что-то огромное!
@@ -169,6 +170,10 @@ gtvoidtech.machine.mass_spectrometer.name=Масс-спектрометр
 gtvoidtech.machine.mass_spectrometer.tooltip.1=Ионизирует неизвестные образцы в плазме аргона и разделяет изотопы в магнитном секторе
 gtvoidtech.machine.mass_spectrometer.tooltip.2=Требует Сферу данных и вычислительную мощность 450 CWU/t для деконволюции спектра
 gtvoidtech.machine.mass_spectrometer.tooltip.3=Преобразует неопознанные пустотные материалы в стабильные элементы
+
+gtvoidtech.machine.advanced_chemical_reactor.large=Режим: Большой химический реактор
+gtvoidtech.machine.advanced_chemical_reactor.plant=Режим: Химический завод
+
 
 # Люки и части многоблоков
 gtvoidtech.machine.bronze_muffler.name=Бронзовый выпускной паровой люк
@@ -426,3 +431,84 @@ tile.field_gen_casing.uiv.name=Поле-генераторный каркас UI
 tile.field_gen_casing.uxv.name=Поле-генераторный каркас UXV
 tile.field_gen_casing.opv.name=Поле-генераторный каркас OpV
 tile.field_gen_casing.max.name=Поле-генераторный каркас MAX
+
+tile.black_hole.name=Чёрная Дыра
+
+tile.black_hole.name=Гравитационная сингулярность
+gtvoidtech.recipe.singularity_mass=Мин. масса сингулярности: %s кт
+gtvoidtech.multiblock.collapsar.energy=Энергия удержания: %s / %s EU
+gtvoidtech.multiblock.collapsar.mass=Масса дыры: %s / %s кт (Скорость: %s)
+gtvoidtech.multiblock.collapsar.stability=Стабильность поля: %s
+
+material.antimatter=Антиматерия
+gtvoidtech.multiblock.collapsar.mass_percent=Масса: %s
+gtvoidtech.multiblock.collapsar.shield_on=ЭМ-Щит (UIV): АКТИВЕН (%s EU/t)
+gtvoidtech.multiblock.collapsar.shield_off=ЭМ-Щит (UIV): ОТКЛЮЧЁН (Треб. %s EU/t)
+gtvoidtech.multiblock.collapsar.critical_red=Критическая перегрузка: %s
+
+gtvoidtech.machine.energy_hatch.input.uiv.name=Входной энергетический люк UIV
+gtvoidtech.machine.energy_hatch.output.uiv.name=Выходной энергетический люк UIV
+gtvoidtech.machine.energy_hatch.input_4a.uiv.name=4A Входной энергетический люк UIV
+gtvoidtech.machine.energy_hatch.output_4a.uiv.name=4A Выходной энергетический люк UIV
+gtvoidtech.machine.energy_hatch.input_16a.uiv.name=16A Входной энергетический люк UIV
+gtvoidtech.machine.energy_hatch.output_16a.uiv.name=16A Выходной энергетический люк UIV
+gtvoidtech.machine.fluid_hatch.import.uiv.name=Входной жидкостный люк UIV
+gtvoidtech.machine.fluid_hatch.export.uiv.name=Выходной жидкостный люк UIV
+
+
+gtvoidtech.multiblock.collapsar.mass_percent=Масса: %s
+gtvoidtech.multiblock.collapsar.shield_on=ЭМ-Щит (UIV): АКТИВЕН (%s EU/t)
+gtvoidtech.multiblock.collapsar.shield_off=ЭМ-Щит (UIV): ОТКЛЮЧЁН (Треб. %s EU/t)
+gtvoidtech.multiblock.collapsar.critical_red=Критическая перегрузка: %s
+
+
+gtvoidtech.recipe.singularity_mass=Мин. масса сингулярности: %s
+gtvoidtech.machine.collapsar_reactor.name=Сингулярный Реактор
+
+gtvoidtech.multiblock.collapsar.shield_load=Нагрузка на щит: %s
+gtvoidtech.multiblock.collapsar.shield_broken=ЭМ-Щит: ВЫШЕЛ ИЗ СТРОЯ (Критическая масса >= 98%)
+
+gtvoidtech.multiblock.collapsar.shield_buffer=Заряд щита: %s / %s EU (%s)
+gtvoidtech.multiblock.collapsar.fuel_locked=Подача топлива: ЗАБЛОКИРОВАНА (Зарядите щит до 100%)
+
+gtvoidtech.multiblock.collapsar.error.low_energy_tier=Требуется входной энергетический люк тира UIV или выше!
+
+# ==========================================
+# UEV Био- и гибридные материалы
+# ==========================================
+gtvoidtech.material.polyimide=Полиимид
+gtvoidtech.material.parylene_c=Парилен-C
+gtvoidtech.material.p_3_ht=P3HT (Поли-3-гексилтиофен)
+gtvoidtech.material.tantalum_nitride=Нитрид тантала
+gtvoidtech.material.su_8_photoresist=Фоторезист SU-8
+gtvoidtech.material.barium_titanate=Титанат бария
+gtvoidtech.material.pedot_pss=PEDOT:PSS
+gtvoidtech.material.ppv=PPV (Полифениленвинилен)
+gtvoidtech.material.fullerene_c_60=Фуллерен C60
+gtvoidtech.material.ito=Оксид индия-олова (ITO)
+gtvoidtech.material.magnetite_polymer=Нанокомпозит Fe3O4-полимер
+gtvoidtech.material.sac_solder=Припой SAC (Sn-Ag-Cu)
+gtvoidtech.material.pbs_buffer=Фосфатно-солевой буфер (PBS)
+gtvoidtech.material.polysiloxane_hybrimer=Полисилоксановый гибример
+gtvoidtech.material.copper_diamond=Композит Медь-Алмаз
+gtvoidtech.material.pao_lubricant=Синтетическое масло PAO
+
+# ==========================================
+# UEV Промежуточные компоненты
+# ==========================================
+metaitem.molecular_neuromorphic_chip.name=Молекулярный нейроморфный чип
+metaitem.dna_memory_chip.name=Чип памяти на основе ДНК
+metaitem.su8_optical_waveguide.name=Оптический волновод SU-8
+metaitem.flexible_polyimide_board.name=Гибкая полиимидная плата (TSV)
+metaitem.memristor_crossbar_matrix.name=Мемристорная кроссбар-матрица Ag/Ag2O
+metaitem.dna_origami_scaffold.name=ДНК-оригами каркас с УНТ
+metaitem.cu_diamond_heatsink.name=Композитный теплоотвод Cu-Алмаз
+
+# ==========================================
+# Bioware SMD компоненты
+# ==========================================
+metaitem.bioware_smd_capacitor.name=Био-SMD конденсатор
+metaitem.bioware_smd_diode.name=Био-SMD диод
+metaitem.bioware_smd_inductor.name=Био-SMD катушка индуктивности
+metaitem.bioware_smd_resistor.name=Био-SMD резистор
+metaitem.bioware_smd_transistor.name=Био-SMD транзистор

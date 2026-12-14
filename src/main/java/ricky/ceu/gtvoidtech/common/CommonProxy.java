@@ -53,6 +53,7 @@ import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
+import ricky.ceu.gtvoidtech.common.network.VTNetworkHandler;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 import ricky.ceu.gtvoidtech.loaders.recipe.VTDisassemblerRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTComponentCasingRecipes;
@@ -73,6 +74,7 @@ public abstract class CommonProxy implements IGuiHandler {
     }
 
     public void preInit() {
+        VTNetworkHandler.init();
         VTMetaItems.init();
         VTRecipeMaps.init();
         VTMetaBlocks.init();
@@ -130,6 +132,7 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(VTMetaBlocks.EMITTER_CASING);
         registry.register(VTMetaBlocks.SENSOR_CASING);
         registry.register(VTMetaBlocks.FIELD_GEN_CASING);
+        registry.register(VTMetaBlocks.BLACK_HOLE_BLOCK);
         event.getRegistry().register(VTMetaBlocks.VT_WIRE_COIL);
     }
 
@@ -200,5 +203,16 @@ public abstract class CommonProxy implements IGuiHandler {
             }
         }
         return null;
+    }
+
+    @SubscribeEvent
+    public static void registerEntities(RegistryEvent.Register<net.minecraftforge.fml.common.registry.EntityEntry> event) {
+        event.getRegistry().register(
+                net.minecraftforge.fml.common.registry.EntityEntryBuilder.create()
+                        .entity(ricky.ceu.gtvoidtech.common.entity.EntityCollapsarBlast.class)
+                        .id(new net.minecraft.util.ResourceLocation("gtvoidtech", "collapsar_blast"), 1)
+                        .name("collapsar_blast")
+                        .tracker(1024, 20, false)
+                        .build());
     }
 }

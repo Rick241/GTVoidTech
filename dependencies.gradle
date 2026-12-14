@@ -16,4 +16,6 @@ dependencies {
         transitive = false //Old 8.9
     }
     implementation rfg.deobf("curse.maven:ae2fluidcraft-rework-unofficial-1404390:9205999")
+
+    implementation rfg.deobf("curse.maven:zbgt-1101263:7020583")
 }

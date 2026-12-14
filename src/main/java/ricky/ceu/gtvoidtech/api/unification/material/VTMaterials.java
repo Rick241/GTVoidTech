@@ -60,10 +60,29 @@ public class VTMaterials {
     public static Material iridium_sponge;
     public static Material rhodium_sponge;
     public static Material osmium_sponge;
+    public static Material Antimatter;
 
     // ==============Жидкости==================
     public static Material Silane;
     public static Material Trimethylgallium;
+
+    // ==============UEV Bio & Hybrid Materials==================
+    public static Material Polyimide;
+    public static Material ParyleneC;
+    public static Material P3HT;
+    public static Material TantalumNitride;
+    public static Material SU8Photoresist;
+    public static Material BariumTitanate;
+    public static Material PEDOT_PSS;
+    public static Material PPV;
+    public static Material FullereneC60;
+    public static Material ITO;
+    public static Material MagnetitePolymer;
+    public static Material SACSolder;
+    public static Material PBSBuffer;
+    public static Material PolysiloxaneHybrimer;
+    public static Material CopperDiamond;
+    public static Material PAOLubricant;
 
     public static void init() {
         MetaItems.addOrePrefix(VTOrePrefix.vt_nanites);

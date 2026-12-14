@@ -8,6 +8,8 @@ import gregtech.api.block.machines.MachineItemBlock;
 import gregtech.api.metatileentity.SimpleMachineMetaTileEntity;
 import gregtech.api.util.GTUtility;
 import gregtech.client.renderer.texture.Textures;
+import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityEnergyHatch;
+import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityFluidHatch;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
@@ -17,6 +19,7 @@ import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.*;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
+import ricky.ceu.gtvoidtech.common.metatileentities.multi.electric.MetaTileEntityCollapsarReactor;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTFilterHatch;
 
@@ -37,6 +40,16 @@ public final class VTMetaTileEntities {
     public static MTEVoidRiftScanner VOID_RIFT_SCANNER;
     public static VTMassSpectrometer MASS_SPECTROMETER;
     public static VTNeutronCollector NEUTRON_COLLECTOR;
+    public static MetaTileEntityEnergyHatch ENERGY_INPUT_HATCH_UIV;
+    public static MetaTileEntityEnergyHatch ENERGY_OUTPUT_HATCH_UIV;
+    public static MetaTileEntityFluidHatch FLUID_IMPORT_HATCH_UIV;
+    public static MetaTileEntityFluidHatch FLUID_EXPORT_HATCH_UIV;
+    public static MetaTileEntityEnergyHatch ENERGY_INPUT_HATCH_4A_UIV;
+    public static MetaTileEntityEnergyHatch ENERGY_OUTPUT_HATCH_4A_UIV;
+    public static MetaTileEntityEnergyHatch ENERGY_INPUT_HATCH_16A_UIV;
+    public static MetaTileEntityEnergyHatch ENERGY_OUTPUT_HATCH_16A_UIV;
+
+    public static MetaTileEntityCollapsarReactor COLLAPSAR_REACTOR;
 
     public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
             1];
@@ -102,5 +115,28 @@ public final class VTMetaTileEntities {
 
         MASS_SPECTROMETER = registerMetaTileEntity(id++,
                 new VTMassSpectrometer(vtid("mass_spectrometer")));
+
+        COLLAPSAR_REACTOR = registerMetaTileEntity(id++,
+                new MetaTileEntityCollapsarReactor(vtid("collapsar_reactor")));
+
+        ENERGY_INPUT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityEnergyHatch(vtid("energy_hatch.input.uiv"), GTValues.UIV, 2, false));
+        ENERGY_OUTPUT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityEnergyHatch(vtid("energy_hatch.output.uiv"), GTValues.UIV, 2, true));
+
+        FLUID_IMPORT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityFluidHatch(vtid("fluid_hatch.import.uiv"), GTValues.UIV, false));
+        FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
+
+        ENERGY_INPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityEnergyHatch(vtid("energy_hatch.input_16a.uiv"), GTValues.UIV, 16, false));
+        ENERGY_OUTPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityEnergyHatch(vtid("energy_hatch.output_16a.uiv"), GTValues.UIV, 16, true));
+
+        FLUID_IMPORT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityFluidHatch(vtid("fluid_hatch.import.uiv"), GTValues.UIV, false));
+        FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
     }
 }

@@ -21,7 +21,7 @@ public class VTNewUniqMaterials {
         VTMaterials.vda = new Material.Builder(id++, vtid("vda"))
                 .dust(7)
                 .iconSet(vda_icons)
-                .color(0x504045)
+                .color(0x101010)
                 .element(vda)
                 .build();
 
@@ -57,6 +57,10 @@ public class VTNewUniqMaterials {
                 .color(0x5A189A)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .components(void_capture_gel, 1, VTMaterials.Unknown, 1)
+                .build();
+        VTMaterials.Antimatter = new Material.Builder(32001, vtid("antimatter"))
+                .plasma(new FluidBuilder().temperature(100_000))
+                .color(0xFF1A55)
                 .build();
     }
 }

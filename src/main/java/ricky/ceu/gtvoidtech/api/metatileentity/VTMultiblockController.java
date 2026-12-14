@@ -151,9 +151,9 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         int parallel = super.getMaxParallel();
         int bonusParallel = 0;
 
-        if (pistonTier > 0) bonusParallel += pistonTier * 2;
-        if (conveyorTier > 0) bonusParallel += conveyorTier * 2;
-        if (robotArmTier > 0) bonusParallel += robotArmTier;
+        if (pistonTier > 0) bonusParallel += pistonTier * 2; // Default * 2
+        if (conveyorTier > 0) bonusParallel += conveyorTier * 2;// Default * 2
+        if (robotArmTier > 0) bonusParallel += robotArmTier; // Default * 2
 
         if (bonusParallel > 0) {
             parallel = Math.max(parallel, 1) + bonusParallel;

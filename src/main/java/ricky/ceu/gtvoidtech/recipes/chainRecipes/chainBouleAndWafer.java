@@ -2,6 +2,7 @@ package ricky.ceu.gtvoidtech.recipes.chainRecipes;
 
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
+import static gregtech.api.unification.material.Materials.Polybenzimidazole;
 import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.*;

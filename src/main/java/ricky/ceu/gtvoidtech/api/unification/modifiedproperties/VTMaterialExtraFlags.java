@@ -1,5 +1,6 @@
 package ricky.ceu.gtvoidtech.api.unification.modifiedproperties;
 
+import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
@@ -8,6 +9,8 @@ import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlag;
 
 import gregicality.multiblocks.api.unification.GCYMMaterials;
+import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
+import ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials;
 
 public final class VTMaterialExtraFlags {
 
@@ -31,6 +34,14 @@ public final class VTMaterialExtraFlags {
         rings();
         rods();
         foils();
+        rounds();
+        longrod();
+    }
+
+    private static void longrod() {
+        Material[] materials = {
+        };
+        setFlags(materials, GENERATE_LONG_ROD);
     }
 
     private static void doublePlates() {
@@ -40,7 +51,16 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void foils() {
-        Material[] materials = { Materials.Graphene, SiliconCarbide };
+        Material[] materials = {
+                Graphene,
+                GrapheneOxide,
+                Polybenzimidazole,
+                SiliconeRubber,
+                Chrome,
+                Nickel,
+                Americium,
+                Naquadria
+        };
 
         setFlags(materials, GENERATE_FOIL);
     }
@@ -58,19 +78,19 @@ public final class VTMaterialExtraFlags {
 
     private static void frameBoxes() {
         Material[] materials = { vda, Materials.Electrum, Materials.Osmiridium, Materials.Trinium,
-                Materials.Tritanium };
+                Materials.Tritanium, GCYMMaterials.TitaniumCarbide };
 
         setFlags(materials, GENERATE_FRAME);
     }
 
     private static void smallGears() {
-        Material[] materials = { vda };
+        Material[] materials = { vda, Materials.Neutronium };
 
         setFlags(materials, GENERATE_SMALL_GEAR);
     }
 
     private static void fineWire() {
-        Material[] materials = { vda };
+        Material[] materials = { vda, RutheniumTriniumAmericiumNeutronate };
 
         setFlags(materials, GENERATE_FINE_WIRE);
     }
@@ -82,7 +102,7 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void rotors() {
-        Material[] materials = { vda };
+        Material[] materials = { vda, Neutronium };
 
         setFlags(materials, GENERATE_ROTOR);
     }
@@ -100,7 +120,7 @@ public final class VTMaterialExtraFlags {
     }
 
     private static void rings() {
-        Material[] materials = { vda, Materials.Tungsten };
+        Material[] materials = { vda, Tungsten, Neutronium };
 
         setFlags(materials, GENERATE_RING);
     }
@@ -108,6 +128,12 @@ public final class VTMaterialExtraFlags {
     private static void rods() {
         Material[] materials = { vda };
 
-        setFlags(materials, GENERATE_BOLT_SCREW);
+        setFlags(materials, GENERATE_ROD);
+    }
+
+    private static void rounds() {
+        Material[] materials = { Materials.Neutronium };
+
+        setFlags(materials, GENERATE_ROUND);
     }
 }

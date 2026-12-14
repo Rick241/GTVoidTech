@@ -54,6 +54,7 @@ gtvoidtech.material.ammonium_hexachloroiridate=Ammonium Hexachloroiridate
 gtvoidtech.material.ammonium_hexachlororhodate=Ammonium Hexachlororhodate
 gtvoidtech.material.ammonium_hexachlororuthenate=Ammonium Hexachlororuthenate
 gtvoidtech.material.sodium_osmate=Sodium Osmate
+gtvoidtech.material.antimatter=Antimatter
 
 # ==========================================
 # Items, Bedrock Debris & Components
@@ -87,29 +88,121 @@ metaitem.gallium_nitride_wafer.name=Gallium Nitride Wafer
 metaitem.quantum_tunnel_wafer.name=Quantum Tunneling Wafer
 metaitem.quantum_tunnel_chip.name=Quantum Tunneling Chip
 
-# Circuits (UHV)
+# Circuits (QUANTUM)
 metaitem.uhv_circuit_processor.name=Entropic Processor
 metaitem.uhv_circuit_processor.tooltip.1=Incredible computing speed. Capable of running something massive
-metaitem.uhv_circuit_processor.tooltip.2=§6UHV Tier
+metaitem.uhv_circuit_processor.tooltip.2=§4ZPM-Tier Circuit
 
 metaitem.uhv_circuit_nano_assembly.name=Entropic Nano Processor
 metaitem.uhv_circuit_nano_assembly.tooltip.1=Incredible computing speed. Capable of running something massive
-metaitem.uhv_circuit_nano_assembly.tooltip.2=§6UHV Tier
+metaitem.uhv_circuit_nano_assembly.tooltip.2=§4UV-Tier Circuit
 
 metaitem.uhv_circuit_nano_computer.name=Entropic Nano Computer
 metaitem.uhv_circuit_nano_computer.tooltip.1=Incredible computing speed. Capable of running something massive!
-metaitem.uhv_circuit_nano_computer.tooltip.2=§6UHV Tier
+metaitem.uhv_circuit_nano_computer.tooltip.2=§4UHV-Tier Circuit
 
 metaitem.uhv_circuit_mainframe.name=Entropic Mainframe
 metaitem.uhv_circuit_mainframe.tooltip.1=Incredible computing speed. Capable of running something massive!
-metaitem.uhv_circuit_mainframe.tooltip.2=§6UHV Tier
+metaitem.uhv_circuit_mainframe.tooltip.2=§4UEV-Tier Circuit
+
+# Circuits (BIOWARE)
+metaitem.bioware_circuit_processor.name=Bioware Processor
+metaitem.bioware_circuit_processor.tooltip.1=It senses when you're near.
+metaitem.bioware_circuit_processor.tooltip.2=§2UV-Tier Circuit
+
+metaitem.bioware_circuit_nano_assembly.name=Bioware Nano Processor
+metaitem.bioware_circuit_nano_assembly.tooltip.1=It senses when you're near.
+metaitem.bioware_circuit_nano_assembly.tooltip.2=§2UHV-Tier Circuit
+
+metaitem.bioware_circuit_nano_computer.name=Bioware Nano Computer
+metaitem.bioware_circuit_nano_computer.tooltip.1=It senses when you're near.
+metaitem.bioware_circuit_nano_computer.tooltip.2=§2UEV-Tier Circuit
+
+metaitem.bioware_circuit_mainframe.name=Bioware Mainframe
+metaitem.bioware_circuit_mainframe.tooltip.1=It senses when you're near.
+metaitem.bioware_circuit_mainframe.tooltip.2=§2UIV-Tier Circuit
+
+# Circuits (OPTICAL)
+metaitem.optical_circuit_processor.name=Optical Processor
+metaitem.optical_circuit_processor.tooltip.1=Computations faster than light.
+metaitem.optical_circuit_processor.tooltip.2=§bUHV-Tier Circuit
+
+metaitem.optical_circuit_nano_assembly.name=Optical Nano Processor
+metaitem.optical_circuit_nano_assembly.tooltip.1=Computations faster than light.
+metaitem.optical_circuit_nano_assembly.tooltip.2=§bUEV-Tier Circuit
+
+metaitem.optical_circuit_nano_computer.name=Optical Nano Computer
+metaitem.optical_circuit_nano_computer.tooltip.1=Computations faster than light.
+metaitem.optical_circuit_nano_computer.tooltip.2=§bUIV-Tier Circuit
+
+metaitem.optical_circuit_mainframe.name=Optical Mainframe
+metaitem.optical_circuit_mainframe.tooltip.1=Computations faster than light.
+metaitem.optical_circuit_mainframe.tooltip.2=§bUXV-Tier Circuit
+
+# Circuits (EXOTIC)
+metaitem.exotic_circuit_processor.name=Exotic Processor
+metaitem.exotic_circuit_processor.tooltip.1=Unbearable perfection!
+metaitem.exotic_circuit_processor.tooltip.2=§3UEV-Tier Circuit
+
+metaitem.exotic_circuit_nano_assembly.name=Exotic Nano Processor
+metaitem.exotic_circuit_nano_assembly.tooltip.1=Unbearable perfection!
+metaitem.exotic_circuit_nano_assembly.tooltip.2=§3UIV-Tier Circuit
+
+metaitem.exotic_circuit_nano_computer.name=Exotic Nano Computer
+metaitem.exotic_circuit_nano_computer.tooltip.1=Unbearable perfection!
+metaitem.exotic_circuit_nano_computer.tooltip.2=§3UXV-Tier Circuit
+
+metaitem.exotic_circuit_mainframe.name=Exotic Mainframe
+metaitem.exotic_circuit_mainframe.tooltip.1=Unbearable perfection!
+metaitem.exotic_circuit_mainframe.tooltip.2=§3OpV-Tier Circuit
+
+# Circuits (SINGULARITY)
+metaitem.singularity_circuit_processor.name=Singularity Processor
+metaitem.singularity_circuit_processor.tooltip.1=Perhaps it can control space-time.
+metaitem.singularity_circuit_processor.tooltip.2=§dUIV-Tier Circuit
+
+metaitem.singularity_circuit_nano_assembly.name=Singularity Nano Processor
+metaitem.singularity_circuit_nano_assembly.tooltip.1=Perhaps it can control space-time.
+metaitem.singularity_circuit_nano_assembly.tooltip.2=§dUXV-Tier Circuit
+
+metaitem.singularity_circuit_nano_computer.name=Singularity Nano Computer
+metaitem.singularity_circuit_nano_computer.tooltip.1=Perhaps it can control space-time.
+metaitem.singularity_circuit_nano_computer.tooltip.2=§dOpV-Tier Circuit
+
+metaitem.singularity_circuit_mainframe.name=Singularity Mainframe
+metaitem.singularity_circuit_mainframe.tooltip.1=Perhaps it can control space-time.
+metaitem.singularity_circuit_mainframe.tooltip.2=§dMAX-Tier Circuit
 
 # SMD Components
+
+
+#Quantum
 metaitem.quantum_tonnel_smd_capacitor.name=Ultra-High Capacity Capacitor
 metaitem.quantum_tonnel_smd_inductor.name=Superconducting Inductor
 metaitem.quantum_tonnel_smd_diode.name=Quantum Diode
 metaitem.quantum_tonnel_smd_resistor.name=High-Resistance Heatproof Resistor
 metaitem.quantum_tonnel_smd_transistor.name=Quantum Tunneling Transistor
+
+#Bioware
+metaitem.bioware_smd_capacitor.name=Bioware SMD Capacitor
+metaitem.bioware_smd_diode.name=Bioware SMD  Diode
+metaitem.bioware_smd_inductor.name=Bioware SMD Inductor
+metaitem.bioware_smd_resistor.name=Bioware SMD Resistor
+metaitem.bioware_smd_transistor.name=Bioware SMD Transistor
+
+#Optical
+metaitem.optical_smd_capacitor.name=Optical SMD Capacitor
+metaitem.optical_smd_diode.name=Optical SMD Diode
+metaitem.optical_smd_inductor.name=Optical SMD Inductor
+metaitem.optical_smd_resistor.name=Optical SMD Resistor
+metaitem.optical_smd_transistor.name=Optical SMD Transistor
+
+#Exotic
+metaitem.exotic_smd_capacitor.name=Exotic SMD Capacitor
+metaitem.exotic_smd_diode.name=Exotic SMD Diode
+metaitem.exotic_smd_inductor.name=Exotic SMD Inductor
+metaitem.exotic_smd_resistor.name=Exotic SMD Resistor
+metaitem.exotic_smd_transistor.name=Exotic SMD Transistor
 
 # ==========================================
 # Hazmat Armor, Effects & Death Messages
@@ -181,8 +274,9 @@ gtvoidtech.machine.void_rift_scanner.name=Void Rift Scanner
 gtvoidtech.machine.void_rift_scanner.tooltip.1=Scans 5 blocks directly below for a through-passage into the Void
 gtvoidtech.machine.void_rift_scanner.tooltip.2=Used in the Bedrock Crusher and Void Dust Collector
 
-gtvoidtech.machine.advanced_chemical_reactor.large=Advanced Chemical Reactor
-gtvoidtech.machine.advanced_chemical_reactor.plant=Chemical Plant
+gtvoidtech.machine.advanced_chemical_reactor.large=Mode: Large Chemical Reactor
+gtvoidtech.machine.advanced_chemical_reactor.plant=Mode: Chemical Plant
+
 
 # Recipe Map Names (JEI)
 vt_disassembler=Disassembler
@@ -424,3 +518,73 @@ tile.field_gen_casing.uiv.name=Field Generator Casing UIV
 tile.field_gen_casing.uxv.name=Field Generator Casing UXV
 tile.field_gen_casing.opv.name=Field Generator Casing OpV
 tile.field_gen_casing.max.name=Field Generator Casing MAX
+
+tile.black_hole.name=Black Hole
+
+gtvoidtech.machine.energy_hatch.input.uiv.name=UIV Energy Input Hatch
+gtvoidtech.machine.energy_hatch.output.uiv.name=UIV Energy Output Hatch
+gtvoidtech.machine.energy_hatch.input_4a.uiv.name=UIV 4A Energy Input Hatch
+gtvoidtech.machine.energy_hatch.output_4a.uiv.name=UIV 4A Energy Output Hatch
+gtvoidtech.machine.energy_hatch.input_16a.uiv.name=UIV 16A Energy Input Hatch
+gtvoidtech.machine.energy_hatch.output_16a.uiv.name=UIV 16A Energy Output Hatch
+gtvoidtech.machine.fluid_hatch.import.uiv.name=UIV Input Hatch
+gtvoidtech.machine.fluid_hatch.export.uiv.name=UIV Output Hatch
+
+
+gtvoidtech.multiblock.collapsar.mass_percent=Mass: %s
+gtvoidtech.multiblock.collapsar.shield_on=EM-Shield (UIV): ACTIVE (%s EU/t)
+gtvoidtech.multiblock.collapsar.shield_off=EM-Shield (UIV): OFFLINE (Req. %s EU/t)
+gtvoidtech.multiblock.collapsar.critical_red=Critical Overload: %s
+
+
+gtvoidtech.recipe.singularity_mass=Min. singularity mass: %s
+gtvoidtech.machine.collapsar_reactor.name=Singularity Reactor
+
+gtvoidtech.multiblock.collapsar.shield_load=Shield Load: %s
+gtvoidtech.multiblock.collapsar.shield_broken=EM-Shield: FAILED (Critical Mass >= 98%)
+
+gtvoidtech.multiblock.collapsar.shield_buffer=Shield Charge: %s / %s EU (%s)
+gtvoidtech.multiblock.collapsar.fuel_locked=Fuel Injection: LOCKED (Charge shield to 100%)
+
+gtvoidtech.multiblock.collapsar.error.low_energy_tier=Requires UIV or higher Energy Input Hatch!
+
+
+# ==========================================
+# UEV Bio-Integration & Hybrid Materials
+# ==========================================
+gtvoidtech.material.polyimide=Polyimide
+gtvoidtech.material.parylene_c=Parylene-C
+gtvoidtech.material.p_3_ht=P3HT
+gtvoidtech.material.tantalum_nitride=Tantalum Nitride
+gtvoidtech.material.su_8_photoresist=SU-8 Photoresist
+gtvoidtech.material.barium_titanate=Barium Titanate
+gtvoidtech.material.pedot_pss=PEDOT:PSS
+gtvoidtech.material.ppv=PPV
+gtvoidtech.material.fullerene_c_60=Fullerene C60
+gtvoidtech.material.ito=Indium Tin Oxide (ITO)
+gtvoidtech.material.magnetite_polymer=Magnetite-Polymer Nanocomposite
+gtvoidtech.material.sac_solder=SAC Solder
+gtvoidtech.material.pbs_buffer=Phosphate-Buffered Saline (PBS)
+gtvoidtech.material.polysiloxane_hybrimer=Polysiloxane Hybrimer
+gtvoidtech.material.copper_diamond=Copper-Diamond Composite
+gtvoidtech.material.pao_lubricant=PAO Synthetic Lubricant
+
+# ==========================================
+# UEV Bio & Hybrid Intermediates
+# ==========================================
+metaitem.molecular_neuromorphic_chip.name=Molecular Neuromorphic Chip
+metaitem.dna_memory_chip.name=DNA Memory Chip
+metaitem.su8_optical_waveguide.name=SU-8 Optical Waveguide
+metaitem.flexible_polyimide_board.name=Flexible Polyimide TSV Board
+metaitem.memristor_crossbar_matrix.name=Ag/Ag2O Memristor Crossbar Matrix
+metaitem.dna_origami_scaffold.name=DNA-CNT Origami Scaffold
+metaitem.cu_diamond_heatsink.name=Cu-Diamond Composite Heatsink
+
+# ==========================================
+# Bioware SMD Components
+# ==========================================
+metaitem.bioware_smd_capacitor.name=Bio SMD Capacitor
+metaitem.bioware_smd_diode.name=Bio SMD Diode
+metaitem.bioware_smd_inductor.name=Bio SMD Inductor
+metaitem.bioware_smd_resistor.name=Bio SMD Resistor
+metaitem.bioware_smd_transistor.name=Bio SMD Transistor

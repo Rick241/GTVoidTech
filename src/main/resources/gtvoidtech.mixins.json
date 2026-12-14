@@ -8,7 +8,12 @@
     "MixinMultiblockControllerAbilities",
     "gcym.MixinLargeMaterialPress",
     "gcym.MixinLargeMacerator",
-    "gcym.MixinLargeAssembler"
+    "gcym.MixinLargeAssembler",
+    "gcym.MixinLargeAutoClave",
+    "gcym.MixinLargeCentrifuge",
+    "gcym.MixinLargeChemicalBath",
+    "gcym.MixinLargeCircuitAssembler",
+    "gcym.MixinLargeWiremill"
   ],
   "client": [],
   "injectors": {

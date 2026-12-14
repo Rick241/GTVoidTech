@@ -5,6 +5,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.ModelRegistryEvent;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
@@ -15,8 +16,10 @@ import appeng.api.util.AEPartLocation;
 import appeng.tile.networking.TileCableBus;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.client.gui.GuiPatternTerminal;
+import ricky.ceu.gtvoidtech.client.renderer.TESRBlackHole;
 import ricky.ceu.gtvoidtech.common.CommonProxy;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.tileentity.TileEntityBlackHole;
 
 @SideOnly(Side.CLIENT)
 @Mod.EventBusSubscriber(Side.CLIENT)
@@ -27,6 +30,7 @@ public class ClientProxy extends CommonProxy {
         super.preInit();
         VTTextures.preInit();
         VTMetaBlocks.registerItemModels();
+        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBlackHole.class, new TESRBlackHole());
     }
 
     @SubscribeEvent

@@ -220,28 +220,24 @@ public class VTMatBaseElementMaterials {
                 .color(0x8B2635)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.ruthenium_tetroxide_gas = new Material.Builder(id++, vtid("ruthenium_tetroxide_gas"))
                 .gas(new FluidBuilder().temperature(380))
                 .color(0xC29B0C)
                 .components(Materials.Ruthenium, 1, Materials.Oxygen, 4)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.osmium_tetroxide_gas = new Material.Builder(id++, vtid("osmium_tetroxide_gas"))
                 .gas(new FluidBuilder().temperature(403))
                 .color(0x9BB0C1)
                 .components(Materials.Osmium, 1, Materials.Oxygen, 4)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.pgm_insoluble_residue = new Material.Builder(id++, vtid("pgm_insoluble_residue"))
                 .dust()
                 .color(0x3B3838)
                 .iconSet(MaterialIconSet.DULL)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.ammonium_hexachloroplatinate = new Material.Builder(id++, vtid("ammonium_hexachloroplatinate"))
                 .dust()
                 .color(0xF4D03F)
@@ -249,7 +245,6 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Nitrogen, 2, Materials.Hydrogen, 8, Materials.Platinum, 1, Materials.Chlorine, 6)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.diamminedichloropalladium = new Material.Builder(id++, vtid("diamminedichloropalladium"))
                 .dust()
                 .color(0xE67E22)
@@ -257,7 +252,6 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Palladium, 1, Materials.Nitrogen, 2, Materials.Hydrogen, 6, Materials.Chlorine, 2)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.ammonium_hexachloroiridate = new Material.Builder(id++, vtid("ammonium_hexachloroiridate"))
                 .dust()
                 .color(0x7B241C)
@@ -265,7 +259,6 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Nitrogen, 2, Materials.Hydrogen, 8, Materials.Iridium, 1, Materials.Chlorine, 6)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.ammonium_hexachlororhodate = new Material.Builder(id++, vtid("ammonium_hexachlororhodate"))
                 .dust()
                 .color(0xC0392B)
@@ -273,7 +266,6 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Nitrogen, 3, Materials.Hydrogen, 12, Materials.Rhodium, 1, Materials.Chlorine, 6)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.ammonium_hexachlororuthenate = new Material.Builder(id++, vtid("ammonium_hexachlororuthenate"))
                 .dust()
                 .color(0x5B2C6F)
@@ -281,14 +273,12 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Nitrogen, 2, Materials.Hydrogen, 8, Materials.Ruthenium, 1, Materials.Chlorine, 6)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.sodium_osmate = new Material.Builder(id++, vtid("sodium_osmate"))
                 .dust()
                 .color(0x2E4053)
                 .iconSet(MaterialIconSet.FINE)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.NickelSulfate = new Material.Builder(id++, vtid("nickel_sulfate"))
                 .dust()
                 .fluid()
@@ -297,7 +287,6 @@ public class VTMatBaseElementMaterials {
                 .components(Nickel, 1, Sulfur, 1, Oxygen, 4)
                 .flags(DECOMPOSITION_BY_ELECTROLYZING)
                 .build();
-
         VTMaterials.platinum_sponge = new Material.Builder(id++, vtid("platinum_sponge"))
                 .dust()
                 .color(0xE5E7E9)
@@ -305,7 +294,6 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Platinum, 1)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.iridium_sponge = new Material.Builder(id++, vtid("iridium_sponge"))
                 .dust()
                 .color(0xD5DBDB)
@@ -313,7 +301,6 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Iridium, 1)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.rhodium_sponge = new Material.Builder(id++, vtid("rhodium_sponge"))
                 .dust()
                 .color(0xEAEDED)
@@ -321,13 +308,160 @@ public class VTMatBaseElementMaterials {
                 .components(Materials.Rhodium, 1)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
-
         VTMaterials.osmium_sponge = new Material.Builder(id++, vtid("osmium_sponge"))
                 .dust()
                 .color(0x85929E)
                 .iconSet(MaterialIconSet.SAND)
                 .components(Materials.Osmium, 1)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        // ==========================================
+        // UEV Bio-Integration & Hybrid Materials
+        // ==========================================
+
+        // Полиимид (PI / Kapton)
+        VTMaterials.Polyimide = new Material.Builder(id++, vtid("polyimide"))
+                .ingot()
+                .fluid()
+                .color(0xD97724)
+                .iconSet(MaterialIconSet.DULL)
+                .flags(GENERATE_PLATE, GENERATE_FOIL, DISABLE_DECOMPOSITION)
+                .components(Carbon, 22, Hydrogen, 10, Nitrogen, 2, Oxygen, 5)
+                .build();
+
+        // Парилен-C
+        VTMaterials.ParyleneC = new Material.Builder(id++, vtid("parylene_c"))
+                .dust()
+                .fluid()
+                .color(0xE1ECEB)
+                .iconSet(MaterialIconSet.FINE)
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Carbon, 16, Hydrogen, 14, Chlorine, 2)
+                .build();
+
+        // P3HT (Поли-3-гексилтиофен)
+        VTMaterials.P3HT = new Material.Builder(id++, vtid("p_3_ht"))
+                .dust()
+                .ingot()
+                .color(0x8B2252)
+                .iconSet(MaterialIconSet.SHINY)
+                .flags(GENERATE_FOIL, DISABLE_DECOMPOSITION)
+                .components(Carbon, 10, Hydrogen, 14, Sulfur, 1)
+                .build();
+
+        // Нитрид тантала (TaN)
+        VTMaterials.TantalumNitride = new Material.Builder(id++, vtid("tantalum_nitride"))
+                .dust()
+                .ingot()
+                .color(0x4A5568)
+                .iconSet(MaterialIconSet.METALLIC)
+                .flags(GENERATE_FOIL, DISABLE_DECOMPOSITION)
+                .components(Tantalum, 1, Nitrogen, 1)
+                .build();
+
+        // Фоторезист SU-8
+        VTMaterials.SU8Photoresist = new Material.Builder(id++, vtid("su_8_photoresist"))
+                .liquid(new FluidBuilder().temperature(300))
+                .color(0xE6B800)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Титанат бария (BaTiO3)
+        VTMaterials.BariumTitanate = new Material.Builder(id++, vtid("barium_titanate"))
+                .dust()
+                .color(0xF5F5DC)
+                .iconSet(MaterialIconSet.FINE)
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Barium, 1, Titanium, 1, Oxygen, 3)
+                .build();
+
+        // PEDOT:PSS
+        VTMaterials.PEDOT_PSS = new Material.Builder(id++, vtid("pedot_pss"))
+                .liquid(new FluidBuilder().temperature(300))
+                .color(0x1E3F66)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // PPV (Полифениленвинилен)
+        VTMaterials.PPV = new Material.Builder(id++, vtid("ppv"))
+                .dust()
+                .ingot()
+                .color(0xFFD700)
+                .iconSet(MaterialIconSet.SHINY)
+                .flags(GENERATE_FOIL, DISABLE_DECOMPOSITION)
+                .components(Carbon, 8, Hydrogen, 6)
+                .build();
+
+        // Фуллерен C60
+        VTMaterials.FullereneC60 = new Material.Builder(id++, vtid("fullerene_c_60"))
+                .dust()
+                .ingot()
+                .color(0x222222)
+                .iconSet(MaterialIconSet.SHINY)
+                .flags(GENERATE_FOIL, DISABLE_DECOMPOSITION)
+                .components(Carbon, 60)
+                .build();
+
+        // ITO (Оксид индия-олова)
+        VTMaterials.ITO = new Material.Builder(id++, vtid("ito"))
+                .dust()
+                .ingot()
+                .color(0xA3C1AD)
+                .iconSet(MaterialIconSet.SHINY)
+                .flags(GENERATE_FINE_WIRE, DISABLE_DECOMPOSITION)
+                .components(Indium, 4, Tin, 1, Oxygen, 7)
+                .build();
+
+        // Нанокомпозит Fe3O4 / полимер
+        VTMaterials.MagnetitePolymer = new Material.Builder(id++, vtid("magnetite_polymer"))
+                .dust()
+                .ingot()
+                .color(0x2F353B)
+                .iconSet(MaterialIconSet.DULL)
+                .flags(GENERATE_RING, DISABLE_DECOMPOSITION)
+                .components(Iron, 3, Oxygen, 4, Carbon, 4, Hydrogen, 8)
+                .build();
+
+        // Припой SAC (Sn-Ag-Cu)
+        VTMaterials.SACSolder = new Material.Builder(id++, vtid("sac_solder"))
+                .dust()
+                .ingot()
+                .fluid()
+                .color(0xC0C5CE)
+                .iconSet(MaterialIconSet.METALLIC)
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Tin, 18, Silver, 1)
+                .build();
+
+        // Фосфатно-солевой буфер (PBS)
+        VTMaterials.PBSBuffer = new Material.Builder(id++, vtid("pbs_buffer"))
+                .liquid(new FluidBuilder().temperature(310))
+                .color(0xD6EAF8)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Полисилоксановый гибример
+        VTMaterials.PolysiloxaneHybrimer = new Material.Builder(id++, vtid("polysiloxane_hybrimer"))
+                .liquid(new FluidBuilder().temperature(300))
+                .color(0xEAECEE)
+                .flags(DISABLE_DECOMPOSITION)
+                .build();
+
+        // Композит Медь-Алмаз (Cu-Diamond)
+        VTMaterials.CopperDiamond = new Material.Builder(id++, vtid("copper_diamond"))
+                .ingot()
+                .color(0xB87333)
+                .iconSet(MaterialIconSet.SHINY)
+                .flags(GENERATE_PLATE, DISABLE_DECOMPOSITION)
+                .components(Copper, 4, Diamond, 1)
+                .build();
+
+        // Полиальфаолефиновое масло (PAO)
+        VTMaterials.PAOLubricant = new Material.Builder(id++, vtid("pao_lubricant"))
+                .liquid(new FluidBuilder().temperature(300))
+                .color(0xF9E79F)
+                .flags(DISABLE_DECOMPOSITION)
                 .build();
     }
 }

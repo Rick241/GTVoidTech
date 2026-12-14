@@ -18,6 +18,7 @@ import gregtech.common.blocks.MetaBlocks;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.common.block.blocks.*;
+import ricky.ceu.gtvoidtech.common.tileentity.TileEntityBlackHole;
 
 public class VTMetaBlocks {
 
@@ -39,6 +40,7 @@ public class VTMetaBlocks {
     public static VTBlockLargeMultiblockCasing TRITANIUM_CASING;
     public static VTBlockLargeMultiblockCasing SPECTROMETER_CASING;
     public static VTBlockLargeMultiblockCasing MAGNETIC_SECTOR_CASING;
+    public static BlockBlackHole BLACK_HOLE_BLOCK;
 
     public static VTBlockWireCoil VT_WIRE_COIL;
     // Блок Абразивной пыли
@@ -109,6 +111,16 @@ public class VTMetaBlocks {
 
         VT_WIRE_COIL = new VTBlockWireCoil();
         VT_WIRE_COIL.setRegistryName("vt_wire_coil");
+
+        BLACK_HOLE_BLOCK = new BlockBlackHole();
+
+        GameRegistry.registerTileEntity(
+                BlockRotatableTierCasing.TileFacing.class,
+                new ResourceLocation("gtvoidtech", "tile_facing"));
+
+        GameRegistry.registerTileEntity(
+                TileEntityBlackHole.class,
+                new ResourceLocation("gtvoidtech", "black_hole"));
 
         GameRegistry.registerTileEntity(
                 BlockRotatableTierCasing.TileFacing.class,

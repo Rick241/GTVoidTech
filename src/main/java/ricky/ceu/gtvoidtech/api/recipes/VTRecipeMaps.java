@@ -7,6 +7,7 @@ import gregtech.api.recipes.builders.ComputationRecipeBuilder;
 import gregtech.api.recipes.builders.SimpleRecipeBuilder;
 import gregtech.core.sound.GTSoundEvents;
 
+import ricky.ceu.gtvoidtech.api.recipes.builders.CollapsarRecipeBuilder;
 import ricky.ceu.gtvoidtech.api.recipes.builders.HIF_RecipeBuilder;
 
 public final class VTRecipeMaps {
@@ -18,6 +19,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<ComputationRecipeBuilder> MASS_SPECTROMETER_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> CHEMICAL_PLANT_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> NEUTRON_COLLECTOR_RECIPES;
+    public static RecipeMap<CollapsarRecipeBuilder> COLLAPSAR_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -104,5 +106,16 @@ public final class VTRecipeMaps {
                         .setSlotOverlay(true, true, GuiTextures.VIAL_OVERLAY_2)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_FUSION, ProgressWidget.MoveType.HORIZONTAL)
                         .setSound(GTSoundEvents.COMPUTATION);
+
+        COLLAPSAR_RECIPES = new RecipeMap<>(
+                "collapsar_reactor",
+                2, // maxInputs
+                2, // maxOutputs
+                4, // maxFluidInputs
+                2, // maxFluidOutputs
+                new CollapsarRecipeBuilder(),
+                false)
+                        .setSlotOverlay(false, false, GuiTextures.EXTRACTOR_OVERLAY)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_FUSION, ProgressWidget.MoveType.HORIZONTAL);
     }
 }

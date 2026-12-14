@@ -1,15 +1,16 @@
 package ricky.ceu.gtvoidtech.api.util;
 
-import gregtech.api.GTValues;
-import gregtech.api.pattern.PatternMatchContext;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
+import gregtech.api.GTValues;
+import gregtech.api.pattern.PatternMatchContext;
 
 public enum VTComponentType {
 
@@ -80,9 +81,8 @@ public enum VTComponentType {
     }
 
     public static int calcParallel(int baseParallel, Map<VTComponentType, Integer> tiers) {
-        int bonus = tiers.getOrDefault(PISTON, 0) * 2
-                + tiers.getOrDefault(CONVEYOR, 0) * 2
-                + tiers.getOrDefault(ROBOT_ARM, 0);
+        int bonus = tiers.getOrDefault(PISTON, 0) * 2 + tiers.getOrDefault(CONVEYOR, 0) * 2 +
+                tiers.getOrDefault(ROBOT_ARM, 0);
 
         int parallel = bonus > 0 ? Math.max(baseParallel, 1) + bonus : baseParallel;
 
@@ -110,7 +110,8 @@ public enum VTComponentType {
         int durPct = (int) Math.round((getTotalDurationMult(tiers) - 1.0) * 100);
         int euPct = (int) Math.round((getTotalEnergyMult(tiers) - 1.0) * 100);
 
-        String durStr = (durPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (durPct > 0 ? "+" : "") + durPct + "%";
+        String durStr = (durPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (durPct > 0 ? "+" : "") + durPct +
+                "%";
         String euStr = (euPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (euPct > 0 ? "+" : "") + euPct + "%";
 
         textList.add(new TextComponentString(

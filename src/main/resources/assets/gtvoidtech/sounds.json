@@ -1,0 +1,8 @@
+{
+  "black_hole_hum": {
+    "category": "block",
+    "sounds": [
+      "gtvoidtech:black_hole_hum"
+    ]
+  }
+}
