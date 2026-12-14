@@ -86,14 +86,17 @@ public final class GTVoidTechTraceabilityPredicate {
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
             if (state.equals(graphite) && coilTemperature >= minTemperature) {
-                blockWorldState.getMatchContext().set("CoilType", BlockWireCoil.CoilType.RTM_ALLOY);
+                blockWorldState.getMatchContext().set("CoilType", VTBlockWireCoil.CoilType.GRAPHITE_COIL);
+                blockWorldState.getMatchContext().getOrCreate("VABlock", java.util.LinkedList::new)
+                        .add(blockWorldState.getPos());
                 return true;
             }
             if (state.getBlock() instanceof BlockWireCoil) {
-                IHeatingCoilBlockStats stats = ((BlockWireCoil) state
-                        .getBlock()).getState(state);
+                IHeatingCoilBlockStats stats = ((BlockWireCoil) state.getBlock()).getState(state);
                 if (stats.getCoilTemperature() >= minTemperature) {
                     blockWorldState.getMatchContext().set("CoilType", stats);
+                    blockWorldState.getMatchContext().getOrCreate("VABlock", java.util.LinkedList::new)
+                            .add(blockWorldState.getPos());
                     return true;
                 }
             }

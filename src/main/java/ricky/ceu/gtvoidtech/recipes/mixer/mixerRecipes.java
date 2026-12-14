@@ -28,5 +28,16 @@ public class mixerRecipes {
                 .output(dust, Aluminum_oxide, 5)
                 .chancedOutput(dust, Chrome, 1, 5000, 500)
                 .buildAndRegister();
+
+        RecipeMaps.MIXER_RECIPES.recipeBuilder()
+                .duration(1600).EUt(VA[ZPM])
+                .input(dust, bedrock_light_fraction, 1)
+                .input(dust, Tritanium, 1)
+                .input(dust, Nickel, 1)
+                .input(dust, Trinium, 1)
+                .input(dust, Neutronium, 1)
+                .input(dust, Borax, 1)
+                .output(dust, Baryonic_Bedrock_Alloy, 6)
+                .buildAndRegister();
     }
 }

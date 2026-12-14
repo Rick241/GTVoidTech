@@ -14,7 +14,7 @@ public class autoclaveRecipes {
                 .duration(240).EUt(VA[EV])
                 .input(dust, Gallium, 1)
                 .fluidInputs(Nitrogen.getFluid(1000))
-                .output(gem, GalliumNitride, 1) // Сразу получаем кристалл GaN!
+                .output(plate, GalliumNitride, 1)
                 .buildAndRegister();
     }
 }

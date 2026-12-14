@@ -1,6 +1,10 @@
 package ricky.ceu.gtvoidtech.api.unification.material.materials;
 
+import static gregtech.api.GTValues.*;
+import static gregtech.api.unification.material.Materials.*;
+import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.VTElements.*;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.bedrock_light_fraction;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.void_capture_gel;
 import static ricky.ceu.gtvoidtech.api.unification.material.materials.VTMatBaseElementMaterials.*;
 import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
@@ -8,9 +12,11 @@ import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 import gregtech.api.fluids.FluidBuilder;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.material.info.MaterialFlag;
 import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.info.MaterialIconSet;
 
+import gregtech.api.unification.material.properties.BlastProperty;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 
 public class VTNewUniqMaterials {
@@ -25,10 +31,17 @@ public class VTNewUniqMaterials {
                 .element(vda)
                 .build();
 
-        VTMaterials.bedrock_dust = new Material.Builder(id++, vtid("bedrock_dust"))
+        bedrock_light_fraction = new Material.Builder(id++, vtid("bedrock_light_fraction"))
                 .dust(7)
                 .iconSet(bd_icons)
-                .color(0x705065)
+                .color(0x808080)
+                .element(bd)
+                .build();
+
+        VTMaterials.bedrock_heavy_fraction = new Material.Builder(id++, vtid("bedrock_heavy_fraction"))
+                .dust(7)
+                .iconSet(bd_icons)
+                .color(0x101010)
                 .element(bd)
                 .build();
 
@@ -62,5 +75,22 @@ public class VTNewUniqMaterials {
                 .plasma(new FluidBuilder().temperature(100_000))
                 .color(0xFF1A55)
                 .build();
+
+        VTMaterials.Baryonic_Bedrock_Alloy = new Material.Builder(id++, vtid("baryonic_bedrock_alloy"))
+                .liquid(new FluidBuilder().temperature(10800))
+                .dust()
+                .ingot()
+                .color(0x4A192C)
+                .iconSet(MaterialIconSet.SHINY)
+                .flags(EXT2_METAL) // Отдельным вызовом, т.к. это List<MaterialFlag>
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION, GENERATE_PLATE, GENERATE_ROD, GENERATE_RING,
+                        GENERATE_ROUND, GENERATE_GEAR, GENERATE_SMALL_GEAR, GENERATE_ROTOR, GENERATE_FRAME, NO_SMELTING)
+                .components(bedrock_light_fraction, 1, Tritanium, 1, Nickel, 1, Trinium, 1, Neutronium, 1, Borax, 1)
+                .blast(b -> b
+                        .temp(10800, BlastProperty.GasTier.HIGHEST)
+                        .blastStats(VA[UEV], 16000)
+                        .vacuumStats(VA[UHV], 4000))
+                .build();
+
     }
 }

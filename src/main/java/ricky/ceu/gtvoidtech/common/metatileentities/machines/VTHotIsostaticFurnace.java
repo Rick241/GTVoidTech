@@ -6,6 +6,7 @@ import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 import java.util.ArrayList;
 import java.util.List;
 
+import gregtech.api.capability.IHeatingCoil;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
@@ -69,7 +70,7 @@ import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 
-public class VTHotIsostaticFurnace extends VTMultiblockController {
+public class VTHotIsostaticFurnace extends VTMultiblockController implements IHeatingCoil {
 
     public static final int ARGON_PER_PRESSURE = 1000;
     public static final int PRESSURIZE_INTERVAL = 20;
@@ -80,6 +81,11 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     public static final int AMBIENT_TEMP = 300;
     public static final long ENERGY_PER_PRESSURIZE = GTValues.VA[GTValues.EV];
     public static int graphiteCoilTemperature = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
+
+    @Override
+    public int getCurrentTemperature() {
+        return this.currentTemperature;
+    }
 
     // Характеристики рабочих газов камеры
     public enum GasProfile {
@@ -297,14 +303,20 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
             markDirty();
             return;
         }
-        GasProfile detected = detectInputGas();
-        if (detected == GasProfile.NONE || !consumeEnergy(ENERGY_PER_PRESSURIZE)) {
+
+        // Если в камере уже есть газ, не позволяем подмешивать другой — требуем только activeGas
+        GasProfile gasToDrain = (argonBuffer > 0 && activeGas != GasProfile.NONE)
+                ? activeGas
+                : detectInputGas();
+
+        if (gasToDrain == GasProfile.NONE || !consumeEnergy(ENERGY_PER_PRESSURIZE)) {
             pressurizingMode = false;
             markDirty();
             return;
         }
-        if (drainWorkingGas(ARGON_PER_SECOND, detected)) {
-            this.activeGas = detected;
+
+        if (drainWorkingGas(ARGON_PER_SECOND, gasToDrain)) {
+            this.activeGas = gasToDrain;
             argonBuffer = Math.min(targetBuf, argonBuffer + ARGON_PER_SECOND);
             currentPressure = Math.max(5, argonBuffer / ARGON_PER_PRESSURE);
             grantPurityIfEligible();
@@ -401,8 +413,13 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
 
     private int fillDirtyGasToOutput(int amount) {
         IMultipleTankHandler outputs = getOutputFluidInventory();
-        if (outputs == null) return 0;
-        return outputs.fill(VTMaterials.DirtyArgon.getFluid(amount), true);
+        if (outputs == null || activeGas == GasProfile.NONE) return 0;
+
+        // Возвращает газ из камеры в fluid output hatch
+        FluidStack outputGas = getFluidForProfile(activeGas, amount);
+
+        if (outputGas == null) return 0;
+        return outputs.fill(outputGas, true);
     }
 
     private boolean consumeEnergy(long amount) {
@@ -632,9 +649,9 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
     protected @NotNull BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start()
                 .aisle("CCCCC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
-                .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
-                .aisle("CCCCC", "GK#KG", "G#H#G", "GK#KG", "CCCCC")
-                .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
+                .aisle("CCCCC", "GKKKG", "G###G", "GKKKG", "CCCCC")
+                .aisle("CCCCC", "GKPKG", "G#H#G", "GKPKG", "CCCCC")
+                .aisle("CCCCC", "GKKKG", "G###G", "GKKKG", "CCCCC")
                 .aisle("CCSCC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
                 .where('S', selfPredicate())
                 .where('C', GTVoidTechTraceabilityPredicate.hifPressureCasings()
@@ -778,9 +795,9 @@ public class VTHotIsostaticFurnace extends VTMultiblockController {
             assert net.minecraft.init.Blocks.AIR != null;
             MultiblockShapeInfo.Builder builder = MultiblockShapeInfo.builder()
                     .aisle("CCCCC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
-                    .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
-                    .aisle("CCCCC", "GK#KG", "G#H#G", "GK#KG", "CCCCC")
-                    .aisle("CCCCC", "GKKKG", "G#P#G", "GKKKG", "CCCCC")
+                    .aisle("CCCCC", "GKKKG", "G###G", "GKKKG", "CCCCC")
+                    .aisle("CCCCC", "GKPKG", "G#H#G", "GKPKG", "CCCCC")
+                    .aisle("CCCCC", "GKKKG", "G###G", "GKKKG", "CCCCC")
                     .aisle("EISOF", "CGGGC", "CGGGC", "CGGGC", "CMCCC")
                     .where('S', VTMetaTileEntities.HOT_ISOSTATIC_FURNACE, EnumFacing.SOUTH)
                     .where('C', casing)

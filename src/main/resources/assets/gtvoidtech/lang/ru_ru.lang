@@ -11,7 +11,6 @@ gtvoidtech.material.vd=Эфир пустоты
 gtvoidtech.material.vd_identified=Стабилизированный эфир пустоты
 gtvoidtech.material.unknown=Неизвестная пустотная пыль
 gtvoidtech.material.vda=VDA Сплав
-gtvoidtech.material.bedrock_dust=Пыль коренной породы
 gtvoidtech.material.silicon_carbide=Карбид кремния
 gtvoidtech.material.boron_doped_silicon_carbide=Легированный бором карбид кремния
 gtvoidtech.material.gallium_nitride=Нитрид галлия
@@ -492,6 +491,12 @@ gtvoidtech.material.pbs_buffer=Фосфатно-солевой буфер (PBS)
 gtvoidtech.material.polysiloxane_hybrimer=Полисилоксановый гибример
 gtvoidtech.material.copper_diamond=Композит Медь-Алмаз
 gtvoidtech.material.pao_lubricant=Синтетическое масло PAO
+gtvoidtech.material.bedrock_light_fraction=Лёгкая фракция бедрока
+gtvoidtech.material.bedrock_heavy_fraction=Тяжёлая Фракция бедрока
+gtvoidtech.material.platinum_sponge=Платиновая губка
+gtvoidtech.material.iridium_sponge=Иридиевая губка
+gtvoidtech.material.rhodium_sponge=Родиевая губка
+gtvoidtech.material.osmium_sponge=осмиевая губка
 
 # ==========================================
 # UEV Промежуточные компоненты

@@ -11,7 +11,6 @@ import ricky.ceu.gtvoidtech.recipes.chainRecipes.*;
 import ricky.ceu.gtvoidtech.recipes.chemicalPlantRecipes.chemicalPlantRecipes;
 import ricky.ceu.gtvoidtech.recipes.chemicalRecipes.lcrRecipes;
 import ricky.ceu.gtvoidtech.recipes.chemicalRecipes.singleChemReactorRecipes;
-import ricky.ceu.gtvoidtech.recipes.collapsarRecipes.COLLAPSAR_RECIPES;
 import ricky.ceu.gtvoidtech.recipes.ebf.ebfRecipes;
 import ricky.ceu.gtvoidtech.recipes.massSpectrometrRecipes.massSpectormetrRecipes;
 import ricky.ceu.gtvoidtech.recipes.mixer.mixerRecipes;
@@ -40,7 +39,6 @@ public class VTRecipes {
         centrifugeRecipes.init();
         chemicalPlantRecipes.init();
         chainPlatLine.init();
-        COLLAPSAR_RECIPES.init();
         chainUEV.init();
         UHVSingleMachineRecipes.init();
     }

@@ -24,7 +24,8 @@ public class VTMaterials {
     public static Material GrapheneOxide;
     public static Material Ethylanthraquinone;
     public static Material vda;
-    public static Material bedrock_dust;
+    public static Material bedrock_light_fraction;
+    public static Material bedrock_heavy_fraction;
     public static Material HSLA_Steel;
     public static Material Aluminum_oxide;
     public static Material DIFTORBENZENFENON;
@@ -83,6 +84,8 @@ public class VTMaterials {
     public static Material PolysiloxaneHybrimer;
     public static Material CopperDiamond;
     public static Material PAOLubricant;
+
+    public static Material Baryonic_Bedrock_Alloy;
 
     public static void init() {
         MetaItems.addOrePrefix(VTOrePrefix.vt_nanites);

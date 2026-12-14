@@ -54,12 +54,13 @@ public class VTMatBaseElementMaterials {
 
         VTMaterials.GalliumNitride = new Material.Builder(id++, vtid("gallium_nitride"))
                 .dust()
-                .gem()
+                .ingot()
                 .color(0xE6D8A8)
                 .iconSet(MaterialIconSet.SHINY)
-                .flags(GENERATE_PLATE, GENERATE_LENS, DISABLE_DECOMPOSITION)
+                .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_LENS, DISABLE_DECOMPOSITION)
                 .components(Gallium, 1, Nitrogen, 1)
                 .build();
+
 
         VTMaterials.GrapheneOxide = new Material.Builder(id++, vtid("graphene_oxide"))
                 .color(0x404040)
