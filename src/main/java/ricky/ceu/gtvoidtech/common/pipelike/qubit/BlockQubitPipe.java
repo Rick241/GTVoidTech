@@ -2,6 +2,7 @@ package ricky.ceu.gtvoidtech.common.pipelike.qubit;
 
 import java.util.List;
 
+import gregtech.api.items.toolitem.ToolHelper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.I18n;
@@ -83,6 +84,11 @@ public class BlockQubitPipe extends BlockPipe<QubitPipeType, QubitPipeProperties
     @Override
     public QubitPipeType getItemPipeType(ItemStack itemStack) {
         return this.pipeType;
+    }
+
+    @Override
+    protected boolean isPipeTool(@NotNull ItemStack stack) {
+        return ToolHelper.isTool(stack, ToolClasses.WIRE_CUTTER);
     }
 
     @Override

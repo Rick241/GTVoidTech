@@ -16,6 +16,7 @@ import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.common.blocks.BlockGlassCasing;
 import gregtech.common.blocks.MetaBlocks;
 
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.QubitProperty;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockGlassCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
@@ -407,8 +408,8 @@ public class chainUEV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(300).EUt(VA[UHV]).buildAndRegister();
 
-        // 3. Bioware Supercomputer (Assembly Line — по первому скриншоту)
-        ASSEMBLY_LINE_RECIPES.recipeBuilder()
+        // 3. Bioware Supercomputer (Assembly Line)
+        var supercomputerBuilder = ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(BIOWARE_PRINTED_BOARD, 2)
                 .input(BIOWARE_CIRCUIT_NANO_ASSEMBLY, 2)
                 .input(BIOWARE_SMD_TRANSISTOR, 64)
@@ -430,7 +431,9 @@ public class chainUEV {
                         .researchStack(BIOWARE_CIRCUIT_NANO_ASSEMBLY.getStackForm())
                         .CWUt(128)
                         .EUt(VA[UHV]))
-                .duration(600).EUt(VA[UV]).buildAndRegister();
+                .duration(600).EUt(VA[UV]);
+        supercomputerBuilder.applyProperty(QubitProperty.getInstance(), 64);
+        supercomputerBuilder.buildAndRegister();
 
         // 4. Bioware Mainframe (Assembly Line — по второму–пятому скриншотам)
         ASSEMBLY_LINE_RECIPES.recipeBuilder()

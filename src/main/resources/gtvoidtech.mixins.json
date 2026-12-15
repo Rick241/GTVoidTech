@@ -13,7 +13,9 @@
     "gcym.MixinLargeCentrifuge",
     "gcym.MixinLargeChemicalBath",
     "gcym.MixinLargeCircuitAssembler",
-    "gcym.MixinLargeWiremill"
+    "gcym.MixinLargeWiremill",
+    "MixinMetaTileEntityAssemblyLine",
+    "MixinMultiblockRecipeLogic"
   ],
   "client": [],
   "injectors": {

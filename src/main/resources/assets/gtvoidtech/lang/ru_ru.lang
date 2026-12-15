@@ -580,3 +580,7 @@ tile.qubit_pipe_advanced.name=Продвинутый квантовый кабе
 tile.qubit_pipe_quantum.name=Сверхпроводящий квантовый кабель
 gtvoidtech.pipe.qubit.tooltip.1=Передаёт кубиты между Квантовыми компьютерами и входными люками кубитов.
 gtvoidtech.pipe.qubit.throughput=Макс. пропускная способность: %s Qubit/t (Не сгорает)
+
+gtvoidtech.recipe.qubit_gen=Генерация: %s Qubit/t
+gtvoidtech.machine.quantum_computer.tooltip.1=Использует высокоуровневые микросхемы для генерации кубитов (Qubit/t).
+gtvoidtech.machine.quantum_computer.tooltip.2=Требует входную шину для процессоров и минимум один выходной люк кубитов.

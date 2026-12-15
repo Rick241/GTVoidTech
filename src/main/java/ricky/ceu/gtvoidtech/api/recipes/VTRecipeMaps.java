@@ -9,6 +9,7 @@ import gregtech.core.sound.GTSoundEvents;
 
 import ricky.ceu.gtvoidtech.api.recipes.builders.CollapsarRecipeBuilder;
 import ricky.ceu.gtvoidtech.api.recipes.builders.HIF_RecipeBuilder;
+import ricky.ceu.gtvoidtech.api.recipes.builders.QubitGenRecipeBuilder;
 
 public final class VTRecipeMaps {
 
@@ -21,6 +22,8 @@ public final class VTRecipeMaps {
     public static RecipeMap<SimpleRecipeBuilder> NEUTRON_COLLECTOR_RECIPES;
     public static RecipeMap<CollapsarRecipeBuilder> COLLAPSAR_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> BIO_REACTOR_RECIPES;
+    public static  RecipeMap<QubitGenRecipeBuilder> QUANTUM_COMPUTER_RECIPES;
+
 
     private VTRecipeMaps() {}
 
@@ -133,5 +136,20 @@ public final class VTRecipeMaps {
                         .setSlotOverlay(true, true, GuiTextures.MOLECULAR_OVERLAY_4)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
                         .setSound(GTSoundEvents.CHEMICAL_REACTOR);
+
+        QUANTUM_COMPUTER_RECIPES = new RecipeMap<>(
+                "quantum_computer",
+                1, // 1 вход предметов (процессор из Input Bus)
+                0, // 0 выходов предметов
+                0, // 0 входов жидкостей
+                0, // 0 выходов жидкостей
+                new QubitGenRecipeBuilder(),
+                false
+        )
+                .allowEmptyOutput()
+                .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY)
+                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
+                .setSound(GTSoundEvents.COMPUTATION);
+
     }
 }

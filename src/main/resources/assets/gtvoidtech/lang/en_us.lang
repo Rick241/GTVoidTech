@@ -656,3 +656,8 @@ tile.qubit_pipe_advanced.name=Advanced Quantum Data Cable
 tile.qubit_pipe_quantum.name=Superconducting Quantum Cable
 gtvoidtech.pipe.qubit.tooltip.1=Transfers Qubits between Quantum Computers and Qubit Input Hatches.
 gtvoidtech.pipe.qubit.throughput=Max Transfer Rate: %s Qubit/t (Overload-safe)
+
+
+gtvoidtech.recipe.qubit_gen=Generates: %s Qubit/t
+gtvoidtech.machine.quantum_computer.tooltip.1=Processes high-tier circuits to generate Qubits (Qubit/t).
+gtvoidtech.machine.quantum_computer.tooltip.2=Requires an Input Bus for processors and at least one Qubit Output Hatch.
