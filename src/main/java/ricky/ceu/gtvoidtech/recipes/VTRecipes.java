@@ -3,6 +3,7 @@ package ricky.ceu.gtvoidtech.recipes;
 import ricky.ceu.gtvoidtech.loaders.recipe.VTHIFRecipes;
 import ricky.ceu.gtvoidtech.recipes.alloyblast.alloyBlastRecipes;
 import ricky.ceu.gtvoidtech.recipes.assemblerRecipes.assemblerRecipes;
+import ricky.ceu.gtvoidtech.recipes.assemblyRecipes.QuantumComputerRecipes;
 import ricky.ceu.gtvoidtech.recipes.assemblyRecipes.assemblyLineRecipes;
 import ricky.ceu.gtvoidtech.recipes.autoclaveRecipes.autoclaveRecipes;
 import ricky.ceu.gtvoidtech.recipes.bioReactor.bioReactor;
@@ -45,5 +46,6 @@ public class VTRecipes {
         UHVSingleMachineRecipes.init();
         bioReactor.init();
         miscRecipes.init();
+        QuantumComputerRecipes.init();
     }
 }

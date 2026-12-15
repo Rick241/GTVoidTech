@@ -22,6 +22,7 @@ import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvanc
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.electric.MetaTileEntityCollapsarReactor;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTFilterHatch;
+import ricky.ceu.gtvoidtech.common.metatileentities.multiblockpart.MetaTileEntityQubitHatch;
 
 public final class VTMetaTileEntities {
 
@@ -49,6 +50,9 @@ public final class VTMetaTileEntities {
     public static MetaTileEntityEnergyHatch ENERGY_INPUT_HATCH_16A_UIV;
     public static MetaTileEntityEnergyHatch ENERGY_OUTPUT_HATCH_16A_UIV;
     public static VTBioReactor BIO_REACTOR;
+    public static MetaTileEntityQubitHatch[] QUBIT_INPUT_HATCH;
+    public static MetaTileEntityQubitHatch[] QUBIT_OUTPUT_HATCH;
+    public static VTQuantumComputer QUANTUM_COMPUTER;
 
 
     public static MetaTileEntityCollapsarReactor COLLAPSAR_REACTOR;
@@ -69,6 +73,8 @@ public final class VTMetaTileEntities {
 
     public static void init() {
         MachineItemBlock.addCreativeTab(GTApi.TAB_VT);
+
+
 
         // Parts first
         BRONZE_MUFFLER = registerMetaTileEntity(id++,
@@ -105,7 +111,6 @@ public final class VTMetaTileEntities {
 
         BIO_REACTOR = registerMetaTileEntity(id++,
                 new VTBioReactor(vtid("bio_reactor")));
-
 
         for (int i = GTValues.LV; i <= GTValues.UV; i++) {
             String tierName = GTValues.VN[i].toLowerCase();
@@ -144,5 +149,26 @@ public final class VTMetaTileEntities {
                 new MetaTileEntityFluidHatch(vtid("fluid_hatch.import.uiv"), GTValues.UIV, false));
         FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
+
+        //Регистрация Кубитовых люков
+         QUBIT_INPUT_HATCH = new MetaTileEntityQubitHatch[4];
+         QUBIT_OUTPUT_HATCH = new MetaTileEntityQubitHatch[4];
+
+        int[] qubitTiers = { GTValues.LuV, GTValues.ZPM, GTValues.UV, GTValues.UHV };
+        int[] qubitAmperes = { 16, 64, 256, 1024 };
+        for (int i = 0; i < qubitTiers.length; i++) {
+            int tier = qubitTiers[i];
+            int amp = qubitAmperes[i];
+            String tierName = GTValues.VN[tier].toLowerCase();
+
+            QUBIT_INPUT_HATCH[i] = registerMetaTileEntity(id++,
+                    new MetaTileEntityQubitHatch(vtid("qubit_input_hatch." + tierName), tier, amp, false));
+            QUBIT_OUTPUT_HATCH[i] = registerMetaTileEntity(id++,
+                    new MetaTileEntityQubitHatch(vtid("qubit_output_hatch." + tierName), tier, amp, true));
+        }
+
+        QUANTUM_COMPUTER = registerMetaTileEntity(id++,
+                new VTQuantumComputer(vtid("quantum_computer")));
+
     }
 }

@@ -89,8 +89,8 @@ public abstract class MixinLargeAssembler extends GCYMRecipeMapMultiblockControl
                 .where('T', tieredCasing().or(air()))
                 .where('A', air())
                 .where('#', any())
-                .where('P', GTVoidTechTraceabilityPredicate.conveyorCasings())
-                .where('I', GTVoidTechTraceabilityPredicate.robotArmCasings())
+                .where('P', air().or(GTVoidTechTraceabilityPredicate.conveyorCasings()))
+                .where('I', air().or(GTVoidTechTraceabilityPredicate.robotArmCasings()))
                 .build();
     }
 

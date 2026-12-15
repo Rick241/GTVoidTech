@@ -6,7 +6,6 @@ import static gregtech.api.unification.material.info.MaterialFlags.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
 import gregtech.api.unification.material.Material;
-import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlag;
 
 public final class VTMaterialExtraFlags {

@@ -1,4 +1,4 @@
-package ricky.ceu.gtvoidtech.api.recipes.properties;
+package ricky.ceu.gtvoidtech.api.recipes.recipeproperties;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;

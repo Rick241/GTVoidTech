@@ -12,11 +12,10 @@ import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.vtid;
 import gregtech.api.fluids.FluidBuilder;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
-import gregtech.api.unification.material.info.MaterialFlag;
 import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.info.MaterialIconSet;
-
 import gregtech.api.unification.material.properties.BlastProperty;
+
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 
 public class VTNewUniqMaterials {
@@ -91,6 +90,5 @@ public class VTNewUniqMaterials {
                         .blastStats(VA[UEV], 16000)
                         .vacuumStats(VA[UHV], 4000))
                 .build();
-
     }
 }

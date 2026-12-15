@@ -5,6 +5,7 @@ import java.util.Objects;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.renderer.block.statemap.StateMapperBase;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.model.ModelLoader;
@@ -17,7 +18,10 @@ import org.jetbrains.annotations.NotNull;
 import gregtech.common.blocks.MetaBlocks;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
+import ricky.ceu.gtvoidtech.api.render.QubitPipeRenderer;
 import ricky.ceu.gtvoidtech.common.block.blocks.*;
+import ricky.ceu.gtvoidtech.common.pipelike.qubit.BlockQubitPipe;
+import ricky.ceu.gtvoidtech.common.pipelike.qubit.QubitPipeType;
 import ricky.ceu.gtvoidtech.common.tileentity.TileEntityBlackHole;
 
 public class VTMetaBlocks {
@@ -27,9 +31,15 @@ public class VTMetaBlocks {
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
     public static VTActiveBlockCasing ACTIVE_BLOCK_CASING;
 
+
+    //Qubit pipes
+    public static BlockQubitPipe QUBIT_PIPE_BASIC;
+    public static BlockQubitPipe QUBIT_PIPE_ADVANCED;
+    public static BlockQubitPipe QUBIT_PIPE_QUANTUM;
+
+
     // Новые блоки стекла
     public static VTBlockGlassCasing VT_GLASS_CASING;
-
 
     // Компонентные блоки
     public static BlockMotorCasing MOTOR_CASING;
@@ -52,16 +62,29 @@ public class VTMetaBlocks {
     public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
 
     public static void init() {
+
+        //Qubit pipes
+        QUBIT_PIPE_BASIC = new BlockQubitPipe(QubitPipeType.BASIC);
+        QUBIT_PIPE_BASIC.setRegistryName("qubit_pipe_basic");
+        QUBIT_PIPE_BASIC.setTranslationKey("qubit_pipe_basic");
+
+        QUBIT_PIPE_ADVANCED = new BlockQubitPipe(QubitPipeType.ADVANCED);
+        QUBIT_PIPE_ADVANCED.setRegistryName("qubit_pipe_advanced");
+        QUBIT_PIPE_ADVANCED.setTranslationKey("qubit_pipe_advanced");
+
+        QUBIT_PIPE_QUANTUM = new BlockQubitPipe(QubitPipeType.QUANTUM);
+        QUBIT_PIPE_QUANTUM.setRegistryName("qubit_pipe_quantum");
+        QUBIT_PIPE_QUANTUM.setTranslationKey("qubit_pipe_quantum");
+
+
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
         LARGE_MULTIBLOCK_CASING.setRegistryName("large_multiblock_casing");
 
         UNIQUE_CASINGS = new VTBlockUniqueCasings();
         UNIQUE_CASINGS.setRegistryName("unique_casing");
 
-
         VT_GLASS_CASING = new VTBlockGlassCasing();
         VT_GLASS_CASING.setRegistryName("vt_glass_casing");
-
 
         MOTOR_CASING = new BlockMotorCasing();
         MOTOR_CASING.setRegistryName("motor_casing");
@@ -131,10 +154,6 @@ public class VTMetaBlocks {
         GameRegistry.registerTileEntity(
                 TileEntityBlackHole.class,
                 new ResourceLocation("gtvoidtech", "black_hole"));
-
-        GameRegistry.registerTileEntity(
-                BlockRotatableTierCasing.TileFacing.class,
-                new ResourceLocation("gtvoidtech", "tile_facing"));
     }
 
     @SideOnly(Side.CLIENT)
@@ -152,6 +171,20 @@ public class VTMetaBlocks {
         registerItemModel(SENSOR_CASING);
         registerItemModel(FIELD_GEN_CASING);
         registerItemModel(VT_WIRE_COIL);
+
+        BlockQubitPipe[] qubitPipes = { QUBIT_PIPE_BASIC, QUBIT_PIPE_ADVANCED, QUBIT_PIPE_QUANTUM };
+        for (BlockQubitPipe pipe : qubitPipes) {
+            ModelLoader.setCustomStateMapper(pipe, new StateMapperBase() {
+                @Override
+                protected @NotNull ModelResourceLocation getModelResourceLocation(@NotNull IBlockState state) {
+                    return QubitPipeRenderer.INSTANCE.getModelLocation();
+                }
+            });
+            ModelLoader.setCustomModelResourceLocation(
+                    Item.getItemFromBlock(pipe), 0,
+                    QubitPipeRenderer.INSTANCE.getModelLocation()
+            );
+        }
     }
 
     @SideOnly(Side.CLIENT)

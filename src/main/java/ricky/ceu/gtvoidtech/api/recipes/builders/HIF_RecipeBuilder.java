@@ -15,10 +15,10 @@ import gregtech.api.unification.material.Material;
 import gregtech.api.unification.ore.OrePrefix;
 import gregtech.api.util.EnumValidationResult;
 
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureDeviationProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_QualityProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_TemperatureProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_PressureDeviationProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_PressureProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_QualityProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_TemperatureProperty;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.event.VTMaterialQualityHandler;

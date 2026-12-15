@@ -125,8 +125,8 @@ public abstract class MixinLargeCircuitAssembler extends GCYMRecipeMapMultiblock
                 .where('G', states(getCasingState4()))
                 .where('T', tieredCasing().or(states(getCasingState())))
                 .where('A', air())
-                .where('R', GTVoidTechTraceabilityPredicate.conveyorCasings())
-                .where('Y', GTVoidTechTraceabilityPredicate.robotArmCasings())
+                .where('R', GTVoidTechTraceabilityPredicate.conveyorCasings().or(air()))
+                .where('Y', GTVoidTechTraceabilityPredicate.robotArmCasings().or(air()))
                 .where('#', any())
                 .build();
     }

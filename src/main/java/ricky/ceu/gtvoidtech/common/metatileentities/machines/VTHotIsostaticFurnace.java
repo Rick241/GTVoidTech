@@ -6,7 +6,6 @@ import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 import java.util.ArrayList;
 import java.util.List;
 
-import gregtech.api.capability.IHeatingCoil;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,6 +29,7 @@ import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.GTValues;
 import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.capability.IHeatingCoil;
 import gregtech.api.capability.IMultipleTankHandler;
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
@@ -58,10 +58,10 @@ import gregicality.multiblocks.common.block.blocks.BlockUniqueCasing;
 
 import ricky.ceu.gtvoidtech.api.metatileentity.VTMultiblockController;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureDeviationProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_PressureProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_QualityProperty;
-import ricky.ceu.gtvoidtech.api.recipes.properties.HIF_TemperatureProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_PressureDeviationProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_PressureProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_QualityProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_TemperatureProperty;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
@@ -305,9 +305,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         }
 
         // Если в камере уже есть газ, не позволяем подмешивать другой — требуем только activeGas
-        GasProfile gasToDrain = (argonBuffer > 0 && activeGas != GasProfile.NONE)
-                ? activeGas
-                : detectInputGas();
+        GasProfile gasToDrain = (argonBuffer > 0 && activeGas != GasProfile.NONE) ? activeGas : detectInputGas();
 
         if (gasToDrain == GasProfile.NONE || !consumeEnergy(ENERGY_PER_PRESSURIZE)) {
             pressurizingMode = false;

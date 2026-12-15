@@ -6,14 +6,17 @@ import static gregtech.api.unification.ore.OrePrefix.*;
 import static gregtech.common.items.MetaItems.*;
 import static gregtech.common.metatileentities.MetaTileEntities.*;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+
 import gregtech.api.recipes.ModHandler;
 import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.api.unification.stack.UnificationEntry;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
+
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 
 public class UHVSingleMachineRecipes {
+
     public static void init() {
         Object hullUHV = HULL[UHV].getStackForm();
         Object wireUHV = new UnificationEntry(wireGtSingle, Europium);
@@ -32,8 +35,7 @@ public class UHVSingleMachineRecipes {
                 'E', grinder,
                 'K', new UnificationEntry(cableGtSingle, VanadiumGallium),
                 'D', HULL[ZPM].getStackForm(),
-                'Z', new UnificationEntry(circuit, MarkerMaterials.Tier.ZPM)
-        );
+                'Z', new UnificationEntry(circuit, MarkerMaterials.Tier.ZPM));
 
         // 2. UV Macerator
         ModHandler.removeRecipeByOutput(MACERATOR[UV].getStackForm());
@@ -46,10 +48,9 @@ public class UHVSingleMachineRecipes {
                 'E', grinder,
                 'K', new UnificationEntry(cableGtSingle, YttriumBariumCuprate),
                 'D', HULL[UV].getStackForm(),
-                'Z', new UnificationEntry(circuit, MarkerMaterials.Tier.UV)
-        );
+                'Z', new UnificationEntry(circuit, MarkerMaterials.Tier.UV));
 
-        //Crafting carbide tungsten grinder
+        // Crafting carbide tungsten grinder
         ModHandler.addShapedRecipe(true, "carbid_tungsten_grinder",
                 VTMetaItems.CARBID_TUNGSTEN_GRINDER.getStackForm(),
                 "WPW",
@@ -57,9 +58,7 @@ public class UHVSingleMachineRecipes {
                 "WPW",
                 'W', new UnificationEntry(dust, TungstenCarbide),
                 'P', new UnificationEntry(plate, Duranium),
-                'G', COMPONENT_GRINDER_DIAMOND
-        );
-
+                'G', COMPONENT_GRINDER_DIAMOND);
 
         // Удаляем стандартный рецепт дробителя GTCEu
         ModHandler.removeRecipeByOutput(MACERATOR[UHV].getStackForm());
@@ -73,8 +72,7 @@ public class UHVSingleMachineRecipes {
                 'E', grinder,
                 'K', wireUHV,
                 'D', hullUHV,
-                'Z', circuitUHV
-        );
+                'Z', circuitUHV);
 
         // 1. Epic Electric Furnace
         ModHandler.addShapedRecipe(true, "electric_furnace.uhv", ELECTRIC_FURNACE[UHV].getStackForm(),

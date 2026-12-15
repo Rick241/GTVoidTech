@@ -72,8 +72,8 @@ public abstract class MixinLargeMaterialPress extends GCYMRecipeMapMultiblockCon
                 .where('S', selfPredicate())
                 .where('X', states(getCasingState()).setMinGlobalLimited(40).or(autoAbilities()))
                 .where('G', states(MetaBlocks.TRANSPARENT_CASING.getState(BlockGlassCasing.CasingType.TEMPERED_GLASS)))
-                .where('C', GTVoidTechTraceabilityPredicate.conveyorCasings())
-                .where('P', GTVoidTechTraceabilityPredicate.pistonCasings())
+                .where('C', GTVoidTechTraceabilityPredicate.conveyorCasings().or(air()))
+                .where('P', GTVoidTechTraceabilityPredicate.pistonCasings().or(air()))
                 .build();
     }
 

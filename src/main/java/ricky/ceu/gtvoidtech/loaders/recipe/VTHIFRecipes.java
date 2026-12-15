@@ -1,5 +1,7 @@
 package ricky.ceu.gtvoidtech.loaders.recipe;
 
+import static gregtech.api.unification.ore.OrePrefix.ingotHot;
+
 import gregtech.api.GTValues;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.ore.OrePrefix;
@@ -7,10 +9,6 @@ import gregtech.api.unification.ore.OrePrefix;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-
-import static gregtech.api.unification.material.Materials.Helium;
-import static gregtech.api.unification.material.info.MaterialIconType.gas;
-import static gregtech.api.unification.ore.OrePrefix.ingotHot;
 
 public class VTHIFRecipes {
 
@@ -91,7 +89,7 @@ public class VTHIFRecipes {
                 .buildAndRegister();
 
         VTRecipeMaps.HOT_ISOSTATIC_FURNACE.recipeBuilder()
-                .input(OrePrefix.dust, VTMaterials.Baryonic_Bedrock_Alloy,1)
+                .input(OrePrefix.dust, VTMaterials.Baryonic_Bedrock_Alloy, 1)
                 .fluidInputs(Materials.Helium.getFluid(1000))
                 .circuitMeta(1)
                 .outputQualityMaterial(ingotHot, VTMaterials.Baryonic_Bedrock_Alloy, 1, 100)

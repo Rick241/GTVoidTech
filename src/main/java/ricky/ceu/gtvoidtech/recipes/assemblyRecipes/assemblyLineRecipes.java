@@ -1,5 +1,15 @@
 package ricky.ceu.gtvoidtech.recipes.assemblyRecipes;
 
+import static gregtech.api.GTValues.*;
+import static gregtech.api.unification.material.Materials.*;
+import static gregtech.api.unification.material.Materials.SamariumMagnetic;
+import static gregtech.api.unification.ore.OrePrefix.*;
+import static gregtech.api.unification.ore.OrePrefix.stickLong;
+import static gregtech.common.items.MetaItems.*;
+import static gregtech.common.items.MetaItems.EMITTER_UHV;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.PolyetherEtherKetone;
+
 import net.minecraft.item.ItemStack;
 
 import gregtech.api.GTValues;
@@ -11,12 +21,6 @@ import gregtech.api.unification.ore.OrePrefix;
 import gregtech.common.items.MetaItems;
 import gregtech.common.metatileentities.MetaTileEntities;
 
-import static gregtech.api.GTValues.*;
-import static gregtech.api.unification.material.Materials.*;
-import static gregtech.api.unification.ore.OrePrefix.*;
-import static gregtech.common.items.MetaItems.*;
-import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
-
 import appeng.api.AEApi;
 import appeng.api.definitions.IMaterials;
 import appeng.api.definitions.IParts;
@@ -25,12 +29,6 @@ import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
 import ricky.ceu.gtvoidtech.recipes.massSpectrometrRecipes.massSpectormetrRecipes;
-
-import static gregtech.api.unification.material.Materials.SamariumMagnetic;
-import static gregtech.api.unification.ore.OrePrefix.stickLong;
-import static gregtech.common.items.MetaItems.EMITTER_UHV;
-import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.PolyetherEtherKetone;
-import static ricky.ceu.gtvoidtech.common.block.VTMetaBlocks.SENSOR_CASING;
 
 public class assemblyLineRecipes {
 
@@ -272,7 +270,7 @@ public class assemblyLineRecipes {
                 .input(OrePrefix.plate, Graphene, 16)
                 .input(circuit, MarkerMaterials.Tier.LuV, 4)
                 .input(SENSOR_ZPM, 2)
-                .input(EMITTER_ZPM,4)
+                .input(EMITTER_ZPM, 4)
                 .input(cableGtSingle, NaquadahAlloy, 16)
                 .input(frameGt, NaquadahAlloy)
                 .output(VTMetaTileEntities.VOID_RIFT_SCANNER)
@@ -446,5 +444,7 @@ public class assemblyLineRecipes {
         if (researchRecipe != null) {
             RecipeMaps.RESEARCH_STATION_RECIPES.removeRecipe(researchRecipe);
         }
+
+
     }
 }

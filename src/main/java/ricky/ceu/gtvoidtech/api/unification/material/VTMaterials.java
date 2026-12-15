@@ -69,7 +69,6 @@ public class VTMaterials {
     public static Material NeuralStemCulture;
     public static Material Adamantium;
 
-
     // ==============Жидкости==================
     public static Material Silane;
     public static Material Trimethylgallium;

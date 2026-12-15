@@ -76,7 +76,7 @@ public abstract class MixinLargeChemicalBath extends GCYMRecipeMapMultiblockCont
                 .aisle("XXSXX", "XCTCX", "XAAAX", "XAAAX", "XAAAX", "XCCCX", "XXRXX")
                 .aisle("XXXXX", "XAAAX", "XAAAX", "XAAAX", "XAAAX", "XAAAX", "XXXXX")
                 .where('S', selfPredicate())
-                .where('R', GTVoidTechTraceabilityPredicate.motorCasings())
+                .where('R', GTVoidTechTraceabilityPredicate.motorCasings().or(states(getCasingState())))
                 .where('X', states(getCasingState()).setMinGlobalLimited(55).or(autoAbilities()))
                 .where('C', states(getCasingState2()))
                 .where('T', tieredCasing().or(states(getCasingState2())))

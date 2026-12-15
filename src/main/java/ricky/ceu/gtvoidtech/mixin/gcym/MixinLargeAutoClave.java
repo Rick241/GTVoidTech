@@ -80,7 +80,7 @@ public abstract class MixinLargeAutoClave extends GCYMRecipeMapMultiblockControl
                 .where('C', states(getCasingState2()))
                 .where('A', air())
                 .where('T', tieredCasing().or(states(getCasingState2())))
-                .where('R', GTVoidTechTraceabilityPredicate.motorCasings())
+                .where('R', GTVoidTechTraceabilityPredicate.motorCasings().or(states(getCasingState())))
                 .where('#', any())
                 .build();
     }

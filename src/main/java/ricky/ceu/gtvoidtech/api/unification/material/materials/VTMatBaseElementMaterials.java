@@ -62,7 +62,6 @@ public class VTMatBaseElementMaterials {
                 .components(Gallium, 1, Nitrogen, 1)
                 .build();
 
-
         VTMaterials.GrapheneOxide = new Material.Builder(id++, vtid("graphene_oxide"))
                 .color(0x404040)
                 .dust().iconSet(MaterialIconSet.SHINY)
@@ -502,7 +501,6 @@ public class VTMatBaseElementMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build();
 
-
         // Адамантий (Ad) — сверхпрочный металл со скриншотов Gregicality
         VTMaterials.Adamantium = new Material.Builder(id++, vtid("adamantium"))
                 .ingot()
@@ -518,6 +516,5 @@ public class VTMatBaseElementMaterials {
                         .blastStats(VA[UHV], 1200)
                         .vacuumStats(VA[UV], 300))
                 .build();
-
     }
 }

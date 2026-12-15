@@ -79,7 +79,7 @@ public abstract class MixinLargeMacerator extends GCYMRecipeMapMultiblockControl
                 .where('C', states(getCasingState2()))
                 .where('T', tieredCasing().or(states(getCasingState2())))
                 .where('#', air())
-                .where('P', GTVoidTechTraceabilityPredicate.motorCasings())
+                .where('P', GTVoidTechTraceabilityPredicate.motorCasings().or(states(getCasingState())))
                 .build();
     }
 

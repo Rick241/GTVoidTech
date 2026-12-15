@@ -230,15 +230,16 @@ public class chainUEV {
                 .input(plate, Polyimide, 2)
                 .input(foil, Copper, 4)
                 .input(wireFine, Gold, 8)
-.fluidInputs(PolysiloxaneHybrimer.getFluid(144))
+                .fluidInputs(PolysiloxaneHybrimer.getFluid(144))
                 .output(FLEXIBLE_POLYIMIDE_BOARD, 2)
                 .duration(200).EUt(VA[UV]).buildAndRegister();
     }
+
     /**
      * 3. Био-ветка Gregicality в Bio Reactor (без дублирования ванильных предметов GTCEu)
      */
     private static void registerBioReactorProcesses() {
-// 3.1. Питательный агар
+        // 3.1. Питательный агар
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .input(dust, Sugar, 4)
                 .input(dust, Agar, 2)
@@ -246,7 +247,7 @@ public class chainUEV {
                 .fluidOutputs(NutrientAgar.getFluid(1000))
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(160).EUt(VA[LuV]).buildAndRegister();
-// 3.2. Культивирование бактерии Shewanella
+        // 3.2. Культивирование бактерии Shewanella
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .notConsumable(PETRI_DISH)
                 .input(dust, Iron, 1)
@@ -254,14 +255,14 @@ public class chainUEV {
                 .output(dust, ShewanellaBacteria, 4)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(300).EUt(VA[ZPM]).buildAndRegister();
-// 3.3. Размножение культуры Shewanella
+        // 3.3. Размножение культуры Shewanella
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .input(dust, ShewanellaBacteria, 1)
                 .fluidInputs(SterileGrowthMedium.getFluid(250))
                 .output(dust, ShewanellaBacteria, 4)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(200).EUt(VA[UV]).buildAndRegister();
-// 3.4. Обогащённая нейро-среда и Ферментный раствор
+        // 3.4. Обогащённая нейро-среда и Ферментный раствор
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .input(dust, ShewanellaBacteria, 2)
                 .input(STEM_CELLS, 2)
@@ -269,7 +270,7 @@ public class chainUEV {
                 .fluidOutputs(BiowareGrowthMedium.getFluid(1000), EnzymaticSolution.getFluid(500))
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(300).EUt(VA[UV]).buildAndRegister();
-// 3.5. Нейрональная клеточная культура
+        // 3.5. Нейрональная клеточная культура
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .notConsumable(PETRI_DISH)
                 .input(STEM_CELLS, 4)
@@ -277,7 +278,7 @@ public class chainUEV {
                 .fluidOutputs(NeuralStemCulture.getFluid(500))
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(280).EUt(VA[UV]).buildAndRegister();
-// 3.6. Зелёная био-плата из Gregicality (BIOWARE_BOARD — со скриншота 1)
+        // 3.6. Зелёная био-плата из Gregicality (BIOWARE_BOARD — со скриншота 1)
         ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(FLEXIBLE_POLYIMIDE_BOARD, 4)
                 .input(NEURO_PROCESSOR, 1)
@@ -290,7 +291,7 @@ public class chainUEV {
                 .output(BIOWARE_BOARD, 8)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(250).EUt(VA[ZPM]).buildAndRegister();
-// 3.7. Травленая био-печатная плата из Gregicality (BIOWARE_PRINTED_BOARD — со скриншота 2)
+        // 3.7. Травленая био-печатная плата из Gregicality (BIOWARE_PRINTED_BOARD — со скриншота 2)
         ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(BIOWARE_BOARD, 4)
                 .input(NEURO_PROCESSOR, 4)
@@ -302,7 +303,7 @@ public class chainUEV {
                 .output(BIOWARE_PRINTED_BOARD, 4)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(150).EUt(VA[UV]).buildAndRegister();
-// 3.8. Молекулярный нейроморфный чип (на базе ванильного NEURO_PROCESSOR + P3HT)
+        // 3.8. Молекулярный нейроморфный чип (на базе ванильного NEURO_PROCESSOR + P3HT)
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder()
                 .input(NEURO_PROCESSOR, 1)
                 .input(foil, P3HT, 2)
@@ -311,7 +312,7 @@ public class chainUEV {
                 .output(MOLECULAR_NEUROMORPHIC_CHIP, 2)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(240).EUt(VA[UHV]).buildAndRegister();
-// 3.9. Чип памяти на основе ДНК
+        // 3.9. Чип памяти на основе ДНК
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .input(SILICON_WAFER, 1)
                 .input(foil, Gold, 2)
@@ -319,7 +320,7 @@ public class chainUEV {
                 .output(DNA_MEMORY_CHIP, 4)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(240).EUt(VA[UV]).buildAndRegister();
-// 3.10. ДНК-оригами каркас с УНТ
+        // 3.10. ДНК-оригами каркас с УНТ
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .input(DNA_MEMORY_CHIP, 2)
                 .input(foil, GrapheneOxide, 4)
@@ -327,7 +328,7 @@ public class chainUEV {
                 .output(DNA_ORIGAMI_SCAFFOLD, 1)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(300).EUt(VA[UHV]).buildAndRegister();
-// 3.11. Мемристорная кроссбар-матрица Ag/Ag2O
+        // 3.11. Мемристорная кроссбар-матрица Ag/Ag2O
         BIO_REACTOR_RECIPES.recipeBuilder()
                 .input(SILICON_WAFER, 1)
                 .input(dust, ShewanellaBacteria, 2)
@@ -337,6 +338,7 @@ public class chainUEV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(400).EUt(VA[UHV]).buildAndRegister();
     }
+
     /**
      * 4. 5 типов Bioware SMD
      */
@@ -374,11 +376,13 @@ public class chainUEV {
                 .output(BIOWARE_SMD_INDUCTOR, 32)
                 .duration(160).EUt(VA[UHV]).buildAndRegister();
     }
+
     /**
-     * 5. Вся линейка процессоров Bioware — строго в Circuit Assembler и Стерильной комнате (используя BIOWARE_PRINTED_BOARD!)
+     * 5. Вся линейка процессоров Bioware — строго в Circuit Assembler и Стерильной комнате (используя
+     * BIOWARE_PRINTED_BOARD!)
      */
     private static void registerBiowareCircuits() {
-// 1. Bioware Processor
+        // 1. Bioware Processor
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder()
                 .input(BIOWARE_PRINTED_BOARD, 1)
                 .input(MOLECULAR_NEUROMORPHIC_CHIP, 1)
@@ -390,7 +394,7 @@ public class chainUEV {
                 .output(BIOWARE_CIRCUIT_PROCESSOR, 2)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(200).EUt(VA[UHV]).buildAndRegister();
-// 2. Bioware Assembly
+        // 2. Bioware Assembly
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder()
                 .input(BIOWARE_PRINTED_BOARD, 1)
                 .input(BIOWARE_CIRCUIT_PROCESSOR, 2)
@@ -403,7 +407,7 @@ public class chainUEV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(300).EUt(VA[UHV]).buildAndRegister();
 
-// 3. Bioware Supercomputer (Assembly Line — по первому скриншоту)
+        // 3. Bioware Supercomputer (Assembly Line — по первому скриншоту)
         ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(BIOWARE_PRINTED_BOARD, 2)
                 .input(BIOWARE_CIRCUIT_NANO_ASSEMBLY, 2)

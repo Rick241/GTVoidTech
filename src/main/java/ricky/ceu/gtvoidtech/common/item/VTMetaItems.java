@@ -19,7 +19,6 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem QUANTUM_TUNNEL_WAFER;
     public static MetaItem<?>.MetaValueItem QUANTUM_TUNNEL_CHIP;
 
-
     // Entropic Circuits (UHV Line)
     public static MetaItem<?>.MetaValueItem UHV_CIRCUIT_PROCESSOR;
     public static MetaItem<?>.MetaValueItem UHV_CIRCUIT_NANO_ASSEMBLY;
@@ -81,7 +80,6 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem SEALED_STEEL_CANISTER;
     public static MetaItem<?>.MetaValueItem SEALED_TUNGSTEN_CELL;
     public static MetaItem<?>.MetaValueItem SEALED_VDA_CAPSULE;
-
 
     // UEV Bio & Hybrid Intermediates
     public static MetaItem<?>.MetaValueItem MOLECULAR_NEUROMORPHIC_CHIP;

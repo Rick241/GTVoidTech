@@ -33,6 +33,7 @@ public final class VTTextures {
     public static VTOrientedOverlayRenderer VOID_DUST_COLLECTOR_OVERLAY;
     public static VTOrientedOverlayRenderer VOID_FILTER_OVERLAY;
     public static VTSimpleOverlayRenderer VOID_SCANNER_OVERLAY;
+    public static OrientedOverlayRenderer QUANTUM_PC_OVERLAY;
 
     public static final TextureArea PRESSURE_MODE = new TextureArea(
             new ResourceLocation("gtvoidtech", "textures/gui/pressure_mode_switch_ico.png"),
@@ -70,5 +71,11 @@ public final class VTTextures {
         VOID_SCANNER_OVERLAY = new VTSimpleOverlayRenderer("gtvoidtech", "overlays/filter_overlay2");
 
         SPECTROMETER_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/spectrometer_casing");
+
+        QUANTUM_PC_OVERLAY = new OrientedOverlayRenderer("gtvoidtech:overlays/quantum_pc");
+
+        QubitPipeRenderer.INSTANCE.preInit();
+
+
     }
 }

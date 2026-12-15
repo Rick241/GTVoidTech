@@ -126,14 +126,12 @@ public final class VTRecipeMaps {
                 5, // макс. входов жидкостей (питательная среда, PBS, газы)
                 2, // макс. выходов жидкостей
                 new SimpleRecipeBuilder(),
-                false
-        )
-                .setSlotOverlay(false, false, GuiTextures.MOLECULAR_OVERLAY_1)
-                .setSlotOverlay(false, true, GuiTextures.MOLECULAR_OVERLAY_3)
-                .setSlotOverlay(true, false, GuiTextures.MOLECULAR_OVERLAY_2)
-                .setSlotOverlay(true, true, GuiTextures.MOLECULAR_OVERLAY_4)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.CHEMICAL_REACTOR);
-
+                false)
+                        .setSlotOverlay(false, false, GuiTextures.MOLECULAR_OVERLAY_1)
+                        .setSlotOverlay(false, true, GuiTextures.MOLECULAR_OVERLAY_3)
+                        .setSlotOverlay(true, false, GuiTextures.MOLECULAR_OVERLAY_2)
+                        .setSlotOverlay(true, true, GuiTextures.MOLECULAR_OVERLAY_4)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.CHEMICAL_REACTOR);
     }
 }

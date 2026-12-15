@@ -13,7 +13,6 @@ public class VTElements {
     public static final Element vda = Elements.add(4, 6, -1, null, "void_dust", "vda", false);
     public static final Element Ad = add(150, 220, -1, null, "adamantium", "Ad", false);
 
-
     public static void init() {
         // Вызов метода гарантирует загрузку статических полей класса
     }

@@ -9,7 +9,7 @@ import gregtech.api.recipes.RecipeBuilder;
 import gregtech.api.recipes.RecipeMap;
 import gregtech.api.util.EnumValidationResult;
 
-import ricky.ceu.gtvoidtech.api.recipes.properties.SingularityMassProperty;
+import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.SingularityMassProperty;
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 
 public class CollapsarRecipeBuilder extends RecipeBuilder<CollapsarRecipeBuilder> {

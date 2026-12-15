@@ -25,9 +25,9 @@ import ricky.ceu.gtvoidtech.common.CommonProxy;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 
 @Mod(modid = GTVoidTech.MODID,
-        name = GTVoidTech.NAME,
-        version = GTVoidTech.VERSION,
-        dependencies = GTInternalTags.DEP_VERSION_STRING + "after:zbgt")
+     name = GTVoidTech.NAME,
+     version = GTVoidTech.VERSION,
+     dependencies = GTInternalTags.DEP_VERSION_STRING + "after:zbgt")
 public class GTVoidTech {
 
     public static final String MODID = Tags.MODID;
@@ -35,8 +35,8 @@ public class GTVoidTech {
     public static final String VERSION = Tags.VERSION;
 
     @SidedProxy(modId = MODID,
-            clientSide = "ricky.ceu.gtvoidtech.client.ClientProxy",
-            serverSide = "ricky.ceu.gtvoidtech.common.CommonProxy")
+                clientSide = "ricky.ceu.gtvoidtech.client.ClientProxy",
+                serverSide = "ricky.ceu.gtvoidtech.common.CommonProxy")
     public static CommonProxy proxy;
 
     @EventHandler
@@ -81,8 +81,7 @@ public class GTVoidTech {
                     content = content.replace("B:highTierContent=false", "B:highTierContent=true");
                     Files.write(gtConfig, content.getBytes(StandardCharsets.UTF_8));
                 }
-            } catch (IOException ignored) {
-            }
+            } catch (IOException ignored) {}
         }
     }
 }

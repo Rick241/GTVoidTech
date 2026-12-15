@@ -70,7 +70,6 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
         SU8_COATED_POLYIMIDE = addItem(id++, "su8_coated_polyimide");
         UNSTABLE_STAR = addItem(id++, "unstable_star");
 
-
         // =========Circuits
 
         UHV_CIRCUIT_PROCESSOR = addItem(id++, "uhv_circuit_processor")
@@ -167,7 +166,7 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
                             list.add(I18n.format("metaitem.exotic_circuit_processor.tooltip.2"));
                         }));
 
-        EXOTIC_CIRCUIT_NANO_ASSEMBLY = addItem(id++,"exotic_circuit_nano_assembly")
+        EXOTIC_CIRCUIT_NANO_ASSEMBLY = addItem(id++, "exotic_circuit_nano_assembly")
                 .setUnificationData(OrePrefix.circuit, MarkerMaterials.Tier.UIV).addComponents(new TooltipBehavior(
                         list -> {
                             list.add(I18n.format("metaitem.exotic_circuit_nano_assembly.tooltip.1"));
@@ -189,7 +188,7 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
                         }));
 
         // SINGULARITY CIRCUITS
-        SINGULARITY_CIRCUIT_PROCESSOR = addItem(id++,"singularity_circuit_processor")
+        SINGULARITY_CIRCUIT_PROCESSOR = addItem(id++, "singularity_circuit_processor")
                 .setUnificationData(OrePrefix.circuit, MarkerMaterials.Tier.UIV).addComponents(new TooltipBehavior(
                         list -> {
                             list.add(I18n.format("metaitem.singularity_circuit_processor.tooltip.1"));
@@ -213,59 +212,64 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
                             list.add(I18n.format("metaitem.singularity_circuit_mainframe.tooltip.1"));
                             list.add(I18n.format("metaitem.singularity_circuit_mainframe.tooltip.2"));
                         }));
-// =========SMD QUANTUM
+        // =========SMD QUANTUM
         QUANTUM_TONNEL_SMD_CAPACITOR = addItem(id++, "quantum_tonnel_smd_capacitor");
         QUANTUM_TONNEL_SMD_DIODE = addItem(id++, "quantum_tonnel_smd_diode");
         QUANTUM_TONNEL_SMD_INDUCTOR = addItem(id++, "quantum_tonnel_smd_inductor");
         QUANTUM_TONNEL_SMD_RESISTOR = addItem(id++, "quantum_tonnel_smd_resistor");
         QUANTUM_TONNEL_SMD_TRANSISTOR = addItem(id++, "quantum_tonnel_smd_transistor");
-// =========SMD BIOWARE
-        BIOWARE_SMD_CAPACITOR = addItem(id++,"bioware_smd_capacitor");
-        BIOWARE_SMD_DIODE = addItem(id++,"bioware_smd_diode");
-        BIOWARE_SMD_INDUCTOR = addItem(id++,"bioware_smd_inductor");
-        BIOWARE_SMD_RESISTOR = addItem(id++,"bioware_smd_resistor");
+        // =========SMD BIOWARE
+        BIOWARE_SMD_CAPACITOR = addItem(id++, "bioware_smd_capacitor");
+        BIOWARE_SMD_DIODE = addItem(id++, "bioware_smd_diode");
+        BIOWARE_SMD_INDUCTOR = addItem(id++, "bioware_smd_inductor");
+        BIOWARE_SMD_RESISTOR = addItem(id++, "bioware_smd_resistor");
         BIOWARE_SMD_TRANSISTOR = addItem(id++, "bioware_smd_transistor");
-// =========SMD OPTICAL
-        OPTICAL_SMD_CAPACITOR = addItem(id++,"optical_smd_capacitor");
-        OPTICAL_SMD_DIODE = addItem(id++,"optical_smd_diode");
-        OPTICAL_SMD_INDUCTOR = addItem(id++,"optical_smd_inductor");
-        OPTICAL_SMD_RESISTOR = addItem(id++,"optical_smd_resistor");
-        OPTICAL_SMD_TRANSISTOR = addItem(id++,"optical_smd_transistor");
-// =========SMD EXOTIC
-        EXOTIC_SMD_CAPACITOR = addItem(id++,"exotic_smd_capacitor");
-        EXOTIC_SMD_DIODE = addItem(id++,"exotic_smd_diode");
-        EXOTIC_SMD_INDUCTOR = addItem(id++,"exotic_smd_inductor");
-        EXOTIC_SMD_RESISTOR = addItem(id++,"exotic_smd_resistor");
-        EXOTIC_SMD_TRANSISTOR = addItem(id++,"exotic_smd_transistor");
-// =========Boule
-// =========Wafers & Boules
+        // =========SMD OPTICAL
+        OPTICAL_SMD_CAPACITOR = addItem(id++, "optical_smd_capacitor");
+        OPTICAL_SMD_DIODE = addItem(id++, "optical_smd_diode");
+        OPTICAL_SMD_INDUCTOR = addItem(id++, "optical_smd_inductor");
+        OPTICAL_SMD_RESISTOR = addItem(id++, "optical_smd_resistor");
+        OPTICAL_SMD_TRANSISTOR = addItem(id++, "optical_smd_transistor");
+        // =========SMD EXOTIC
+        EXOTIC_SMD_CAPACITOR = addItem(id++, "exotic_smd_capacitor");
+        EXOTIC_SMD_DIODE = addItem(id++, "exotic_smd_diode");
+        EXOTIC_SMD_INDUCTOR = addItem(id++, "exotic_smd_inductor");
+        EXOTIC_SMD_RESISTOR = addItem(id++, "exotic_smd_resistor");
+        EXOTIC_SMD_TRANSISTOR = addItem(id++, "exotic_smd_transistor");
+        // =========Boule
+        // =========Wafers & Boules
         GALLIUM_NITRIDE_BOULE = addItem(id++, "gallium_nitride_boule");
         GALLIUM_NITRIDE_WAFER = addItem(id++, "gallium_nitride_wafer");
         QUANTUM_TUNNEL_WAFER = addItem(id++, "quantum_tunnel_wafer");
         QUANTUM_TUNNEL_CHIP = addItem(id++, "quantum_tunnel_chip");
-// Фильтр пустотной пыльцы
+        // Фильтр пустотной пыльцы
         VOID_POLLEN_FILTER = addItem(id++, "void_pollen_filter")
                 .addComponents(new gregtech.api.items.metaitem.stats.IItemDurabilityManager() {
+
                     @Override
                     public double getDurabilityForDisplay(net.minecraft.item.ItemStack itemStack) {
                         int damage = itemStack.hasTagCompound() && itemStack.getTagCompound() != null ?
                                 itemStack.getTagCompound().getInteger("Damage") : 0;
-// В GTCEu 1.0 = полный запас прочности, 0.0 = сломан
+                        // В GTCEu 1.0 = полный запас прочности, 0.0 = сломан
                         return Math.max(0.0, (64.0 - damage) / 64.0);
                     }
+
                     public int getRGBDurabilityForDisplay(net.minecraft.item.ItemStack itemStack) {
                         double durability = getDurabilityForDisplay(itemStack);
                         return net.minecraft.util.math.MathHelper.hsvToRGB((float) (durability / 3.0), 1.0F, 1.0F);
                     }
+
                     @Override
                     public boolean showEmptyBar(net.minecraft.item.ItemStack itemStack) {
                         return true;
                     }
+
                     @Override
                     public boolean showFullBar(net.minecraft.item.ItemStack itemStack) {
                         return false;
                     }
                 }, new gregtech.api.items.metaitem.stats.IItemBehaviour() {
+
                     @Override
                     public void addInformation(net.minecraft.item.ItemStack itemStack, java.util.List lines) {
                         int damage = itemStack.hasTagCompound() && itemStack.getTagCompound() != null ?

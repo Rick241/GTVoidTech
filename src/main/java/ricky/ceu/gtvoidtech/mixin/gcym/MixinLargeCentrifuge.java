@@ -76,7 +76,7 @@ public abstract class MixinLargeCentrifuge extends GCYMRecipeMapMultiblockContro
                 .aisle("XXSXX", "XACAX", "XCTCX", "XACAX", "XXXXX")
                 .aisle("#XXX#", "XXXXX", "XXRXX", "XXXXX", "#XXX#")
                 .where('S', selfPredicate())
-                .where('R', GTVoidTechTraceabilityPredicate.motorCasings())
+                .where('R', (GTVoidTechTraceabilityPredicate.motorCasings().or(states(getCasingState()))))
                 .where('X', states(getCasingState()).setMinGlobalLimited(40).or(autoAbilities()))
                 .where('C', states(getCasingState2()))
                 .where('T', tieredCasing().or(air()))

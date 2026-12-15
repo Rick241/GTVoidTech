@@ -625,3 +625,34 @@ metaitem.bioware_printed_board.name=Bioware Printed Circuit Board
 metaitem.su8_coated_polyimide.name=SU-8 Coated Polyimide Sheet
 gtvoidtech.material.adamantium=Adamantium
 metaitem.unstable_star.name=Unstable Star
+
+# ==========================================
+# Quantum Computer & Qubit Hatches (EN)
+# ==========================================
+gtvoidtech.machine.quantum_computer.name=Quantum Computer
+gtvoidtech.machine.quantum_computer.tooltip.1=Generates Qubits (Qubit/t) for high-tier quantum recipes and computations.
+gtvoidtech.machine.quantum_computer.tooltip.2=Requires at least LuV energy input. Higher voltage tiers quadruple Qubit output.
+gtvoidtech.machine.quantum_computer.status.active=Status: Computing
+gtvoidtech.machine.quantum_computer.status.idle=Status: Idle
+gtvoidtech.machine.quantum_computer.generation=Generation: %s Qubit/t
+gtvoidtech.machine.quantum_computer.eu_usage=Energy Usage: %s EU/t
+
+gtvoidtech.machine.qubit_input_hatch.luv.name=Qubit Input Hatch (LuV)
+gtvoidtech.machine.qubit_input_hatch.zpm.name=Qubit Input Hatch (ZPM)
+gtvoidtech.machine.qubit_input_hatch.uv.name=Qubit Input Hatch (UV)
+gtvoidtech.machine.qubit_input_hatch.uhv.name=Qubit Input Hatch (UHV)
+gtvoidtech.machine.qubit_output_hatch.luv.name=Qubit Output Hatch (LuV)
+gtvoidtech.machine.qubit_output_hatch.zpm.name=Qubit Output Hatch (ZPM)
+gtvoidtech.machine.qubit_output_hatch.uv.name=Qubit Output Hatch (UV)
+gtvoidtech.machine.qubit_output_hatch.uhv.name=Qubit Output Hatch (UHV)
+
+gtvoidtech.machine.qubit_hatch.input.tooltip=Receives Qubits from Quantum Computers or Optical Pipes.
+gtvoidtech.machine.qubit_hatch.output.tooltip=Transmits Qubits directly or through Optical Fiber Cables.
+gtvoidtech.machine.qubit_hatch.throughput=Max Throughput: %s Qubit/t
+gtvoidtech.recipe.qubit=Required Qubits: %s Qubit/t
+
+tile.qubit_pipe_basic.name=Basic Quantum Data Cable
+tile.qubit_pipe_advanced.name=Advanced Quantum Data Cable
+tile.qubit_pipe_quantum.name=Superconducting Quantum Cable
+gtvoidtech.pipe.qubit.tooltip.1=Transfers Qubits between Quantum Computers and Qubit Input Hatches.
+gtvoidtech.pipe.qubit.throughput=Max Transfer Rate: %s Qubit/t (Overload-safe)

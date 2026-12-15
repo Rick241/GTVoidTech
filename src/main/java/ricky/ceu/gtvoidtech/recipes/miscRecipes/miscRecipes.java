@@ -1,13 +1,5 @@
 package ricky.ceu.gtvoidtech.recipes.miscRecipes;
 
-import gregtech.api.recipes.RecipeMaps;
-import gregtech.api.unification.ore.OrePrefix;
-import gregtech.common.blocks.BlockGlassCasing;
-import gregtech.common.blocks.MetaBlocks;
-import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
-import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockGlassCasing;
-
 import static gregtech.api.GTValues.*;
 import static gregtech.api.recipes.RecipeMaps.*;
 import static gregtech.api.unification.material.Materials.*;
@@ -15,7 +7,14 @@ import static gregtech.common.items.MetaItems.GRAVI_STAR;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.Adamantium;
 import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.UNSTABLE_STAR;
 
+import gregtech.common.blocks.BlockGlassCasing;
+import gregtech.common.blocks.MetaBlocks;
+
+import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockGlassCasing;
+
 public class miscRecipes {
+
     public static void init() {
         // Osmiridium Reinforced Glass (Fluid Solidifier)
         FLUID_SOLIDFICATION_RECIPES.recipeBuilder()
@@ -24,7 +23,6 @@ public class miscRecipes {
                 .outputs(VTMetaBlocks.VT_GLASS_CASING
                         .getItemVariant(VTBlockGlassCasing.CasingType.OSMIRIDIUM_REINFORCED_GLASS))
                 .duration(400).EUt(VA[LuV]).buildAndRegister();
-
 
         // Синтез Дубния (Am-243 + Ne-22 -> Db) в Термоядерном реакторе (Fusion Reactor Mk I / Mk II)
         FUSION_RECIPES.recipeBuilder()

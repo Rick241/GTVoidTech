@@ -2,6 +2,8 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
 import static gregtech.api.util.RelativeDirection.*;
 
+import java.util.List;
+
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
@@ -23,14 +25,11 @@ import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 
-import java.util.List;
-
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockGlassCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
 
 public class VTBioReactor extends RecipeMapMultiblockController {
 
@@ -63,8 +62,6 @@ public class VTBioReactor extends RecipeMapMultiblockController {
                 .build();
     }
 
-
-
     protected IBlockState getCasingState() {
         return VTMetaBlocks.LARGE_MULTIBLOCK_CASING
                 .getState(VTBlockLargeMultiblockCasing.CasingType.BIO_REACTOR_CASING);
@@ -81,7 +78,6 @@ public class VTBioReactor extends RecipeMapMultiblockController {
     protected IBlockState getCasingState4() {
         return VTMetaBlocks.FIELD_GEN_CASING.getDefaultState();
     }
-
 
     protected IBlockState getGlassState() {
         return VTMetaBlocks.VT_GLASS_CASING
@@ -101,7 +97,8 @@ public class VTBioReactor extends RecipeMapMultiblockController {
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.bio_reactor.tooltip.1"));
         tooltip.add(I18n.format("gtvoidtech.machine.bio_reactor.tooltip.2"));

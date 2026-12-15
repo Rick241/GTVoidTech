@@ -549,3 +549,34 @@ metaitem.bioware_printed_board.name=Травленая био-печатная �
 metaitem.su8_coated_polyimide.name=Полиимид с покрытием SU-8
 gtvoidtech.material.adamantium=Адамантий
 metaitem.unstable_star.name=Нестабильная звезда
+
+# ==========================================
+# Квантовый компьютер и Люки кубитов (RU)
+# ==========================================
+gtvoidtech.machine.quantum_computer.name=Квантовый компьютер
+gtvoidtech.machine.quantum_computer.tooltip.1=Генерирует кубиты (Qubit/t) для высокоуровневых квантовых вычислений.
+gtvoidtech.machine.quantum_computer.tooltip.2=Требует питание не ниже LuV. Каждый следующий тир увеличивает выработку в 4 раза.
+gtvoidtech.machine.quantum_computer.status.active=Статус: Вычисление
+gtvoidtech.machine.quantum_computer.status.idle=Статус: Ожидание
+gtvoidtech.machine.quantum_computer.generation=Генерация: %s Qubit/t
+gtvoidtech.machine.quantum_computer.eu_usage=Потребление: %s EU/t
+
+gtvoidtech.machine.qubit_input_hatch.luv.name=Входной люк кубитов (LuV)
+gtvoidtech.machine.qubit_input_hatch.zpm.name=Входной люк кубитов (ZPM)
+gtvoidtech.machine.qubit_input_hatch.uv.name=Входной люк кубитов (UV)
+gtvoidtech.machine.qubit_input_hatch.uhv.name=Входной люк кубитов (UHV)
+gtvoidtech.machine.qubit_output_hatch.luv.name=Выходной люк кубитов (LuV)
+gtvoidtech.machine.qubit_output_hatch.zpm.name=Выходной люк кубитов (ZPM)
+gtvoidtech.machine.qubit_output_hatch.uv.name=Выходной люк кубитов (UV)
+gtvoidtech.machine.qubit_output_hatch.uhv.name=Выходной люк кубитов (UHV)
+
+gtvoidtech.machine.qubit_hatch.input.tooltip=Принимает кубиты от Квантового компьютера или оптических кабелей.
+gtvoidtech.machine.qubit_hatch.output.tooltip=Передаёт кубиты напрямую или по оптическим кабелям.
+gtvoidtech.machine.qubit_hatch.throughput=Макс. пропускная способность: %s Qubit/t
+gtvoidtech.recipe.qubit=Требуется кубитов: %s Qubit/t
+
+tile.qubit_pipe_basic.name=Базовый квантовый кабель
+tile.qubit_pipe_advanced.name=Продвинутый квантовый кабель
+tile.qubit_pipe_quantum.name=Сверхпроводящий квантовый кабель
+gtvoidtech.pipe.qubit.tooltip.1=Передаёт кубиты между Квантовыми компьютерами и входными люками кубитов.
+gtvoidtech.pipe.qubit.throughput=Макс. пропускная способность: %s Qubit/t (Не сгорает)
