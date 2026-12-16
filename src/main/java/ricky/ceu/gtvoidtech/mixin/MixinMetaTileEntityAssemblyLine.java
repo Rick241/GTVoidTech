@@ -18,13 +18,11 @@ public abstract class MixinMetaTileEntityAssemblyLine extends MultiblockControll
     }
 
     @ModifyArg(
-            method = "createStructurePattern",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lgregtech/api/pattern/FactoryBlockPattern;where(CLgregtech/api/pattern/TraceabilityPredicate;)Lgregtech/api/pattern/FactoryBlockPattern;"
-            ),
-            index = 1
-    )
+               method = "createStructurePattern",
+               at = @At(
+                        value = "INVOKE",
+                        target = "Lgregtech/api/pattern/FactoryBlockPattern;where(CLgregtech/api/pattern/TraceabilityPredicate;)Lgregtech/api/pattern/FactoryBlockPattern;"),
+               index = 1)
     private TraceabilityPredicate allowQubitInputHatch(char symbol, TraceabilityPredicate predicate) {
         if (symbol == 'F') {
             return predicate.or(abilities(VTMultiblockAbility.INPUT_QUBIT).setMaxGlobalLimited(2));

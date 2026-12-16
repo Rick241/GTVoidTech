@@ -1,7 +1,5 @@
 package ricky.ceu.gtvoidtech.api.recipes.builders;
 
-import org.jetbrains.annotations.NotNull;
-
 import gregtech.api.recipes.Recipe;
 import gregtech.api.recipes.RecipeBuilder;
 import gregtech.api.recipes.RecipeMap;
@@ -29,7 +27,8 @@ public class QubitGenRecipeBuilder extends RecipeBuilder<QubitGenRecipeBuilder> 
 
     public QubitGenRecipeBuilder qubitGen(int qubitPerTick) {
         if (qubitPerTick <= 0) {
-            GTLog.logger.error("Qubit generation per tick cannot be less than or equal to 0", new IllegalArgumentException());
+            GTLog.logger.error("Qubit generation per tick cannot be less than or equal to 0",
+                    new IllegalArgumentException());
             this.recipeStatus = EnumValidationResult.INVALID;
         }
         this.applyProperty(QubitGenProperty.getInstance(), qubitPerTick);

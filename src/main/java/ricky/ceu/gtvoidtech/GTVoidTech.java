@@ -27,7 +27,7 @@ import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 @Mod(modid = GTVoidTech.MODID,
      name = GTVoidTech.NAME,
      version = GTVoidTech.VERSION,
-     dependencies = GTInternalTags.DEP_VERSION_STRING + "after:zbgt")
+     dependencies = GTInternalTags.DEP_VERSION_STRING)
 public class GTVoidTech {
 
     public static final String MODID = Tags.MODID;

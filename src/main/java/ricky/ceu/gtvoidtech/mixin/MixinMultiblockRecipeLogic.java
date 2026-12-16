@@ -23,9 +23,11 @@ import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.QubitProperty;
 @Mixin(value = AbstractRecipeLogic.class, remap = false)
 public abstract class MixinMultiblockRecipeLogic extends MTETrait {
 
+
     public MixinMultiblockRecipeLogic(MetaTileEntity metaTileEntity) {
         super(metaTileEntity);
     }
+
 
     @Shadow
     protected Recipe previousRecipe;
@@ -38,6 +40,7 @@ public abstract class MixinMultiblockRecipeLogic extends MTETrait {
         if (!cir.getReturnValue()) return;
         if (!gtvoidtech$consumeQubits(recipe, true)) {
             cir.setReturnValue(false);
+
         }
     }
 

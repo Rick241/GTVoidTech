@@ -11,6 +11,7 @@ import gregtech.api.unification.ore.OrePrefix;
 import gregtech.common.items.behaviors.TooltipBehavior;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
+import ricky.ceu.gtvoidtech.api.util.CircuitImprintHelper;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
@@ -281,5 +282,13 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
                     }
                 })
                 .setMaxStackSize(1);
+
+        CIRCUIT_SLICE = addItem(id++, "circuit_slice")
+                .addComponents(new CircuitImprintHelper());
+
+        CIRCUIT_IMPRINT = addItem(id++, "circuit_imprint")
+                .setMaxStackSize(1)
+                .addComponents(new CircuitImprintHelper());
+
     }
 }

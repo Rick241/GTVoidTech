@@ -19,7 +19,8 @@ public class QuantumComputerRecipes {
         // 1. Контроллер Quantum Computer (Assembly Line — на базе HPCA из GTCEu)
         ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .inputs(HIGH_PERFORMANCE_COMPUTING_ARRAY.getStackForm())
-                .inputs(MetaBlocks.COMPUTER_CASING.getItemVariant(BlockComputerCasing.CasingType.ADVANCED_COMPUTER_CASING, 2))
+                .inputs(MetaBlocks.COMPUTER_CASING
+                        .getItemVariant(BlockComputerCasing.CasingType.ADVANCED_COMPUTER_CASING, 2))
                 .input(circuit, MarkerMaterials.Tier.UV, 4)
                 .input(circuit, MarkerMaterials.Tier.ZPM, 8)
                 .input(QUBIT_CENTRAL_PROCESSING_UNIT, 64)

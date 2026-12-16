@@ -18,10 +18,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.pipeline.IVertexOperation;
-import codechicken.lib.vec.Matrix4;
-
 import gregtech.api.GTValues;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.metatileentity.MetaTileEntity;
@@ -32,13 +28,16 @@ import gregtech.client.renderer.texture.Textures;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityMultiblockPart;
 import gregtech.common.pipelike.optical.tile.TileEntityOpticalPipe;
 
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.render.pipeline.IVertexOperation;
+import codechicken.lib.vec.Matrix4;
 import ricky.ceu.gtvoidtech.api.capability.IQubitContainer;
 import ricky.ceu.gtvoidtech.api.capability.VTCapabilities;
 import ricky.ceu.gtvoidtech.api.capability.impl.QubitContainerHandler;
 import ricky.ceu.gtvoidtech.api.metatileentity.multiblock.VTMultiblockAbility;
 
 public class MetaTileEntityQubitHatch extends MetaTileEntityMultiblockPart
-        implements IMultiblockAbilityPart<IQubitContainer> {
+                                      implements IMultiblockAbilityPart<IQubitContainer> {
 
     private final QubitContainerHandler qubitContainer;
     private final boolean isOutput;
@@ -88,7 +87,8 @@ public class MetaTileEntityQubitHatch extends MetaTileEntityMultiblockPart
 
         // 2. Передача по собственным Квантовым трубам (TileEntityQubitPipe) с ограничением пропускной способности
         if (te instanceof ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe) {
-            QubitRouteResult route = findTargetAcrossQubitPipe(targetPos, front.getOpposite(), available, new HashSet<>(), 0);
+            QubitRouteResult route = findTargetAcrossQubitPipe(targetPos, front.getOpposite(), available,
+                    new HashSet<>(), 0);
             if (route != null && route.target != null && !route.target.isOutput() && route.bottleneckLimit > 0) {
                 long accepted = route.target.addQubit(route.bottleneckLimit);
                 if (accepted > 0) {
@@ -105,8 +105,7 @@ public class MetaTileEntityQubitHatch extends MetaTileEntityMultiblockPart
         TileEntity te = getWorld().getTileEntity(pipePos);
         if (!(te instanceof ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe)) return null;
 
-        ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe pipe =
-                (ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe) te;
+        ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe pipe = (ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe) te;
 
         // Если труба перекрыта кавером или отключена гаечным ключом со стороны входа — прерываем путь
         if (!pipe.isConnected(fromSide)) return null;
@@ -127,13 +126,16 @@ public class MetaTileEntityQubitHatch extends MetaTileEntityMultiblockPart
                     return new QubitRouteResult(container, nextLimit);
                 }
             } else if (nextTe instanceof ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe) {
-                QubitRouteResult found = findTargetAcrossQubitPipe(nextPos, side.getOpposite(), nextLimit, visited, depth + 1);
+                QubitRouteResult found = findTargetAcrossQubitPipe(nextPos, side.getOpposite(), nextLimit, visited,
+                        depth + 1);
                 if (found != null) return found;
             }
         }
         return null;
     }
+
     private static class QubitRouteResult {
+
         final IQubitContainer target;
         final long bottleneckLimit;
 
@@ -199,7 +201,8 @@ public class MetaTileEntityQubitHatch extends MetaTileEntityMultiblockPart
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World player, @NotNull List<String> tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World player, @NotNull List<String> tooltip,
+                               boolean advanced) {
         if (isOutput) {
             tooltip.add(I18n.format("gtvoidtech.machine.qubit_hatch.output.tooltip"));
             tooltip.add(I18n.format("gregtech.universal.tooltip.voltage_out", 1, GTValues.VNF[GTValues.ULV]));

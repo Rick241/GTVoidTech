@@ -2,9 +2,7 @@
   "required": true,
   "package": "ricky.ceu.gtvoidtech.mixin",
   "compatibilityLevel": "JAVA_8",
-  "client": [
-    "client.MixinRenderGlobal"
-  ],
+  "client": [],
   "injectors": {
     "defaultRequire": 1
   }

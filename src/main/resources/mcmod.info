@@ -6,7 +6,16 @@
     "mcversion": "${mcversion}",
     "logoFile": "",
     "url": "",
-    "authorList": [RickTechLord],
+    "authorList": ["RickTechLord"],
     "credits": "",
-    "dependencies": [gregtech]
+    "dependencies": [
+        "gregtech",
+        "gcym",
+        "mixinbooter",
+        "theoneprobe",
+        "appliedenergistics2",
+        "modularui",
+        "ae2fc",
+        "jei"
+    ]
 }]

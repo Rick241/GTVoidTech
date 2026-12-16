@@ -75,7 +75,5 @@ public final class VTTextures {
         QUANTUM_PC_OVERLAY = new OrientedOverlayRenderer("gtvoidtech:overlays/quantum_pc");
 
         QubitPipeRenderer.INSTANCE.preInit();
-
-
     }
 }

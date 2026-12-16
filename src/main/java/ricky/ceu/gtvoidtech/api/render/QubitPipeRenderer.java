@@ -10,8 +10,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import org.jetbrains.annotations.Nullable;
 
-import codechicken.lib.vec.uv.IconTransformation;
-
 import gregtech.api.pipenet.block.BlockPipe;
 import gregtech.api.pipenet.block.IPipeType;
 import gregtech.api.pipenet.tile.IPipeTile;
@@ -19,6 +17,7 @@ import gregtech.api.unification.material.Material;
 import gregtech.client.renderer.pipe.PipeRenderer;
 import gregtech.client.renderer.texture.Textures;
 
+import codechicken.lib.vec.uv.IconTransformation;
 import ricky.ceu.gtvoidtech.common.pipelike.qubit.QubitPipeType;
 
 @SideOnly(Side.CLIENT)
@@ -44,10 +43,12 @@ public class QubitPipeRenderer extends PipeRenderer {
         this.basicSide = map.registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_basic_side"));
         this.basicIn = map.registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_basic_in"));
 
-        this.advancedSide = map.registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_advanced_side"));
+        this.advancedSide = map
+                .registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_advanced_side"));
         this.advancedIn = map.registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_advanced_in"));
 
-        this.quantumSide = map.registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_quantum_side"));
+        this.quantumSide = map
+                .registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_quantum_side"));
         this.quantumIn = map.registerSprite(new ResourceLocation("gtvoidtech", "blocks/pipe/qubit_pipe_quantum_in"));
     }
 

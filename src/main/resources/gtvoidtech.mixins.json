@@ -15,7 +15,8 @@
     "gcym.MixinLargeCircuitAssembler",
     "gcym.MixinLargeWiremill",
     "MixinMetaTileEntityAssemblyLine",
-    "MixinMultiblockRecipeLogic"
+    "MixinMultiblockRecipeLogic",
+    "MixinRecipeMapMultiblockController"
   ],
   "client": [],
   "injectors": {

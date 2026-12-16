@@ -584,3 +584,25 @@ gtvoidtech.pipe.qubit.throughput=Макс. пропускная способно
 gtvoidtech.recipe.qubit_gen=Генерация: %s Qubit/t
 gtvoidtech.machine.quantum_computer.tooltip.1=Использует высокоуровневые микросхемы для генерации кубитов (Qubit/t).
 gtvoidtech.machine.quantum_computer.tooltip.2=Требует входную шину для процессоров и минимум один выходной люк кубитов.
+
+gtvoidtech.machine.quantum_computer.buffer=Буфер кубитов: %s / %s Qubit
+
+gtvoidtech.top.qubit.max_output=Макс. выход:
+gtvoidtech.top.qubit.max_input=Макс. вход:
+gtvoidtech.machine.qubit_buffer=Буфер кубитов: %s / %s Qubit
+gtvoidtech.machine.qubit_usage=Расход кубитов: %s Qubit/t
+
+
+gtvoidtech.jei.quantum_computer.desc=Генерирует кубиты (Qubit/t), потребляя высокоуровневые процессоры.\n\nСоединяйте выходные и входные люки кубитов с помощью квантовых кабелей.\n\nКвантовый Компьютер необходим для перехода на UEV тир, по скольку начиная с UEV тира требуются кубиты для создания новых поколений процессоров и мейнфреймов. Просмотрите описание Входного кубитового люка, в нём описано для каких структур требуются кубиты. Важно что если 
+
+gtvoidtech.jei.qubit_input.hatch.desc=Главный блок для приёма кубитов через квантовые кабели.
+
+gtvoidtech.jei.qubit_pipe_basic.desc=Передаёт кубиты от выходного кубитового люка ко входному. Имеют ограничения по пропускной способности.
+
+metaitem.circuit_slice.name=Срез микросхемы
+metaitem.circuit_imprint.name=Отпечаток микросхемы
+gtvoidtech.item.imprint.circuit=Записанная схема: %s
+gtvoidtech.item.imprint.empty=Пустой (Схема не записана)
+recipemap.circuit_assembly_line.name=Сборочная линия микросхем
+
+gtvoidtech.machine.circuit_assembly_line.name=Линия Сборки Микросхем

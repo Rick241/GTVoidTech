@@ -31,12 +31,10 @@ public class VTMetaBlocks {
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
     public static VTActiveBlockCasing ACTIVE_BLOCK_CASING;
 
-
-    //Qubit pipes
+    // Qubit pipes
     public static BlockQubitPipe QUBIT_PIPE_BASIC;
     public static BlockQubitPipe QUBIT_PIPE_ADVANCED;
     public static BlockQubitPipe QUBIT_PIPE_QUANTUM;
-
 
     // Новые блоки стекла
     public static VTBlockGlassCasing VT_GLASS_CASING;
@@ -62,8 +60,7 @@ public class VTMetaBlocks {
     public static BlockAbrasiveCloud ABRAZIVE_CLOUD_BLOCK;
 
     public static void init() {
-
-        //Qubit pipes
+        // Qubit pipes
         QUBIT_PIPE_BASIC = new BlockQubitPipe(QubitPipeType.BASIC);
         QUBIT_PIPE_BASIC.setRegistryName("qubit_pipe_basic");
         QUBIT_PIPE_BASIC.setTranslationKey("qubit_pipe_basic");
@@ -75,7 +72,6 @@ public class VTMetaBlocks {
         QUBIT_PIPE_QUANTUM = new BlockQubitPipe(QubitPipeType.QUANTUM);
         QUBIT_PIPE_QUANTUM.setRegistryName("qubit_pipe_quantum");
         QUBIT_PIPE_QUANTUM.setTranslationKey("qubit_pipe_quantum");
-
 
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
         LARGE_MULTIBLOCK_CASING.setRegistryName("large_multiblock_casing");
@@ -175,6 +171,7 @@ public class VTMetaBlocks {
         BlockQubitPipe[] qubitPipes = { QUBIT_PIPE_BASIC, QUBIT_PIPE_ADVANCED, QUBIT_PIPE_QUANTUM };
         for (BlockQubitPipe pipe : qubitPipes) {
             ModelLoader.setCustomStateMapper(pipe, new StateMapperBase() {
+
                 @Override
                 protected @NotNull ModelResourceLocation getModelResourceLocation(@NotNull IBlockState state) {
                     return QubitPipeRenderer.INSTANCE.getModelLocation();
@@ -182,8 +179,7 @@ public class VTMetaBlocks {
             });
             ModelLoader.setCustomModelResourceLocation(
                     Item.getItemFromBlock(pipe), 0,
-                    QubitPipeRenderer.INSTANCE.getModelLocation()
-            );
+                    QubitPipeRenderer.INSTANCE.getModelLocation());
         }
     }
 

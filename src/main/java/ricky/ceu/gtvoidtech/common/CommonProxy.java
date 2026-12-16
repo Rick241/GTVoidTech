@@ -3,7 +3,6 @@ package ricky.ceu.gtvoidtech.common;
 import java.util.Objects;
 import java.util.function.Function;
 
-import gregtech.api.pipenet.block.ItemBlockPipe;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -31,6 +30,7 @@ import net.minecraftforge.registries.IForgeRegistry;
 import gregtech.api.GregTechAPI;
 import gregtech.api.block.VariantItemBlock;
 import gregtech.api.metatileentity.MetaTileEntity;
+import gregtech.api.pipenet.block.ItemBlockPipe;
 import gregtech.api.unification.material.event.MaterialEvent;
 import gregtech.api.unification.material.event.MaterialRegistryEvent;
 import gregtech.api.unification.material.event.PostMaterialEvent;
@@ -90,7 +90,6 @@ public abstract class CommonProxy implements IGuiHandler {
             gregtech.api.GregTechAPI.HEATING_COILS.put(VTMetaBlocks.VT_WIRE_COIL.getState(type), type);
         }
         GameRegistry.registerTileEntity(TileEntityQubitPipe.class, new ResourceLocation("gtvoidtech", "qubit_pipe"));
-
     }
 
     public void init() {
@@ -116,6 +115,12 @@ public abstract class CommonProxy implements IGuiHandler {
                     }
                 }
             });
+        }
+
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("theoneprobe")) {
+            mcjty.theoneprobe.TheOneProbe.theOneProbeImp.registerProvider(
+                    new ricky.ceu.gtvoidtech.integration.theoneprobe.QubitContainerInfoProvider()
+            );
         }
     }
 
@@ -220,8 +225,6 @@ public abstract class CommonProxy implements IGuiHandler {
         }
         return null;
     }
-
-
 
     @SubscribeEvent
     public static void registerEntities(RegistryEvent.Register<net.minecraftforge.fml.common.registry.EntityEntry> event) {

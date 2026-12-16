@@ -1,10 +1,17 @@
 package ricky.ceu.gtvoidtech.recipes.assemblerRecipes;
 
+import static gregtech.api.GTValues.*;
+import static gregtech.api.recipes.RecipeMaps.ASSEMBLER_RECIPES;
+import static gregtech.api.unification.material.Materials.*;
+import static gregtech.api.unification.ore.OrePrefix.foil;
+import static gregtech.api.unification.ore.OrePrefix.wireFine;
+import static gregtech.common.items.MetaItems.QUBIT_CENTRAL_PROCESSING_UNIT;
+import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 import gregtech.api.GTValues;
-import gregtech.api.recipes.RecipeMaps;
 import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.ore.OrePrefix;
@@ -22,14 +29,6 @@ import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockUniqueCasings;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
-
-import static gregtech.api.GTValues.*;
-import static gregtech.api.recipes.RecipeMaps.ASSEMBLER_RECIPES;
-import static gregtech.api.unification.material.Materials.*;
-import static gregtech.api.unification.ore.OrePrefix.foil;
-import static gregtech.api.unification.ore.OrePrefix.wireFine;
-import static gregtech.common.items.MetaItems.QUBIT_CENTRAL_PROCESSING_UNIT;
-import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
 public class assemblerRecipes {
 
@@ -199,7 +198,6 @@ public class assemblerRecipes {
                 .EUt(VA[GTValues.HV])
                 .buildAndRegister();
 
-
         // 1. Базовый квантовый волновод (16 Qubit/t)
         ASSEMBLER_RECIPES.recipeBuilder()
                 .input(QUBIT_CENTRAL_PROCESSING_UNIT, 2)
@@ -228,6 +226,5 @@ public class assemblerRecipes {
                 .fluidInputs(ParyleneC.getFluid(288))
                 .outputs(new ItemStack(VTMetaBlocks.QUBIT_PIPE_QUANTUM, 2))
                 .duration(240).EUt(VA[UV]).buildAndRegister();
-
     }
 }

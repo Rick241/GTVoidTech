@@ -4,7 +4,6 @@ import static gregtech.api.util.RelativeDirection.*;
 
 import java.util.List;
 
-import gregtech.common.ConfigHolder;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
@@ -24,7 +23,6 @@ import gregtech.api.capability.impl.MultiblockRecipeLogic;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
-import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.metatileentity.multiblock.RecipeMapMultiblockController;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
@@ -32,6 +30,7 @@ import gregtech.api.pattern.PatternMatchContext;
 import gregtech.api.recipes.Recipe;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
+import gregtech.common.ConfigHolder;
 import gregtech.common.blocks.BlockComputerCasing;
 import gregtech.common.blocks.MetaBlocks;
 
@@ -45,6 +44,8 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
 
     private List<IQubitContainer> qubitOutputs;
     private long currentQubitPerTick;
+    private long currentQubitStored;
+    private long maxQubitCapacity;
 
     public VTQuantumComputer(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, VTRecipeMaps.QUANTUM_COMPUTER_RECIPES);
@@ -60,6 +61,35 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
     protected void formStructure(PatternMatchContext context) {
         super.formStructure(context);
         this.qubitOutputs = getAbilities(VTMultiblockAbility.OUTPUT_QUBIT);
+        updateBuffStats();
+    }
+
+    private void updateBuffStats() {
+        long stored = 0;
+        long cap = 0;
+        if (qubitOutputs != null) {
+            for (IQubitContainer out : qubitOutputs) {
+                stored += out.getQubitStored();
+                cap += out.getQubitCapacity();
+            }
+        }
+        syncQubitStats(stored, cap, currentQubitPerTick);
+    }
+
+    @Override
+    public void writeInitialSyncData(net.minecraft.network.PacketBuffer buf) {
+        super.writeInitialSyncData(buf);
+        buf.writeLong(this.currentQubitStored);
+        buf.writeLong(this.maxQubitCapacity);
+        buf.writeLong(this.currentQubitPerTick);
+    }
+
+    @Override
+    public void receiveInitialSyncData(net.minecraft.network.PacketBuffer buf) {
+        super.receiveInitialSyncData(buf);
+        this.currentQubitStored = buf.readLong();
+        this.maxQubitCapacity = buf.readLong();
+        this.currentQubitPerTick = buf.readLong();
     }
 
     @Override
@@ -107,14 +137,22 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
     @Override
     protected void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
-        if (isStructureFormed() && isActive() && currentQubitPerTick > 0) {
-            textList.add(new TextComponentTranslation("gtvoidtech.machine.quantum_computer.generation", currentQubitPerTick)
-                    .setStyle(new Style().setColor(TextFormatting.AQUA)));
+        if (isStructureFormed()) {
+            textList.add(new TextComponentTranslation("gtvoidtech.machine.quantum_computer.buffer",
+                    currentQubitStored, maxQubitCapacity)
+                    .setStyle(new Style().setColor(TextFormatting.LIGHT_PURPLE)));
+
+            if (isActive() && currentQubitPerTick > 0) {
+                textList.add(new TextComponentTranslation("gtvoidtech.machine.quantum_computer.generation",
+                        currentQubitPerTick)
+                        .setStyle(new Style().setColor(TextFormatting.AQUA)));
+            }
         }
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.quantum_computer.tooltip.1"));
         tooltip.add(I18n.format("gtvoidtech.machine.quantum_computer.tooltip.2"));
@@ -133,12 +171,20 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
             return getFreeQubitSpace() > 0;
         }
 
+        public void update(){
+            super.update();
+            if (!getWorld().isRemote && isStructureFormed()){
+                updateBufferStats();
+            }
+        }
+
         @Override
         protected void updateRecipeProgress() {
+            updateBufferStats();
+
             if (canRecipeProgress && drawEnergy(recipeEUt, true)) {
-                long freeSpace = getFreeQubitSpace();
+                long freeSpace = maxQubitCapacity - currentQubitStored;
                 if (freeSpace <= 0) {
-                    // Выходной буфер кубитов заполнен — приостанавливаем прогресс и не тратим энергию
                     currentQubitPerTick = 0;
                     return;
                 }
@@ -148,7 +194,6 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
                 int targetGen = previousRecipe != null
                         ? previousRecipe.getProperty(QubitGenProperty.getInstance(), 0)
                         : 0;
-                // Учитываем разгон (оверклокинг) при подаче более высокого напряжения
                 long totalGen = (long) targetGen * getOverclockMultiplier();
 
                 long remaining = totalGen;
@@ -160,6 +205,7 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
                     }
                 }
                 currentQubitPerTick = totalGen - remaining;
+                updateBufferStats();
 
                 if (++progressTime > maxProgressTime) {
                     completeRecipe();
@@ -183,6 +229,19 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
             }
         }
 
+        private void updateBufferStats() {
+            long stored = 0;
+            long cap = 0;
+            if (qubitOutputs != null) {
+                for (IQubitContainer out : qubitOutputs) {
+                    stored += out.getQubitStored();
+                    cap += out.getQubitCapacity();
+                }
+            }
+            syncQubitStats(stored, cap, currentQubitPerTick);
+        }
+
+
         private long getFreeQubitSpace() {
             if (qubitOutputs == null || qubitOutputs.isEmpty()) return 0;
             long space = 0;
@@ -196,6 +255,31 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
             if (previousRecipe == null || previousRecipe.getEUt() <= 0) return 1;
             int ratio = (int) (recipeEUt / previousRecipe.getEUt());
             return Math.max(1, ratio);
+        }
+    }
+
+    private void syncQubitStats(long stored, long capacity, long genPerTick) {
+        if (this.currentQubitStored != stored || this.maxQubitCapacity != capacity || this.currentQubitPerTick != genPerTick) {
+            this.currentQubitStored = stored;
+            this.maxQubitCapacity = capacity;
+            this.currentQubitPerTick = genPerTick;
+            if (!getWorld().isRemote) {
+                writeCustomData(201, buf -> {
+                    buf.writeLong(this.currentQubitStored);
+                    buf.writeLong(this.maxQubitCapacity);
+                    buf.writeLong(this.currentQubitPerTick);
+                });
+            }
+        }
+    }
+
+    @Override
+    public void receiveCustomData(int dataId, net.minecraft.network.PacketBuffer buf) {
+        super.receiveCustomData(dataId, buf);
+        if (dataId == 201) {
+            this.currentQubitStored = buf.readLong();
+            this.maxQubitCapacity = buf.readLong();
+            this.currentQubitPerTick = buf.readLong();
         }
     }
 }

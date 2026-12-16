@@ -2,7 +2,6 @@ package ricky.ceu.gtvoidtech.common.pipelike.qubit;
 
 import java.util.List;
 
-import gregtech.api.items.toolitem.ToolHelper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.I18n;
@@ -25,10 +24,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.items.toolitem.ToolClasses;
+import gregtech.api.items.toolitem.ToolHelper;
 import gregtech.api.pipenet.block.BlockPipe;
 import gregtech.api.pipenet.tile.IPipeTile;
 import gregtech.api.pipenet.tile.TileEntityPipeBase;
-import gregtech.client.renderer.pipe.PipeRenderer;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.capability.VTCapabilities;
@@ -92,7 +91,8 @@ public class BlockQubitPipe extends BlockPipe<QubitPipeType, QubitPipeProperties
     }
 
     @Override
-    public void setTileEntityData(TileEntityPipeBase<QubitPipeType, QubitPipeProperties> tileEntity, ItemStack itemStack) {
+    public void setTileEntityData(TileEntityPipeBase<QubitPipeType, QubitPipeProperties> tileEntity,
+                                  ItemStack itemStack) {
         tileEntity.setPipeData(this, this.pipeType);
     }
 
@@ -123,7 +123,8 @@ public class BlockQubitPipe extends BlockPipe<QubitPipeType, QubitPipeProperties
 
     private boolean isPipeOrWireCutter(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.getItem() instanceof ItemBlock && ((ItemBlock) stack.getItem()).getBlock() instanceof BlockQubitPipe) {
+        if (stack.getItem() instanceof ItemBlock &&
+                ((ItemBlock) stack.getItem()).getBlock() instanceof BlockQubitPipe) {
             return true;
         }
         return stack.getItem().getToolClasses(stack).contains(ToolClasses.WIRE_CUTTER);
@@ -145,6 +146,7 @@ public class BlockQubitPipe extends BlockPipe<QubitPipeType, QubitPipeProperties
     public void addInformation(@NotNull ItemStack stack, @Nullable World player, @NotNull List<String> tooltip,
                                @NotNull ITooltipFlag advanced) {
         tooltip.add(I18n.format("gtvoidtech.pipe.qubit.tooltip.1"));
-        tooltip.add(I18n.format("gtvoidtech.pipe.qubit.throughput", this.pipeType.getProperties().getMaxQubitPerTick()));
+        tooltip.add(
+                I18n.format("gtvoidtech.pipe.qubit.throughput", this.pipeType.getProperties().getMaxQubitPerTick()));
     }
 }

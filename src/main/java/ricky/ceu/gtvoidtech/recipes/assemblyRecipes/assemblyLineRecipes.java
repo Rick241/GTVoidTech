@@ -444,7 +444,5 @@ public class assemblyLineRecipes {
         if (researchRecipe != null) {
             RecipeMaps.RESEARCH_STATION_RECIPES.removeRecipe(researchRecipe);
         }
-
-
     }
 }

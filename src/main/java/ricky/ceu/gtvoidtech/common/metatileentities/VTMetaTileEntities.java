@@ -53,6 +53,7 @@ public final class VTMetaTileEntities {
     public static MetaTileEntityQubitHatch[] QUBIT_INPUT_HATCH;
     public static MetaTileEntityQubitHatch[] QUBIT_OUTPUT_HATCH;
     public static VTQuantumComputer QUANTUM_COMPUTER;
+    public static VTCircuitAssemblyLine CIRCUIT_ASSEMBLY_LINE;
 
 
     public static MetaTileEntityCollapsarReactor COLLAPSAR_REACTOR;
@@ -73,8 +74,6 @@ public final class VTMetaTileEntities {
 
     public static void init() {
         MachineItemBlock.addCreativeTab(GTApi.TAB_VT);
-
-
 
         // Parts first
         BRONZE_MUFFLER = registerMetaTileEntity(id++,
@@ -150,9 +149,13 @@ public final class VTMetaTileEntities {
         FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
 
-        //Регистрация Кубитовых люков
-         QUBIT_INPUT_HATCH = new MetaTileEntityQubitHatch[4];
-         QUBIT_OUTPUT_HATCH = new MetaTileEntityQubitHatch[4];
+        CIRCUIT_ASSEMBLY_LINE = registerMetaTileEntity(id++,
+                new VTCircuitAssemblyLine(vtid("circuit_assembly_line")));
+
+
+        // Регистрация Кубитовых люков
+        QUBIT_INPUT_HATCH = new MetaTileEntityQubitHatch[4];
+        QUBIT_OUTPUT_HATCH = new MetaTileEntityQubitHatch[4];
 
         int[] qubitTiers = { GTValues.LuV, GTValues.ZPM, GTValues.UV, GTValues.UHV };
         int[] qubitAmperes = { 16, 64, 256, 1024 };
@@ -169,6 +172,5 @@ public final class VTMetaTileEntities {
 
         QUANTUM_COMPUTER = registerMetaTileEntity(id++,
                 new VTQuantumComputer(vtid("quantum_computer")));
-
     }
 }

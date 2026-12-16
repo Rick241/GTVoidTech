@@ -661,3 +661,26 @@ gtvoidtech.pipe.qubit.throughput=Max Transfer Rate: %s Qubit/t (Overload-safe)
 gtvoidtech.recipe.qubit_gen=Generates: %s Qubit/t
 gtvoidtech.machine.quantum_computer.tooltip.1=Processes high-tier circuits to generate Qubits (Qubit/t).
 gtvoidtech.machine.quantum_computer.tooltip.2=Requires an Input Bus for processors and at least one Qubit Output Hatch.
+
+gtvoidtech.machine.quantum_computer.buffer=Qubit Buffer: %s / %s Qubit
+
+gtvoidtech.top.qubit.max_output=Max Output:
+gtvoidtech.top.qubit.max_input=Max Input:
+gtvoidtech.machine.qubit_buffer=Qubit Buffer: %s / %s Qubit
+gtvoidtech.machine.qubit_usage=Qubit Usage: %s Qubit/t
+
+gtvoidtech.jei.quantum_computer.desc=Generates Qubits (Qubit/t) by consuming high-tier processors.\n\nConnect Qubit Output Hatches to Qubit Input Hatches using Quantum Data Cables.
+
+gtvoidtech.jei.quantum_computer.desc=Generates qubits (Qubit/t), consuming high-tier processors.\n\nConnect output and input qubit hatches using quantum cables.\n\nThe Quantum Computer is required to advance to the UEV tier, since starting from the UEV tier qubits are required to create new generations of processors and mainframes. Check the description of the Input Qubit Hatch; it describes which structures require qubits.
+
+gtvoidtech.jei.qubit_input.hatch.desc=Main block for receiving qubits via quantum cables.
+
+gtvoidtech.jei.qubit_pipe_basic.desc=Transfers qubits from the output qubit hatch to the input hatch. They have throughput limitations.
+
+metaitem.circuit_slice.name=Circuit Slice
+metaitem.circuit_imprint.name=Circuit Imprint
+gtvoidtech.item.imprint.circuit=Imprinted Circuit: %s
+gtvoidtech.item.imprint.empty=Blank (No circuit imprinted)
+recipemap.circuit_assembly_line.name=Circuit Assembly Line
+
+gtvoidtech.machine.circuit_assembly_line.name=Circuit Assembly Line

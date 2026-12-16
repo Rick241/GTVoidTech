@@ -22,8 +22,8 @@ public final class VTRecipeMaps {
     public static RecipeMap<SimpleRecipeBuilder> NEUTRON_COLLECTOR_RECIPES;
     public static RecipeMap<CollapsarRecipeBuilder> COLLAPSAR_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> BIO_REACTOR_RECIPES;
-    public static  RecipeMap<QubitGenRecipeBuilder> QUANTUM_COMPUTER_RECIPES;
-
+    public static RecipeMap<QubitGenRecipeBuilder> QUANTUM_COMPUTER_RECIPES;
+    public static RecipeMap<SimpleRecipeBuilder> CIRCUIT_ASSEMBLY_LINE_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -144,12 +144,25 @@ public final class VTRecipeMaps {
                 0, // 0 входов жидкостей
                 0, // 0 выходов жидкостей
                 new QubitGenRecipeBuilder(),
+                false)
+                        .allowEmptyOutput()
+                        .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.COMPUTATION);
+
+        CIRCUIT_ASSEMBLY_LINE_RECIPES = new RecipeMap<>(
+                "circuit_assembly_line",
+                6, // до 6 входов предметов (ULV Input Bus по сегментам линии)
+                1, // 1 выход предметов (готовые микросхемы)
+                1, // 1 вход жидкости (припой: Soldering Alloy / Indalloy / и т.д.)
+                0, // 0 выходов жидкостей
+                new SimpleRecipeBuilder(),
                 false
         )
-                .allowEmptyOutput()
                 .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.COMPUTATION);
+                .setSlotOverlay(true, false, GuiTextures.CIRCUIT_OVERLAY)
+                .setProgressBar(GuiTextures.PROGRESS_BAR_CIRCUIT_ASSEMBLER, ProgressWidget.MoveType.HORIZONTAL)
+                .setSound(GTSoundEvents.ASSEMBLER);
 
     }
 }
