@@ -106,7 +106,8 @@ public final class VTMaterialExtraFlags {
         Material[] materials = {
                 vda,
                 RutheniumTriniumAmericiumNeutronate,
-                Silver
+                Silver,
+                Baryonic_Bedrock_Alloy
         };
         setFlags(materials, GENERATE_FINE_WIRE);
     }

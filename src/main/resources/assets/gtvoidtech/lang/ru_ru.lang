@@ -606,3 +606,51 @@ gtvoidtech.item.imprint.empty=Пустой (Схема не записана)
 recipemap.circuit_assembly_line.name=Сборочная линия микросхем
 
 gtvoidtech.machine.circuit_assembly_line.name=Линия Сборки Микросхем
+
+gtvoidtech/item.imprinted.circuit=Записанная схема: %s
+
+gtvoidtech.machine.circuit_assembly_line.target=Целевая схема: %s
+gtvoidtech.machine.circuit_assembly_line.no_imprint=Отсутствует Отпечаток микросхемы!
+
+# === UIV Optical Материалы ===
+material.lithium_niobate=Ниобат лития
+material.indium_gallium_arsenide=Арсенид индия-галлия
+material.zblan=Фторидное стекло ZBLAN
+material.erbium_doped_zblan=Легированный эрбием ZBLAN
+material.pmma=Полиметилметакрилат (ПММА)
+material.barium_borate=Бета-борат бария (BBO)
+material.optical_coolant=Иммерсионный оптический хладагент
+material.liquid_photopolymer=УФ-отверждаемый фотополимер
+
+# === UIV Optical Промежуточные компоненты ===
+metaitem.optical_board.name=Оптическая плата
+metaitem.optical_printed_board.name=Оптическая печатная плата
+metaitem.photonic_crystal_wafer.name=Фотонно-кристаллическая пластина
+metaitem.optical_central_processing_unit.name=Оптический центральный процессор
+metaitem.laser_diode_array.name=Матрица микролазеров
+metaitem.optical_waveguide_coupler.name=Оптический волноводный разветвитель
+
+# === UIV Optical SMD-компоненты ===
+metaitem.optical_smd_capacitor.name=Оптический SMD-конденсатор
+metaitem.optical_smd_diode.name=Оптический SMD-диод
+metaitem.optical_smd_inductor.name=Оптическая SMD-катушка индуктивности
+metaitem.optical_smd_resistor.name=Оптический SMD-резистор
+metaitem.optical_smd_transistor.name=Оптический SMD-транзистор
+
+# === UIV Optical Материалы (формат GTCEu 2.8.10) ===
+material.gtvoidtech.lithium_niobate=Ниобат лития
+material.gtvoidtech.indium_gallium_arsenide=Арсенид индия-галлия
+material.gtvoidtech.zblan=Фторидное стекло ZBLAN
+material.gtvoidtech.erbium_doped_zblan=Легированный эрбием ZBLAN
+material.gtvoidtech.pmma=Полиметилметакрилат (ПММА)
+material.gtvoidtech.barium_borate=Бета-борат бария (BBO)
+material.gtvoidtech.optical_coolant=Иммерсионный оптический хладагент
+material.gtvoidtech.liquid_photopolymer=УФ-отверждаемый фотополимер
+
+fluid.lithium_niobate=Ниобат лития
+fluid.indium_gallium_arsenide=Арсенид индия-галлия
+fluid.zblan=Фторидное стекло ZBLAN
+fluid.erbium_doped_zblan=Легированный эрбием ZBLAN
+fluid.pmma=Полиметилметакрилат (ПММА)
+fluid.optical_coolant=Иммерсионный оптический хладагент
+fluid.liquid_photopolymer=УФ-отверждаемый фотополимер

@@ -1,5 +1,6 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines;
 
+import static gregtech.api.GTValues.UHV;
 import static gregtech.api.util.RelativeDirection.*;
 
 import java.util.List;
@@ -90,63 +91,76 @@ public class VTCircuitAssemblyLine extends RecipeMapMultiblockController {
         TraceabilityPredicate qubitAbility = abilities(VTMultiblockAbility.INPUT_QUBIT).setMaxGlobalLimited(2);
         TraceabilityPredicate computationAbility = abilities(MultiblockAbility.COMPUTATION_DATA_RECEPTION).setMaxGlobalLimited(1);
 
-        // Обшивка C: Solid Steel Casing + Maintenance + до 3 Fluid Input Hatch + Qubit Input + Computation Data Hatch
         TraceabilityPredicate steelCasingPredicate = states(getSteelCasingState())
                 .or(autoAbilities(false, true, false, false, true, false, false))
                 .or(abilities(MultiblockAbility.IMPORT_FLUIDS).setMaxGlobalLimited(3))
                 .or(qubitAbility)
                 .or(computationAbility);
 
-        // Крыша Y: Solid Steel Casing + до 2 Energy Hatch
         TraceabilityPredicate roofCasingPredicate = states(getSteelCasingState())
                 .or(abilities(MultiblockAbility.INPUT_ENERGY)
                         .setMinGlobalLimited(1)
                         .setMaxGlobalLimited(2));
 
-        // I: Component Casings (Motor Casings или Robot Arm Casings)
         TraceabilityPredicate componentCasingPredicate = GTVoidTechTraceabilityPredicate.motorCasings()
                 .or(GTVoidTechTraceabilityPredicate.robotArmCasings());
 
-        return FactoryBlockPattern.start(RIGHT, DOWN, FRONT)
-                // Срез 1: Передний торец (строки идут СВЕРХУ ВНИЗ: от крыши до пола!)
+        // P: ULV Input Bus ИЛИ Solid Steel Casing
+        TraceabilityPredicate inputBusOrSteel = metaTileEntities(MetaTileEntities.ITEM_IMPORT_BUS[GTValues.ULV]).setMinGlobalLimited(4).setMaxGlobalLimited(16)
+                .or(steelCasingPredicate);
+
+        // L: Стекло F ИЛИ стальная обшивка C
+        TraceabilityPredicate glassOrSteel = states(MetaBlocks.TRANSPARENT_CASING
+                .getState(BlockGlassCasing.CasingType.LAMINATED_GLASS))
+                .or(steelCasingPredicate);
+
+        // M: Assembly Line Casing Q ИЛИ Assembly Control X
+        TraceabilityPredicate lineOrControl = states(MetaBlocks.MULTIBLOCK_CASING
+                .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_LINE_CASING))
+                .or(states(MetaBlocks.MULTIBLOCK_CASING
+                        .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_CONTROL)));
+
+        // A: Воздух ИЛИ стальная обшивка C
+        TraceabilityPredicate airOrSteel = any().or(steelCasingPredicate);
+
+        return FactoryBlockPattern.start(RIGHT, UP, FRONT)
                 .aisle(
-                        " YYY ",
                         "CCCCC",
-                        "CFFFC",
-                        "CFFFC",
                         "CCSCC",
-                        "CCCCC"
+                        "CFFFC",
+                        "CFFFC",
+                        "CCCCC",
+                        " YYY "
                 )
-                // Срезы 2..17: Рабочие сегменты (от 4 в базовой версии длиной 6 до 16 в максимальной длиной 18)
                 .aisle(
-                        "YYYYY",
-                        "C C C",
-                        "F   F",
-                        "F I F",
-                        "GQXQG",
-                        "PXXXC"
+                        "PXXXP",
+                        "GMXMG",
+                        "L I L",
+                        "L A L",
+                        "C A C",
+                        "YYYYY"
                 ).setRepeatable(4, 16)
-                // Срез 18: Задний торец (с выходной шиной O)
                 .aisle(
-                        " YYY ",
-                        "CCCCC",
-                        "CCCCC",
                         "CCCCC",
                         "CCOCC",
-                        "CCCCC"
+                        "CCCCC",
+                        "CCCCC",
+                        "CCCCC",
+                        " YYY "
                 )
                 .where('S', selfPredicate())
                 .where('C', steelCasingPredicate)
                 .where('Y', roofCasingPredicate)
                 .where('X', states(MetaBlocks.MULTIBLOCK_CASING
                         .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_CONTROL)))
-                .where('Q', states(MetaBlocks.MULTIBLOCK_CASING
-                        .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_LINE_CASING)))
+                .where('M', lineOrControl)
                 .where('G', states(MetaBlocks.MULTIBLOCK_CASING
                         .getState(BlockMultiblockCasing.MultiblockCasingType.GRATE_CASING)))
                 .where('F', states(MetaBlocks.TRANSPARENT_CASING
                         .getState(BlockGlassCasing.CasingType.LAMINATED_GLASS)))
-                .where('P', metaTileEntities(MetaTileEntities.ITEM_IMPORT_BUS[GTValues.ULV]))
+                .where('L', glassOrSteel)
+                .where('A', airOrSteel)
+                .where('P', inputBusOrSteel)
                 .where('O', metaTileEntities(MetaTileEntities.ITEM_EXPORT_BUS[GTValues.ULV]))
                 .where('I', componentCasingPredicate)
                 .where(' ', any())
@@ -157,12 +171,12 @@ public class VTCircuitAssemblyLine extends RecipeMapMultiblockController {
         return MetaBlocks.METAL_CASING.getState(BlockMetalCasing.MetalCasingType.STEEL_SOLID);
     }
 
-
     @SideOnly(Side.CLIENT)
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
         return Textures.SOLID_STEEL_CASING;
     }
+
 
     @SideOnly(Side.CLIENT)
     @Override

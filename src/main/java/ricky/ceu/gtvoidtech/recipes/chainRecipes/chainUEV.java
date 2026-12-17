@@ -9,6 +9,7 @@ import static gregtech.common.items.MetaItems.*;
 import static gregtech.common.metatileentities.MetaTileEntities.CHEMICAL_REACTOR;
 import static ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
+import static ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil.withQubits;
 import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.*;
 
 import gregtech.api.metatileentity.multiblock.CleanroomType;
@@ -435,8 +436,8 @@ public class chainUEV {
         supercomputerBuilder.applyProperty(QubitProperty.getInstance(), 64);
         supercomputerBuilder.buildAndRegister();
 
-        // 4. Bioware Mainframe (Assembly Line — по второму–пятому скриншотам)
-        ASSEMBLY_LINE_RECIPES.recipeBuilder()
+        // 4. Bioware Mainframe (Assembly Line — 512 Qubit/t)
+        withQubits(ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(frameGt, TitaniumCarbide, 2)
                 .input(BIOWARE_CIRCUIT_NANO_COMPUTER, 2)
                 .input(BIOWARE_SMD_TRANSISTOR, 64)
@@ -460,6 +461,7 @@ public class chainUEV {
                         .researchStack(BIOWARE_CIRCUIT_NANO_COMPUTER.getStackForm())
                         .CWUt(256)
                         .EUt(VA[UHV]))
-                .duration(800).EUt(VA[UHV]).buildAndRegister();
+                .duration(800).EUt(VA[UHV]), 512)
+                .buildAndRegister();
     }
 }

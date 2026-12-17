@@ -243,6 +243,16 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
         GALLIUM_NITRIDE_WAFER = addItem(id++, "gallium_nitride_wafer");
         QUANTUM_TUNNEL_WAFER = addItem(id++, "quantum_tunnel_wafer");
         QUANTUM_TUNNEL_CHIP = addItem(id++, "quantum_tunnel_chip");
+
+        // =========UIV Optical Intermediates
+        OPTICAL_BOARD = addItem(id++, "optical_board");
+        OPTICAL_PRINTED_BOARD = addItem(id++, "optical_printed_board");
+        PHOTONIC_CRYSTAL_WAFER = addItem(id++, "photonic_crystal_wafer");
+        OPTICAL_CENTRAL_PROCESSING_UNIT = addItem(id++, "optical_central_processing_unit");
+        LASER_DIODE_ARRAY = addItem(id++, "laser_diode_array");
+        OPTICAL_WAVEGUIDE_COUPLER = addItem(id++, "optical_waveguide_coupler");
+
+
         // Фильтр пустотной пыльцы
         VOID_POLLEN_FILTER = addItem(id++, "void_pollen_filter")
                 .addComponents(new gregtech.api.items.metaitem.stats.IItemDurabilityManager() {

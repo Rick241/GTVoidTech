@@ -1,5 +1,6 @@
 package ricky.ceu.gtvoidtech.recipes;
 
+import ricky.ceu.gtvoidtech.loaders.recipe.CircuitAssemblyLineRecipes;
 import ricky.ceu.gtvoidtech.loaders.recipe.VTHIFRecipes;
 import ricky.ceu.gtvoidtech.recipes.alloyblast.alloyBlastRecipes;
 import ricky.ceu.gtvoidtech.recipes.assemblerRecipes.assemblerRecipes;
@@ -47,5 +48,7 @@ public class VTRecipes {
         bioReactor.init();
         miscRecipes.init();
         QuantumComputerRecipes.init();
+        CircuitAssemblyLineRecipes.init();
+        chainUIV.init();
     }
 }

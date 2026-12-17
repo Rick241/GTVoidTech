@@ -10,6 +10,7 @@ import gregtech.core.sound.GTSoundEvents;
 import ricky.ceu.gtvoidtech.api.recipes.builders.CollapsarRecipeBuilder;
 import ricky.ceu.gtvoidtech.api.recipes.builders.HIF_RecipeBuilder;
 import ricky.ceu.gtvoidtech.api.recipes.builders.QubitGenRecipeBuilder;
+import ricky.ceu.gtvoidtech.api.recipes.builders.QubitRecipeBuilder;
 
 public final class VTRecipeMaps {
 
@@ -23,7 +24,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<CollapsarRecipeBuilder> COLLAPSAR_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> BIO_REACTOR_RECIPES;
     public static RecipeMap<QubitGenRecipeBuilder> QUANTUM_COMPUTER_RECIPES;
-    public static RecipeMap<SimpleRecipeBuilder> CIRCUIT_ASSEMBLY_LINE_RECIPES;
+    public static RecipeMap<QubitRecipeBuilder>  CIRCUIT_ASSEMBLY_LINE_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -152,17 +153,16 @@ public final class VTRecipeMaps {
 
         CIRCUIT_ASSEMBLY_LINE_RECIPES = new RecipeMap<>(
                 "circuit_assembly_line",
-                6, // до 6 входов предметов (ULV Input Bus по сегментам линии)
-                1, // 1 выход предметов (готовые микросхемы)
-                1, // 1 вход жидкости (припой: Soldering Alloy / Indalloy / и т.д.)
+                6, // до 6 входов предметов
+                1, // 1 выход предметов
+                1, // 1 вход жидкости
                 0, // 0 выходов жидкостей
-                new SimpleRecipeBuilder(),
+                new QubitRecipeBuilder(),
                 false
         )
                 .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY)
                 .setSlotOverlay(true, false, GuiTextures.CIRCUIT_OVERLAY)
                 .setProgressBar(GuiTextures.PROGRESS_BAR_CIRCUIT_ASSEMBLER, ProgressWidget.MoveType.HORIZONTAL)
                 .setSound(GTSoundEvents.ASSEMBLER);
-
     }
 }

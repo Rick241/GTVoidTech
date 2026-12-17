@@ -684,3 +684,51 @@ gtvoidtech.item.imprint.empty=Blank (No circuit imprinted)
 recipemap.circuit_assembly_line.name=Circuit Assembly Line
 
 gtvoidtech.machine.circuit_assembly_line.name=Circuit Assembly Line
+
+gtvoidtech/item.imprinted.circuit=Imprinted Circuit: %s
+
+gtvoidtech.machine.circuit_assembly_line.target=Target Circuit: %s
+gtvoidtech.machine.circuit_assembly_line.no_imprint=Missing Circuit Imprint!
+
+# === UIV Optical Materials ===
+material.lithium_niobate=Lithium Niobate
+material.indium_gallium_arsenide=Indium Gallium Arsenide
+material.zblan=ZBLAN Fluoride Glass
+material.erbium_doped_zblan=Erbium-Doped ZBLAN
+material.pmma=Polymethyl Methacrylate (PMMA)
+material.barium_borate=Beta-Barium Borate (BBO)
+material.optical_coolant=Immersion Optical Coolant
+material.liquid_photopolymer=UV-Curable Photopolymer
+
+# === UIV Optical Intermediates ===
+metaitem.optical_board.name=Optical Circuit Board
+metaitem.optical_printed_board.name=Printed Optical Circuit Board
+metaitem.photonic_crystal_wafer.name=Photonic Crystal Wafer
+metaitem.optical_central_processing_unit.name=Optical Central Processing Unit
+metaitem.laser_diode_array.name=Micro-Laser Diode Array
+metaitem.optical_waveguide_coupler.name=Optical Waveguide Coupler
+
+# === UIV Optical SMD Components ===
+metaitem.optical_smd_capacitor.name=Optical SMD Capacitor
+metaitem.optical_smd_diode.name=Optical SMD Diode
+metaitem.optical_smd_inductor.name=Optical SMD Inductor
+metaitem.optical_smd_resistor.name=Optical SMD Resistor
+metaitem.optical_smd_transistor.name=Optical SMD Transistor
+
+# === UIV Optical Materials (GTCEu 2.8.10 format) ===
+material.gtvoidtech.lithium_niobate=Lithium Niobate
+material.gtvoidtech.indium_gallium_arsenide=Indium Gallium Arsenide
+material.gtvoidtech.zblan=ZBLAN Fluoride Glass
+material.gtvoidtech.erbium_doped_zblan=Erbium-Doped ZBLAN
+material.gtvoidtech.pmma=Polymethyl Methacrylate (PMMA)
+material.gtvoidtech.barium_borate=Beta-Barium Borate (BBO)
+material.gtvoidtech.optical_coolant=Immersion Optical Coolant
+material.gtvoidtech.liquid_photopolymer=UV-Curable Photopolymer
+
+fluid.lithium_niobate=Lithium Niobate
+fluid.indium_gallium_arsenide=Indium Gallium Arsenide
+fluid.zblan=ZBLAN Fluoride Glass
+fluid.erbium_doped_zblan=Erbium-Doped ZBLAN
+fluid.pmma=Polymethyl Methacrylate (PMMA)
+fluid.optical_coolant=Immersion Optical Coolant
+fluid.liquid_photopolymer=UV-Curable Photopolymer

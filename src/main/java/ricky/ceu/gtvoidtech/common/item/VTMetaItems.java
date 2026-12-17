@@ -98,6 +98,14 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem SU8_COATED_POLYIMIDE;
     public static MetaItem<?>.MetaValueItem UNSTABLE_STAR;
 
+    // UIV Optical Intermediates
+    public static MetaItem<?>.MetaValueItem OPTICAL_BOARD;
+    public static MetaItem<?>.MetaValueItem OPTICAL_PRINTED_BOARD;
+    public static MetaItem<?>.MetaValueItem PHOTONIC_CRYSTAL_WAFER;
+    public static MetaItem<?>.MetaValueItem OPTICAL_CENTRAL_PROCESSING_UNIT;
+    public static MetaItem<?>.MetaValueItem LASER_DIODE_ARRAY;
+    public static MetaItem<?>.MetaValueItem OPTICAL_WAVEGUIDE_COUPLER;
+
     public static void init() {
         VT_META_ITEM = new VTMetaItem();
         VT_META_ITEM.setRegistryName("vt_meta_item");

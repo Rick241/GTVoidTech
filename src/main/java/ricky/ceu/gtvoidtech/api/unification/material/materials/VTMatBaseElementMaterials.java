@@ -516,5 +516,61 @@ public class VTMatBaseElementMaterials {
                         .blastStats(VA[UHV], 1200)
                         .vacuumStats(VA[UV], 300))
                 .build();
+
+        LithiumNiobate = new Material.Builder(id++, vtid("lithium_niobate"))
+                .dust().gem()
+                .color(0xD8E8FF).iconSet(MaterialIconSet.GEM_VERTICAL)
+                .flags(GENERATE_PLATE, GENERATE_LENS)
+                .components(Lithium, 1, Niobium, 1, Oxygen, 3)
+                .build();
+
+        IndiumGalliumArsenide = new Material.Builder(id++, vtid("indium_gallium_arsenide"))
+                .ingot().fluid()
+                .color(0x4B3B6B).iconSet(MaterialIconSet.SHINY)
+                .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE)
+                .components(Indium, 1, Gallium, 1, Arsenic, 2)
+                .blast(b -> b.temp(3800, BlastProperty.GasTier.HIGH).blastStats(VA[LuV], 800))
+                .build();
+
+        ZBLAN = new Material.Builder(id++, vtid("zblan"))
+                .ingot().fluid()
+                .color(0xA6F2FF).iconSet(MaterialIconSet.GLASS)
+                .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE, GENERATE_LENS)
+                .components(Zirconium, 5, Barium, 2, Lanthanum, 1, Aluminium, 1, Sodium, 2, Fluorine, 30)
+                .blast(b -> b.temp(4500, BlastProperty.GasTier.HIGH).blastStats(VA[ZPM], 1000))
+                .build();
+
+        ErbiumDopedZBLAN = new Material.Builder(id++, vtid("erbium_doped_zblan"))
+                .ingot().fluid()
+                .color(0xFF9CE3).iconSet(MaterialIconSet.GLASS)
+                .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE)
+                .components(ZBLAN, 10, Erbium, 1)
+                .blast(b -> b.temp(4800, BlastProperty.GasTier.HIGH).blastStats(VA[UV], 1200))
+                .build();
+
+
+        PMMA = new Material.Builder(id++, vtid("pmma"))
+                .polymer().fluid()
+                .color(0xE8F8FF).iconSet(MaterialIconSet.DULL)
+                .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_RING)
+                .components(Carbon, 5, Hydrogen, 8, Oxygen, 2)
+                .build();
+
+        BariumBorate = new Material.Builder(id++, vtid("barium_borate"))
+                .dust().gem()
+                .color(0xF5F0FF).iconSet(MaterialIconSet.CERTUS)
+                .flags(GENERATE_PLATE, GENERATE_LENS)
+                .components(Barium, 1, Boron, 2, Oxygen, 4)
+                .build();
+
+        OpticalCoolant = new Material.Builder(id++, vtid("optical_coolant"))
+                .fluid()
+                .color(0x22E5FF)
+                .build();
+
+        LiquidPhotopolymer = new Material.Builder(id++, vtid("liquid_photopolymer"))
+                .fluid()
+                .color(0x7B5CFF)
+                .build();
     }
 }

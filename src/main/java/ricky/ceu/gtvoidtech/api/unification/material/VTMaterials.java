@@ -69,6 +69,16 @@ public class VTMaterials {
     public static Material NeuralStemCulture;
     public static Material Adamantium;
 
+    // === UIV Optical Materials ===
+    public static Material LithiumNiobate;
+    public static Material IndiumGalliumArsenide;
+    public static Material ZBLAN;
+    public static Material ErbiumDopedZBLAN;
+    public static Material PMMA;
+    public static Material BariumBorate;
+    public static Material OpticalCoolant;
+    public static Material LiquidPhotopolymer;
+
     // ==============Жидкости==================
     public static Material Silane;
     public static Material Trimethylgallium;
