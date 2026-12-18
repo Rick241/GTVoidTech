@@ -715,15 +715,15 @@ metaitem.optical_smd_inductor.name=Optical SMD Inductor
 metaitem.optical_smd_resistor.name=Optical SMD Resistor
 metaitem.optical_smd_transistor.name=Optical SMD Transistor
 
-# === UIV Optical Materials (GTCEu 2.8.10 format) ===
-material.gtvoidtech.lithium_niobate=Lithium Niobate
-material.gtvoidtech.indium_gallium_arsenide=Indium Gallium Arsenide
-material.gtvoidtech.zblan=ZBLAN Fluoride Glass
-material.gtvoidtech.erbium_doped_zblan=Erbium-Doped ZBLAN
-material.gtvoidtech.pmma=Polymethyl Methacrylate (PMMA)
-material.gtvoidtech.barium_borate=Beta-Barium Borate (BBO)
-material.gtvoidtech.optical_coolant=Immersion Optical Coolant
-material.gtvoidtech.liquid_photopolymer=UV-Curable Photopolymer
+# === UIV Optical Materials  ===
+gtvoidtech.material.lithium_niobate=Lithium Niobate
+gtvoidtech.material.indium_gallium_arsenide=Indium Gallium Arsenide
+gtvoidtech.material.zblan=ZBLAN Fluoride Glass
+gtvoidtech.material.erbium_doped_zblan=Erbium-Doped ZBLAN
+gtvoidtech.material.pmma=Polymethyl Methacrylate (PMMA)
+gtvoidtech.material.barium_borate=Beta-Barium Borate (BBO)
+gtvoidtech.material.optical_coolant=Immersion Optical Coolant
+gtvoidtech.material.liquid_photopolymer=UV-Curable Photopolymer
 
 fluid.lithium_niobate=Lithium Niobate
 fluid.indium_gallium_arsenide=Indium Gallium Arsenide
@@ -732,3 +732,24 @@ fluid.erbium_doped_zblan=Erbium-Doped ZBLAN
 fluid.pmma=Polymethyl Methacrylate (PMMA)
 fluid.optical_coolant=Immersion Optical Coolant
 fluid.liquid_photopolymer=UV-Curable Photopolymer
+
+gtvoidtech.material.erbium=Erbium
+gtvoidtech.material.lithium_niobate=Lithium Niobate
+gtvoidtech.material.indium_gallium_arsenide=Indium Gallium Arsenide
+gtvoidtech.material.zblan=ZBLAN Fluoride Glass
+gtvoidtech.material.erbium_doped_zblan=Erbium-Doped ZBLAN
+gtvoidtech.material.pmma=Polymethyl Methacrylate (PMMA)
+gtvoidtech.material.barium_borate=Beta-Barium Borate (BBO)
+gtvoidtech.material.optical_coolant=Immersion Optical Coolant
+gtvoidtech.material.liquid_photopolymer=UV-Curable Photopolymer
+
+# === UIV Optical Materials ===
+gtvoidtech.material.erbium=Erbium
+gtvoidtech.material.lithium_niobate=Lithium Niobate
+gtvoidtech.material.indium_gallium_arsenide=Indium Gallium Arsenide
+gtvoidtech.material.zblan=ZBLAN Fluoride Glass
+gtvoidtech.material.erbium_doped_zblan=Erbium-Doped ZBLAN
+gtvoidtech.material.pmma=Polymethyl Methacrylate (PMMA)
+gtvoidtech.material.barium_borate=Beta-Barium Borate (BBO)
+gtvoidtech.material.optical_coolant=Immersion Optical Coolant
+gtvoidtech.material.liquid_photopolymer=UV-Curable Photopolymer

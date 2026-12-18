@@ -637,15 +637,17 @@ metaitem.optical_smd_inductor.name=Оптическая SMD-катушка ин�
 metaitem.optical_smd_resistor.name=Оптический SMD-резистор
 metaitem.optical_smd_transistor.name=Оптический SMD-транзистор
 
-# === UIV Optical Материалы (формат GTCEu 2.8.10) ===
-material.gtvoidtech.lithium_niobate=Ниобат лития
-material.gtvoidtech.indium_gallium_arsenide=Арсенид индия-галлия
-material.gtvoidtech.zblan=Фторидное стекло ZBLAN
-material.gtvoidtech.erbium_doped_zblan=Легированный эрбием ZBLAN
-material.gtvoidtech.pmma=Полиметилметакрилат (ПММА)
-material.gtvoidtech.barium_borate=Бета-борат бария (BBO)
-material.gtvoidtech.optical_coolant=Иммерсионный оптический хладагент
-material.gtvoidtech.liquid_photopolymer=УФ-отверждаемый фотополимер
+# === UIV Optical Материалы ===
+gtvoidtech.material.erbium=Эрбий
+gtvoidtech.material.lithium_niobate=Ниобат лития
+gtvoidtech.material.indium_gallium_arsenide=Арсенид индия-галлия
+gtvoidtech.material.zblan=Фторидное стекло ZBLAN
+gtvoidtech.material.erbium_doped_zblan=Легированный эрбием ZBLAN
+gtvoidtech.material.pmma=Полиметилметакрилат (ПММА)
+gtvoidtech.material.barium_borate=Бета-борат бария (BBO)
+gtvoidtech.material.optical_coolant=Иммерсионный оптический хладагент
+gtvoidtech.material.liquid_photopolymer=УФ-отверждаемый фотополимер
+
 
 fluid.lithium_niobate=Ниобат лития
 fluid.indium_gallium_arsenide=Арсенид индия-галлия
@@ -654,3 +656,13 @@ fluid.erbium_doped_zblan=Легированный эрбием ZBLAN
 fluid.pmma=Полиметилметакрилат (ПММА)
 fluid.optical_coolant=Иммерсионный оптический хладагент
 fluid.liquid_photopolymer=УФ-отверждаемый фотополимер
+
+gtvoidtech.material.erbium=Эрбий
+gtvoidtech.material.lithium_niobate=Ниобат лития
+gtvoidtech.material.indium_gallium_arsenide=Арсенид индия-галлия
+gtvoidtech.material.zblan=Фторидное стекло ZBLAN
+gtvoidtech.material.erbium_doped_zblan=Легированный эрбием ZBLAN
+gtvoidtech.material.pmma=Полиметилметакрилат (ПММА)
+gtvoidtech.material.barium_borate=Бета-борат бария (BBO)
+gtvoidtech.material.optical_coolant=Иммерсионный оптический хладагент
+gtvoidtech.material.liquid_photopolymer=УФ-отверждаемый фотополимер

@@ -501,7 +501,7 @@ public class VTMatBaseElementMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build();
 
-        // Адамантий (Ad) — сверхпрочный металл со скриншотов Gregicality
+
         VTMaterials.Adamantium = new Material.Builder(id++, vtid("adamantium"))
                 .ingot()
                 .dust()

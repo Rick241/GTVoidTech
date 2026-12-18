@@ -228,13 +228,14 @@ public class chainUIV {
                 .input(OPTICAL_CENTRAL_PROCESSING_UNIT, 16)
                 .input(LASER_DIODE_ARRAY, 24)
                 .input(OPTICAL_SMD_CAPACITOR, 64)
-.input(OPTICAL_SMD_TRANSISTOR, 64)
+                .input(OPTICAL_SMD_TRANSISTOR, 64)
                 .input(OPTICAL_WAVEGUIDE_COUPLER, 24)
                 .fluidInputs(SACSolder.getFluid(2304))
                 .outputs(OPTICAL_CIRCUIT_PROCESSOR.getStackForm(16))
                 .qubits(256)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(600).EUt(VA[UEV]).buildAndRegister();
+
 // --- 4.2. Optical Nano Assembly (UEV) ---
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 1)
@@ -247,6 +248,7 @@ public class chainUIV {
                 .output(OPTICAL_CIRCUIT_NANO_ASSEMBLY, 2)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(360).EUt(VA[UEV]).buildAndRegister();
+
 // Массовая сборка в CAL (8x -> 512 Qubit/t)
         CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 8)
@@ -260,6 +262,7 @@ public class chainUIV {
                 .qubits(512)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(700).EUt(VA[UIV]).buildAndRegister();
+
 // --- 4.3. Optical Nano Computer (UIV) ---
         withQubits(ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 2)
@@ -281,6 +284,7 @@ public class chainUIV {
                         .EUt(VA[UEV]))
                 .duration(800).EUt(VA[UIV]), 512)
                 .buildAndRegister();
+
 // Массовая сборка в CAL (8x -> 1024 Qubit/t)
         CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 8)
@@ -288,12 +292,13 @@ public class chainUIV {
                 .input(OPTICAL_SMD_DIODE, 64)
                 .input(LASER_DIODE_ARRAY, 16)
                 .input(OPTICAL_WAVEGUIDE_COUPLER, 16)
-                .input(wireGtSingle, Baryonic_Bedrock_Alloy, 32)
+                .input(wireFine, Baryonic_Bedrock_Alloy, 64)
                 .fluidInputs(OpticalCoolant.getFluid(2304))
                 .outputs(OPTICAL_CIRCUIT_NANO_COMPUTER.getStackForm(8))
                 .qubits(1024)
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(900).EUt(VA[UIV]).buildAndRegister();
+
 // --- 4.4. Optical Mainframe (UXV — только в Assembly Line, 2048 Qubit/t) ---
         withQubits(ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(frameGt, Baryonic_Bedrock_Alloy, 4)

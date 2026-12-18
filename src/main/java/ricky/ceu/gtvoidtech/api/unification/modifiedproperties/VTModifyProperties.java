@@ -32,7 +32,8 @@ public final class VTModifyProperties {
                 Graphite,
                 Dubnium,
                 Seaborgium,
-                Curium
+                Curium,
+                Erbium
         };
         for (Material material : materials) {
             if (material != null && !material.hasProperty(INGOT)) {
@@ -46,7 +47,8 @@ public final class VTModifyProperties {
                 vda,
                 Dubnium,
                 Seaborgium,
-                Curium
+                Curium,
+                Erbium
         };
         for (Material material : materials) {
             if (material != null && !material.hasProperty(DUST)) {
@@ -59,7 +61,8 @@ public final class VTModifyProperties {
         Material[] materials = {
                 Dubnium,
                 Curium,
-                Seaborgium
+                Seaborgium,
+                Erbium
         };
         for (Material material : materials) {
             if (material != null && !material.hasProperty(FLUID)) {
