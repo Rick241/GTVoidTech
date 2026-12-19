@@ -19,7 +19,11 @@ import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.*;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
-import ricky.ceu.gtvoidtech.common.metatileentities.multi.electric.MetaTileEntityCollapsarReactor;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.bedrockcrusher.VTBedrockCrusher;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.cirAssemLine.VTCircuitAssemblyLine;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.hif.VTHotIsostaticFurnace;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.voidCollector.VTVoidDustCollector;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.collapsReactor.MetaTileEntityCollapsarReactor;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTFilterHatch;
 import ricky.ceu.gtvoidtech.common.metatileentities.multiblockpart.MetaTileEntityQubitHatch;
@@ -54,7 +58,6 @@ public final class VTMetaTileEntities {
     public static MetaTileEntityQubitHatch[] QUBIT_OUTPUT_HATCH;
     public static VTQuantumComputer QUANTUM_COMPUTER;
     public static VTCircuitAssemblyLine CIRCUIT_ASSEMBLY_LINE;
-
 
     public static MetaTileEntityCollapsarReactor COLLAPSAR_REACTOR;
 
@@ -151,7 +154,6 @@ public final class VTMetaTileEntities {
 
         CIRCUIT_ASSEMBLY_LINE = registerMetaTileEntity(id++,
                 new VTCircuitAssemblyLine(vtid("circuit_assembly_line")));
-
 
         // Регистрация Кубитовых люков
         QUBIT_INPUT_HATCH = new MetaTileEntityQubitHatch[4];

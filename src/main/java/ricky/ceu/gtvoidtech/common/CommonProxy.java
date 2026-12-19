@@ -119,8 +119,7 @@ public abstract class CommonProxy implements IGuiHandler {
 
         if (net.minecraftforge.fml.common.Loader.isModLoaded("theoneprobe")) {
             mcjty.theoneprobe.TheOneProbe.theOneProbeImp.registerProvider(
-                    new ricky.ceu.gtvoidtech.integration.theoneprobe.QubitContainerInfoProvider()
-            );
+                    new ricky.ceu.gtvoidtech.integration.theoneprobe.QubitContainerInfoProvider());
         }
     }
 

@@ -753,3 +753,9 @@ gtvoidtech.material.pmma=Polymethyl Methacrylate (PMMA)
 gtvoidtech.material.barium_borate=Beta-Barium Borate (BBO)
 gtvoidtech.material.optical_coolant=Immersion Optical Coolant
 gtvoidtech.material.liquid_photopolymer=UV-Curable Photopolymer
+
+gtvoidtech.gui.hif.status.pressure=Pressure: %s / %s bar (Max: %s bar)
+gtvoidtech.gui.hif.status.temp=Temperature: %sK / %sK (Coil: %sK)
+gtvoidtech.gui.hif.status.purity_gas=Purity: %s/%s%% | Gas: %s
+
+gtvoidtech.gui.void_collector.progress=Progress: %s%% (%s / 60 sec)

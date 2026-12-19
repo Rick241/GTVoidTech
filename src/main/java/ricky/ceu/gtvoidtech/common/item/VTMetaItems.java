@@ -9,7 +9,6 @@ public class VTMetaItems {
     public static MetaItem<?>.MetaValueItem CIRCUIT_SLICE;
     public static MetaItem<?>.MetaValueItem CIRCUIT_IMPRINT;
 
-
     public static MetaItem<?>.MetaValueItem VOID_CORE;
     public static MetaItem<?>.MetaValueItem MACERATED_BEDROCK_DEBRIS;
     public static MetaItem<?>.MetaValueItem BEDROCK_DEBRIS;

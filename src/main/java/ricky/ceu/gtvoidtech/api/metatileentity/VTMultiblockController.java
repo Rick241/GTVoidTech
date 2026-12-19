@@ -170,7 +170,7 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
     }
 
     @Override
-    protected void addDisplayText(List<ITextComponent> textList) {
+    public void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
         if (!isStructureFormed()) return;
 
@@ -212,7 +212,7 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
     /**
      * Единая логика обработки рецептов для всех многоблоков VT
      */
-    protected static class VTMultiblockRecipeLogic extends GCYMMultiblockRecipeLogic {
+    public static class VTMultiblockRecipeLogic extends GCYMMultiblockRecipeLogic {
 
         private final VTMultiblockController vtController;
 

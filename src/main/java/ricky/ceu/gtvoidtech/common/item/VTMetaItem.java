@@ -252,7 +252,6 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
         LASER_DIODE_ARRAY = addItem(id++, "laser_diode_array");
         OPTICAL_WAVEGUIDE_COUPLER = addItem(id++, "optical_waveguide_coupler");
 
-
         // Фильтр пустотной пыльцы
         VOID_POLLEN_FILTER = addItem(id++, "void_pollen_filter")
                 .addComponents(new gregtech.api.items.metaitem.stats.IItemDurabilityManager() {
@@ -299,6 +298,5 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
         CIRCUIT_IMPRINT = addItem(id++, "circuit_imprint")
                 .setMaxStackSize(1)
                 .addComponents(new CircuitImprintHelper());
-
     }
 }

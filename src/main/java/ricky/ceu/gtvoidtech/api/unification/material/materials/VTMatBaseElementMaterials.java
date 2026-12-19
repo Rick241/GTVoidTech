@@ -501,7 +501,6 @@ public class VTMatBaseElementMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build();
 
-
         VTMaterials.Adamantium = new Material.Builder(id++, vtid("adamantium"))
                 .ingot()
                 .dust()
@@ -547,7 +546,6 @@ public class VTMatBaseElementMaterials {
                 .components(ZBLAN, 10, Erbium, 1)
                 .blast(b -> b.temp(4800, BlastProperty.GasTier.HIGH).blastStats(VA[UV], 1200))
                 .build();
-
 
         PMMA = new Material.Builder(id++, vtid("pmma"))
                 .polymer().fluid()

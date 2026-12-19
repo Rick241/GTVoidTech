@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import gregtech.api.capability.impl.AbstractRecipeLogic;
 import gregtech.api.metatileentity.multiblock.MultiblockWithDisplayBase;
 import gregtech.api.metatileentity.multiblock.RecipeMapMultiblockController;
 import gregtech.api.recipes.Recipe;
@@ -28,7 +27,6 @@ public abstract class MixinRecipeMapMultiblockController extends MultiblockWithD
 
     @Shadow
     protected gregtech.api.capability.impl.MultiblockRecipeLogic recipeMapWorkable;
-
 
     public MixinRecipeMapMultiblockController(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId);

@@ -129,7 +129,7 @@ public class chainUIV {
                         .CWUt(128)
                         .EUt(VA[UHV]))
                 .duration(400).EUt(VA[UEV]), 128)
-                .buildAndRegister();
+                        .buildAndRegister();
 
         // Оптический центральный процессор (Optical CPU)
         LASER_ENGRAVER_RECIPES.recipeBuilder()
@@ -236,7 +236,7 @@ public class chainUIV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(600).EUt(VA[UEV]).buildAndRegister();
 
-// --- 4.2. Optical Nano Assembly (UEV) ---
+        // --- 4.2. Optical Nano Assembly (UEV) ---
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 1)
                 .input(OPTICAL_CIRCUIT_PROCESSOR, 2)
@@ -249,7 +249,7 @@ public class chainUIV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(360).EUt(VA[UEV]).buildAndRegister();
 
-// Массовая сборка в CAL (8x -> 512 Qubit/t)
+        // Массовая сборка в CAL (8x -> 512 Qubit/t)
         CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 8)
                 .input(OPTICAL_CIRCUIT_PROCESSOR, 12)
@@ -263,7 +263,7 @@ public class chainUIV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(700).EUt(VA[UIV]).buildAndRegister();
 
-// --- 4.3. Optical Nano Computer (UIV) ---
+        // --- 4.3. Optical Nano Computer (UIV) ---
         withQubits(ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 2)
                 .input(OPTICAL_CIRCUIT_NANO_ASSEMBLY, 2)
@@ -283,9 +283,9 @@ public class chainUIV {
                         .CWUt(256)
                         .EUt(VA[UEV]))
                 .duration(800).EUt(VA[UIV]), 512)
-                .buildAndRegister();
+                        .buildAndRegister();
 
-// Массовая сборка в CAL (8x -> 1024 Qubit/t)
+        // Массовая сборка в CAL (8x -> 1024 Qubit/t)
         CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(OPTICAL_PRINTED_BOARD, 8)
                 .input(OPTICAL_CIRCUIT_NANO_ASSEMBLY, 12)
@@ -299,7 +299,7 @@ public class chainUIV {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(900).EUt(VA[UIV]).buildAndRegister();
 
-// --- 4.4. Optical Mainframe (UXV — только в Assembly Line, 2048 Qubit/t) ---
+        // --- 4.4. Optical Mainframe (UXV — только в Assembly Line, 2048 Qubit/t) ---
         withQubits(ASSEMBLY_LINE_RECIPES.recipeBuilder()
                 .input(frameGt, Baryonic_Bedrock_Alloy, 4)
                 .input(OPTICAL_CIRCUIT_NANO_COMPUTER, 2)
@@ -323,6 +323,6 @@ public class chainUIV {
                         .CWUt(512)
                         .EUt(VA[UIV]))
                 .duration(1000).EUt(VA[UIV]), 2048)
-                .buildAndRegister();
+                        .buildAndRegister();
     }
 }

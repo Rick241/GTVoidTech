@@ -27,7 +27,8 @@ public class QubitRecipeBuilder extends RecipeBuilder<QubitRecipeBuilder> {
 
     public QubitRecipeBuilder qubits(int qubitsPerTick) {
         if (qubitsPerTick <= 0) {
-            GTLog.logger.error("Required qubits per tick cannot be less than or equal to 0", new IllegalArgumentException());
+            GTLog.logger.error("Required qubits per tick cannot be less than or equal to 0",
+                    new IllegalArgumentException());
             this.recipeStatus = EnumValidationResult.INVALID;
         }
         this.applyProperty(QubitProperty.getInstance(), qubitsPerTick);

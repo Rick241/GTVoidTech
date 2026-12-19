@@ -1,0 +1,374 @@
+package ricky.ceu.gtvoidtech.common.metatileentities.machines.hif;
+
+import java.util.List;
+import java.util.Objects;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.PacketBuffer;
+import net.minecraftforge.fluids.FluidStack;
+
+import gregtech.api.GTValues;
+import gregtech.api.capability.IMultipleTankHandler;
+
+import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
+
+public class HIFChamberHandler {
+
+    public static final int ARGON_PER_PRESSURE = 1000;
+    public static final int PRESSURIZE_INTERVAL = 20;
+    public static final int ARGON_PER_SECOND = 10000;
+    public static final int PURITY_PER_FULL_PRESSURE = 20;
+    public static final int PURITY_DECAY_INTERVAL = 40;
+    public static final int FILTER_REGEN_INTERVAL = 100;
+    public static final int AMBIENT_TEMP = 300;
+    public static final long ENERGY_PER_PRESSURIZE = GTValues.VA[GTValues.EV];
+    public static final int GRAPHITE_COIL_TEMP = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
+
+    private final VTHotIsostaticFurnace controller;
+
+    private int casingTier = 0;
+    private int coilTemperature = 0;
+    private boolean hasGraphiteCoil = false;
+
+    private int targetPressure = 5;
+    private int currentPressure = 5;
+    private int targetTemperature = AMBIENT_TEMP;
+    private int currentTemperature = AMBIENT_TEMP;
+
+    private int purity = 0;
+    private int argonBuffer = 0;
+    private boolean pressurizingMode = false;
+    private HIFGasProfile activeGas = HIFGasProfile.NONE;
+
+    private boolean wasFullyDumped = true;
+    private boolean purityGrantedThisCycle = false;
+
+    private int pressurizeTimer = 0;
+    private int dumpTimer = 0;
+    private int purityDecayTimer = 0;
+    private int filterRegenTimer = 0;
+
+    // Поля для diff-синхронизации с клиентом
+    private int lastSyncedPressure = -1;
+    private int lastSyncedTemp = -1;
+    private int lastSyncedPurity = -1;
+    private boolean lastSyncedMode = false;
+    private HIFGasProfile lastSyncedGas = null;
+
+    public HIFChamberHandler(VTHotIsostaticFurnace controller) {
+        this.controller = controller;
+    }
+
+    // ---------------- Геттеры и сеттеры ----------------
+
+    public int getCasingTier() { return casingTier; }
+    public int getCoilTemperature() { return coilTemperature; }
+    public int getTargetPressure() { return targetPressure; }
+    public int getCurrentPressure() { return currentPressure; }
+    public int getTargetTemperature() { return targetTemperature; }
+    public int getCurrentTemperature() { return currentTemperature; }
+    public int getPurity() { return purity; }
+    public boolean isPressurizingMode() { return pressurizingMode; }
+    public HIFGasProfile getActiveGas() { return activeGas; }
+
+    public void setTargetPressure(int targetPressure) {
+        this.targetPressure = Math.max(5, Math.min(getMaxPressure(), targetPressure));
+        controller.markDirty();
+    }
+
+    public void setTargetTemperature(int targetTemperature) {
+        this.targetTemperature = Math.max(AMBIENT_TEMP, Math.min(Math.max(AMBIENT_TEMP, coilTemperature), targetTemperature));
+        controller.markDirty();
+    }
+
+    public int getMaxPressure() {
+        int idx = Math.max(0, Math.min(casingTier, GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS.length - 1));
+        return GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS[idx];
+    }
+
+    public int getMaxPurity() {
+        int coilCap = 0;
+        if (coilTemperature >= 9000) coilCap = 100;
+        else if (coilTemperature >= 7200) coilCap = 95;
+        else if (coilTemperature >= 5400) coilCap = 90;
+        else if (coilTemperature >= GRAPHITE_COIL_TEMP) coilCap = hasGraphiteCoil ? 85 : 80;
+
+        if (activeGas != HIFGasProfile.NONE) {
+            int gasCap = activeGas.maxGasPurity;
+            if (hasGraphiteCoil && activeGas == HIFGasProfile.NITROGEN) {
+                gasCap -= 10;
+            }
+            return Math.min(coilCap, gasCap);
+        }
+        return coilCap;
+    }
+
+    // ---------------- Жизненный цикл структуры ----------------
+
+    public void onStructureFormed(int casingTier, int coilTemp, boolean isGraphite) {
+        this.casingTier = casingTier;
+        this.coilTemperature = coilTemp;
+        this.hasGraphiteCoil = isGraphite;
+
+        if (this.targetPressure > getMaxPressure()) this.targetPressure = getMaxPressure();
+        if (this.currentPressure > getMaxPressure()) this.currentPressure = getMaxPressure();
+        if (this.targetTemperature > this.coilTemperature) this.targetTemperature = this.coilTemperature;
+        if (this.purity > getMaxPurity()) this.purity = getMaxPurity();
+    }
+
+    public void onStructureInvalidated() {
+        this.coilTemperature = 0;
+        this.casingTier = 0;
+        this.pressurizingMode = false;
+        this.hasGraphiteCoil = false;
+    }
+
+    public void togglePressurizingMode() {
+        this.pressurizingMode = !this.pressurizingMode;
+        this.pressurizeTimer = 0;
+        this.dumpTimer = 0;
+        controller.markDirty();
+    }
+
+    public void onRecipeCompleted() {
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = controller.getAbilities(
+                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        if (!filters.isEmpty() && filters.get(0).hasValidFilter()) {
+            filters.get(0).damageFilter(1);
+        }
+        purity = Math.max(0, purity - 1);
+        controller.markDirty();
+    }
+
+    // ---------------- Тиковое обновление ----------------
+
+    public void updateTick() {
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = controller.getAbilities(
+                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter = (!filters.isEmpty() &&
+                filters.get(0).hasValidFilter()) ? filters.get(0) : null;
+
+        boolean hasGasAndPressure = argonBuffer > 0 && currentPressure > 5 && activeGas != HIFGasProfile.NONE;
+        int maxPurity = getMaxPurity();
+
+        // 1. Регенерация чистоты активным фильтром
+        if (activeFilter != null && hasGasAndPressure && purity < maxPurity) {
+            filterRegenTimer++;
+            if (filterRegenTimer >= FILTER_REGEN_INTERVAL) {
+                filterRegenTimer = 1;
+                purity = Math.min(maxPurity, purity + 1);
+                activeFilter.damageFilter(1);
+                controller.markDirty();
+            }
+        } else {
+            filterRegenTimer = 0;
+        }
+
+        // 2. Плавный нагрев / остывание
+        if (controller.getOffsetTimer() % 20 == 0) {
+            updateTemperature();
+        }
+
+        // 3. Нагнетание или сброс давления
+        if (pressurizingMode) {
+            if (++pressurizeTimer >= PRESSURIZE_INTERVAL) {
+                pressurizeTimer = 0;
+                doPressurizeCycle();
+            }
+        } else {
+            if (++dumpTimer >= PRESSURIZE_INTERVAL) {
+                dumpTimer = 0;
+                dumpBufferToOutput();
+            }
+        }
+
+        // 4. Деградация чистоты без давления и фильтра
+        if (!hasGasAndPressure && activeFilter == null && purity > 0) {
+            if (++purityDecayTimer >= PURITY_DECAY_INTERVAL) {
+                purityDecayTimer = 0;
+                purity = Math.max(0, purity - 1);
+                controller.markDirty();
+            }
+        } else {
+            purityDecayTimer = 0;
+        }
+    }
+
+    private void updateTemperature() {
+        if (currentTemperature == targetTemperature) return;
+
+        double gasMult = activeGas != HIFGasProfile.NONE ? activeGas.thermalMultiplier : 1.0;
+        if (hasGraphiteCoil && activeGas != HIFGasProfile.NONE && activeGas != HIFGasProfile.NITROGEN) {
+            gasMult *= 1.25;
+        }
+        int step = Math.max(5, (int) Math.round(15 * gasMult));
+
+        if (currentTemperature < targetTemperature) {
+            if (controller.consumeChamberEnergy(GTValues.VA[GTValues.HV])) {
+                currentTemperature = Math.min(targetTemperature, currentTemperature + step);
+                controller.markDirty();
+            }
+        } else {
+            int coolStep = Math.max(3, step / 2);
+            currentTemperature = Math.max(targetTemperature, currentTemperature - coolStep);
+            controller.markDirty();
+        }
+    }
+
+    private void doPressurizeCycle() {
+        int targetBuf = targetPressure * ARGON_PER_PRESSURE;
+        if (argonBuffer >= targetBuf) {
+            argonBuffer = targetBuf;
+            currentPressure = targetPressure;
+            grantPurityIfEligible();
+            controller.markDirty();
+            return;
+        }
+
+        HIFGasProfile gasToDrain = (argonBuffer > 0 && activeGas != HIFGasProfile.NONE)
+                ? activeGas
+                : HIFGasProfile.detectFromTanks(controller.getInputFluidInventory());
+
+        if (gasToDrain == HIFGasProfile.NONE || !controller.consumeChamberEnergy(ENERGY_PER_PRESSURIZE)) {
+            pressurizingMode = false;
+            controller.markDirty();
+            return;
+        }
+
+        if (drainWorkingGas(ARGON_PER_SECOND, gasToDrain)) {
+            this.activeGas = gasToDrain;
+            argonBuffer = Math.min(targetBuf, argonBuffer + ARGON_PER_SECOND);
+            currentPressure = Math.max(5, argonBuffer / ARGON_PER_PRESSURE);
+            grantPurityIfEligible();
+            controller.markDirty();
+        } else {
+            pressurizingMode = false;
+            controller.markDirty();
+        }
+    }
+
+    private void grantPurityIfEligible() {
+        int maxPurity = getMaxPurity();
+        if (currentPressure >= targetPressure && targetPressure >= 150 && wasFullyDumped && !purityGrantedThisCycle) {
+            if (purity < maxPurity) {
+                purity = Math.min(maxPurity, purity + PURITY_PER_FULL_PRESSURE);
+                controller.sendChatStatus("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity);
+            }
+            purityGrantedThisCycle = true;
+            wasFullyDumped = false;
+        }
+    }
+    private void dumpBufferToOutput() {
+        if (argonBuffer <= 0) {
+            if (currentPressure > 5) {
+                currentPressure = 5;
+                controller.markDirty();
+            }
+            if (!wasFullyDumped) {
+                wasFullyDumped = true;
+                purityGrantedThisCycle = false;
+                activeGas = HIFGasProfile.NONE;
+                controller.markDirty();
+            }
+            return;
+        }
+        int toDump = Math.min(ARGON_PER_SECOND, argonBuffer);
+        int filled = fillGasToOutput(toDump);
+        if (filled > 0) {
+            argonBuffer -= filled;
+            currentPressure = Math.max(5, argonBuffer / ARGON_PER_PRESSURE);
+            if (argonBuffer <= 0) {
+                argonBuffer = 0;
+                currentPressure = 5;
+                wasFullyDumped = true;
+                purityGrantedThisCycle = false;
+                activeGas = HIFGasProfile.NONE;
+            }
+            controller.markDirty();
+        }
+    }
+    private boolean drainWorkingGas(int amount, HIFGasProfile profile) {
+        IMultipleTankHandler inputs = controller.getInputFluidInventory();
+        if (inputs == null) return false;
+        FluidStack targetFluid = profile.getFluid(amount);
+        if (targetFluid == null) return false;
+        FluidStack drained = inputs.drain(targetFluid, true);
+        return drained != null && drained.amount >= amount;
+    }
+    private int fillGasToOutput(int amount) {
+        IMultipleTankHandler outputs = controller.getOutputFluidInventory();
+        if (outputs == null || activeGas == HIFGasProfile.NONE) return 0;
+        FluidStack outputGas = activeGas.getFluid(amount);
+        return outputGas != null ? outputs.fill(outputGas, true) : 0;
+    }
+    // ---------------- NBT и синхронизация ----------------
+    public boolean needsSync() {
+        return lastSyncedPressure != currentPressure
+                || lastSyncedTemp != currentTemperature
+                || lastSyncedPurity != purity
+                || lastSyncedMode != pressurizingMode
+                || !Objects.equals(lastSyncedGas, activeGas);
+    }
+    public void markSynced() {
+        lastSyncedPressure = currentPressure;
+        lastSyncedTemp = currentTemperature;
+        lastSyncedPurity = purity;
+        lastSyncedMode = pressurizingMode;
+        lastSyncedGas = activeGas;
+    }
+    public void writeSyncData(PacketBuffer buf) {
+        buf.writeVarInt(casingTier);
+        buf.writeVarInt(coilTemperature);
+        buf.writeBoolean(hasGraphiteCoil);
+        buf.writeVarInt(targetPressure);
+        buf.writeVarInt(currentPressure);
+        buf.writeVarInt(targetTemperature);
+        buf.writeVarInt(currentTemperature);
+        buf.writeVarInt(purity);
+        buf.writeBoolean(pressurizingMode);
+        buf.writeByte(activeGas.ordinal());
+    }
+    public void readSyncData(PacketBuffer buf) {
+        this.casingTier = buf.readVarInt();
+        this.coilTemperature = buf.readVarInt();
+        this.hasGraphiteCoil = buf.readBoolean();
+        this.targetPressure = buf.readVarInt();
+        this.currentPressure = buf.readVarInt();
+        this.targetTemperature = buf.readVarInt();
+        this.currentTemperature = buf.readVarInt();
+        this.purity = buf.readVarInt();
+        this.pressurizingMode = buf.readBoolean();
+        int ordinal = buf.readByte();
+        HIFGasProfile[] values = HIFGasProfile.values();
+        this.activeGas = (ordinal >= 0 && ordinal < values.length) ? values[ordinal] : HIFGasProfile.NONE;
+    }
+    public void writeToNBT(NBTTagCompound data) {
+        data.setInteger("TargetPressure", targetPressure);
+        data.setInteger("CurrentPressure", currentPressure);
+        data.setInteger("TargetTemp", targetTemperature);
+        data.setInteger("CurrentTemp", currentTemperature);
+        data.setInteger("Purity", purity);
+        data.setInteger("ArgonBuffer", argonBuffer);
+        data.setBoolean("PressurizingMode", pressurizingMode);
+        data.setString("ActiveGas", activeGas.name());
+        data.setBoolean("WasFullyDumped", wasFullyDumped);
+        data.setBoolean("PurityGranted", purityGrantedThisCycle);
+    }
+    public void readFromNBT(NBTTagCompound data) {
+        if (data.hasKey("TargetPressure")) targetPressure = data.getInteger("TargetPressure");
+        if (data.hasKey("CurrentPressure")) currentPressure = data.getInteger("CurrentPressure");
+        if (data.hasKey("TargetTemp")) targetTemperature = data.getInteger("TargetTemp");
+        if (data.hasKey("CurrentTemp")) currentTemperature = data.getInteger("CurrentTemp");
+        if (data.hasKey("Purity")) purity = data.getInteger("Purity");
+        if (data.hasKey("ArgonBuffer")) argonBuffer = data.getInteger("ArgonBuffer");
+        if (data.hasKey("PressurizingMode")) pressurizingMode = data.getBoolean("PressurizingMode");
+        if (data.hasKey("ActiveGas")) {
+            try {
+                activeGas = HIFGasProfile.valueOf(data.getString("ActiveGas"));
+            } catch (Exception ignored) {}
+        }
+        if (data.hasKey("WasFullyDumped")) wasFullyDumped = data.getBoolean("WasFullyDumped");
+        if (data.hasKey("PurityGranted")) purityGrantedThisCycle = data.getBoolean("PurityGranted");
+    }
+}

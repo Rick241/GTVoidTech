@@ -21,10 +21,11 @@ import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityMultiblockPart;
 
+import ricky.ceu.gtvoidtech.api.capability.IVoidRiftScanner;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 
 public class MTEVoidRiftScanner extends MetaTileEntityMultiblockPart
-                                implements IMultiblockAbilityPart<MTEVoidRiftScanner> {
+                                implements IMultiblockAbilityPart<MTEVoidRiftScanner>, IVoidRiftScanner {
 
     public static final MultiblockAbility<MTEVoidRiftScanner> VOID_RIFT_SCANNER_ABILITY = new MultiblockAbility<>(
             "void_rift_scanner");

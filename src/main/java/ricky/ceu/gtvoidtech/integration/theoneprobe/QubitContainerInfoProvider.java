@@ -12,7 +12,6 @@ import mcjty.theoneprobe.api.IProbeInfo;
 import mcjty.theoneprobe.api.IProbeInfoProvider;
 import mcjty.theoneprobe.api.ProbeMode;
 import mcjty.theoneprobe.api.TextStyleClass;
-
 import ricky.ceu.gtvoidtech.api.capability.IQubitContainer;
 import ricky.ceu.gtvoidtech.api.capability.VTCapabilities;
 
@@ -49,7 +48,8 @@ public class QubitContainerInfoProvider implements IProbeInfoProvider {
             int fillColor = container.isOutput() ? 0xFF00D8FF : 0xFFAA44FF;
             int borderColor = container.isOutput() ? 0xFF007799 : 0xFF662299;
 
-            IProbeInfo horizontalPane = probeInfo.horizontal(probeInfo.defaultLayoutStyle().alignment(ElementAlignment.ALIGN_CENTER));
+            IProbeInfo horizontalPane = probeInfo
+                    .horizontal(probeInfo.defaultLayoutStyle().alignment(ElementAlignment.ALIGN_CENTER));
             horizontalPane.progress(stored, capacity, probeInfo.defaultProgressStyle()
                     .suffix(" / " + capacity + " Qubit")
                     .filledColor(fillColor)
@@ -57,9 +57,8 @@ public class QubitContainerInfoProvider implements IProbeInfoProvider {
                     .borderColor(borderColor)
                     .numberFormat(mcjty.theoneprobe.api.NumberFormat.COMMAS));
 
-            String directionKey = container.isOutput()
-                    ? "gtvoidtech.top.qubit.max_output"
-                    : "gtvoidtech.top.qubit.max_input";
+            String directionKey = container.isOutput() ? "gtvoidtech.top.qubit.max_output" :
+                    "gtvoidtech.top.qubit.max_input";
             probeInfo.text(TextStyleClass.INFO + "{*" + directionKey + "*} " + TextStyleClass.OK + rate + " Qubit/t");
         }
     }

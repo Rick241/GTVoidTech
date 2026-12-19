@@ -105,7 +105,7 @@ public class VTAdvancedChemicalReactor extends VTMultiblockController {
     }
 
     @Override
-    protected void addDisplayText(List<ITextComponent> textList) {
+    public void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
         if (isStructureFormed()) {
             RecipeMap<?> activeMap = getRecipeMap();

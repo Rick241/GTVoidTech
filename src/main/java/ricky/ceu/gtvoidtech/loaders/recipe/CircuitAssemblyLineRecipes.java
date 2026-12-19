@@ -49,7 +49,6 @@ public class CircuitAssemblyLineRecipes {
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(400).EUt(VA[UV]).buildAndRegister();
 
-
         // Bioware Nano Assembly (8x за один цикл)
         registerImprintRecipes(BIOWARE_CIRCUIT_NANO_ASSEMBLY.getStackForm());
         CIRCUIT_ASSEMBLY_LINE_RECIPES.recipeBuilder()
@@ -65,7 +64,7 @@ public class CircuitAssemblyLineRecipes {
                 .duration(600).EUt(VA[UHV]).buildAndRegister();
 
         // Регистрация распиловки (Cutting Machine) и прессовки (Forming Press) для всех микросхем
-        gregtech.api.items.metaitem. MetaItem<?>.MetaValueItem[] circuitsForImprints = {
+        gregtech.api.items.metaitem.MetaItem<?>.MetaValueItem[] circuitsForImprints = {
                 // Ванильные GTCEu (без мейнфреймов)
                 ELECTRONIC_CIRCUIT_LV, ELECTRONIC_CIRCUIT_MV,
                 INTEGRATED_CIRCUIT_LV, INTEGRATED_CIRCUIT_MV, INTEGRATED_CIRCUIT_HV,
@@ -134,7 +133,6 @@ public class CircuitAssemblyLineRecipes {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .duration(400).EUt(VA[LuV]).buildAndRegister();
 
-
         // === 2. CRYSTAL ЛИНЕЙКА (IV -> LuV -> ZPM) ===
 
         // Crystal Processor (16x за цикл)
@@ -175,7 +173,6 @@ public class CircuitAssemblyLineRecipes {
                 .outputs(CRYSTAL_COMPUTER_ZPM.getStackForm(8))
                 .cleanroom(CleanroomType.CLEANROOM)
                 .duration(450).EUt(VA[ZPM]).buildAndRegister();
-
 
         // === 3. WETWARE ЛИНЕЙКА (LuV -> ZPM -> UV) ===
 

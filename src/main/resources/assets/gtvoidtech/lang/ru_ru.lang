@@ -666,3 +666,9 @@ gtvoidtech.material.pmma=Полиметилметакрилат (ПММА)
 gtvoidtech.material.barium_borate=Бета-борат бария (BBO)
 gtvoidtech.material.optical_coolant=Иммерсионный оптический хладагент
 gtvoidtech.material.liquid_photopolymer=УФ-отверждаемый фотополимер
+
+gtvoidtech.gui.hif.status.pressure=Давление: %s / %s бар (Макс: %s бар)
+gtvoidtech.gui.hif.status.temp=Температура: %sK / %sK (Катушка: %sK)
+gtvoidtech.gui.hif.status.purity_gas=Чистота: %s/%s%% | Газ: %s
+
+gtvoidtech.gui.void_collector.progress=Прогресс: %s%% (%s / 60 сек)

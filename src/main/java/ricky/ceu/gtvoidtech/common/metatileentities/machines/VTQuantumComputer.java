@@ -140,12 +140,12 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
         if (isStructureFormed()) {
             textList.add(new TextComponentTranslation("gtvoidtech.machine.quantum_computer.buffer",
                     currentQubitStored, maxQubitCapacity)
-                    .setStyle(new Style().setColor(TextFormatting.LIGHT_PURPLE)));
+                            .setStyle(new Style().setColor(TextFormatting.LIGHT_PURPLE)));
 
             if (isActive() && currentQubitPerTick > 0) {
                 textList.add(new TextComponentTranslation("gtvoidtech.machine.quantum_computer.generation",
                         currentQubitPerTick)
-                        .setStyle(new Style().setColor(TextFormatting.AQUA)));
+                                .setStyle(new Style().setColor(TextFormatting.AQUA)));
             }
         }
     }
@@ -171,9 +171,9 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
             return getFreeQubitSpace() > 0;
         }
 
-        public void update(){
+        public void update() {
             super.update();
-            if (!getWorld().isRemote && isStructureFormed()){
+            if (!getWorld().isRemote && isStructureFormed()) {
                 updateBufferStats();
             }
         }
@@ -191,9 +191,8 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
 
                 drawEnergy(recipeEUt, false);
 
-                int targetGen = previousRecipe != null
-                        ? previousRecipe.getProperty(QubitGenProperty.getInstance(), 0)
-                        : 0;
+                int targetGen = previousRecipe != null ? previousRecipe.getProperty(QubitGenProperty.getInstance(), 0) :
+                        0;
                 long totalGen = (long) targetGen * getOverclockMultiplier();
 
                 long remaining = totalGen;
@@ -241,7 +240,6 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
             syncQubitStats(stored, cap, currentQubitPerTick);
         }
 
-
         private long getFreeQubitSpace() {
             if (qubitOutputs == null || qubitOutputs.isEmpty()) return 0;
             long space = 0;
@@ -259,7 +257,8 @@ public class VTQuantumComputer extends RecipeMapMultiblockController {
     }
 
     private void syncQubitStats(long stored, long capacity, long genPerTick) {
-        if (this.currentQubitStored != stored || this.maxQubitCapacity != capacity || this.currentQubitPerTick != genPerTick) {
+        if (this.currentQubitStored != stored || this.maxQubitCapacity != capacity ||
+                this.currentQubitPerTick != genPerTick) {
             this.currentQubitStored = stored;
             this.maxQubitCapacity = capacity;
             this.currentQubitPerTick = genPerTick;

@@ -24,7 +24,7 @@ public final class VTRecipeMaps {
     public static RecipeMap<CollapsarRecipeBuilder> COLLAPSAR_RECIPES;
     public static RecipeMap<SimpleRecipeBuilder> BIO_REACTOR_RECIPES;
     public static RecipeMap<QubitGenRecipeBuilder> QUANTUM_COMPUTER_RECIPES;
-    public static RecipeMap<QubitRecipeBuilder>  CIRCUIT_ASSEMBLY_LINE_RECIPES;
+    public static RecipeMap<QubitRecipeBuilder> CIRCUIT_ASSEMBLY_LINE_RECIPES;
 
     private VTRecipeMaps() {}
 
@@ -158,11 +158,10 @@ public final class VTRecipeMaps {
                 1, // 1 вход жидкости
                 0, // 0 выходов жидкостей
                 new QubitRecipeBuilder(),
-                false
-        )
-                .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY)
-                .setSlotOverlay(true, false, GuiTextures.CIRCUIT_OVERLAY)
-                .setProgressBar(GuiTextures.PROGRESS_BAR_CIRCUIT_ASSEMBLER, ProgressWidget.MoveType.HORIZONTAL)
-                .setSound(GTSoundEvents.ASSEMBLER);
+                false)
+                        .setSlotOverlay(false, false, GuiTextures.CIRCUIT_OVERLAY)
+                        .setSlotOverlay(true, false, GuiTextures.CIRCUIT_OVERLAY)
+                        .setProgressBar(GuiTextures.PROGRESS_BAR_CIRCUIT_ASSEMBLER, ProgressWidget.MoveType.HORIZONTAL)
+                        .setSound(GTSoundEvents.ASSEMBLER);
     }
 }

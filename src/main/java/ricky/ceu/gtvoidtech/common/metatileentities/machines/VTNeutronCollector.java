@@ -205,7 +205,7 @@ public class VTNeutronCollector extends VTMultiblockController {
     }
 
     @Override
-    protected void addDisplayText(List textList) {
+    public void addDisplayText(List textList) {
         super.addDisplayText(textList);
         if (!isStructureFormed()) return;
         if (!canSeeSky) {
