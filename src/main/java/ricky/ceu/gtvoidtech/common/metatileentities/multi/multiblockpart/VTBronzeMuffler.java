@@ -88,10 +88,15 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
     public void update() {
         super.update();
         if (getWorld().isRemote) {
-            // Проверяем и синхронизированный флаг, и напрямую контроллер на клиенте
-            boolean controllerWorking = getController() != null && getController().isActive();
-            if (this.isActive || controllerWorking) {
-                spawnSteamParticles();
+            if (getController() == null) {
+                this.isActive = false;
+            } else if (this.isActive || getController().isActive()) {
+                if(!getWorld().isRemote && getOffsetTimer() % 20== 0){
+                    refreshFrontFaceFree();
+                }
+                if (getWorld().isRemote && getOffsetTimer() % 4 == 0) {
+                    spawnSteamParticles();
+                }
             }
         }
     }
@@ -157,15 +162,22 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
 
     @Override
     public boolean isFrontFaceFree() {
-        if (!getWorld().isRemote) {
-            boolean free = checkFrontFaceFree();
-            if (free != this.frontFaceFree) {
-                this.frontFaceFree = free;
-                writeCustomData(VTDataCodes.BRONZE_MUFFLER_OBSTRUCTED,
-                        buffer -> buffer.writeBoolean(this.frontFaceFree));
-            }
-        }
         return this.frontFaceFree;
+    }
+
+    private void refreshFrontFaceFree() {
+        if (getWorld() == null || getWorld().isRemote) return;
+        boolean free = checkFrontFaceFree();
+        if (free != this.frontFaceFree) {
+            this.frontFaceFree = free;
+            writeCustomData(VTDataCodes.BRONZE_MUFFLER_OBSTRUCTED, buf -> buf.writeBoolean(free));
+        }
+    }
+
+    @Override
+    public void removeFromMultiBlock(MultiblockControllerBase controllerBase) {
+        setActive(false);
+        super.removeFromMultiBlock(controllerBase);
     }
 
     private boolean checkFrontFaceFree() {

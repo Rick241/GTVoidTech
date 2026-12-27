@@ -80,6 +80,7 @@ public class VTAnnihilationReactor extends MultiblockWithDisplayBase {
         this.inputFluids = new FluidTankList(true, getAbilities(MultiblockAbility.IMPORT_FLUIDS));
         this.outputFluids = new FluidTankList(false, getAbilities(MultiblockAbility.EXPORT_FLUIDS));
         this.outputItems = new ItemHandlerList(getAbilities(MultiblockAbility.EXPORT_ITEMS));
+        handler.onStructureFormed();
         syncStateIfNeeded(true);
     }
 
@@ -91,11 +92,12 @@ public class VTAnnihilationReactor extends MultiblockWithDisplayBase {
         this.outputFluids = null;
         this.outputItems = null;
         super.invalidateStructure();
+        syncStateIfNeeded(true);
     }
 
     @Override
     protected void updateFormedValid() {
-        if (getWorld() == null || getWorld().isRemote) return;
+        if (energyContainers == null || inputFluids == null || outputFluids == null) return;
         handler.updateTick(energyContainers, inputFluids, outputFluids);
         syncStateIfNeeded(false);
     }
@@ -282,7 +284,7 @@ public class VTAnnihilationReactor extends MultiblockWithDisplayBase {
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, boolean advanced){
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.annihilation_reactor.tooltip.1"));
         tooltip.add(I18n.format("gtvoidtech.machine.annihilation_reactor.tooltip.2"));

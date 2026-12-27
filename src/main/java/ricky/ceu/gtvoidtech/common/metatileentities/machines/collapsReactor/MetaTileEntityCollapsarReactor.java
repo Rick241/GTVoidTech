@@ -42,10 +42,19 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
 
     private static final int SYNC_COLLAPSAR_STATE = 104;
 
+    /**
+     * Guard загрузки чанков должен покрывать ВСЮ сферу:
+     * центр в RADIUS перед контроллером + радиус RADIUS + запас = 32.
+     * Иначе ре-чек структуры на выгруженном дальнем чанке увидит «воздух»
+     * и машина сама себя инвалидирует.
+     */
+    private static final int STRUCTURE_EXTENT = CollapsarHandler.RADIUS * 2 + 2; // 32, покрывает всю сферу
+
     private final CollapsarHandler handler;
     private EnergyContainerList inputEnergyContainers;
     private IMultipleTankHandler inputFluidInventory;
     private IMultipleTankHandler outputFluidInventory;
+    private boolean hasUIVHatch = false;
 
     public MetaTileEntityCollapsarReactor(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId);
@@ -68,9 +77,18 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
     }
 
     protected void initializeAbilities() {
-        this.inputEnergyContainers = new EnergyContainerList(getAbilities(MultiblockAbility.INPUT_ENERGY));
+        List<IEnergyContainer> energyHatches = getAbilities(MultiblockAbility.INPUT_ENERGY);
+        this.inputEnergyContainers = new EnergyContainerList(energyHatches);
         this.inputFluidInventory = new FluidTankList(true, getAbilities(MultiblockAbility.IMPORT_FLUIDS));
         this.outputFluidInventory = new FluidTankList(false, getAbilities(MultiblockAbility.EXPORT_FLUIDS));
+
+        this.hasUIVHatch = false;
+        for (IEnergyContainer container : energyHatches) {
+            if (container.getInputVoltage() >= GTValues.V[GTValues.UIV]) {
+                this.hasUIVHatch = true;
+                break;
+            }
+        }
     }
 
     @Override
@@ -105,32 +123,18 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
         return false;
     }
 
-    private boolean hasAtLeastUIVHatch() {
-        List<IEnergyContainer> hatches = getAbilities(MultiblockAbility.INPUT_ENERGY);
-        if (hatches == null || hatches.isEmpty()) return false;
-        for (IEnergyContainer container : hatches) {
-            if (container.getInputVoltage() >= GTValues.V[GTValues.UIV]) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     @Override
     protected void updateFormedValid() {
         if (getWorld() == null || getWorld().isRemote) return;
         if (isServerPaused()) return;
-
         if (inputEnergyContainers == null || inputFluidInventory == null || outputFluidInventory == null) {
             initializeAbilities();
         }
-
-        handler.updateTick(inputEnergyContainers, inputFluidInventory, outputFluidInventory, hasAtLeastUIVHatch());
+        handler.updateTick(inputEnergyContainers, inputFluidInventory, outputFluidInventory, hasUIVHatch);
         syncStateIfNeeded(false);
     }
 
     // ---------------- Синхронизация и NBT ----------------
-
     private void syncStateIfNeeded(boolean force) {
         if (getWorld() == null || getWorld().isRemote) return;
         if (!force && !handler.needsSync()) return;
@@ -184,29 +188,24 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
 
     @Override
     public void checkStructurePattern() {
-        if (!areSurroundingChunksLoaded(9)) {
-            return;
-        }
+        if (!areSurroundingChunksLoaded(STRUCTURE_EXTENT)) return;
         super.checkStructurePattern();
     }
 
     // ---------------- GUI ----------------
-
     @Override
     protected void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
         if (!isStructureFormed()) return;
 
-        // 1. Заряд хранилища щита (EU и %)
         double chargePercent = (handler.getShieldEnergyStored() / (double) CollapsarHandler.MAX_SHIELD_ENERGY) * 100.0;
         TextFormatting chargeColor = handler.isShieldFullyCharged() ? TextFormatting.GREEN : TextFormatting.YELLOW;
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.shield_buffer",
                 TextFormattingUtil.formatNumbers(handler.getShieldEnergyStored()),
                 TextFormattingUtil.formatNumbers(CollapsarHandler.MAX_SHIELD_ENERGY),
                 String.format("%.1f", chargePercent) + "%")
-                        .setStyle(new Style().setColor(chargeColor)));
+                .setStyle(new Style().setColor(chargeColor)));
 
-        // 2. Статус ЭМ-щита
         if (handler.getMassPercent() >= CollapsarHandler.SHIELD_FAILURE_MASS) {
             textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.shield_broken")
                     .setStyle(new Style().setColor(TextFormatting.DARK_RED)));
@@ -216,50 +215,47 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
                     "gtvoidtech.multiblock.collapsar.shield_off";
             textList.add(new TextComponentTranslation(shieldKey,
                     TextFormattingUtil.formatNumbers(handler.getCurrentShieldDrain()))
-                            .setStyle(new Style().setColor(shieldColor)));
+                    .setStyle(new Style().setColor(shieldColor)));
         }
 
-        // 3. Предупреждение о необходимости 100% зарядки перед подачей топлива
         if (!handler.isShieldFullyCharged()) {
             textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.fuel_locked")
                     .setStyle(new Style().setColor(TextFormatting.GOLD)));
         }
 
-        // 4. Показатель "Масса" (%)
         TextFormatting massColor = handler.isBlackHoleSpawned() ? TextFormatting.AQUA : TextFormatting.YELLOW;
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.mass_percent",
                 String.format("%.2f", handler.getMassPercent()) + "%")
-                        .setStyle(new Style().setColor(massColor)));
+                .setStyle(new Style().setColor(massColor)));
 
-        // 5. Нагрузка на щит (%)
         if (handler.isBlackHoleSpawned()) {
             double load = handler.getShieldLoadPercent();
             TextFormatting loadColor = load >= 98.0 ? TextFormatting.DARK_RED :
                     (load >= 75.0 ? TextFormatting.GOLD : TextFormatting.GREEN);
             textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.shield_load",
                     String.format("%.1f", load) + "%")
-                            .setStyle(new Style().setColor(loadColor)));
+                    .setStyle(new Style().setColor(loadColor)));
         }
 
-        // 6. Критическая перегрузка
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.critical_red",
                 String.format("%.1f", handler.getCriticalOverload()) + "%")
-                        .setStyle(new Style().setColor(TextFormatting.RED)));
+                .setStyle(new Style().setColor(TextFormatting.RED)));
     }
 
     // ---------------- Структура и рендер ----------------
-
     @Nonnull
     @Override
     protected BlockPattern createStructurePattern() {
         return CollapsarStructure.create(selfPredicate(), CollapsarHandler.RADIUS);
     }
 
+    @SideOnly(Side.CLIENT)
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
         return Textures.FUSION_TEXTURE;
     }
 
+    @SideOnly(Side.CLIENT)
     @Override
     public void renderMetaTileEntity(CCRenderState renderState, Matrix4 translation, IVertexOperation[] pipeline) {
         super.renderMetaTileEntity(renderState, translation, pipeline);

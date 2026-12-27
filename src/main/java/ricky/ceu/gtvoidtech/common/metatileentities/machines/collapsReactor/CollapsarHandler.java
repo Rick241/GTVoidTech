@@ -22,6 +22,7 @@ import gregtech.api.capability.IEnergyContainer;
 import gregtech.api.capability.IMultipleTankHandler;
 
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
+import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.entity.EntityCollapsarBlast;
 import ricky.ceu.gtvoidtech.common.network.PacketCollapsarFlash;
@@ -39,6 +40,7 @@ public class CollapsarHandler {
     private final MetaTileEntityCollapsarReactor controller;
 
     private BlockPos blackHolePos = null;
+    private BlockPos centerPos = null;
     private long shieldEnergyStored = 0L;
     private boolean shieldFullyCharged = false;
     private double massPercent = 0.0;
@@ -49,63 +51,52 @@ public class CollapsarHandler {
     private boolean beamsActive = false;
     private long currentShieldDrain = 0L;
 
-    // Для diff-синхронизации GUI клиента
+    /** true после аннигиляции: syncCenterEntity больше не ставит блок чёрной дыры */
+    private boolean annihilated = false;
+
+    // diff-синхронизация GUI клиента
     private long lastSyncedEnergy = -1L;
     private double lastSyncedMass = -1.0;
     private double lastSyncedOverload = -1.0;
     private boolean lastSyncedShield = false;
     private boolean lastSyncedBeams = false;
     private boolean lastSyncedCharged = false;
+    private boolean lastSyncedSpawned = false;
+
+    // diff-отправка состояния в TileEntityBlackHole (не дёргать TE каждый тик)
+    private float lastPushedScale = -1.0F;
+    private float lastPushedMass = -1.0F;
+    private boolean lastPushedBeams = false;
+    private boolean lastPushedShield = false;
+    private boolean lastPushedSpawned = false;
+    private int lastPushedFacing = -1;
 
     public CollapsarHandler(MetaTileEntityCollapsarReactor controller) {
         this.controller = controller;
     }
 
     // ---------------- Геттеры ----------------
-
-    public long getShieldEnergyStored() {
-        return shieldEnergyStored;
-    }
-
-    public boolean isShieldFullyCharged() {
-        return shieldFullyCharged;
-    }
-
-    public double getMassPercent() {
-        return massPercent;
-    }
-
-    public double getCriticalOverload() {
-        return criticalOverload;
-    }
-
-    public double getShieldLoadPercent() {
-        return shieldLoadPercent;
-    }
-
-    public boolean isBlackHoleSpawned() {
-        return blackHoleSpawned;
-    }
-
-    public boolean isShieldActive() {
-        return shieldActive;
-    }
-
-    public boolean isBeamsActive() {
-        return beamsActive;
-    }
-
-    public long getCurrentShieldDrain() {
-        return currentShieldDrain;
-    }
+    public long getShieldEnergyStored() { return shieldEnergyStored; }
+    public boolean isShieldFullyCharged() { return shieldFullyCharged; }
+    public double getMassPercent() { return massPercent; }
+    public double getCriticalOverload() { return criticalOverload; }
+    public double getShieldLoadPercent() { return shieldLoadPercent; }
+    public boolean isBlackHoleSpawned() { return blackHoleSpawned; }
+    public boolean isShieldActive() { return shieldActive; }
+    public boolean isBeamsActive() { return beamsActive; }
+    public long getCurrentShieldDrain() { return currentShieldDrain; }
 
     public BlockPos getCenterPos() {
-        return controller.getPos().offset(controller.getFrontFacing().getOpposite(), RADIUS);
+        if (centerPos == null) {
+            centerPos = controller.getPos().offset(controller.getFrontFacing().getOpposite(), RADIUS);
+        }
+        return centerPos;
     }
 
     // ---------------- Жизненный цикл ----------------
-
     public void onStructureFormed() {
+        this.annihilated = false;
+        this.centerPos = null; // пересчитать под текущий facing
         syncCenterEntity();
     }
 
@@ -113,6 +104,7 @@ public class CollapsarHandler {
         removeCenterBlock();
         this.shieldActive = false;
         this.beamsActive = false;
+        this.centerPos = null;
     }
 
     public void removeCenterBlock() {
@@ -127,15 +119,13 @@ public class CollapsarHandler {
     }
 
     // ---------------- Тиковая физика ----------------
-
-    public void updateTick(IEnergyContainer energyContainers, IMultipleTankHandler inputs, IMultipleTankHandler outputs,
-                           boolean hasUIVTier) {
+    public void updateTick(IEnergyContainer energyContainers, IMultipleTankHandler inputs,
+                           IMultipleTankHandler outputs, boolean hasUIVTier) {
         World world = controller.getWorld();
         if (world == null || world.isRemote) return;
 
         // 1. Расчёт текущего потребления щита
         this.shieldLoadPercent = blackHoleSpawned ? ((massPercent / MAX_SINGULARITY_MASS) * 100.0) : 0.0;
-
         long requiredEU;
         if (!blackHoleSpawned) {
             requiredEU = GTValues.V[GTValues.UIV] / 4L;
@@ -150,11 +140,9 @@ public class CollapsarHandler {
         boolean isShieldOverloaded = massPercent >= SHIELD_FAILURE_MASS;
         if (!isShieldOverloaded) {
             long storedInHatches = (hasUIVTier && energyContainers != null) ? energyContainers.getEnergyStored() : 0L;
-
             if (storedInHatches >= requiredEU) {
                 energyContainers.removeEnergy(requiredEU);
                 this.shieldActive = true;
-
                 long leftInHatches = energyContainers.getEnergyStored();
                 if (leftInHatches > 0L && MAX_SHIELD_ENERGY > shieldEnergyStored) {
                     long space = MAX_SHIELD_ENERGY - shieldEnergyStored;
@@ -189,7 +177,6 @@ public class CollapsarHandler {
         // 3. Поглощение топлива (только после 100% зарядки щита)
         boolean hasFluid = hasAnyInputFluid(inputs);
         this.beamsActive = shieldFullyCharged && shieldActive && hasFluid;
-
         double lastFeedGain = 0.0;
         boolean isFeeding = false;
         if (this.beamsActive) {
@@ -205,6 +192,7 @@ public class CollapsarHandler {
         // 5. Испарение в Антиматерию, перегрузка и гравитация
         if (blackHoleSpawned) {
             processSingularityPhysics(outputs, isFeeding, lastFeedGain);
+            if (annihilated) return; // контроллер уничтожен: дальше ничего не трогаем
             applySingularityGravity(world, getCenterPos());
         } else if (!isFeeding && massPercent > 0.0) {
             massPercent = Math.max(0.0, massPercent - 0.005);
@@ -269,6 +257,7 @@ public class CollapsarHandler {
         } else if (!outputHasSpace) {
             criticalOverload += 0.25 * massFactor + (isFeeding ? feedGain * 1.5 : 0.0);
         }
+
         if (criticalOverload >= 100.0) {
             triggerThermonuclearAnnihilation();
             return;
@@ -283,6 +272,9 @@ public class CollapsarHandler {
     private void triggerThermonuclearAnnihilation() {
         World world = controller.getWorld();
         if (world == null) return;
+
+        this.annihilated = true;
+
         BlockPos center = getCenterPos();
         if (blackHolePos != null) {
             world.removeTileEntity(blackHolePos);
@@ -292,13 +284,18 @@ public class CollapsarHandler {
         world.setBlockState(center, Blocks.AIR.getDefaultState(), 3);
         this.blackHolePos = null;
         this.blackHoleSpawned = false;
+
         CollapsarStructure.destroySphere(world, center, controller.getPos(), RADIUS);
-        double blastRadius = 64.0 * 16.0;
+
+        // Вспышка накрывает ровно область взрыва: радиус = радиусу аннигиляции из конфига
+        double flashRadius = VTConfigHolder.collapsar.blastChunkRadius * 16.0;
+        double flashRadiusSq = flashRadius * flashRadius;
         for (EntityPlayer player : world.playerEntities) {
-            if (blastRadius * blastRadius >= player.getDistanceSq(center) && player instanceof EntityPlayerMP) {
+            if (flashRadiusSq >= player.getDistanceSq(center) && player instanceof EntityPlayerMP) {
                 VTNetworkHandler.NETWORK.sendTo(new PacketCollapsarFlash(), (EntityPlayerMP) player);
             }
         }
+
         world.spawnEntity(
                 new EntityCollapsarBlast(world, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5));
     }
@@ -309,10 +306,10 @@ public class CollapsarHandler {
         double maxDistSq = maxR * maxR;
         AxisAlignedBB chamberBox = new AxisAlignedBB(center).grow(maxR);
         List<Entity> entities = world.getEntitiesWithinAABB(Entity.class, chamberBox);
-
         double cx = center.getX() + 0.5;
         double cy = center.getY() + 0.5;
         double cz = center.getZ() + 0.5;
+
         for (Entity entity : entities) {
             if (entity instanceof EntityPlayer && ((EntityPlayer) entity).isCreative()) continue;
             double dx = cx - entity.posX;
@@ -332,29 +329,56 @@ public class CollapsarHandler {
         }
     }
 
+    // ---------------- Синхронизация TileEntityBlackHole ----------------
     public void syncCenterEntity() {
+        if (annihilated) return;
         World world = controller.getWorld();
         if (world == null || world.isRemote) return;
-        BlockPos centerPos = getCenterPos();
-        if (world.getBlockState(centerPos).getBlock() != VTMetaBlocks.BLACK_HOLE_BLOCK) {
-            world.setBlockState(centerPos, VTMetaBlocks.BLACK_HOLE_BLOCK.getDefaultState(), 3);
-            this.blackHolePos = centerPos;
+
+        BlockPos center = getCenterPos();
+        boolean placedNow = false;
+        if (world.getBlockState(center).getBlock() != VTMetaBlocks.BLACK_HOLE_BLOCK) {
+            world.setBlockState(center, VTMetaBlocks.BLACK_HOLE_BLOCK.getDefaultState(), 3);
+            this.blackHolePos = center;
+            placedNow = true;
         }
-        TileEntity te = world.getTileEntity(centerPos);
+
+        float scale = blackHoleSpawned
+                ? (0.45F + (float) Math.max(0.0, (massPercent - 100.0) / 400.0) * 1.65F)
+                : 0.0F;
+        // Ключи с округлением: не дёргаем TE из-за микроскопических изменений массы
+        float scaleKey = Math.round(scale * 100.0F) / 100.0F;
+        float massKey = (float) (Math.round(massPercent * 10.0) / 10.0);
+        int facingKey = controller.getFrontFacing().getIndex();
+
+        if (!placedNow && scaleKey == lastPushedScale && massKey == lastPushedMass
+                && beamsActive == lastPushedBeams && shieldActive == lastPushedShield
+                && blackHoleSpawned == lastPushedSpawned && facingKey == lastPushedFacing) {
+            return; // состояние не изменилось — TE не трогаем
+        }
+
+        TileEntity te = world.getTileEntity(center);
         if (te instanceof TileEntityBlackHole) {
-            TileEntityBlackHole blackHole = (TileEntityBlackHole) te;
-            float scale = blackHoleSpawned ? (0.45F + (float) Math.max(0.0, (massPercent - 100.0) / 400.0) * 1.65F) :
-                    0.0F;
-            blackHole.updateReactorState(scale, (float) massPercent, beamsActive, shieldActive, blackHoleSpawned,
-                    controller.getFrontFacing());
+            ((TileEntityBlackHole) te).updateReactorState(scale, (float) massPercent, beamsActive,
+                    shieldActive, blackHoleSpawned, controller.getFrontFacing());
+            lastPushedScale = scaleKey;
+            lastPushedMass = massKey;
+            lastPushedBeams = beamsActive;
+            lastPushedShield = shieldActive;
+            lastPushedSpawned = blackHoleSpawned;
+            lastPushedFacing = facingKey;
         }
     }
 
     // ---------------- Синхронизация с клиентом и NBT ----------------
     public boolean needsSync() {
-        return lastSyncedEnergy != shieldEnergyStored || Math.abs(lastSyncedMass - massPercent) >= 0.01 ||
-                Math.abs(lastSyncedOverload - criticalOverload) >= 0.1 || lastSyncedShield != shieldActive ||
-                lastSyncedBeams != beamsActive || lastSyncedCharged != shieldFullyCharged;
+        return lastSyncedEnergy != shieldEnergyStored
+                || Math.abs(lastSyncedMass - massPercent) >= 0.01
+                || Math.abs(lastSyncedOverload - criticalOverload) >= 0.1
+                || lastSyncedShield != shieldActive
+                || lastSyncedBeams != beamsActive
+                || lastSyncedCharged != shieldFullyCharged
+                || lastSyncedSpawned != blackHoleSpawned;
     }
 
     public void markSynced() {
@@ -364,6 +388,7 @@ public class CollapsarHandler {
         lastSyncedShield = shieldActive;
         lastSyncedBeams = beamsActive;
         lastSyncedCharged = shieldFullyCharged;
+        lastSyncedSpawned = blackHoleSpawned;
     }
 
     public void writeSyncData(PacketBuffer buf) {

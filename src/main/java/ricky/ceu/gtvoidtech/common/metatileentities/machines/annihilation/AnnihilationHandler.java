@@ -1,11 +1,21 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.annihilation;
 
-import java.util.List;
-
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.server.SPacketChunkData;
+import net.minecraft.server.management.PlayerChunkMapEntry;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import gregtech.api.GTValues;
@@ -16,8 +26,9 @@ import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.ore.OrePrefix;
 
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
-import ricky.ceu.gtvoidtech.common.entity.EntityCollapsarBlast;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEAntimatterHatch;
+import ricky.ceu.gtvoidtech.common.network.PacketCollapsarFlash;
+import ricky.ceu.gtvoidtech.common.network.VTNetworkHandler;
 
 public class AnnihilationHandler {
 
@@ -28,14 +39,19 @@ public class AnnihilationHandler {
         EMERGENCY_VENT
     }
 
-    public static final int STARTUP_DURATION_TICKS = 600; // 30 секунд раскрутки катушек и вакуумирования
-    public static final int INJECTION_INTERVAL = 20;      // 1 импульс впрыска антиматерии в секунду
-    public static final long MAGNET_COIL_EU_PER_TICK = GTValues.V[GTValues.UHV]; // Подпитка магнитных катушек и крио
-    public static final long MAGNET_BUFFER_MAX = 2_000_000_000L; // Резервный буфер катушек на ~10 сек
-
+    public static final int STARTUP_DURATION_TICKS = 600;
+    public static final int INJECTION_INTERVAL = 20;
+    public static final long MAGNET_COIL_EU_PER_TICK = GTValues.V[GTValues.UHV];
+    public static final long MAGNET_BUFFER_MAX = 2_000_000_000L;
     public static final int AMBIENT_TEMP = 300;
-    public static final int OPTIMAL_BLANKET_TEMP = 3200;
     public static final int MELTDOWN_BLANKET_TEMP = 5500;
+
+    /** Имена флюидов GTCEu; сверьте по JEI, если в сборке переименованы */
+    public static final String FLUID_HELIUM_GAS = "helium";           // теплоноситель
+    public static final String FLUID_HELIUM_LIQUID = "liquid_helium"; // охлаждение катушек
+
+    private static final int CRATER_RADIUS = 24;
+    private static final double FLASH_RADIUS = 128.0; // локальная вспышка гамма-взрыва
 
     private final VTAnnihilationReactor controller;
 
@@ -43,15 +59,17 @@ public class AnnihilationHandler {
     private boolean reactorEnabled = false;
     private int startupTicks = 0;
     private int injectionTimer = 0;
-
     private long magnetBufferEU = 0L;
-    private double magneticFieldPercent = 0.0; // 0..100%
+    private double magneticFieldPercent = 0.0;
     private int blanketTemp = AMBIENT_TEMP;
-    private double chamberPressurePercent = 0.0; // 0..100% (100% = разрыв корпуса)
-    private double gammaInstability = 0.0;       // 0..100% (100% = гамма-взрыв)
+    private double chamberPressurePercent = 0.0;
+    private double gammaInstability = 0.0;
     private int lastPlasmaRate = 0;
 
-    // Для diff-синхронизации с GUI клиента
+    // Кэш структуры: паттерн даёт ровно один антиматерийный люк
+    private MTEAntimatterHatch antimatterHatch;
+
+    // diff-синхронизация с GUI клиента
     private ReactorPhase lastSyncedPhase = null;
     private double lastSyncedField = -1.0;
     private int lastSyncedTemp = -1;
@@ -64,56 +82,22 @@ public class AnnihilationHandler {
         this.controller = controller;
     }
 
-    public ReactorPhase getPhase() {
-        return phase;
-    }
+    // ---------------- Геттеры ----------------
+    public ReactorPhase getPhase() { return phase; }
+    public boolean isReactorEnabled() { return reactorEnabled; }
+    public int getStartupTicks() { return startupTicks; }
+    public long getMagnetBufferEU() { return magnetBufferEU; }
+    public double getMagneticFieldPercent() { return magneticFieldPercent; }
+    public int getBlanketTemp() { return blanketTemp; }
+    public double getChamberPressurePercent() { return chamberPressurePercent; }
+    public double getGammaInstability() { return gammaInstability; }
+    public int getLastPlasmaRate() { return lastPlasmaRate; }
 
-    public boolean isReactorEnabled() {
-        return reactorEnabled;
-    }
-
-    public int getStartupTicks() {
-        return startupTicks;
-    }
-
-    public long getMagnetBufferEU() {
-        return magnetBufferEU;
-    }
-
-    public double getMagneticFieldPercent() {
-        return magneticFieldPercent;
-    }
-
-    public int getBlanketTemp() {
-        return blanketTemp;
-    }
-
-    public double getChamberPressurePercent() {
-        return chamberPressurePercent;
-    }
-
-    public double getGammaInstability() {
-        return gammaInstability;
-    }
-
-    public int getLastPlasmaRate() {
-        return lastPlasmaRate;
-    }
-
-    public void setReactorEnabled(boolean enabled) {
-        this.reactorEnabled = enabled;
-        if (!enabled && phase != ReactorPhase.OFFLINE) {
-            this.phase = ReactorPhase.EMERGENCY_VENT;
-        }
-        controller.markDirty();
-    }
-
-    public void triggerEmergencyVent() {
-        this.reactorEnabled = false;
-        this.phase = ReactorPhase.EMERGENCY_VENT;
-        this.startupTicks = 0;
-        this.lastPlasmaRate = 0;
-        controller.markDirty();
+    // ---------------- Жизненный цикл структуры ----------------
+    public void onStructureFormed() {
+        java.util.List<MTEAntimatterHatch> hatches =
+                controller.getAbilities(MTEAntimatterHatch.ANTIMATTER_HATCH_ABILITY);
+        this.antimatterHatch = hatches.isEmpty() ? null : hatches.get(0);
     }
 
     public void onStructureInvalidated() {
@@ -122,6 +106,30 @@ public class AnnihilationHandler {
         this.startupTicks = 0;
         this.magneticFieldPercent = 0.0;
         this.lastPlasmaRate = 0;
+        this.antimatterHatch = null;
+    }
+
+    // ---------------- Управление ----------------
+    public void setReactorEnabled(boolean enabled) {
+        World world = controller.getWorld();
+        if (world != null && world.isRemote) return;
+        if (this.reactorEnabled == enabled) return;
+        this.reactorEnabled = enabled;
+        if (!enabled && phase != ReactorPhase.OFFLINE) {
+            this.phase = ReactorPhase.EMERGENCY_VENT;
+        }
+        controller.markDirty();
+    }
+
+    public void triggerEmergencyVent() {
+        World world = controller.getWorld();
+        if (world != null && world.isRemote) return;
+        if (phase == ReactorPhase.OFFLINE && !reactorEnabled) return;
+        this.reactorEnabled = false;
+        this.phase = ReactorPhase.EMERGENCY_VENT;
+        this.startupTicks = 0;
+        this.lastPlasmaRate = 0;
+        controller.markDirty();
     }
 
     public BlockPos getCenterPos() {
@@ -129,43 +137,34 @@ public class AnnihilationHandler {
     }
 
     // ---------------- Тиковая симуляция ----------------
-
     public void updateTick(IEnergyContainer energyContainers, IMultipleTankHandler inputs,
                            IMultipleTankHandler outputs) {
         World world = controller.getWorld();
         if (world == null || world.isRemote) return;
 
-        // 1. Подпитка капсульного порта антиматерии
-        List<MTEAntimatterHatch> hatches = controller.getAbilities(MTEAntimatterHatch.ANTIMATTER_HATCH_ABILITY);
-        MTEAntimatterHatch amHatch = hatches.isEmpty() ? null : hatches.get(0);
-        if (amHatch != null) {
-            amHatch.tickCellContainment(energyContainers);
+        // 1. Подпитка капсульного порта антиматерии (кэш, без getAbilities в тике)
+        if (antimatterHatch != null) {
+            antimatterHatch.tickCellContainment(energyContainers);
         }
 
         // 2. Подпитка резервного буфера магнитных катушек
         chargeMagnetBuffer(energyContainers);
 
         // 3. Управление магнитным полем
-        boolean wantsField = reactorEnabled || phase == ReactorPhase.STEADY_STATE || magneticFieldPercent > 0;
         if (reactorEnabled || (phase == ReactorPhase.STEADY_STATE && chamberPressurePercent > 5.0)) {
             if (consumeCoilEnergy(MAGNET_COIL_EU_PER_TICK)) {
                 magneticFieldPercent = Math.min(100.0, magneticFieldPercent + 0.5);
             } else {
-                // Потеря питания катушек!
                 magneticFieldPercent = Math.max(0.0, magneticFieldPercent - 2.5);
             }
         } else {
             magneticFieldPercent = Math.max(0.0, magneticFieldPercent - 0.5);
         }
 
-        // 4. Криогенное охлаждение (Liquid Helium -> Helium)
-        boolean hasCryo = consumeCryogen(inputs);
-        if (hasCryo) {
-            blanketTemp = Math.max(AMBIENT_TEMP, blanketTemp - 18);
-        } else {
-            // Без криогеники бланкет остывает медленно, а в реакции быстро перегревается
-            blanketTemp = Math.max(AMBIENT_TEMP, blanketTemp - 2);
-        }
+        // 4. Криогеника: ЖИДКИЙ гелий охлаждает катушки; в простое не тратится
+        boolean wantsCryo = phase != ReactorPhase.OFFLINE || blanketTemp > AMBIENT_TEMP + 50;
+        boolean hasCryo = wantsCryo && consumeCryogen(inputs);
+        blanketTemp = Math.max(AMBIENT_TEMP, blanketTemp - (hasCryo ? 18 : 2));
 
         // 5. Логика фаз реактора
         switch (phase) {
@@ -178,7 +177,6 @@ public class AnnihilationHandler {
                     startupTicks = 0;
                 }
                 break;
-
             case STARTUP:
                 lastPlasmaRate = 0;
                 if (!reactorEnabled) {
@@ -193,7 +191,6 @@ public class AnnihilationHandler {
                     }
                 }
                 break;
-
             case STEADY_STATE:
                 if (!reactorEnabled) {
                     phase = ReactorPhase.EMERGENCY_VENT;
@@ -201,10 +198,9 @@ public class AnnihilationHandler {
                 }
                 if (++injectionTimer >= INJECTION_INTERVAL) {
                     injectionTimer = 0;
-                    performAnnihilationPulse(amHatch, inputs, outputs, hasCryo);
+                    performAnnihilationPulse(inputs, outputs, hasCryo);
                 }
                 break;
-
             case EMERGENCY_VENT:
                 lastPlasmaRate = 0;
                 chamberPressurePercent = Math.max(0.0, chamberPressurePercent - 2.0);
@@ -215,32 +211,38 @@ public class AnnihilationHandler {
                 break;
         }
 
-        // 6. Проверка аварийных условий (потеря поля при реакции, перегрев бланкета, разрыв от давления)
+        // 6. Аварийные условия
         evaluateSafetyHazards(world);
     }
 
-    private void performAnnihilationPulse(MTEAntimatterHatch amHatch, IMultipleTankHandler inputs,
-                                          IMultipleTankHandler outputs, boolean hasCryo) {
-        // Проверка наличия заряженной капсулы с антиматерией (1 mB на импульс)
-        if (amHatch == null || !amHatch.hasChargedAntimatterCell()) {
-            // Безопасный останов впрыска (п. 8.6 ТЗ)
+    private void performAnnihilationPulse(IMultipleTankHandler inputs, IMultipleTankHandler outputs,
+                                          boolean hasCryo) {
+        // Безопасный останов впрыска (п. 8.6 ТЗ)
+        if (antimatterHatch == null || !antimatterHatch.hasChargedAntimatterCell()) {
             lastPlasmaRate = 0;
             phase = ReactorPhase.EMERGENCY_VENT;
             reactorEnabled = false;
             return;
         }
 
-        // Проверка рабочего тела: 4000 mB Гелия (gas) за импульс
-        FluidStack heliumReq = Materials.Helium.getFluid(4000);
+        // Рабочее тело: ГАЗООБРАЗНЫЙ гелий, 4000 mB за импульс
+        Fluid gas = FluidRegistry.getFluid(FLUID_HELIUM_GAS);
+        if (gas == null) {
+            lastPlasmaRate = 0;
+            chamberPressurePercent += 8.0;
+            blanketTemp += 350;
+            return;
+        }
+        FluidStack heliumReq = new FluidStack(gas, 4000);
         FluidStack drainedHelium = inputs != null ? inputs.drain(heliumReq, false) : null;
         if (drainedHelium == null || drainedHelium.amount < 4000) {
             lastPlasmaRate = 0;
-            chamberPressurePercent += 8.0; // Без рабочего тела тепло не снимается
+            chamberPressurePercent += 8.0; // без рабочего тела тепло не снимается
             blanketTemp += 350;
             return;
         }
 
-        // Проверка тяжёлой мишени: 1000 mB расплавленного Свинца (Lead) ИЛИ Лития (Lithium)
+        // Тяжёлая мишень: расплав Свинца или Лития, 1000 mB
         boolean useLithium = false;
         FluidStack leadReq = Materials.Lead.getFluid(1000);
         FluidStack lithReq = Materials.Lithium.getFluid(1000);
@@ -248,7 +250,6 @@ public class AnnihilationHandler {
         if (drainedTarget == null || drainedTarget.amount < 1000) {
             drainedTarget = inputs.drain(lithReq, false);
             if (drainedTarget == null || drainedTarget.amount < 1000) {
-                // Засор/отсутствие мишени (п. 8.5 ТЗ)
                 lastPlasmaRate = 0;
                 blanketTemp += 450;
                 gammaInstability += 12.0;
@@ -257,26 +258,26 @@ public class AnnihilationHandler {
             useLithium = true;
         }
 
-        // Списываем 1 mB антиматерии, 4000 mB Гелия и 1000 mB мишени
-        if (!amHatch.consumeAntimatter(1)) return;
+        // Расход: 1 mB антиматерии + рабочее тело + мишень
+        if (!antimatterHatch.consumeAntimatter(1)) return;
         inputs.drain(heliumReq, true);
         inputs.drain(useLithium ? lithReq : leadReq, true);
 
-        // Нагрев бланкета и выработка горячей плазмы Гелия (4000 mB/сек = 200 mB/t)
+        // Нагрев бланкета и выработка горячей плазмы Гелия
         blanketTemp += hasCryo ? 280 : 650;
         int plasmaOutMb = 4000;
         FluidStack hotPlasma = Materials.Helium.getPlasma(plasmaOutMb);
         int filled = outputs != null ? outputs.fill(hotPlasma, true) : 0;
         if (filled < plasmaOutMb) {
-            // Выходной контур плазмы переполнен -> скачок давления в камере!
             chamberPressurePercent += ((plasmaOutMb - filled) / (double) plasmaOutMb) * 20.0;
         } else {
             chamberPressurePercent = Math.min(65.0, Math.max(25.0, chamberPressurePercent - 2.0));
         }
-        lastPlasmaRate = filled / 20; // mB/t
-        // Выдача отработанного шлака бланкета в Item Output Bus
+        lastPlasmaRate = filled / 20;
+
+        // Шлак бланкета в Item Output Bus
         if (VTMaterials.SpentLeadBlanket != null && VTMaterials.TritiatedLithiumSlag != null) {
-            net.minecraft.item.ItemStack slag = OreDictUnifier.get(OrePrefix.dust,
+            ItemStack slag = OreDictUnifier.get(OrePrefix.dust,
                     useLithium ? VTMaterials.TritiatedLithiumSlag : VTMaterials.SpentLeadBlanket, 1);
             controller.exportSlagItem(slag);
         }
@@ -284,47 +285,94 @@ public class AnnihilationHandler {
 
     private void evaluateSafetyHazards(World world) {
         boolean activeReaction = (phase == ReactorPhase.STEADY_STATE) || (chamberPressurePercent > 15.0);
-        // 1. Потеря магнитного поля при наличии плазмы/антиматерии -> рост гамма-нестабильности
         if (activeReaction && magneticFieldPercent < 75.0) {
             gammaInstability += (75.0 - magneticFieldPercent) * 0.08;
         } else if (gammaInstability > 0.0) {
             gammaInstability = Math.max(0.0, gammaInstability - 0.25);
         }
-        // 2. Перегрев бланкета выше 5500K (мелтдаун)
         if (blanketTemp >= MELTDOWN_BLANKET_TEMP) {
             gammaInstability += 1.5;
             chamberPressurePercent += 1.2;
         }
-        // 3. Критический порог 100% -> Гамма-взрыв и уничтожение куба 9x9x9
         if (gammaInstability >= 100.0 || chamberPressurePercent >= 100.0) {
             triggerGammaExplosion(world);
         }
     }
 
+    // ---------------- Гамма-взрыв: ЛОКАЛЬНЫЙ, без стирания мира ----------------
     private void triggerGammaExplosion(World world) {
         BlockPos center = getCenterPos();
         AnnihilationStructure.destroyCube(world, center, controller.getPos());
 
-        // Визуальная ударная волна и звук
-        world.spawnEntity(
-                new EntityCollapsarBlast(world, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5));
         world.createExplosion(null, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5, 10.0F, false);
 
-        // Идеально круглый сферический кратер радиусом 24 блока
-        int craterRadius = 24;
-        BlockPos.MutableBlockPos mut = new BlockPos.MutableBlockPos();
-        for (int dx = -craterRadius; dx <= craterRadius; dx++) {
-            for (int dy = -craterRadius; dy <= craterRadius; dy++) {
-                for (int dz = -craterRadius; dz <= craterRadius; dz++) {
-                    double distSq = dx * dx + dy * dy + dz * dz;
-                    // Небольшой случайный шум (0.94..1.0) только на самой кромке сферы для естественного края
-                    double edgeNoise = 0.94 + world.rand.nextDouble() * 0.06;
-                    if (distSq <= (craterRadius * craterRadius) * edgeNoise) {
-                        mut.setPos(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
-                        if (mut.getY() <= 0) continue; // Не пробиваем нижний бедрок
-                        net.minecraft.block.state.IBlockState state = world.getBlockState(mut);
-                        if (!state.getBlock().isAir(state, world, mut) && state.getBlockHardness(world, mut) >= 0) {
-                            world.setBlockState(mut, net.minecraft.init.Blocks.AIR.getDefaultState(), 2);
+        // Локальная вспышка для свидетелей аварии, а не серверная вспышка коллапсара
+        double flashSq = FLASH_RADIUS * FLASH_RADIUS;
+        for (EntityPlayer player : world.playerEntities) {
+            if (flashSq >= player.getDistanceSq(center) && player instanceof EntityPlayerMP) {
+                VTNetworkHandler.NETWORK.sendTo(new PacketCollapsarFlash(), (EntityPlayerMP) player);
+            }
+        }
+
+        carveCrater(world, center, CRATER_RADIUS);
+    }
+
+    /**
+     * Кратер через прямую правку storage чанков + один SPacketChunkData на чанк.
+     * Никаких ~58 000 setBlockState с флагом 2 (пакет на каждый блок).
+     */
+    private void carveCrater(World world, BlockPos center, int radius) {
+        int rSq = radius * radius;
+        BlockPos.MutableBlockPos mutPos = new BlockPos.MutableBlockPos();
+        int cx0 = (center.getX() - radius) >> 4, cx1 = (center.getX() + radius) >> 4;
+        int cz0 = (center.getZ() - radius) >> 4, cz1 = (center.getZ() + radius) >> 4;
+        int yLo = Math.max(1, center.getY() - radius);
+        int yHi = center.getY() + radius;
+
+        for (int cx = cx0; cx <= cx1; cx++) {
+            for (int cz = cz0; cz <= cz1; cz++) {
+                if (!world.isBlockLoaded(mutPos.setPos(cx << 4, 64, cz << 4))) continue;
+                Chunk chunk = world.getChunk(cx, cz);
+                ExtendedBlockStorage[] storageArray = chunk.getBlockStorageArray();
+                boolean modified = false;
+                int bx = cx << 4, bz = cz << 4;
+
+                for (int x = 0; x < 16; x++) {
+                    int wx = bx + x;
+                    int dx = wx - center.getX();
+                    for (int z = 0; z < 16; z++) {
+                        int wz = bz + z;
+                        int dz = wz - center.getZ();
+                        for (int y = yLo; y <= yHi; y++) {
+                            int dy = y - center.getY();
+                            double edgeNoise = 0.94 + world.rand.nextDouble() * 0.06;
+                            if (dx * dx + dy * dy + dz * dz > rSq * edgeNoise) continue;
+
+                            int s = y >> 4;
+                            ExtendedBlockStorage storage = storageArray[s];
+                            if (storage == Chunk.NULL_BLOCK_STORAGE || storage.isEmpty()) continue;
+
+                            int ly = y & 15;
+                            IBlockState state = storage.get(x, ly, z);
+                            mutPos.setPos(wx, y, wz);
+                            if (state.getBlock().isAir(state, world, mutPos)) continue;
+                            if (state.getBlockHardness(world, mutPos) < 0) continue; // бедрок не трогаем
+                            if (state.getBlock().hasTileEntity(state)) {
+                                world.removeTileEntity(mutPos);
+                            }
+                            storage.set(x, ly, z, Blocks.AIR.getDefaultState());
+                            modified = true;
+                        }
+                    }
+                }
+
+                if (modified) {
+                    chunk.generateSkylightMap();
+                    chunk.markDirty();
+                    if (world instanceof WorldServer) {
+                        PlayerChunkMapEntry entry = ((WorldServer) world).getPlayerChunkMap().getEntry(cx, cz);
+                        if (entry != null) {
+                            entry.sendPacket(new SPacketChunkData(chunk, 65535));
                         }
                     }
                 }
@@ -332,6 +380,7 @@ public class AnnihilationHandler {
         }
     }
 
+    // ---------------- Энергия и криогеника ----------------
     private void chargeMagnetBuffer(IEnergyContainer energyContainers) {
         if (energyContainers == null || magnetBufferEU >= MAGNET_BUFFER_MAX) return;
         long space = MAGNET_BUFFER_MAX - magnetBufferEU;
@@ -353,9 +402,22 @@ public class AnnihilationHandler {
 
     private boolean consumeCryogen(IMultipleTankHandler inputs) {
         if (inputs == null) return false;
-        FluidStack cryoReq = Materials.Helium.getFluid(20); // 20 mB/t криогенного жидкого гелия
-        FluidStack drained = inputs.drain(cryoReq, true);
+        Fluid liquid = FluidRegistry.getFluid(FLUID_HELIUM_LIQUID);
+        if (liquid == null) return false;
+        FluidStack drained = inputs.drain(new FluidStack(liquid, 20), true);
         return drained != null && drained.amount >= 20;
+    }
+
+    /** Вызвать один раз при загрузке (preInit), чтобы не поймать тихий дисбаланс */
+    public static void validateFluids(org.apache.logging.log4j.Logger logger) {
+        if (FluidRegistry.getFluid(FLUID_HELIUM_LIQUID) == null) {
+            logger.error("GTVoidTech: fluid '{}' not found — cooling of annihilation reactor disabled!",
+                    FLUID_HELIUM_LIQUID);
+        }
+        if (FluidRegistry.getFluid(FLUID_HELIUM_GAS) == null) {
+            logger.error("GTVoidTech: fluid '{}' not found — working fluid of annihilation reactor missing!",
+                    FLUID_HELIUM_GAS);
+        }
     }
 
     // ---------------- Синхронизация и NBT ----------------

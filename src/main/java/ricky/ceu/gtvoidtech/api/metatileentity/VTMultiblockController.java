@@ -4,6 +4,8 @@ import java.util.List;
 
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
@@ -27,10 +29,14 @@ import gregicality.multiblocks.api.capability.impl.GCYMMultiblockRecipeLogic;
 import gregicality.multiblocks.api.metatileentity.GCYMRecipeMapMultiblockController;
 
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
+import ricky.ceu.gtvoidtech.api.util.VTDataCodes;
 
 public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockController {
 
-    // Тиры всех 8 компонентных блоков (0 = отсутствует в структуре, 1..8 = LV..UV)
+    /** Минимальная длительность рецепта при урезании компонентами: 0.5 сек = 10 тиков */
+    public static final int MIN_COMPONENT_DURATION = 10;
+
+    // Тиры всех 8 компонентных блоков (0 = отсутствует, 1..8 = LV..UV)
     protected int motorTier = 0;
     protected int pistonTier = 0;
     protected int pumpTier = 0;
@@ -45,6 +51,8 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         this.recipeMapWorkable = new VTMultiblockRecipeLogic(this);
     }
 
+    // ---------------- жизненный цикл структуры ----------------
+
     @Override
     protected void formStructure(PatternMatchContext context) {
         super.formStructure(context);
@@ -56,6 +64,7 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         this.emitterTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.EMITTER_TIER_KEY, 0);
         this.sensorTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.SENSOR_TIER_KEY, 0);
         this.fieldGenTier = context.getOrDefault(GTVoidTechTraceabilityPredicate.FIELD_GEN_TIER_KEY, 0);
+        syncTiers();
     }
 
     @Override
@@ -69,7 +78,86 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         this.emitterTier = 0;
         this.sensorTier = 0;
         this.fieldGenTier = 0;
+        syncTiers();
     }
+
+    // ---------------- синхронизация тиров с клиентом ----------------
+
+    private void syncTiers() {
+        if (getWorld() != null && !getWorld().isRemote) {
+            writeCustomData(VTDataCodes.VT_COMPONENT_TIERS, this::writeTiers);
+        }
+    }
+
+    private void writeTiers(PacketBuffer buf) {
+        buf.writeByte(motorTier);
+        buf.writeByte(pistonTier);
+        buf.writeByte(pumpTier);
+        buf.writeByte(conveyorTier);
+        buf.writeByte(robotArmTier);
+        buf.writeByte(emitterTier);
+        buf.writeByte(sensorTier);
+        buf.writeByte(fieldGenTier);
+    }
+
+    private void readTiers(PacketBuffer buf) {
+        motorTier = buf.readByte();
+        pistonTier = buf.readByte();
+        pumpTier = buf.readByte();
+        conveyorTier = buf.readByte();
+        robotArmTier = buf.readByte();
+        emitterTier = buf.readByte();
+        sensorTier = buf.readByte();
+        fieldGenTier = buf.readByte();
+    }
+
+    @Override
+    public void writeInitialSyncData(PacketBuffer buf) {
+        super.writeInitialSyncData(buf);
+        writeTiers(buf);
+    }
+
+    @Override
+    public void receiveInitialSyncData(PacketBuffer buf) {
+        super.receiveInitialSyncData(buf);
+        readTiers(buf);
+    }
+
+    @Override
+    public void receiveCustomData(int dataId, PacketBuffer buf) {
+        super.receiveCustomData(dataId, buf);
+        if (dataId == VTDataCodes.VT_COMPONENT_TIERS) {
+            readTiers(buf);
+        }
+    }
+
+    // ---------------- персист тиров ----------------
+
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound data) {
+        super.writeToNBT(data);
+        data.setIntArray("VTCompTiers", new int[] { motorTier, pistonTier, pumpTier, conveyorTier,
+                robotArmTier, emitterTier, sensorTier, fieldGenTier });
+        return data;
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound data) {
+        super.readFromNBT(data);
+        int[] t = data.getIntArray("VTCompTiers");
+        if (t.length == 8) {
+            motorTier = t[0];
+            pistonTier = t[1];
+            pumpTier = t[2];
+            conveyorTier = t[3];
+            robotArmTier = t[4];
+            emitterTier = t[5];
+            sensorTier = t[6];
+            fieldGenTier = t[7];
+        }
+    }
+
+    // ---------------- прочее ----------------
 
     @Override
     public void setRecipeMapIndex(int index) {
@@ -85,38 +173,27 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
     protected ModularUI.Builder createUITemplate(EntityPlayer entityPlayer) {
         int width = 216;
         int height = 208;
-
         ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, width, height);
-
         builder.image(4, 4, width - 8, 109, GuiTextures.DISPLAY);
-
         builder.widget(new IndicatorImageWidget(width - 24, 93, 17, 17, getLogo())
                 .setWarningStatus(getWarningLogo(), this::addWarningText)
                 .setErrorStatus(getErrorLogo(), this::addErrorText));
-
         ScrollableListWidget scrollList = new ScrollableListWidget(8, 8, width - 32, 101);
         scrollList.addWidget(new AdvancedTextWidget(0, 0, this::addDisplayText, 0xFFFFFF)
                 .setMaxWidthLimit(width - 36)
                 .setClickHandler(this::handleDisplayClick));
         builder.widget(scrollList);
-
         builder.widget(new ToggleButtonWidget(width - 25, 72, 18, 18,
                 GuiTextures.BUTTON_POWER, this.recipeMapWorkable::isWorkingEnabled,
                 this.recipeMapWorkable::setWorkingEnabled));
-
         Widget flexButton = getFlexButton(width - 25, 50, 18, 18);
-        if (flexButton != null) {
-            builder.widget(flexButton);
-        }
-
+        builder.widget(flexButton);
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 27, 125);
-
         return builder;
     }
 
-    /**
-     * Общий множитель длительности рецепта от всех установленных компонентов
-     */
+    // ---------------- множители ----------------
+
     public double getDurationMultiplier() {
         double mult = 1.0;
         if (motorTier > 0) mult *= Math.pow(0.90, motorTier);
@@ -128,9 +205,6 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         return mult;
     }
 
-    /**
-     * Общий множитель энергопотребления (EU/t) от всех установленных компонентов
-     */
     public double getEnergyMultiplier() {
         double mult = 1.0;
         if (motorTier > 0) mult *= Math.pow(1.05, motorTier);
@@ -143,18 +217,13 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         return mult;
     }
 
-    /**
-     * Расчёт максимального числа параллельных рецептов от компонентов
-     */
     @Override
     public int getMaxParallel() {
         int parallel = super.getMaxParallel();
         int bonusParallel = 0;
-
-        if (pistonTier > 0) bonusParallel += pistonTier * 2; // Default * 2
-        if (conveyorTier > 0) bonusParallel += conveyorTier * 2;// Default * 2
-        if (robotArmTier > 0) bonusParallel += robotArmTier; // Default * 2
-
+        if (pistonTier > 0) bonusParallel += pistonTier * 2;
+        if (conveyorTier > 0) bonusParallel += conveyorTier * 2;
+        if (robotArmTier > 0) bonusParallel += robotArmTier; // намеренно *1 (баланс), не *2
         if (bonusParallel > 0) {
             parallel = Math.max(parallel, 1) + bonusParallel;
         }
@@ -169,10 +238,14 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         return pistonTier > 0 || conveyorTier > 0 || robotArmTier > 0 || super.isParallel();
     }
 
+    // ---------------- GUI ----------------
+
     @Override
     public void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
-        if (!isStructureFormed()) return;
+        // Гейт по компонентам, а не по isStructureFormed(): на клиенте тиры приходят синхронизацией,
+        // а клиентский флаг formed может быть недоступен в supplier'е виджета
+        if (!hasAnyComponent()) return;
 
         addComponentLine(textList, "gtvoidtech.gui.comp.motor", motorTier);
         addComponentLine(textList, "gtvoidtech.gui.comp.piston", pistonTier);
@@ -183,18 +256,14 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         addComponentLine(textList, "gtvoidtech.gui.comp.sensor", sensorTier);
         addComponentLine(textList, "gtvoidtech.gui.comp.field_gen", fieldGenTier);
 
-        if (hasAnyComponent()) {
-            int durPct = (int) Math.round((getDurationMultiplier() - 1.0) * 100);
-            int euPct = (int) Math.round((getEnergyMultiplier() - 1.0) * 100);
-
-            String durStr = (durPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (durPct > 0 ? "+" : "") +
-                    durPct + "%";
-            String euStr = (euPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (euPct > 0 ? "+" : "") + euPct +
-                    "%";
-
-            textList.add(new TextComponentString(
-                    TextFormatting.GRAY + I18n.format("gtvoidtech.gui.comp.summary", durStr, euStr)));
-        }
+        int durPct = (int) Math.round((getDurationMultiplier() - 1.0) * 100);
+        int euPct = (int) Math.round((getEnergyMultiplier() - 1.0) * 100);
+        String durStr = (durPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (durPct > 0 ? "+" : "") +
+                durPct + "%";
+        String euStr = (euPct <= 0 ? TextFormatting.GREEN : TextFormatting.RED) + (euPct > 0 ? "+" : "") + euPct +
+                "%";
+        textList.add(new TextComponentString(
+                TextFormatting.GRAY + I18n.format("gtvoidtech.gui.comp.summary", durStr, euStr)));
     }
 
     private void addComponentLine(List<ITextComponent> textList, String langKey, int tier) {
@@ -209,11 +278,9 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
                 emitterTier > 0 || sensorTier > 0 || fieldGenTier > 0;
     }
 
-    /**
-     * Единая логика обработки рецептов для всех многоблоков VT
-     */
-    public static class VTMultiblockRecipeLogic extends GCYMMultiblockRecipeLogic {
+    // ---------------- recipe logic ----------------
 
+    public static class VTMultiblockRecipeLogic extends GCYMMultiblockRecipeLogic {
         private final VTMultiblockController vtController;
 
         public VTMultiblockRecipeLogic(VTMultiblockController controller) {
@@ -222,12 +289,18 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
         }
 
         @Override
-        protected void modifyOverclockPost(@NotNull int[] resultOverclock, @NotNull IRecipePropertyStorage storage) {
+        protected void modifyOverclockPost(int @NotNull [] resultOverclock, @NotNull IRecipePropertyStorage storage) {
             super.modifyOverclockPost(resultOverclock, storage);
-            // resultOverclock[0] = итоговый EUt, resultOverclock[1] = итоговая длительность (в тиках)
+            // resultOverclock[0] = итоговый EUt, resultOverclock[1] = итоговая длительность
             resultOverclock[0] = Math.max(1, (int) Math.round(resultOverclock[0] * vtController.getEnergyMultiplier()));
-            resultOverclock[1] = Math.max(1,
-                    (int) Math.round(resultOverclock[1] * vtController.getDurationMultiplier()));
+
+            int baseDuration = resultOverclock[1];
+            int scaled = (int) Math.round(baseDuration * vtController.getDurationMultiplier());
+            // Компоненты не могут уронить длительность ниже 0.5 сек.
+            // Если оверклок сам по себе уже дал меньше 10 тиков — компоненты не режут дальше,
+            // но и не замедляют рецепт (floor = min(base, 10)).
+            int floor = Math.min(baseDuration, MIN_COMPONENT_DURATION);
+            resultOverclock[1] = Math.max(1, Math.max(floor, scaled));
         }
     }
 }

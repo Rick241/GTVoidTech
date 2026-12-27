@@ -90,6 +90,7 @@ public final class CollapsarStructure {
                     double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
                     if (radius + 1.5 >= dist && dist >= radius - 2.5) {
                         mutPos.setPos(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
+                        if (!world.isBlockLoaded(mutPos)) continue;   // взрыв не подгружает чанки
                         if (!world.isAirBlock(mutPos)) {
                             world.setBlockState(mutPos, Blocks.AIR.getDefaultState(), 2);
                         }

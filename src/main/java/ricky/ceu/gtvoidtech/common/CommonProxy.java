@@ -44,6 +44,7 @@ import mcjty.theoneprobe.api.IProbeHitData;
 import mcjty.theoneprobe.api.IProbeInfo;
 import mcjty.theoneprobe.api.IProbeInfoProvider;
 import mcjty.theoneprobe.api.ProbeMode;
+import org.apache.logging.log4j.LogManager;
 import ricky.ceu.gtvoidtech.GTVoidTech;
 import ricky.ceu.gtvoidtech.api.capability.VTCapabilities;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
@@ -57,6 +58,7 @@ import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.annihilation.AnnihilationHandler;
 import ricky.ceu.gtvoidtech.common.network.VTNetworkHandler;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 import ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe;
@@ -90,6 +92,8 @@ public abstract class CommonProxy implements IGuiHandler {
             gregtech.api.GregTechAPI.HEATING_COILS.put(VTMetaBlocks.VT_WIRE_COIL.getState(type), type);
         }
         GameRegistry.registerTileEntity(TileEntityQubitPipe.class, new ResourceLocation("gtvoidtech", "qubit_pipe"));
+
+        AnnihilationHandler.validateFluids(LogManager.getLogger(GTVoidTech.MODID));
     }
 
     public void init() {

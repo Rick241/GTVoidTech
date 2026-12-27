@@ -72,7 +72,7 @@ public final class AnnihilationStructure {
         TraceabilityPredicate outerAbilities = states(getArmorCasingState())
                 .setMinGlobalLimited(280)
                 .or(abilities(MultiblockAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(4))
-                .or(abilities(MultiblockAbility.IMPORT_FLUIDS).setMinGlobalLimited(2).setMaxGlobalLimited(4))
+                .or(abilities(MultiblockAbility.IMPORT_FLUIDS).setMinGlobalLimited(3).setMaxGlobalLimited(4))
                 .or(abilities(MultiblockAbility.EXPORT_FLUIDS).setMinGlobalLimited(1).setMaxGlobalLimited(3))
                 .or(abilities(MultiblockAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setMaxGlobalLimited(2))
                 .or(abilities(MultiblockAbility.MAINTENANCE_HATCH).setExactLimit(1))
@@ -99,6 +99,7 @@ public final class AnnihilationStructure {
             for (int dy = -CENTER; dy <= CENTER; dy++) {
                 for (int dz = -CENTER; dz <= CENTER; dz++) {
                     mut.setPos(centerPos.getX() + dx, centerPos.getY() + dy, centerPos.getZ() + dz);
+                    if (!world.isBlockLoaded(mut)) continue;
                     if (!world.isAirBlock(mut)) {
                         world.setBlockState(mut, Blocks.AIR.getDefaultState(), 2);
                     }

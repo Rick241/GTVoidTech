@@ -63,4 +63,19 @@ public class VTConfigHolder {
         @Config.Comment({ "Set a max parallel of Large Bronze Extractor", "Default: 8" })
         public int maxLargeSteamBronzeExtractorParallel = 8;
     }
+
+    @Config.Comment("Настройки реактора Коллапсара и термоядерной аннигиляции")
+    public static Collapsar collapsar = new Collapsar();
+
+    public static class Collapsar {
+        @Config.Comment("Радиус термоядерной аннигиляции в чанках (сфера). 256 = 4096 блоков.")
+        @Config.RangeInt(min = 4, max = 512)
+        public int blastChunkRadius = 256;
+
+        @Config.Comment("Миллисекунды серверного времени за тик на зачистку взрыва. " +
+                "Выше = быстрее стирание, сильнее нагрузка на TPS. 12 мс безопасно для 20 TPS.")
+        @Config.RangeDouble(min = 1.0, max = 45.0)
+        public double blastBudgetMsPerTick = 12.0;
+    }
+
 }

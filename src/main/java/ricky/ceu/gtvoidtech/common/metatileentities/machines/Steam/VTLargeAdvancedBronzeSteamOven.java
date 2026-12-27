@@ -30,6 +30,7 @@ import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronz
 public class VTLargeAdvancedBronzeSteamOven extends RecipeMapSteamMultiblockController {
 
     private static final int MaxParallel = VTConfigHolder.steamMachines.maxLargeAdvSteamOvenParallel;
+    private boolean lastMufflerState = false;
 
     public VTLargeAdvancedBronzeSteamOven(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId, RecipeMaps.FURNACE_RECIPES, CONVERSION_RATE);
@@ -136,12 +137,12 @@ public class VTLargeAdvancedBronzeSteamOven extends RecipeMapSteamMultiblockCont
     @Override
     protected void updateFormedValid() {
         super.updateFormedValid();
-        if (!getWorld().isRemote) {
-            boolean working = this.isActive();
+        if (getWorld() == null || getWorld().isRemote) return;
+        boolean working = this.isActive();
+        if (working != lastMufflerState) {
+            lastMufflerState = working;
             for (IMufflerHatch hatch : getAbilities(MultiblockAbility.MUFFLER_HATCH)) {
-                if (hatch instanceof VTBronzeMuffler muffler) {
-                    muffler.setActive(working);
-                }
+                if (hatch instanceof VTBronzeMuffler muffler) muffler.setActive(working);
             }
         }
     }
