@@ -58,6 +58,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     private IMultipleTankHandler outputFluidInventory;
     private IEnergyContainer energyContainer;
 
+
+
     public VTVoidDustCollector(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId);
         this.handler = new VoidCollectorHandler(this);
@@ -78,9 +80,10 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         VoidCollectorStructure.orientFilters(getPos(), getFrontFacing(),
                 getAbilities(MTEVoidFilterBlock.VOID_FILTER_ABILITY));
 
-        handler.onStructureFormed();
+        handler.onStructureFormed(energyContainer, inputFluidInventory, outputFluidInventory);
         syncStatusIfNeeded(true);
     }
+
 
     @Override
     public void invalidateStructure() {
@@ -89,16 +92,17 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         this.inputFluidInventory = null;
         this.outputFluidInventory = null;
         handler.onStructureInvalidated();
+        syncStatusIfNeeded(true);
     }
 
     @Override
     protected void updateFormedValid() {
         if (getWorld() == null || getWorld().isRemote) return;
-
+/*
         if (getOffsetTimer() % 20 == 0) {
             this.energyContainer = new EnergyContainerList(getAbilities(MultiblockAbility.INPUT_ENERGY));
         }
-
+*/
         handler.updateTick(energyContainer, inputFluidInventory, outputFluidInventory);
         syncStatusIfNeeded(false);
     }
@@ -149,12 +153,11 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
                 : "gtvoidtech.gui.void_collector.filter_missing")
                 .setStyle(new Style().setColor(handler.areFiltersValid() ? TextFormatting.GREEN : TextFormatting.RED)));
 
-        if (!handler.hasInputGel(inputFluidInventory)) {
+        if (!handler.hasGel()) {
             textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.no_gel")
                     .setStyle(new Style().setColor(TextFormatting.YELLOW)));
         }
-
-        if (!handler.canFitOutput(outputFluidInventory)) {
+        if (!handler.canOutput()) {
             textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.buffer_full")
                     .setStyle(new Style().setColor(TextFormatting.YELLOW)));
         }
@@ -163,15 +166,17 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     @Override
     protected void addWarningText(List<ITextComponent> textList) {
         super.addWarningText(textList);
-        if (!handler.hasEnoughEnergy(energyContainer)) {
+        if (!isStructureFormed()) return;
+
+        if (!handler.hasEnergy()) {
             textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.no_energy")
                     .setStyle(new Style().setColor(TextFormatting.YELLOW)));
         }
-        if (!handler.hasInputGel(inputFluidInventory)) {
+        if (!handler.hasGel()) {
             textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.no_gel")
                     .setStyle(new Style().setColor(TextFormatting.YELLOW)));
         }
-        if (!handler.canFitOutput(outputFluidInventory)) {
+        if (!handler.canOutput()) {
             textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.buffer_full")
                     .setStyle(new Style().setColor(TextFormatting.YELLOW)));
         }
@@ -249,6 +254,7 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
         return VTTextures.VOID_DUST_COLLECTOR_CASING;
     }
+
     @SideOnly(Side.CLIENT)
     @Override
     public void renderMetaTileEntity(CCRenderState renderState, Matrix4 translation, IVertexOperation[] pipeline) {
@@ -256,12 +262,14 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         this.getFrontOverlay().renderOrientedState(renderState, translation, pipeline,
                 getFrontFacing(), isActive(), handler.isWorkingEnabled());
     }
+
     @SideOnly(Side.CLIENT)
     @NotNull
     @Override
     protected ICubeRenderer getFrontOverlay() {
         return VTTextures.VOID_DUST_COLLECTOR_OVERLAY;
     }
+
     @Override
     public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);

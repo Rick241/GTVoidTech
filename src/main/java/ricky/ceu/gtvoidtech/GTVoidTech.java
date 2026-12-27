@@ -16,6 +16,9 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import gregtech.GTInternalTags;
 import gregtech.common.ConfigHolder;
 
@@ -33,6 +36,8 @@ public class GTVoidTech {
     public static final String MODID = Tags.MODID;
     public static final String NAME = Tags.MODNAME;
     public static final String VERSION = Tags.VERSION;
+
+    private static final Logger LOG = LogManager.getLogger(GTVoidTech.MODID);
 
     @SidedProxy(modId = MODID,
                 clientSide = "ricky.ceu.gtvoidtech.client.ClientProxy",
@@ -64,7 +69,7 @@ public class GTVoidTech {
     }
 
     @EventHandler
-    public void postInit(FMLPostInitializationEvent event) throws IOException {
+    public void postInit(FMLPostInitializationEvent event) {
         proxy.postInit();
     }
 
@@ -72,16 +77,27 @@ public class GTVoidTech {
     public static GTVoidTech instance;
 
     private static void enableHighTierContentInConfig() {
-        File configDir = Loader.instance().getConfigDir();
-        Path gtConfig = new File(configDir, "gregtech/gregtech.cfg").toPath();
-        if (Files.exists(gtConfig)) {
-            try {
-                String content = new String(Files.readAllBytes(gtConfig), StandardCharsets.UTF_8);
-                if (content.contains("B:highTierContent=false")) {
-                    content = content.replace("B:highTierContent=false", "B:highTierContent=true");
-                    Files.write(gtConfig, content.getBytes(StandardCharsets.UTF_8));
-                }
-            } catch (IOException ignored) {}
+        // Опционально: гейт через свой конфиг, чтобы не трогать чужой файл без спроса
+        // if (!VTConfigHolder.patchGregTechConfig) return;
+
+        Path gtConfig = new File(Loader.instance().getConfigDir(), "gregtech/gregtech.cfg").toPath();
+        if (!Files.exists(gtConfig)) {
+            // GT ещё не создал конфиг — править нечего, полагаемся на in-memory флаг
+            return;
+        }
+
+        try {
+            String content = new String(Files.readAllBytes(gtConfig), StandardCharsets.UTF_8);
+            // Толерантно к пробелам, только эта строка, остальное (комментарии) не трогаем
+            String updated = content.replaceAll(
+                    "(?m)^(\\s*B:highTierContent\\s*=\\s*)false(\\s*)$", "$1true$2");
+
+            if (!updated.equals(content)) {
+                Files.write(gtConfig, updated.getBytes(StandardCharsets.UTF_8));
+                LOG.info("[GTVoidTech] Enabled gregtech highTierContent (required for UHV+).");
+            }
+        } catch (IOException e) {
+            LOG.error("[GTVoidTech] Could not patch gregtech.cfg; UHV+ content may be disabled.", e);
         }
     }
 }

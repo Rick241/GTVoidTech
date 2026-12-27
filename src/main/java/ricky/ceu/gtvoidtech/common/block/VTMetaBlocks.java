@@ -30,6 +30,7 @@ public class VTMetaBlocks {
     public static VTBlockLargeMultiblockCasing LARGE_MULTIBLOCK_CASING;
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
     public static VTActiveBlockCasing ACTIVE_BLOCK_CASING;
+    public static VTBlockLargeMultiblockCasing VDA_CASING;
 
     // Qubit pipes
     public static BlockQubitPipe QUBIT_PIPE_BASIC;
@@ -54,6 +55,8 @@ public class VTMetaBlocks {
     public static VTBlockLargeMultiblockCasing SPECTROMETER_CASING;
     public static VTBlockLargeMultiblockCasing MAGNETIC_SECTOR_CASING;
     public static BlockBlackHole BLACK_HOLE_BLOCK;
+
+    public static VTMetaBlocks HYPER_PLASMA_CASING;
 
     public static VTBlockWireCoil VT_WIRE_COIL;
     // Блок Абразивной пыли
@@ -140,6 +143,10 @@ public class VTMetaBlocks {
 
         VT_WIRE_COIL = new VTBlockWireCoil();
         VT_WIRE_COIL.setRegistryName("vt_wire_coil");
+
+        VDA_CASING = new VTBlockLargeMultiblockCasing();
+        VDA_CASING.setRegistryName("vda_casing");
+        VDA_CASING.setCreativeTab(GTApi.TAB_VT);
 
         BLACK_HOLE_BLOCK = new BlockBlackHole();
 

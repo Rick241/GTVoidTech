@@ -5,6 +5,8 @@ import static ricky.ceu.gtvoidtech.common.item.VTMetaItems.*;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ResourceLocation;
 
+import gregtech.api.GTValues;
+import gregtech.api.items.metaitem.ElectricStats;
 import gregtech.api.items.metaitem.MetaItem;
 import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.api.unification.ore.OrePrefix;
@@ -14,6 +16,7 @@ import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.util.CircuitImprintHelper;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechUtil;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
+import ricky.ceu.gtvoidtech.common.item.behaviors.AntimatterCellBehavior;
 import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 
 public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
@@ -45,6 +48,16 @@ public class VTMetaItem extends MetaItem<VTMetaItem.VTMetaValueItem> {
     @Override
     public void registerSubItems() {
         VOID_CORE = addItem(id++, "void_core");
+        ANTIMATTER_CONTAINMENT_CELL = addItem(id++, "antimatter_containment_cell")
+                .setMaxStackSize(1)
+                .addComponents(
+                        ElectricStats.createRechargeableBattery(
+                                AntimatterCellBehavior.MAX_CHARGE_EU,
+                                GTValues.UHV),
+                        new AntimatterCellBehavior());
+        this.addPropertyOverride(new ResourceLocation("gtvoidtech", "filled"),
+                (stack, worldIn, entityIn) -> AntimatterCellBehavior.getAntimatterAmount(stack) > 0 ? 1.0F : 0.0F);
+
         MACERATED_BEDROCK_DEBRIS = addItem(id++, "macerated_bedrock_debris")
                 .addComponents(new VoidHazardBehavior(3.0F, 20));
         BEDROCK_DEBRIS = addItem(id++, "bedrock_debris")

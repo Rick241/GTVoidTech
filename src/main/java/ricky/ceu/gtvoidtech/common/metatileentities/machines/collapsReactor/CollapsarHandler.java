@@ -11,7 +11,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -64,15 +63,41 @@ public class CollapsarHandler {
 
     // ---------------- Геттеры ----------------
 
-    public long getShieldEnergyStored() { return shieldEnergyStored; }
-    public boolean isShieldFullyCharged() { return shieldFullyCharged; }
-    public double getMassPercent() { return massPercent; }
-    public double getCriticalOverload() { return criticalOverload; }
-    public double getShieldLoadPercent() { return shieldLoadPercent; }
-    public boolean isBlackHoleSpawned() { return blackHoleSpawned; }
-    public boolean isShieldActive() { return shieldActive; }
-    public boolean isBeamsActive() { return beamsActive; }
-    public long getCurrentShieldDrain() { return currentShieldDrain; }
+    public long getShieldEnergyStored() {
+        return shieldEnergyStored;
+    }
+
+    public boolean isShieldFullyCharged() {
+        return shieldFullyCharged;
+    }
+
+    public double getMassPercent() {
+        return massPercent;
+    }
+
+    public double getCriticalOverload() {
+        return criticalOverload;
+    }
+
+    public double getShieldLoadPercent() {
+        return shieldLoadPercent;
+    }
+
+    public boolean isBlackHoleSpawned() {
+        return blackHoleSpawned;
+    }
+
+    public boolean isShieldActive() {
+        return shieldActive;
+    }
+
+    public boolean isBeamsActive() {
+        return beamsActive;
+    }
+
+    public long getCurrentShieldDrain() {
+        return currentShieldDrain;
+    }
 
     public BlockPos getCenterPos() {
         return controller.getPos().offset(controller.getFrontFacing().getOpposite(), RADIUS);
@@ -254,6 +279,7 @@ public class CollapsarHandler {
             blackHoleSpawned = false;
         }
     }
+
     private void triggerThermonuclearAnnihilation() {
         World world = controller.getWorld();
         if (world == null) return;
@@ -273,8 +299,10 @@ public class CollapsarHandler {
                 VTNetworkHandler.NETWORK.sendTo(new PacketCollapsarFlash(), (EntityPlayerMP) player);
             }
         }
-        world.spawnEntity(new EntityCollapsarBlast(world, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5));
+        world.spawnEntity(
+                new EntityCollapsarBlast(world, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5));
     }
+
     private void applySingularityGravity(World world, BlockPos center) {
         double massFactor = Math.max(1.0, massPercent / 100.0);
         double maxR = Math.min(RADIUS * 1.5, 8.0 + massFactor * 1.6);
@@ -303,6 +331,7 @@ public class CollapsarHandler {
             }
         }
     }
+
     public void syncCenterEntity() {
         World world = controller.getWorld();
         if (world == null || world.isRemote) return;
@@ -314,20 +343,20 @@ public class CollapsarHandler {
         TileEntity te = world.getTileEntity(centerPos);
         if (te instanceof TileEntityBlackHole) {
             TileEntityBlackHole blackHole = (TileEntityBlackHole) te;
-            float scale = blackHoleSpawned ? (0.45F + (float) Math.max(0.0, (massPercent - 100.0) / 400.0) * 1.65F) : 0.0F;
+            float scale = blackHoleSpawned ? (0.45F + (float) Math.max(0.0, (massPercent - 100.0) / 400.0) * 1.65F) :
+                    0.0F;
             blackHole.updateReactorState(scale, (float) massPercent, beamsActive, shieldActive, blackHoleSpawned,
                     controller.getFrontFacing());
         }
     }
+
     // ---------------- Синхронизация с клиентом и NBT ----------------
     public boolean needsSync() {
-        return lastSyncedEnergy != shieldEnergyStored
-                || Math.abs(lastSyncedMass - massPercent) >= 0.01
-                || Math.abs(lastSyncedOverload - criticalOverload) >= 0.1
-                || lastSyncedShield != shieldActive
-                || lastSyncedBeams != beamsActive
-                || lastSyncedCharged != shieldFullyCharged;
+        return lastSyncedEnergy != shieldEnergyStored || Math.abs(lastSyncedMass - massPercent) >= 0.01 ||
+                Math.abs(lastSyncedOverload - criticalOverload) >= 0.1 || lastSyncedShield != shieldActive ||
+                lastSyncedBeams != beamsActive || lastSyncedCharged != shieldFullyCharged;
     }
+
     public void markSynced() {
         lastSyncedEnergy = shieldEnergyStored;
         lastSyncedMass = massPercent;
@@ -336,6 +365,7 @@ public class CollapsarHandler {
         lastSyncedBeams = beamsActive;
         lastSyncedCharged = shieldFullyCharged;
     }
+
     public void writeSyncData(PacketBuffer buf) {
         buf.writeLong(shieldEnergyStored);
         buf.writeBoolean(shieldFullyCharged);
@@ -347,6 +377,7 @@ public class CollapsarHandler {
         buf.writeBoolean(beamsActive);
         buf.writeLong(currentShieldDrain);
     }
+
     public void readSyncData(PacketBuffer buf) {
         this.shieldEnergyStored = buf.readLong();
         this.shieldFullyCharged = buf.readBoolean();
@@ -358,6 +389,7 @@ public class CollapsarHandler {
         this.beamsActive = buf.readBoolean();
         this.currentShieldDrain = buf.readLong();
     }
+
     public void writeToNBT(NBTTagCompound data) {
         if (blackHolePos != null) {
             data.setLong("BlackHolePos", blackHolePos.toLong());
@@ -370,6 +402,7 @@ public class CollapsarHandler {
         data.setBoolean("ShieldActive", shieldActive);
         data.setBoolean("BeamsActive", beamsActive);
     }
+
     public void readFromNBT(NBTTagCompound data) {
         if (data.hasKey("BlackHolePos")) {
             this.blackHolePos = BlockPos.fromLong(data.getLong("BlackHolePos"));

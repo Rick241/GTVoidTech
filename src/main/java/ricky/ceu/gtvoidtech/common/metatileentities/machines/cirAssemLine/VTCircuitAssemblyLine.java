@@ -38,6 +38,7 @@ import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 public class VTCircuitAssemblyLine extends RecipeMapMultiblockController {
 
     private final ItemStackHandler imprintSlot = new ItemStackHandler(1) {
+
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
             return VTMetaItems.CIRCUIT_IMPRINT.isItemEqual(stack) &&
@@ -104,7 +105,7 @@ public class VTCircuitAssemblyLine extends RecipeMapMultiblockController {
             if (!imprinted.isEmpty()) {
                 textList.add(new TextComponentTranslation("gtvoidtech.machine.circuit_assembly_line.target",
                         imprinted.getDisplayName())
-                        .setStyle(new Style().setColor(TextFormatting.AQUA)));
+                                .setStyle(new Style().setColor(TextFormatting.AQUA)));
             } else {
                 textList.add(new TextComponentTranslation("gtvoidtech.machine.circuit_assembly_line.no_imprint")
                         .setStyle(new Style().setColor(TextFormatting.RED)));

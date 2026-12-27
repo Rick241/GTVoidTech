@@ -6,6 +6,8 @@ public class VTMetaItems {
 
     public static VTMetaItem VT_META_ITEM;
 
+    public static MetaItem<?>.MetaValueItem ANTIMATTER_CONTAINMENT_CELL;
+
     public static MetaItem<?>.MetaValueItem CIRCUIT_SLICE;
     public static MetaItem<?>.MetaValueItem CIRCUIT_IMPRINT;
 

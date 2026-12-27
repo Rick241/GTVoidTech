@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "gtvoidtech:items/metaitems/antimatter_containment_cell",
+    "layer1": "gtvoidtech:items/metaitems/antimatter_containment_cell_overlay"
+  }
+}

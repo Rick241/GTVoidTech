@@ -2,7 +2,6 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines.bedrockcrusher;
 
 import java.util.List;
 
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -96,8 +95,7 @@ public class VTBedrockCrusher extends VTMultiblockController {
 
     @Nullable
     private IVoidRiftScanner getScanner() {
-        List<MTEVoidRiftScanner> scanners =
-                getAbilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY);
+        List<MTEVoidRiftScanner> scanners = getAbilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY);
         return scanners.isEmpty() ? null : scanners.get(0);
     }
 
@@ -133,14 +131,12 @@ public class VTBedrockCrusher extends VTMultiblockController {
             refreshFromScanner();
         }
 
-        boolean stop = state.getBedrockLayers() == 0
-                || state.isVoidBreachOpen()
-                || state.getDestroyedCount() >= MAX_DEPTH;
+        boolean stop = state.getBedrockLayers() == 0 || state.isVoidBreachOpen() ||
+                state.getDestroyedCount() >= MAX_DEPTH;
 
         if (stop) {
             boolean changed = false;
-            if (state.getDestroyedCount() != 0
-                    && (state.getBedrockLayers() == 0 || state.isVoidBreachOpen())) {
+            if (state.getDestroyedCount() != 0 && (state.getBedrockLayers() == 0 || state.isVoidBreachOpen())) {
                 state.setDestroyedCount(0);
                 changed = true;
             }
@@ -246,10 +242,14 @@ public class VTBedrockCrusher extends VTMultiblockController {
     }
 
     @Override
-    public boolean isParallel() { return false; }
+    public boolean isParallel() {
+        return false;
+    }
 
     @Override
-    public boolean isTiered() { return true; }
+    public boolean isTiered() {
+        return true;
+    }
 
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart part) {

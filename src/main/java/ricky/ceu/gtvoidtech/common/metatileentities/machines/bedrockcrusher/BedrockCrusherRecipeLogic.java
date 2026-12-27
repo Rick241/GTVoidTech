@@ -1,9 +1,10 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.bedrockcrusher;
 
-import gregicality.multiblocks.api.capability.impl.GCYMMultiblockRecipeLogic;
+import javax.annotation.Nonnull;
+
 import gregtech.api.recipes.recipeproperties.IRecipePropertyStorage;
 
-import javax.annotation.Nonnull;
+import gregicality.multiblocks.api.capability.impl.GCYMMultiblockRecipeLogic;
 
 public class BedrockCrusherRecipeLogic extends GCYMMultiblockRecipeLogic {
 
@@ -15,8 +16,13 @@ public class BedrockCrusherRecipeLogic extends GCYMMultiblockRecipeLogic {
         this.controller = controller;
     }
 
-    public void setMotorTier(int motorTier) { this.motorTier = motorTier; }
-    public int getMotorTier() { return motorTier; }
+    public void setMotorTier(int motorTier) {
+        this.motorTier = motorTier;
+    }
+
+    public int getMotorTier() {
+        return motorTier;
+    }
 
     @Override
     protected void modifyOverclockPre(@Nonnull int[] values, @Nonnull IRecipePropertyStorage storage) {

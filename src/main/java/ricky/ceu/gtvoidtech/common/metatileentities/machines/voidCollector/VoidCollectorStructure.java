@@ -13,7 +13,6 @@ import net.minecraft.util.math.BlockPos;
 
 import org.jetbrains.annotations.NotNull;
 
-import gregtech.api.GTValues;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
@@ -69,7 +68,8 @@ public final class VoidCollectorStructure {
                 .build();
     }
 
-    public static void orientFilters(BlockPos controllerPos, EnumFacing controllerFront, List<MTEVoidFilterBlock> filters) {
+    public static void orientFilters(BlockPos controllerPos, EnumFacing controllerFront,
+                                     List<MTEVoidFilterBlock> filters) {
         for (MTEVoidFilterBlock filter : filters) {
             EnumFacing outward = getOutwardFacing(controllerPos, filter.getPos(), controllerFront);
             if (filter.getFrontFacing() != outward) {
@@ -107,12 +107,10 @@ public final class VoidCollectorStructure {
     public static List<MultiblockShapeInfo> buildMatchingShapes() {
         ArrayList<MultiblockShapeInfo> shapes = new ArrayList<>();
 
-        IBlockState triniumFrame = MetaBlocks.FRAMES.get(Materials.Trinium) != null
-                ? MetaBlocks.FRAMES.get(Materials.Trinium).getBlock(Materials.Trinium)
-                : Blocks.AIR.getDefaultState();
-        IBlockState tritaniumFrame = MetaBlocks.FRAMES.get(Materials.Tritanium) != null
-                ? MetaBlocks.FRAMES.get(Materials.Tritanium).getBlock(Materials.Tritanium)
-                : Blocks.AIR.getDefaultState();
+        IBlockState triniumFrame = MetaBlocks.FRAMES.get(Materials.Trinium) != null ?
+                MetaBlocks.FRAMES.get(Materials.Trinium).getBlock(Materials.Trinium) : Blocks.AIR.getDefaultState();
+        IBlockState tritaniumFrame = MetaBlocks.FRAMES.get(Materials.Tritanium) != null ?
+                MetaBlocks.FRAMES.get(Materials.Tritanium).getBlock(Materials.Tritanium) : Blocks.AIR.getDefaultState();
 
         shapes.add(MultiblockShapeInfo.builder()
                 .aisle("FNNNNNNNNF", "FNCCCNGGGF", "FNCCCNGGGF", "FNVVVNGGGF", "FNNNNNNNNF", "N  N N N N")

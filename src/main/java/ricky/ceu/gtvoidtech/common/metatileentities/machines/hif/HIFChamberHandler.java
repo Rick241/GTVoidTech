@@ -62,15 +62,41 @@ public class HIFChamberHandler {
 
     // ---------------- Геттеры и сеттеры ----------------
 
-    public int getCasingTier() { return casingTier; }
-    public int getCoilTemperature() { return coilTemperature; }
-    public int getTargetPressure() { return targetPressure; }
-    public int getCurrentPressure() { return currentPressure; }
-    public int getTargetTemperature() { return targetTemperature; }
-    public int getCurrentTemperature() { return currentTemperature; }
-    public int getPurity() { return purity; }
-    public boolean isPressurizingMode() { return pressurizingMode; }
-    public HIFGasProfile getActiveGas() { return activeGas; }
+    public int getCasingTier() {
+        return casingTier;
+    }
+
+    public int getCoilTemperature() {
+        return coilTemperature;
+    }
+
+    public int getTargetPressure() {
+        return targetPressure;
+    }
+
+    public int getCurrentPressure() {
+        return currentPressure;
+    }
+
+    public int getTargetTemperature() {
+        return targetTemperature;
+    }
+
+    public int getCurrentTemperature() {
+        return currentTemperature;
+    }
+
+    public int getPurity() {
+        return purity;
+    }
+
+    public boolean isPressurizingMode() {
+        return pressurizingMode;
+    }
+
+    public HIFGasProfile getActiveGas() {
+        return activeGas;
+    }
 
     public void setTargetPressure(int targetPressure) {
         this.targetPressure = Math.max(5, Math.min(getMaxPressure(), targetPressure));
@@ -78,7 +104,8 @@ public class HIFChamberHandler {
     }
 
     public void setTargetTemperature(int targetTemperature) {
-        this.targetTemperature = Math.max(AMBIENT_TEMP, Math.min(Math.max(AMBIENT_TEMP, coilTemperature), targetTemperature));
+        this.targetTemperature = Math.max(AMBIENT_TEMP,
+                Math.min(Math.max(AMBIENT_TEMP, coilTemperature), targetTemperature));
         controller.markDirty();
     }
 
@@ -226,9 +253,8 @@ public class HIFChamberHandler {
             return;
         }
 
-        HIFGasProfile gasToDrain = (argonBuffer > 0 && activeGas != HIFGasProfile.NONE)
-                ? activeGas
-                : HIFGasProfile.detectFromTanks(controller.getInputFluidInventory());
+        HIFGasProfile gasToDrain = (argonBuffer > 0 && activeGas != HIFGasProfile.NONE) ? activeGas :
+                HIFGasProfile.detectFromTanks(controller.getInputFluidInventory());
 
         if (gasToDrain == HIFGasProfile.NONE || !controller.consumeChamberEnergy(ENERGY_PER_PRESSURIZE)) {
             pressurizingMode = false;
@@ -259,6 +285,7 @@ public class HIFChamberHandler {
             wasFullyDumped = false;
         }
     }
+
     private void dumpBufferToOutput() {
         if (argonBuffer <= 0) {
             if (currentPressure > 5) {
@@ -288,6 +315,7 @@ public class HIFChamberHandler {
             controller.markDirty();
         }
     }
+
     private boolean drainWorkingGas(int amount, HIFGasProfile profile) {
         IMultipleTankHandler inputs = controller.getInputFluidInventory();
         if (inputs == null) return false;
@@ -296,20 +324,21 @@ public class HIFChamberHandler {
         FluidStack drained = inputs.drain(targetFluid, true);
         return drained != null && drained.amount >= amount;
     }
+
     private int fillGasToOutput(int amount) {
         IMultipleTankHandler outputs = controller.getOutputFluidInventory();
         if (outputs == null || activeGas == HIFGasProfile.NONE) return 0;
         FluidStack outputGas = activeGas.getFluid(amount);
         return outputGas != null ? outputs.fill(outputGas, true) : 0;
     }
+
     // ---------------- NBT и синхронизация ----------------
     public boolean needsSync() {
-        return lastSyncedPressure != currentPressure
-                || lastSyncedTemp != currentTemperature
-                || lastSyncedPurity != purity
-                || lastSyncedMode != pressurizingMode
-                || !Objects.equals(lastSyncedGas, activeGas);
+        return lastSyncedPressure != currentPressure || lastSyncedTemp != currentTemperature ||
+                lastSyncedPurity != purity || lastSyncedMode != pressurizingMode ||
+                !Objects.equals(lastSyncedGas, activeGas);
     }
+
     public void markSynced() {
         lastSyncedPressure = currentPressure;
         lastSyncedTemp = currentTemperature;
@@ -317,6 +346,7 @@ public class HIFChamberHandler {
         lastSyncedMode = pressurizingMode;
         lastSyncedGas = activeGas;
     }
+
     public void writeSyncData(PacketBuffer buf) {
         buf.writeVarInt(casingTier);
         buf.writeVarInt(coilTemperature);
@@ -329,6 +359,7 @@ public class HIFChamberHandler {
         buf.writeBoolean(pressurizingMode);
         buf.writeByte(activeGas.ordinal());
     }
+
     public void readSyncData(PacketBuffer buf) {
         this.casingTier = buf.readVarInt();
         this.coilTemperature = buf.readVarInt();
@@ -343,6 +374,7 @@ public class HIFChamberHandler {
         HIFGasProfile[] values = HIFGasProfile.values();
         this.activeGas = (ordinal >= 0 && ordinal < values.length) ? values[ordinal] : HIFGasProfile.NONE;
     }
+
     public void writeToNBT(NBTTagCompound data) {
         data.setInteger("TargetPressure", targetPressure);
         data.setInteger("CurrentPressure", currentPressure);
@@ -355,6 +387,7 @@ public class HIFChamberHandler {
         data.setBoolean("WasFullyDumped", wasFullyDumped);
         data.setBoolean("PurityGranted", purityGrantedThisCycle);
     }
+
     public void readFromNBT(NBTTagCompound data) {
         if (data.hasKey("TargetPressure")) targetPressure = data.getInteger("TargetPressure");
         if (data.hasKey("CurrentPressure")) currentPressure = data.getInteger("CurrentPressure");

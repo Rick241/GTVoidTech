@@ -33,7 +33,6 @@ import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
 import gregtech.api.pattern.BlockPattern;
-import gregtech.api.pattern.MultiblockShapeInfo;
 import gregtech.api.pattern.PatternMatchContext;
 import gregtech.api.recipes.Recipe;
 import gregtech.client.renderer.ICubeRenderer;
@@ -84,9 +83,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         int tier = context.getOrDefault(GTVoidTechTraceabilityPredicate.HIF_CASING_TIER_KEY, 0);
         Object coilType = context.get("CoilType");
         boolean isGraphite = (coilType == VTBlockWireCoil.CoilType.GRAPHITE_COIL);
-        int coilTemp = (coilType instanceof IHeatingCoilBlockStats)
-                ? ((IHeatingCoilBlockStats) coilType).getCoilTemperature()
-                : HIFChamberHandler.GRAPHITE_COIL_TEMP;
+        int coilTemp = (coilType instanceof IHeatingCoilBlockStats) ?
+                ((IHeatingCoilBlockStats) coilType).getCoilTemperature() : HIFChamberHandler.GRAPHITE_COIL_TEMP;
 
         chamber.onStructureFormed(tier, coilTemp, isGraphite);
 
@@ -143,19 +141,20 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
 
     @Override
     public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
-        int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance())
-                ? recipe.getProperty(HIF_QualityProperty.getInstance(), 80)
-                : chamber.getMaxPurity();
+        int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance()) ?
+                recipe.getProperty(HIF_QualityProperty.getInstance(), 80) : chamber.getMaxPurity();
         if (chamber.getPurity() < requiredQuality) return false;
 
         if (recipe.hasProperty(HIF_TemperatureProperty.getInstance())) {
-            int requiredTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(), HIFChamberHandler.AMBIENT_TEMP);
+            int requiredTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(),
+                    HIFChamberHandler.AMBIENT_TEMP);
             if (Math.abs(chamber.getCurrentTemperature() - requiredTemp) > 25) return false;
         }
 
         if (recipe.hasProperty(HIF_PressureProperty.getInstance())) {
             int reqP = recipe.getProperty(HIF_PressureProperty.getInstance(), 5);
-            boolean allowDev = Boolean.TRUE.equals(recipe.getProperty(HIF_PressureDeviationProperty.getInstance(), false));
+            boolean allowDev = Boolean.TRUE
+                    .equals(recipe.getProperty(HIF_PressureDeviationProperty.getInstance(), false));
             double diffRatio = Math.abs(chamber.getCurrentPressure() - reqP) / (double) Math.max(1, reqP);
             if (!allowDev && diffRatio > 0.02) return false;
             if (allowDev && diffRatio > 0.30) return false;
@@ -192,14 +191,15 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 VTTextures.PRESSURE_MODE,
                 chamber::isPressurizingMode,
                 pressed -> togglePressurizingMode())
-                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
+                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
 
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.pressure", 8, 113, width - 16, 18,
                 5.0f, (float) Math.max(5, chamber.getMaxPressure()), (float) chamber.getTargetPressure(),
                 val -> chamber.setTargetPressure(Math.round(val))));
 
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.temp", 8, 134, width - 16, 18,
-                (float) HIFChamberHandler.AMBIENT_TEMP, (float) Math.max(HIFChamberHandler.AMBIENT_TEMP, chamber.getCoilTemperature()),
+                (float) HIFChamberHandler.AMBIENT_TEMP,
+                (float) Math.max(HIFChamberHandler.AMBIENT_TEMP, chamber.getCoilTemperature()),
                 (float) chamber.getTargetTemperature(),
                 val -> chamber.setTargetTemperature(Math.round(val))));
 
@@ -222,12 +222,14 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 TextFormatting.GOLD + String.valueOf(chamber.getTargetTemperature()),
                 TextFormatting.DARK_GRAY + String.valueOf(chamber.getCoilTemperature())));
         int maxP = chamber.getMaxPurity();
-        TextFormatting pColor = (maxP > 0 && chamber.getPurity() >= maxP) ? TextFormatting.GREEN : TextFormatting.YELLOW;
+        TextFormatting pColor = (maxP > 0 && chamber.getPurity() >= maxP) ? TextFormatting.GREEN :
+                TextFormatting.YELLOW;
         textList.add(new TextComponentTranslation("gtvoidtech.gui.hif.status.purity_gas",
                 pColor + String.valueOf(chamber.getPurity()),
                 pColor + String.valueOf(maxP),
                 TextFormatting.AQUA + chamber.getActiveGas().displayName));
     }
+
     // ---------------- Синхронизация и NBT ----------------
     private void syncChamberIfNeeded(boolean force) {
         if (getWorld() == null || getWorld().isRemote) return;
@@ -235,6 +237,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         writeCustomData(SYNC_CHAMBER_DATA, chamber::writeSyncData);
         chamber.markSynced();
     }
+
     @Override
     public void receiveCustomData(int dataId, PacketBuffer buf) {
         super.receiveCustomData(dataId, buf);
@@ -247,53 +250,67 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
             chamber.readSyncData(buf);
         }
     }
+
     @Override
     public void writeInitialSyncData(PacketBuffer buf) {
         super.writeInitialSyncData(buf);
         chamber.writeSyncData(buf);
     }
+
     @Override
     public void receiveInitialSyncData(PacketBuffer buf) {
         super.receiveInitialSyncData(buf);
         chamber.readSyncData(buf);
         if (getWorld() != null) scheduleRenderUpdate();
     }
+
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound data) {
         super.writeToNBT(data);
         chamber.writeToNBT(data);
         return data;
     }
+
     @Override
     public void readFromNBT(NBTTagCompound data) {
         super.readFromNBT(data);
         chamber.readFromNBT(data);
     }
+
     // ---------------- Рендер, структура и тултипы ----------------
     @Override
     protected @NotNull BlockPattern createStructurePattern() {
         return HIFStructure.create(this, selfPredicate());
     }
+
     @Override
     public List getMatchingShapes() {
         return HIFStructure.buildMatchingShapes();
     }
+
     @SideOnly(Side.CLIENT)
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
         switch (chamber.getCasingTier()) {
-            case 1: return VTTextures.HIF_CASING_2;
-            case 2: return VTTextures.HIF_CASING_3;
-            case 3: return VTTextures.HIF_CASING_4;
-            case 4: return VTTextures.HIF_CASING_5;
-            default: return VTTextures.HIF_CASING_1;
+            case 1:
+                return VTTextures.HIF_CASING_2;
+            case 2:
+                return VTTextures.HIF_CASING_3;
+            case 3:
+                return VTTextures.HIF_CASING_4;
+            case 4:
+                return VTTextures.HIF_CASING_5;
+            default:
+                return VTTextures.HIF_CASING_1;
         }
     }
+
     @SideOnly(Side.CLIENT)
     @Override
     protected @NotNull OrientedOverlayRenderer getFrontOverlay() {
         return Textures.ELECTRIC_FURNACE_OVERLAY;
     }
+
     @Override
     public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);

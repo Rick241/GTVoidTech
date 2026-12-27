@@ -103,6 +103,10 @@ public class VTMaterials {
 
     public static Material Baryonic_Bedrock_Alloy;
 
+    // === Annihilation Reactor Slag Materials ===
+    public static Material SpentLeadBlanket;
+    public static Material TritiatedLithiumSlag;
+
     public static void init() {
         MetaItems.addOrePrefix(VTOrePrefix.vt_nanites);
 

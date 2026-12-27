@@ -523,6 +523,7 @@ gtvoidtech.machine.bio_reactor.tooltip.1=Стерильный биореакто
 gtvoidtech.machine.bio_reactor.tooltip.2=Требует стерильную чистую комнату для высокоуровневых биорецептов.
 tile.multiblock_casing.biologically_sterile_casing.name=Биологически стерильная обшивка
 tile.multiblock_casing.bio_reactor_casing.name=Обшивка биореактора
+tile.multiblock_casing.vda_casing.name=VDA Обшивка
 
 tile.vt_glass_casing.osmiridium_reinforced_glass.name=Осмиридиевое укреплённое стело
 
@@ -672,3 +673,37 @@ gtvoidtech.gui.hif.status.temp=Температура: %sK / %sK (Катушка
 gtvoidtech.gui.hif.status.purity_gas=Чистота: %s/%s%% | Газ: %s
 
 gtvoidtech.gui.void_collector.progress=Прогресс: %s%% (%s / 60 сек)
+
+metaitem.antimatter_containment_cell.name=Капсула сдерживания антиматерии
+gtvoidtech.item.antimatter_cell.stored=Антиматерия: %s / %s mB
+gtvoidtech.item.antimatter_cell.drain=Расход поля удержания: %s EU/t
+gtvoidtech.item.antimatter_cell.empty=Пустая (Поле удержания отключено)
+gtvoidtech.item.antimatter_cell.warning=ВНИМАНИЕ: Разряд капсулы с антиматерией вызовет аннигиляцию!
+
+gtvoidtech.material.spent_lead_blanket=Отработанный свинцовый шлак бланкета
+gtvoidtech.material.tritiated_lithium_slag=Тритированный литиевый шлак бланкета
+gtvoidtech.machine.antimatter_hatch.name=Капсульный порт антиматерии
+gtvoidtech.machine.antimatter_hatch.tooltip.1=Удерживает и питает Капсулу сдерживания антиматерии для Реактора аннигиляции.
+gtvoidtech.machine.antimatter_hatch.tooltip.2=ВНИМАНИЕ: Потеря питания реактора разрядит капсулу и приведёт к взрыву!
+
+gtvoidtech.machine.annihilation_reactor.name=Реактор аннигиляции
+gtvoidtech.machine.annihilation_reactor.tooltip.1=Камера 9x9x9 «сфера в кубе», преобразующая антиматерию в сверхгорячую гелиевую плазму.
+gtvoidtech.machine.annihilation_reactor.tooltip.2=Требует капсульный порт антиматерии, магнитные катушки, жидкий гелий и мишень (Pb/Li).
+gtvoidtech.machine.annihilation_reactor.tooltip.3=ВНИМАНИЕ: Потеря магнитного поля или криогеники вызовет гамма-взрыв!
+gtvoidtech.gui.annihilation.power.tooltip=Запуск / Останов реактора
+gtvoidtech.gui.annihilation.vent.tooltip=Аварийный сброс плазмы и давления
+gtvoidtech.gui.annihilation.phase=Статус: %s
+gtvoidtech.gui.annihilation.startup_progress=Вакуум и раскрутка катушек: %s
+gtvoidtech.gui.annihilation.magnetic_field=Магнитное поле: %s (Буфер: %s)
+gtvoidtech.gui.annihilation.blanket_temp=Темп. бланкета: %s / %s
+gtvoidtech.gui.annihilation.pressure_plasma=Давление: %s | Плазма: %s
+gtvoidtech.gui.annihilation.instability=ГАММА-НЕСТАБИЛЬНОСТЬ: %s
+
+tile.vt_large_multiblock_casing.hyper_plasma_casing.name=Сверхтермостойкая плазменная обшивка
+gtvoidtech.machine.rotor_holder.uhv.name=Держатель ротора (UHV)
+gtvoidtech.machine.rotor_holder.uev.name=Держатель ротора (UEV)
+gtvoidtech.machine.rotor_holder.uiv.name=Держатель ротора (UIV)
+gtvoidtech.machine.rotor_holder.uxv.name=Держатель ротора (UXV)
+gtvoidtech.machine.hyper_plasma_turbine.name=Гипер-плазменная турбина
+gtvoidtech.machine.hyper_plasma_turbine.tooltip.1=Сверхмощная плазменная турбина для переработки потоков плазмы из Реактора аннигиляции.
+gtvoidtech.machine.hyper_plasma_turbine.tooltip.2=Базовая мощность: 2 097 152 EU/t (масштабируется до UIV/UXV со старшими держателями ротора).

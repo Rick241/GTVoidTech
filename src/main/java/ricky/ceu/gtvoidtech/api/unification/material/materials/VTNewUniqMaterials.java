@@ -90,5 +90,19 @@ public class VTNewUniqMaterials {
                         .blastStats(VA[UEV], 16000)
                         .vacuumStats(VA[UHV], 4000))
                 .build();
+
+        VTMaterials.SpentLeadBlanket = new Material.Builder(id++, vtid("spent_lead_blanket"))
+                .dust().fluid()
+                .color(0x3B3347).iconSet(MaterialIconSet.DULL)
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Lead, 4, Thorium, 1)
+                .build();
+
+        VTMaterials.TritiatedLithiumSlag = new Material.Builder(id++, vtid("tritiated_lithium_slag"))
+                .dust().fluid()
+                .color(0x8E5A7A).iconSet(MaterialIconSet.FINE)
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Lithium, 4, Tritium, 1)
+                .build();
     }
 }

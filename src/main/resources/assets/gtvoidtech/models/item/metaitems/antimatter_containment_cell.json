@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "gtvoidtech:items/metaitems/antimatter_containment_cell"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "gtvoidtech:filled": 1.0
+      },
+      "model": "gtvoidtech:item/metaitems/antimatter_containment_cell_filled"
+    }
+  ]
+}

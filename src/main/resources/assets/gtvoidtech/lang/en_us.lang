@@ -600,6 +600,7 @@ gtvoidtech.machine.bio_reactor.tooltip.1=Sterile bioreactor for culturing microo
 gtvoidtech.machine.bio_reactor.tooltip.2=Requires a Sterile Cleanroom for advanced bio-electronic recipes.
 tile.multiblock_casing.biologically_sterile_casing.name=Biologically Sterile Casing
 tile.multiblock_casing.bio_reactor_casing.name=Bio Reactor Casing
+tile.multiblock_casing.vda_casing.name=VDA Casing
 
 tile.vt_glass_casing.osmiridium_reinforced_glass.name=Osmiridium Reinforced Glass
 
@@ -759,3 +760,37 @@ gtvoidtech.gui.hif.status.temp=Temperature: %sK / %sK (Coil: %sK)
 gtvoidtech.gui.hif.status.purity_gas=Purity: %s/%s%% | Gas: %s
 
 gtvoidtech.gui.void_collector.progress=Progress: %s%% (%s / 60 sec)
+
+metaitem.antimatter_containment_cell.name=Antimatter Containment Cell
+gtvoidtech.item.antimatter_cell.stored=Antimatter Stored: %s / %s mB
+gtvoidtech.item.antimatter_cell.drain=Containment Field Drain: %s EU/t
+gtvoidtech.item.antimatter_cell.empty=Empty (Containment field idle)
+gtvoidtech.item.antimatter_cell.warning=WARNING: Depletion of charge while filled causes annihilation!
+
+gtvoidtech.material.spent_lead_blanket=Spent Lead Blanket Slag
+gtvoidtech.material.tritiated_lithium_slag=Tritiated Lithium Blanket Slag
+gtvoidtech.machine.antimatter_hatch.name=Antimatter Cell Hatch
+gtvoidtech.machine.antimatter_hatch.tooltip.1=Holds and powers an Antimatter Containment Cell for the Annihilation Reactor.
+gtvoidtech.machine.antimatter_hatch.tooltip.2=WARNING: Loss of reactor power will drain the cell and trigger an explosion!
+
+gtvoidtech.machine.annihilation_reactor.name=Annihilation Reactor
+gtvoidtech.machine.annihilation_reactor.tooltip.1=9x9x9 sphere-in-cube chamber converting Antimatter into superheated Helium Plasma.
+gtvoidtech.machine.annihilation_reactor.tooltip.2=Requires Antimatter Cell Hatch, Magnetic Coils, Liquid Helium cooling and Pb/Li target.
+gtvoidtech.machine.annihilation_reactor.tooltip.3=WARNING: Loss of magnetic field or cryogenics causes gamma meltdown!
+gtvoidtech.gui.annihilation.power.tooltip=Toggle Reactor Ignition
+gtvoidtech.gui.annihilation.vent.tooltip=Emergency Plasma & Pressure Vent
+gtvoidtech.gui.annihilation.phase=Status: %s
+gtvoidtech.gui.annihilation.startup_progress=Vacuum & Coil Spin-up: %s
+gtvoidtech.gui.annihilation.magnetic_field=Magnetic Field: %s (Buffer: %s)
+gtvoidtech.gui.annihilation.blanket_temp=Blanket Temp: %s / %s
+gtvoidtech.gui.annihilation.pressure_plasma=Pressure: %s | Plasma: %s
+gtvoidtech.gui.annihilation.instability=GAMMA INSTABILITY: %s
+
+tile.vt_large_multiblock_casing.hyper_plasma_casing.name=Hyper-Thermal Plasma Casing
+gtvoidtech.machine.rotor_holder.uhv.name=UHV Rotor Holder
+gtvoidtech.machine.rotor_holder.uev.name=UEV Rotor Holder
+gtvoidtech.machine.rotor_holder.uiv.name=UIV Rotor Holder
+gtvoidtech.machine.rotor_holder.uxv.name=UXV Rotor Holder
+gtvoidtech.machine.hyper_plasma_turbine.name=Hyper Plasma Turbine
+gtvoidtech.machine.hyper_plasma_turbine.tooltip.1=Ultra-high output plasma turbine engineered to handle Annihilation Reactor plasma flows.
+gtvoidtech.machine.hyper_plasma_turbine.tooltip.2=Base Output: 2,097,152 EU/t (scales up to UIV/UXV with high-tier Rotor Holders).

@@ -17,6 +17,10 @@ public final class VTTextures {
     public static VTSimpleOverlayRenderer PRESSURE_HATCH_MP;
     public static VTSimpleOverlayRenderer BIO_REACTOR;
 
+    public static VTSimpleOverlayRenderer HYPER_PLASMA_CASING;
+
+    public static VTSimpleOverlayRenderer VDA_CASING;
+
     public static VTSimpleOverlayRenderer HIF_CASING_1;
     public static VTSimpleOverlayRenderer HIF_CASING_2;
     public static VTSimpleOverlayRenderer HIF_CASING_3;
@@ -41,6 +45,10 @@ public final class VTTextures {
 
     public static void preInit() {
         // Если потребуется дополнительная инициализация, она здесь
+
+        HYPER_PLASMA_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/large_multiblock/hyper_plasma_casing");
+
+        VDA_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/vda_casing");
 
         BEDROCK_CRUSHER_CASING = new VTSimpleOverlayRenderer("gtvoidtech", "casings/large_multiblock/bedrock_crusher");
         BEDROCK_CRUSHER_OVERLAY = new OrientedOverlayRenderer("multiblock/bedrock_crusher");

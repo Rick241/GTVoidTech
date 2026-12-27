@@ -1,34 +1,64 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.bedrockcrusher;
 
+import java.util.Objects;
+
+import javax.annotation.Nullable;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.math.BlockPos;
-
-import javax.annotation.Nullable;
-import java.util.Objects;
 
 public final class BedrockCrusherState {
 
     private int destroyedCount;
     private int bedrockLayers;
     private boolean voidBreachOpen;
-    @Nullable private BlockPos nextBlockPos;
-    @Nullable private BlockPos scannerPos;
+    @Nullable
+    private BlockPos nextBlockPos;
+    @Nullable
+    private BlockPos scannerPos;
 
-    public int getDestroyedCount() { return destroyedCount; }
-    public void setDestroyedCount(int v) { this.destroyedCount = v; }
+    public int getDestroyedCount() {
+        return destroyedCount;
+    }
 
-    public int getBedrockLayers() { return bedrockLayers; }
-    public void setBedrockLayers(int v) { this.bedrockLayers = v; }
+    public void setDestroyedCount(int v) {
+        this.destroyedCount = v;
+    }
 
-    public boolean isVoidBreachOpen() { return voidBreachOpen; }
-    public void setVoidBreachOpen(boolean v) { this.voidBreachOpen = v; }
+    public int getBedrockLayers() {
+        return bedrockLayers;
+    }
 
-    @Nullable public BlockPos getNextBlockPos() { return nextBlockPos; }
-    public void setNextBlockPos(@Nullable BlockPos pos) { this.nextBlockPos = pos; }
+    public void setBedrockLayers(int v) {
+        this.bedrockLayers = v;
+    }
 
-    @Nullable public BlockPos getScannerPos() { return scannerPos; }
-    public void setScannerPos(@Nullable BlockPos pos) { this.scannerPos = pos; }
+    public boolean isVoidBreachOpen() {
+        return voidBreachOpen;
+    }
+
+    public void setVoidBreachOpen(boolean v) {
+        this.voidBreachOpen = v;
+    }
+
+    @Nullable
+    public BlockPos getNextBlockPos() {
+        return nextBlockPos;
+    }
+
+    public void setNextBlockPos(@Nullable BlockPos pos) {
+        this.nextBlockPos = pos;
+    }
+
+    @Nullable
+    public BlockPos getScannerPos() {
+        return scannerPos;
+    }
+
+    public void setScannerPos(@Nullable BlockPos pos) {
+        this.scannerPos = pos;
+    }
 
     public boolean canMine() {
         return nextBlockPos != null && !voidBreachOpen && bedrockLayers > 0;
@@ -48,10 +78,8 @@ public final class BedrockCrusherState {
         destroyedCount = tag.getInteger("DestroyedCount");
         bedrockLayers = tag.getInteger("BedrockLayers");
         voidBreachOpen = tag.getBoolean("VoidBreachOpen");
-        nextBlockPos = tag.getBoolean("HasNextBlock")
-                ? BlockPos.fromLong(tag.getLong("NextBlockPos")) : null;
-        scannerPos = tag.getBoolean("HasScannerPos")
-                ? BlockPos.fromLong(tag.getLong("ScannerPos")) : null;
+        nextBlockPos = tag.getBoolean("HasNextBlock") ? BlockPos.fromLong(tag.getLong("NextBlockPos")) : null;
+        scannerPos = tag.getBoolean("HasScannerPos") ? BlockPos.fromLong(tag.getLong("ScannerPos")) : null;
     }
 
     public void writeToBuffer(PacketBuffer buf) {
@@ -74,11 +102,9 @@ public final class BedrockCrusherState {
 
     public boolean contentEquals(@Nullable BedrockCrusherState other) {
         if (other == null) return false;
-        return destroyedCount == other.destroyedCount
-                && bedrockLayers == other.bedrockLayers
-                && voidBreachOpen == other.voidBreachOpen
-                && Objects.equals(nextBlockPos, other.nextBlockPos)
-                && Objects.equals(scannerPos, other.scannerPos);
+        return destroyedCount == other.destroyedCount && bedrockLayers == other.bedrockLayers &&
+                voidBreachOpen == other.voidBreachOpen && Objects.equals(nextBlockPos, other.nextBlockPos) &&
+                Objects.equals(scannerPos, other.scannerPos);
     }
 
     @Override

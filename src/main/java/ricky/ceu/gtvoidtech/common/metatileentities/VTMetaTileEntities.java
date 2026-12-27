@@ -10,20 +10,27 @@ import gregtech.api.util.GTUtility;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityEnergyHatch;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityFluidHatch;
+import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityRotorHolder;
 
 import ricky.ceu.gtvoidtech.api.GTApi;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.common.VTConfigHolder;
+import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEAntimatterHatch;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEPatternHatch;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.*;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.Steam.VTLargeAdvancedBronzeSteamOven;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.advChemReactorPlant.VTAdvancedChemicalReactor;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.annihilation.VTAnnihilationReactor;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.bedrockcrusher.VTBedrockCrusher;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.bioReactor.VTBioReactor;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.cirAssemLine.VTCircuitAssemblyLine;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.hif.VTHotIsostaticFurnace;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.voidCollector.VTVoidDustCollector;
 import ricky.ceu.gtvoidtech.common.metatileentities.machines.collapsReactor.MetaTileEntityCollapsarReactor;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.hif.VTHotIsostaticFurnace;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.massSpectrometr.VTMassSpectrometer;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.quantComp.VTQuantumComputer;
+import ricky.ceu.gtvoidtech.common.metatileentities.machines.voidCollector.VTVoidDustCollector;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTBronzeMuffler;
 import ricky.ceu.gtvoidtech.common.metatileentities.multi.multiblockpart.VTFilterHatch;
 import ricky.ceu.gtvoidtech.common.metatileentities.multiblockpart.MetaTileEntityQubitHatch;
@@ -58,8 +65,15 @@ public final class VTMetaTileEntities {
     public static MetaTileEntityQubitHatch[] QUBIT_OUTPUT_HATCH;
     public static VTQuantumComputer QUANTUM_COMPUTER;
     public static VTCircuitAssemblyLine CIRCUIT_ASSEMBLY_LINE;
+    public static VTAnnihilationReactor ANNIHILATION_REACTOR;
+
+    public static MetaTileEntityRotorHolder[] VT_ROTOR_HOLDERS = new MetaTileEntityRotorHolder[4];
 
     public static MetaTileEntityCollapsarReactor COLLAPSAR_REACTOR;
+
+    public static MTEAntimatterHatch ANTIMATTER_HATCH;
+
+    // public static VTHyperPlasmaTurbine HYPER_PLASMA_TURBINE;
 
     public static final SimpleMachineMetaTileEntity[] DISASSEMBLER = new SimpleMachineMetaTileEntity[GTValues.V.length -
             1];
@@ -77,6 +91,17 @@ public final class VTMetaTileEntities {
 
     public static void init() {
         MachineItemBlock.addCreativeTab(GTApi.TAB_VT);
+
+        ANTIMATTER_HATCH = registerMetaTileEntity(id++, new MTEAntimatterHatch(vtid("antimatter_hatch")));
+
+        // Rotor Holders
+        int[] rotorTiers = { GTValues.UHV, GTValues.UEV, GTValues.UIV, GTValues.UXV };
+        for (int i = 0; i < rotorTiers.length; i++) {
+            int tier = rotorTiers[i];
+            String tierName = GTValues.VN[tier].toLowerCase();
+            VT_ROTOR_HOLDERS[i] = registerMetaTileEntity(id++,
+                    new MetaTileEntityRotorHolder(vtid("rotor_holder." + tierName), tier));
+        }
 
         // Parts first
         BRONZE_MUFFLER = registerMetaTileEntity(id++,
@@ -113,6 +138,10 @@ public final class VTMetaTileEntities {
 
         BIO_REACTOR = registerMetaTileEntity(id++,
                 new VTBioReactor(vtid("bio_reactor")));
+
+        // HYPER_PLASMA_TURBINE = registerMetaTileEntity(id++, new VTHyperPlasmaTurbine(vtid("hyper_plasma_turbine")));
+
+        ANNIHILATION_REACTOR = registerMetaTileEntity(id++, new VTAnnihilationReactor(vtid("annihilation_reactor")));
 
         for (int i = GTValues.LV; i <= GTValues.UV; i++) {
             String tierName = GTValues.VN[i].toLowerCase();

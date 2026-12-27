@@ -3,6 +3,7 @@ package ricky.ceu.gtvoidtech.recipes;
 import ricky.ceu.gtvoidtech.loaders.recipe.CircuitAssemblyLineRecipes;
 import ricky.ceu.gtvoidtech.loaders.recipe.VTHIFRecipes;
 import ricky.ceu.gtvoidtech.recipes.alloyblast.alloyBlastRecipes;
+import ricky.ceu.gtvoidtech.recipes.annihilationRecipes.AnnihilationRecipes;
 import ricky.ceu.gtvoidtech.recipes.assemblerRecipes.assemblerRecipes;
 import ricky.ceu.gtvoidtech.recipes.assemblyRecipes.QuantumComputerRecipes;
 import ricky.ceu.gtvoidtech.recipes.assemblyRecipes.assemblyLineRecipes;
@@ -50,5 +51,6 @@ public class VTRecipes {
         QuantumComputerRecipes.init();
         CircuitAssemblyLineRecipes.init();
         chainUIV.init();
+        AnnihilationRecipes.init();
     }
 }

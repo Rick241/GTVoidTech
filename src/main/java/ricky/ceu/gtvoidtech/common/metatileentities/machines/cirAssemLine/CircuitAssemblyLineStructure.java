@@ -51,12 +51,12 @@ public final class CircuitAssemblyLineStructure {
 
         TraceabilityPredicate glassOrSteel = states(MetaBlocks.TRANSPARENT_CASING
                 .getState(BlockGlassCasing.CasingType.LAMINATED_GLASS))
-                .or(steelCasingPredicate);
+                        .or(steelCasingPredicate);
 
         TraceabilityPredicate lineOrControl = states(MetaBlocks.MULTIBLOCK_CASING
                 .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_LINE_CASING))
-                .or(states(MetaBlocks.MULTIBLOCK_CASING
-                        .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_CONTROL)));
+                        .or(states(MetaBlocks.MULTIBLOCK_CASING
+                                .getState(BlockMultiblockCasing.MultiblockCasingType.ASSEMBLY_CONTROL)));
 
         TraceabilityPredicate airOrSteel = any().or(steelCasingPredicate);
 

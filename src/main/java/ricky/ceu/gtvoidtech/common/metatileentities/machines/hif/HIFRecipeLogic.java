@@ -11,7 +11,6 @@ import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_PressureProperty;
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_QualityProperty;
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_TemperatureProperty;
 
-
 public class HIFRecipeLogic extends VTMultiblockController.VTMultiblockRecipeLogic {
 
     private final VTHotIsostaticFurnace controller;
@@ -48,7 +47,8 @@ public class HIFRecipeLogic extends VTMultiblockController.VTMultiblockRecipeLog
             if (diffRatio > 0.10) {
                 // Сильное отклонение (>10%): шанс 30% разрушить предмет и прервать рецепт
                 if (world.rand.nextFloat() < 0.30f) {
-                    world.playSound(null, controller.getPos(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.BLOCKS, 1.0f, 0.8f);
+                    world.playSound(null, controller.getPos(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.BLOCKS,
+                            1.0f, 0.8f);
                     this.invalidate();
                 }
             } else if (diffRatio >= 0.05) {
@@ -64,9 +64,8 @@ public class HIFRecipeLogic extends VTMultiblockController.VTMultiblockRecipeLog
     protected void updateRecipeProgress() {
         if (canRecipeProgress && drawEnergy(recipeEUt, true) && previousRecipe != null) {
             HIFChamberHandler chamber = controller.getChamber();
-            int requiredQuality = previousRecipe.hasProperty(HIF_QualityProperty.getInstance())
-                    ? previousRecipe.getProperty(HIF_QualityProperty.getInstance(), 80)
-                    : chamber.getMaxPurity();
+            int requiredQuality = previousRecipe.hasProperty(HIF_QualityProperty.getInstance()) ?
+                    previousRecipe.getProperty(HIF_QualityProperty.getInstance(), 80) : chamber.getMaxPurity();
 
             if (chamber.getPurity() < requiredQuality) {
                 this.invalidate();

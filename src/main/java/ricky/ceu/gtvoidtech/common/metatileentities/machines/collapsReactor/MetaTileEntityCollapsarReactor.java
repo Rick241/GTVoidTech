@@ -8,17 +8,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
+import net.minecraft.world.World;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.pipeline.IVertexOperation;
-import codechicken.lib.vec.Matrix4;
 
 import gregtech.api.GTValues;
 import gregtech.api.capability.IEnergyContainer;
@@ -35,6 +33,10 @@ import gregtech.api.pattern.PatternMatchContext;
 import gregtech.api.util.TextFormattingUtil;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
+
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.render.pipeline.IVertexOperation;
+import codechicken.lib.vec.Matrix4;
 
 public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
 
@@ -170,6 +172,24 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
         handler.readFromNBT(data);
     }
 
+    private boolean areSurroundingChunksLoaded(int radius) {
+        World world = getWorld();
+        if (world == null) return false;
+        BlockPos pos = getPos();
+        return world.isAreaLoaded(
+                pos.add(-radius, -radius, -radius),
+                pos.add(radius, radius, radius),
+                false);
+    }
+
+    @Override
+    public void checkStructurePattern() {
+        if (!areSurroundingChunksLoaded(9)) {
+            return;
+        }
+        super.checkStructurePattern();
+    }
+
     // ---------------- GUI ----------------
 
     @Override
@@ -184,7 +204,7 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
                 TextFormattingUtil.formatNumbers(handler.getShieldEnergyStored()),
                 TextFormattingUtil.formatNumbers(CollapsarHandler.MAX_SHIELD_ENERGY),
                 String.format("%.1f", chargePercent) + "%")
-                .setStyle(new Style().setColor(chargeColor)));
+                        .setStyle(new Style().setColor(chargeColor)));
 
         // 2. Статус ЭМ-щита
         if (handler.getMassPercent() >= CollapsarHandler.SHIELD_FAILURE_MASS) {
@@ -192,11 +212,11 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
                     .setStyle(new Style().setColor(TextFormatting.DARK_RED)));
         } else {
             TextFormatting shieldColor = handler.isShieldActive() ? TextFormatting.GREEN : TextFormatting.RED;
-            String shieldKey = handler.isShieldActive()
-                    ? "gtvoidtech.multiblock.collapsar.shield_on"
-                    : "gtvoidtech.multiblock.collapsar.shield_off";
-            textList.add(new TextComponentTranslation(shieldKey, TextFormattingUtil.formatNumbers(handler.getCurrentShieldDrain()))
-                    .setStyle(new Style().setColor(shieldColor)));
+            String shieldKey = handler.isShieldActive() ? "gtvoidtech.multiblock.collapsar.shield_on" :
+                    "gtvoidtech.multiblock.collapsar.shield_off";
+            textList.add(new TextComponentTranslation(shieldKey,
+                    TextFormattingUtil.formatNumbers(handler.getCurrentShieldDrain()))
+                            .setStyle(new Style().setColor(shieldColor)));
         }
 
         // 3. Предупреждение о необходимости 100% зарядки перед подачей топлива
@@ -209,22 +229,22 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
         TextFormatting massColor = handler.isBlackHoleSpawned() ? TextFormatting.AQUA : TextFormatting.YELLOW;
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.mass_percent",
                 String.format("%.2f", handler.getMassPercent()) + "%")
-                .setStyle(new Style().setColor(massColor)));
+                        .setStyle(new Style().setColor(massColor)));
 
         // 5. Нагрузка на щит (%)
         if (handler.isBlackHoleSpawned()) {
             double load = handler.getShieldLoadPercent();
-            TextFormatting loadColor = load >= 98.0 ? TextFormatting.DARK_RED
-                    : (load >= 75.0 ? TextFormatting.GOLD : TextFormatting.GREEN);
+            TextFormatting loadColor = load >= 98.0 ? TextFormatting.DARK_RED :
+                    (load >= 75.0 ? TextFormatting.GOLD : TextFormatting.GREEN);
             textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.shield_load",
                     String.format("%.1f", load) + "%")
-                    .setStyle(new Style().setColor(loadColor)));
+                            .setStyle(new Style().setColor(loadColor)));
         }
 
         // 6. Критическая перегрузка
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.critical_red",
                 String.format("%.1f", handler.getCriticalOverload()) + "%")
-                .setStyle(new Style().setColor(TextFormatting.RED)));
+                        .setStyle(new Style().setColor(TextFormatting.RED)));
     }
 
     // ---------------- Структура и рендер ----------------

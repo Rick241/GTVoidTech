@@ -1,15 +1,14 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.bedrockcrusher;
 
-import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
-import gregtech.api.pattern.TraceabilityPredicate;
+import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.*;
+
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
-
-import org.jetbrains.annotations.NotNull;
 
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
+import gregtech.api.pattern.TraceabilityPredicate;
 import gregtech.api.unification.material.Materials;
 import gregtech.common.blocks.BlockBoilerCasing;
 import gregtech.common.blocks.BlockMultiblockCasing;
@@ -20,8 +19,6 @@ import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidRiftScanner;
-
-import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.*;
 
 /**
  * Structure pattern + local predicates for {@link VTBedrockCrusher}.
@@ -54,7 +51,6 @@ public final class BedrockCrusherStructure {
                 .where('R', abilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY).setExactLimit(1))
                 .build();
     }
-
 
     private static IBlockState crusherCasing() {
         return VTMetaBlocks.LARGE_MULTIBLOCK_CASING
