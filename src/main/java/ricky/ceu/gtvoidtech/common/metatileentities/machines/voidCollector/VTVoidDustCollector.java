@@ -58,8 +58,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     private IMultipleTankHandler outputFluidInventory;
     private IEnergyContainer energyContainer;
 
-
-
     public VTVoidDustCollector(ResourceLocation metaTileEntityId) {
         super(metaTileEntityId);
         this.handler = new VoidCollectorHandler(this);
@@ -84,7 +82,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         syncStatusIfNeeded(true);
     }
 
-
     @Override
     public void invalidateStructure() {
         super.invalidateStructure();
@@ -98,11 +95,6 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     @Override
     protected void updateFormedValid() {
         if (getWorld() == null || getWorld().isRemote) return;
-/*
-        if (getOffsetTimer() % 20 == 0) {
-            this.energyContainer = new EnergyContainerList(getAbilities(MultiblockAbility.INPUT_ENERGY));
-        }
-*/
         handler.updateTick(energyContainer, inputFluidInventory, outputFluidInventory);
         syncStatusIfNeeded(false);
     }
@@ -271,7 +263,8 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.void_dust_collector.tooltip.1"));
         tooltip.add(I18n.format("gtvoidtech.machine.void_dust_collector.tooltip.2"));

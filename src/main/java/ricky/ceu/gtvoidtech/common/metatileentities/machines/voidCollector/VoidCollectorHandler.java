@@ -40,7 +40,7 @@ public class VoidCollectorHandler {
     private boolean voidRiftOpen = false;
     private boolean filtersValid = false;
 
-    // Условия считаются на сервере и синхронизируются: на клиенте инвентари null
+    // Считаются на сервере и синхронизируются: на клиенте инвентари null
     private boolean hasGel = false;
     private boolean canOutput = false;
     private boolean hasEnergy = false;
@@ -86,18 +86,17 @@ public class VoidCollectorHandler {
     public void onStructureFormed(IEnergyContainer energy, IMultipleTankHandler inputs,
                                   IMultipleTankHandler outputs) {
         cacheStructureParts();
-        cacheVentPositions();
+        cacheVentPositions();          // объём сканируем один раз
         refreshRift();
         refreshFilters();
         refreshConditions(energy, inputs, outputs);
-        // согласуем блоки вентилей с isActive, восстановленным из NBT
-        setVentsActive(isActive);
+        setVentsActive(isActive);      // согласуем блоки с isActive из NBT
     }
 
     public void onStructureInvalidated() {
-        revertVentsToInactive();          // пока кэш ещё жив
+        revertVentsToInactive();       // пока кэш ещё жив
         this.isActive = false;
-        // progressTicks НЕ сбрасываем: случайный слом кейсинга не должен обнулять цикл
+        // progressTicks НЕ сбрасываем: случайный слом кейсинга не обнуляет цикл
         this.voidRiftOpen = false;
         this.filtersValid = false;
         this.hasGel = false;
@@ -151,9 +150,9 @@ public class VoidCollectorHandler {
     public void updateTick(IEnergyContainer energyContainer, IMultipleTankHandler inputs,
                            IMultipleTankHandler outputs) {
         if (controller.getOffsetTimer() % RIFT_SCAN_INTERVAL == 0) {
-            refreshRift();      // дорогой scanBelow — раз в секунду
+            refreshRift();             // дорогой scanBelow — раз в секунду
         }
-        refreshFilters();       // по кэшу, дёшево — каждый тик
+        refreshFilters();              // по кэшу, дёшево — каждый тик
         refreshConditions(energyContainer, inputs, outputs);
 
         if (!workingEnabled || !voidRiftOpen || !filtersValid) {
@@ -161,13 +160,18 @@ public class VoidCollectorHandler {
             return;
         }
 
-        // На 100% сначала завершаем цикл: работа уже оплачена, энергия на удержании не тратится
-        if (progressTicks >= CYCLE_DURATION && tryCompleteCycle(inputs, outputs)) {
-            progressTicks = 0;
-            refreshConditions(energyContainer, inputs, outputs);
+        // Цикл уже оплачен: пробуем завершить ДО списания энергии
+        if (progressTicks >= CYCLE_DURATION) {
+            if (tryCompleteCycle(inputs, outputs)) {
+                progressTicks = 0;
+                refreshConditions(energyContainer, inputs, outputs);
+            } else {
+                setActive(hasGel && canOutput);   // на удержании энергию не тратим
+                return;
+            }
         }
 
-        if (!hasGel || !canOutput || !hasEnergy) {
+        if (!filtersValid || !hasGel || !canOutput || !hasEnergy) {
             setActive(false);
             return;
         }
@@ -182,7 +186,7 @@ public class VoidCollectorHandler {
         }
 
         setActive(true);
-        progressTicks++;
+        if (progressTicks < CYCLE_DURATION) progressTicks++;
     }
 
     private boolean tryCompleteCycle(IMultipleTankHandler inputs, IMultipleTankHandler outputs) {
@@ -258,7 +262,7 @@ public class VoidCollectorHandler {
         }
     }
 
-    // Трогаем только позиции, где реально стоит casing вентиля (не воскрешаем сломанные)
+    // Трогаем только позиции, где реально стоит casing вентиля
     private void setVentIfPresent(World world, BlockPos pos, IBlockState toState) {
         IBlockState current = world.getBlockState(pos);
         if (!current.equals(getVentCasingState(false)) && !current.equals(getVentCasingState(true))) return;
