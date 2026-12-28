@@ -2,7 +2,6 @@ package ricky.ceu.gtvoidtech.api.capability.impl;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.capabilities.Capability;
-
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,7 +27,8 @@ public class QubitContainerHandler extends MTETrait implements IQubitContainer {
     }
 
     @Override
-    public @NotNull String getName() {
+    @NotNull
+    public String getName() {
         return "QubitContainer";
     }
 
@@ -41,19 +41,13 @@ public class QubitContainerHandler extends MTETrait implements IQubitContainer {
     }
 
     @Override
-    public long getQubitStored() {
-        return stored;
-    }
+    public long getQubitStored() { return stored; }
 
     @Override
-    public long getQubitCapacity() {
-        return capacity;
-    }
+    public long getQubitCapacity() { return capacity; }
 
     @Override
-    public long getQubitPerTick() {
-        return maxPerTick;
-    }
+    public long getQubitPerTick() { return maxPerTick; }
 
     @Override
     public long addQubit(long amount) {
@@ -78,12 +72,11 @@ public class QubitContainerHandler extends MTETrait implements IQubitContainer {
     }
 
     @Override
-    public boolean isOutput() {
-        return isOutput;
-    }
+    public boolean isOutput() { return isOutput; }
 
     @Override
-    public @NotNull NBTTagCompound serializeNBT() {
+    @NotNull
+    public NBTTagCompound serializeNBT() {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setLong("QubitStored", stored);
         return tag;

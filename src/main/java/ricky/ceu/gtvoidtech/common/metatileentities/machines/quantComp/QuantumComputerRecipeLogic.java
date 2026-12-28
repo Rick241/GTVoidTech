@@ -1,18 +1,14 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.quantComp;
 
 import java.util.List;
-
 import org.jetbrains.annotations.NotNull;
-
 import gregtech.api.capability.impl.MultiblockRecipeLogic;
 import gregtech.api.recipes.Recipe;
 import gregtech.common.ConfigHolder;
-
 import ricky.ceu.gtvoidtech.api.capability.IQubitContainer;
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.QubitGenProperty;
 
 public class QuantumComputerRecipeLogic extends MultiblockRecipeLogic {
-
     private final VTQuantumComputer controller;
 
     public QuantumComputerRecipeLogic(VTQuantumComputer controller) {
@@ -29,14 +25,12 @@ public class QuantumComputerRecipeLogic extends MultiblockRecipeLogic {
     @Override
     public void update() {
         super.update();
-        if (controller.getWorld() != null && !controller.getWorld().isRemote && controller.isStructureFormed()) {
-            controller.updateBufferStats();
-        }
+        // ✅ Убрали дублирование updateBufferStats() - теперь только в updateFormedValid контроллера
     }
 
     @Override
     protected void updateRecipeProgress() {
-        controller.updateBufferStats();
+        // ✅ Убрали дублирование updateBufferStats() - теперь только в updateFormedValid контроллера
 
         if (canRecipeProgress && drawEnergy(recipeEUt, true)) {
             long freeSpace = controller.getMaxQubitCapacity() - controller.getCurrentQubitStored();
@@ -60,6 +54,8 @@ public class QuantumComputerRecipeLogic extends MultiblockRecipeLogic {
                 }
             }
             controller.setCurrentQubitPerTick(totalGen - remaining);
+
+
             controller.updateBufferStats();
 
             if (++progressTime > maxProgressTime) {
