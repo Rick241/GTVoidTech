@@ -279,9 +279,9 @@ public class chainPlatLine {
                 .fluidInputs(Argon.getFluid(400))
                 .output(ingot, Platinum, 1)
                 .fluidOutputs(DirtyArgon.getFluid(350))
-                .Pressure(150)
-                .Temperature(1800)
-                .Quality(90)
+                .pressure(150)
+                .temperature(1800)
+                .quality(90)
                 .duration(400).EUt(VA[IV]).buildAndRegister();
 
         HOT_ISOSTATIC_FURNACE.recipeBuilder()
@@ -289,9 +289,9 @@ public class chainPlatLine {
                 .fluidInputs(HiPressureArgon.getFluid(500))
                 .output(ingotHot, Iridium, 1)
                 .fluidOutputs(DirtyArgon.getFluid(450))
-                .Pressure(250)
-                .Temperature(2600)
-                .Quality(95)
+                .pressure(250)
+                .temperature(2600)
+                .quality(95)
                 .duration(500).EUt(VA[IV]).buildAndRegister();
 
         HOT_ISOSTATIC_FURNACE.recipeBuilder()
@@ -299,9 +299,9 @@ public class chainPlatLine {
                 .fluidInputs(Argon.getFluid(400))
                 .output(ingotHot, Rhodium, 1)
                 .fluidOutputs(DirtyArgon.getFluid(350))
-                .Pressure(200)
-                .Temperature(2200)
-                .Quality(90)
+                .pressure(200)
+                .temperature(2200)
+                .quality(90)
                 .duration(450).EUt(VA[IV]).buildAndRegister();
 
         HOT_ISOSTATIC_FURNACE.recipeBuilder()
@@ -309,9 +309,9 @@ public class chainPlatLine {
                 .fluidInputs(HiPressureArgon.getFluid(600))
                 .output(ingotHot, Osmium, 1)
                 .fluidOutputs(DirtyArgon.getFluid(500))
-                .Pressure(300)
-                .Temperature(3100)
-                .Quality(95)
+                .pressure(300)
+                .temperature(3100)
+                .quality(95)
                 .duration(600).EUt(VA[IV]).buildAndRegister();
 
         // ============================================================

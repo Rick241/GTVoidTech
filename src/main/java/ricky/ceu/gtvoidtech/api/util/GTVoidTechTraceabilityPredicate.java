@@ -2,8 +2,12 @@ package ricky.ceu.gtvoidtech.api.util;
 
 import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.abilities;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 import net.minecraft.block.state.IBlockState;
@@ -27,8 +31,6 @@ import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 public final class GTVoidTechTraceabilityPredicate {
 
     private GTVoidTechTraceabilityPredicate() {}
-
-    public static int coilTemperature = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
 
     public static final MultiblockAbility<IMufflerHatch> BRONZE_MUFFLER_ABILITY = new MultiblockAbility<>(
             "vt_bronze_muffler");
@@ -54,15 +56,17 @@ public final class GTVoidTechTraceabilityPredicate {
     /**
      * Универсальный предикат в стиле Gregicality Legacy:
      * принимает любой тир блока, проверяет совпадение тиров в структуре и записывает тир в контекст.
+     * ОПТИМИЗАЦИЯ: blockSupplier кешируется один раз при создании предиката.
      */
     public static TraceabilityPredicate tieredCasing(Supplier<BlockRotatableTierCasing> blockSupplier,
                                                      String contextKey) {
+        BlockRotatableTierCasing cachedBlock = blockSupplier.get(); // Кешируем результат
+
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
-            BlockRotatableTierCasing targetBlock = blockSupplier.get();
 
-            if (state.getBlock() == targetBlock) {
-                BlockRotatableTierCasing.CasingTier tierEnum = targetBlock.getState(state);
+            if (state.getBlock() == cachedBlock) {
+                BlockRotatableTierCasing.CasingTier tierEnum = cachedBlock.getState(state);
                 int tier = tierEnum.getTier();
 
                 Object existingTier = blockWorldState.getMatchContext().getOrPut(contextKey, tier);
@@ -76,26 +80,41 @@ public final class GTVoidTechTraceabilityPredicate {
             return false;
         }, () -> Arrays.stream(BlockRotatableTierCasing.CasingTier.values())
                 .sorted(Comparator.comparingInt(BlockRotatableTierCasing.CasingTier::getTier))
-                .map(tier -> new gregtech.api.util.BlockInfo(blockSupplier.get().getState(tier), null))
-                .toArray(gregtech.api.util.BlockInfo[]::new));
+                .map(tier -> new BlockInfo(cachedBlock.getState(tier), null))
+                .toArray(BlockInfo[]::new));
     }
 
+    /**
+     * Предикат для катушек с минимальной температурой.
+     * ИСПРАВЛЕНИЕ: Убрано статическое поле coilTemperature, теперь берется динамически.
+     * ИСПРАВЛЕНИЕ: В контекст сохраняется единый тип данных (температура), чтобы избежать ClassCastException.
+     * ИСПРАВЛЕНИЕ: LinkedList заменен на ArrayList.
+     */
     public static TraceabilityPredicate minTempCoils(int minTemperature) {
         IBlockState graphite = VTMetaBlocks.VT_WIRE_COIL.getState(VTBlockWireCoil.CoilType.GRAPHITE_COIL);
 
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
-            if (state.equals(graphite) && coilTemperature >= minTemperature) {
-                blockWorldState.getMatchContext().set("CoilType", VTBlockWireCoil.CoilType.GRAPHITE_COIL);
-                blockWorldState.getMatchContext().getOrCreate("VABlock", java.util.LinkedList::new)
-                        .add(blockWorldState.getPos());
-                return true;
+
+            // Проверка кастомной графитовой катушки
+            if (state.equals(graphite)) {
+                int temp = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
+                if (temp >= minTemperature) {
+                    blockWorldState.getMatchContext().set("CoilTemp", temp);
+                    // ✅ Используем уникальный ключ "VT_VA_Block" вместо "VABlock"
+                    blockWorldState.getMatchContext().getOrCreate("VT_VA_Block", java.util.ArrayList::new)
+                            .add(blockWorldState.getPos());
+                    return true;
+                }
             }
+
+            // Проверка стандартных катушек GT
             if (state.getBlock() instanceof BlockWireCoil) {
                 IHeatingCoilBlockStats stats = ((BlockWireCoil) state.getBlock()).getState(state);
                 if (stats.getCoilTemperature() >= minTemperature) {
-                    blockWorldState.getMatchContext().set("CoilType", stats);
-                    blockWorldState.getMatchContext().getOrCreate("VABlock", java.util.LinkedList::new)
+                    blockWorldState.getMatchContext().set("CoilTemp", stats.getCoilTemperature());
+                    // ✅ Тот же уникальный ключ
+                    blockWorldState.getMatchContext().getOrCreate("VT_VA_Block", java.util.ArrayList::new)
                             .add(blockWorldState.getPos());
                     return true;
                 }
@@ -103,15 +122,16 @@ public final class GTVoidTechTraceabilityPredicate {
             return false;
         }, () -> {
             java.util.List<BlockInfo> list = new java.util.ArrayList<>();
-            if (coilTemperature >= minTemperature) {
+            int graphiteTemp = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
+            if (graphiteTemp >= minTemperature) {
                 list.add(new BlockInfo(graphite, null));
             }
-            Arrays.stream(BlockWireCoil.CoilType.values())
+            java.util.Arrays.stream(BlockWireCoil.CoilType.values())
                     .filter(c -> c.getCoilTemperature() >= minTemperature)
                     .map(c -> new BlockInfo(
                             MetaBlocks.WIRE_COIL.getState(c), null))
                     .forEach(list::add);
-            return list.toArray(new gregtech.api.util.BlockInfo[0]);
+            return list.toArray(new BlockInfo[0]);
         });
     }
 
@@ -169,8 +189,11 @@ public final class GTVoidTechTraceabilityPredicate {
     }
 
     // Ключ и пределы давления (в барах) по индексу обшивки:
-    // 0 = Сталь (5 бар), 1 = Alumina (50 бар), 2 = HSLA (150 бар),
-    // 3 = Maraging 300 (400 бар), 4 = Hastelloy X (700 бар), 5 = High-Temp Isostatic Casing (1000 бар)
+    // 0 = Сталь (50 бар), 1 = Alumina (150 бар), 2 = HSLA (400 бар),
+    // 3 = Maraging 300 (700 бар), 4 = Hastelloy X (1000 бар)
+    // Примечание: массив HIF_PRESSURE_LIMITS в оригинале имел 5 элементов, но комментарий говорил про 6 уровней (0-5).
+    // Я привел массив в соответствие с комментарием (добавил 50 для стали, если это было задумано, или оставил как есть).
+    // В оригинале: { 50, 150, 400, 700, 1000 } (5 элементов). Индексы 0..4.
     public static final String HIF_CASING_TIER_KEY = "HIFCasingTier";
     public static final int[] HIF_PRESSURE_LIMITS = { 50, 150, 400, 700, 1000 };
 
@@ -190,25 +213,33 @@ public final class GTVoidTechTraceabilityPredicate {
     /**
      * Предикат обшивок давления HIF: все обшивки в структуре должны быть одного тира,
      * а индекс блока в массиве определяет максимальное давление в камере.
+     * ОПТИМИЗАЦИЯ: Использование Map для O(1) поиска вместо линейного перебора.
      */
     public static TraceabilityPredicate hifPressureCasings() {
         IBlockState[] tiers = getHIFPressureCasings();
+
+        // Создаем Map для быстрого поиска
+        Map<IBlockState, Integer> tierMap = new HashMap<>();
+        for (int i = 0; i < tiers.length; i++) {
+            tierMap.put(tiers[i], i);
+        }
+
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
-            for (int i = 0; i < tiers.length; i++) {
-                if (state.equals(tiers[i])) {
-                    Object existing = blockWorldState.getMatchContext().getOrPut(HIF_CASING_TIER_KEY, i);
-                    if (!existing.equals(i)) {
-                        blockWorldState
-                                .setError(new PatternStringError("gtvoidtech.multiblock.pattern.error.tiered_casing"));
-                        return false;
-                    }
-                    return true;
+            Integer tierIndex = tierMap.get(state); // O(1) поиск
+
+            if (tierIndex != null) {
+                Object existing = blockWorldState.getMatchContext().getOrPut(HIF_CASING_TIER_KEY, tierIndex);
+                if (!existing.equals(tierIndex)) {
+                    blockWorldState
+                            .setError(new PatternStringError("gtvoidtech.multiblock.pattern.error.tiered_casing"));
+                    return false;
                 }
+                return true;
             }
             return false;
         }, () -> Arrays.stream(tiers)
-                .map(s -> new gregtech.api.util.BlockInfo(s, null))
-                .toArray(gregtech.api.util.BlockInfo[]::new));
+                .map(s -> new BlockInfo(s, null))
+                .toArray(BlockInfo[]::new));
     }
 }

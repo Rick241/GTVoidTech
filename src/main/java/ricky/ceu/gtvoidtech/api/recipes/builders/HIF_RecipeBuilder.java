@@ -25,7 +25,8 @@ import ricky.ceu.gtvoidtech.common.event.VTMaterialQualityHandler;
 
 public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
 
-    public HIF_RecipeBuilder() {}
+    public HIF_RecipeBuilder() {
+    }
 
     public HIF_RecipeBuilder(RecipeBuilder<HIF_RecipeBuilder> recipeBuilder) {
         super(recipeBuilder);
@@ -36,7 +37,7 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
         return new HIF_RecipeBuilder(this);
     }
 
-    public HIF_RecipeBuilder Temperature(int temperature) {
+    public HIF_RecipeBuilder temperature(int temperature) {
         if (temperature < 0) {
             recipeStatus = EnumValidationResult.INVALID;
         }
@@ -44,7 +45,7 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
         return this;
     }
 
-    public HIF_RecipeBuilder Pressure(int pressure) {
+    public HIF_RecipeBuilder pressure(int pressure) {
         if (pressure < 0) {
             recipeStatus = EnumValidationResult.INVALID;
         }
@@ -52,7 +53,7 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
         return this;
     }
 
-    public HIF_RecipeBuilder Quality(int quality) {
+    public HIF_RecipeBuilder quality(int quality) {
         if (quality < 0) {
             recipeStatus = EnumValidationResult.INVALID;
         }
@@ -74,10 +75,10 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
                                                 int requiredQuality) {
         ItemStack stack = getCasingWithQuality(type, count, requiredQuality);
         if (requiredQuality == 0) {
-            // Принимаем как каркас без NBT, так и с Quality == 0 (и запрещаем Quality > 0)
+            // Принимаем только каркасы без NBT или с Quality == 0
             this.inputs(new GTRecipeItemInput(stack).setNBTMatchingCondition(
                     NBTMatcher.ANY,
-                    NBTCondition.create(NBTTagType.NUMBER, "Quality", 1L)));
+                    NBTCondition.create(NBTTagType.NUMBER, "Quality", 0L)));
         } else {
             this.inputs(new GTRecipeItemInput(stack).setNBTMatchingCondition(
                     NBTMatcher.EQUAL_TO,
@@ -104,13 +105,12 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
 
         if (requiredQuality == 0) {
             this.inputs(new GTRecipeItemInput(tagged).setNBTMatchingCondition(
-                    NBTMatcher.LESS_THAN_OR_EQUAL_TO,
-                    NBTCondition.create(NBTTagType.NUMBER, VTMaterialQualityHandler.QUALITY_TAG, 0L)));
+                    NBTMatcher.EQUAL_TO,
+                    NBTCondition.create(NBTTagType.NUMBER, "Quality", 0L)));
         } else {
             this.inputs(new GTRecipeItemInput(tagged).setNBTMatchingCondition(
                     NBTMatcher.EQUAL_TO,
-                    NBTCondition.create(NBTTagType.NUMBER, VTMaterialQualityHandler.QUALITY_TAG,
-                            (long) requiredQuality)));
+                    NBTCondition.create(NBTTagType.NUMBER, "Quality", (long) requiredQuality)));
         }
         return this;
     }
@@ -133,13 +133,13 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
     public boolean applyProperty(@NotNull String key, Object value) {
         switch (key) {
             case HIF_TemperatureProperty.KEY:
-                this.Temperature(((Number) value).intValue());
+                this.temperature(((Number) value).intValue());
                 return true;
             case HIF_PressureProperty.KEY:
-                this.Pressure(((Number) value).intValue());
+                this.pressure(((Number) value).intValue());
                 return true;
             case HIF_QualityProperty.KEY:
-                this.Quality(((Number) value).intValue());
+                this.quality(((Number) value).intValue());
                 return true;
             case HIF_PressureDeviationProperty.KEY:
                 this.allowPressureDeviation((Boolean) value);
