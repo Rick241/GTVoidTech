@@ -19,7 +19,8 @@ import ricky.ceu.gtvoidtech.GTVoidTech;
 @Mod.EventBusSubscriber(modid = GTVoidTech.MODID)
 public class VTMaterialQualityHandler {
 
-    public static final String QUALITY_TAG = "Quality";
+    public static final String QUALITY_TAG = "HasQuality";
+
 
     /**
      * Записывает уровень качества в ItemStack (0 = низкое, 1 = высокое, 2+ = сверхчистое)
@@ -73,5 +74,20 @@ public class VTMaterialQualityHandler {
                 event.getToolTip().add(TextFormatting.AQUA + I18n.format("gtvoidtech.tooltip.quality.ultra", q));
             }
         }
+    }
+
+    public static ItemStack withQuality(ItemStack stack, boolean hasQuality) {
+        if (stack.isEmpty()) return stack;
+        ItemStack copy = stack.copy();
+        NBTTagCompound tag = copy.hasTagCompound() ? copy.getTagCompound() : new NBTTagCompound();
+        tag.setBoolean(QUALITY_TAG, hasQuality);
+        copy.setTagCompound(tag);
+        return copy;
+    }
+
+    public static boolean hasQuality(ItemStack stack) {
+        return !stack.isEmpty() && stack.hasTagCompound()
+                && stack.getTagCompound() != null
+                && stack.getTagCompound().getBoolean(QUALITY_TAG);
     }
 }

@@ -4,6 +4,8 @@ import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 
 import java.util.List;
 
+import gregtech.api.capability.IMultipleTankHandler;
+import gregtech.api.pattern.MultiblockShapeInfo;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -76,7 +78,6 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     }
 
     // ---------------- Жизненный цикл и тики ----------------
-
     @Override
     protected void formStructure(PatternMatchContext context) {
         super.formStructure(context);
@@ -85,9 +86,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         boolean isGraphite = (coilType == VTBlockWireCoil.CoilType.GRAPHITE_COIL);
         int coilTemp = (coilType instanceof IHeatingCoilBlockStats) ?
                 ((IHeatingCoilBlockStats) coilType).getCoilTemperature() : HIFChamberHandler.GRAPHITE_COIL_TEMP;
-
         chamber.onStructureFormed(tier, coilTemp, isGraphite);
-
         if (getWorld() != null && !getWorld().isRemote && getOffsetTimer() > 0) {
             writeCustomData(SYNC_CASING_TIER, buf -> {
                 buf.writeInt(chamber.getCasingTier());
@@ -101,56 +100,57 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     public void invalidateStructure() {
         super.invalidateStructure();
         chamber.onStructureInvalidated();
+        // ✅ Форс-синк: клиент узнаёт о разборке сразу
+        syncChamberIfNeeded(true);
     }
 
     @Override
     public void update() {
         super.update();
         if (getWorld() == null || getWorld().isRemote || !isStructureFormed()) return;
-
         chamber.updateTick();
         syncChamberIfNeeded(false);
     }
 
     // ---------------- Вспомогательные методы для HIFChamberHandler ----------------
-
     boolean consumeChamberEnergy(long amount) {
         if (energyContainer == null || energyContainer.getEnergyStored() < amount) return false;
         energyContainer.changeEnergy(-amount);
         return true;
     }
 
-    void sendChatStatus(String langKey, Object... args) {
-        if (getWorld() == null || getWorld().isRemote || getWorld().getMinecraftServer() == null) return;
-        TextComponentTranslation prefix = new TextComponentTranslation("[HIF] ");
-        prefix.appendSibling(new TextComponentTranslation(langKey, args));
-        getWorld().getMinecraftServer().getPlayerList().sendMessage(prefix);
-    }
+    // ✅ Убран sendChatStatus — сообщения в чат не нужны
 
     public void togglePressurizingMode() {
         if (getWorld() == null || getWorld().isRemote) return;
         if (!isStructureFormed()) {
-            sendChatStatus("gtvoidtech.gui.hif.msg.no_structure");
+            // ✅ Больше не спамим в чат
             return;
         }
         chamber.togglePressurizingMode();
         syncChamberIfNeeded(true);
     }
 
-    // ---------------- Проверка рецептов ----------------
+    // ✅ Публичные геттеры для инвентарей (нужны HIFChamberHandler)
+    public IMultipleTankHandler getInputFluidInventory() {
+        return inputFluidInventory;
+    }
 
+    public IMultipleTankHandler getOutputFluidInventory() {
+        return outputFluidInventory;
+    }
+
+    // ---------------- Проверка рецептов ----------------
     @Override
     public boolean checkRecipe(@NotNull Recipe recipe, boolean consumeIfSuccess) {
         int requiredQuality = recipe.hasProperty(HIF_QualityProperty.getInstance()) ?
                 recipe.getProperty(HIF_QualityProperty.getInstance(), 80) : chamber.getMaxPurity();
         if (chamber.getPurity() < requiredQuality) return false;
-
         if (recipe.hasProperty(HIF_TemperatureProperty.getInstance())) {
             int requiredTemp = recipe.getProperty(HIF_TemperatureProperty.getInstance(),
                     HIFChamberHandler.AMBIENT_TEMP);
             if (Math.abs(chamber.getCurrentTemperature() - requiredTemp) > 25) return false;
         }
-
         if (recipe.hasProperty(HIF_PressureProperty.getInstance())) {
             int reqP = recipe.getProperty(HIF_PressureProperty.getInstance(), 5);
             boolean allowDev = Boolean.TRUE
@@ -159,50 +159,40 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
             if (!allowDev && diffRatio > 0.02) return false;
             if (allowDev && diffRatio > 0.30) return false;
         }
-
         return super.checkRecipe(recipe, consumeIfSuccess);
     }
 
     // ---------------- GUI и локализованный дисплей ----------------
-
     @Override
     protected ModularUI.Builder createUITemplate(EntityPlayer entityPlayer) {
         int width = 216;
         int height = 250;
-
         ModularUI.Builder builder = ModularUI.builder(GuiTextures.BACKGROUND, width, height);
         builder.image(4, 4, width - 8, 105, GuiTextures.DISPLAY);
-
         builder.widget(new IndicatorImageWidget(width - 24, 89, 17, 17, getLogo())
                 .setWarningStatus(getWarningLogo(), this::addWarningText)
                 .setErrorStatus(getErrorLogo(), this::addErrorText));
-
         ScrollableListWidget scrollList = new ScrollableListWidget(8, 8, width - 32, 97);
         scrollList.addWidget(new AdvancedTextWidget(0, 0, this::addDisplayText, 0xFFFFFF)
                 .setMaxWidthLimit(width - 36)
                 .setClickHandler(this::handleDisplayClick));
         builder.widget(scrollList);
-
         builder.widget(new ToggleButtonWidget(width - 25, 68, 18, 18,
                 GuiTextures.BUTTON_POWER, this.recipeMapWorkable::isWorkingEnabled,
                 this.recipeMapWorkable::setWorkingEnabled));
-
         builder.widget(new ToggleButtonWidget(width - 25, 46, 18, 18,
                 VTTextures.PRESSURE_MODE,
                 chamber::isPressurizingMode,
                 pressed -> togglePressurizingMode())
-                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
-
+                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.pressure", 8, 113, width - 16, 18,
                 5.0f, (float) Math.max(5, chamber.getMaxPressure()), (float) chamber.getTargetPressure(),
                 val -> chamber.setTargetPressure(Math.round(val))));
-
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.temp", 8, 134, width - 16, 18,
                 (float) HIFChamberHandler.AMBIENT_TEMP,
                 (float) Math.max(HIFChamberHandler.AMBIENT_TEMP, chamber.getCoilTemperature()),
                 (float) chamber.getTargetTemperature(),
                 val -> chamber.setTargetTemperature(Math.round(val))));
-
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 27, 166);
         return builder;
     }
@@ -211,12 +201,10 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     public void addDisplayText(List<ITextComponent> textList) {
         super.addDisplayText(textList);
         if (!isStructureFormed()) return;
-
         textList.add(new TextComponentTranslation("gtvoidtech.gui.hif.status.pressure",
                 TextFormatting.AQUA + String.valueOf(chamber.getCurrentPressure()),
                 TextFormatting.AQUA + String.valueOf(chamber.getTargetPressure()),
                 TextFormatting.DARK_GRAY + String.valueOf(chamber.getMaxPressure())));
-
         textList.add(new TextComponentTranslation("gtvoidtech.gui.hif.status.temp",
                 TextFormatting.GOLD + String.valueOf(chamber.getCurrentTemperature()),
                 TextFormatting.GOLD + String.valueOf(chamber.getTargetTemperature()),
@@ -244,7 +232,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         if (dataId == SYNC_CASING_TIER) {
             int tier = buf.readInt();
             int temp = buf.readInt();
-            chamber.onStructureFormed(tier, temp, chamber.getCoilTemperature() == HIFChamberHandler.GRAPHITE_COIL_TEMP);
+            chamber.onStructureFormed(tier, temp,
+                    chamber.getCoilTemperature() == HIFChamberHandler.GRAPHITE_COIL_TEMP);
             scheduleRenderUpdate();
         } else if (dataId == SYNC_CHAMBER_DATA) {
             chamber.readSyncData(buf);
@@ -284,7 +273,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     }
 
     @Override
-    public List getMatchingShapes() {
+    public List<MultiblockShapeInfo> getMatchingShapes() {
         return HIFStructure.buildMatchingShapes();
     }
 
@@ -292,16 +281,11 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
         switch (chamber.getCasingTier()) {
-            case 1:
-                return VTTextures.HIF_CASING_2;
-            case 2:
-                return VTTextures.HIF_CASING_3;
-            case 3:
-                return VTTextures.HIF_CASING_4;
-            case 4:
-                return VTTextures.HIF_CASING_5;
-            default:
-                return VTTextures.HIF_CASING_1;
+            case 1: return VTTextures.HIF_CASING_2;
+            case 2: return VTTextures.HIF_CASING_3;
+            case 3: return VTTextures.HIF_CASING_4;
+            case 4: return VTTextures.HIF_CASING_5;
+            default: return VTTextures.HIF_CASING_1;
         }
     }
 
@@ -312,7 +296,8 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List tooltip, boolean advanced) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.thermal_isostatic_furnace.tooltip.1"));
         tooltip.add(I18n.format("gtvoidtech.machine.thermal_isostatic_furnace.tooltip.2"));

@@ -1,31 +1,27 @@
 package ricky.ceu.gtvoidtech.common.block.blocks;
 
-import java.util.List;
-
+import java.util.EnumSet;
+import java.util.Set;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.IStringSerializable;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import gregtech.api.block.VariantBlock;
-
 import ricky.ceu.gtvoidtech.api.GTApi;
 
 public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMultiblockCasing.CasingType> {
+
+    public static final Set<CasingType> REGISTERED_TYPES = EnumSet.noneOf(CasingType.class);
 
     public VTBlockLargeMultiblockCasing() {
         super(Material.IRON);
@@ -36,6 +32,17 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
         setHarvestLevel("wrench", 2);
         setDefaultState(getState(CasingType.BEDROCK_CRUSHER_CASING));
         setCreativeTab(GTApi.TAB_VT);
+    }
+
+    @Override
+    public void getSubBlocks(@NotNull CreativeTabs tab, @NotNull NonNullList<ItemStack> list) {
+        if (REGISTERED_TYPES.isEmpty()) {
+            super.getSubBlocks(tab, list);
+            return;
+        }
+        for (CasingType type : REGISTERED_TYPES) {
+            list.add(getItemVariant(type));
+        }
     }
 
     @Override
@@ -50,53 +57,39 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
         return layer == BlockRenderLayer.CUTOUT_MIPPED;
     }
 
-    @Override
-    public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flag) {
-        int meta = stack.getMetadata();
-        CasingType[] values = CasingType.values();
-        if (meta < 0 || meta >= values.length) return;
-        CasingType type = values[meta];
-        if (!type.usesQuality()) return;
-
-        int quality = 0;
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Quality")) {
-            quality = stack.getTagCompound().getInteger("Quality");
-        }
-        if (quality > 0) {
-            tooltip.add(TextFormatting.GREEN + I18n.format("gtvoidtech.tooltip.quality.good", quality));
-        } else {
-            tooltip.add(TextFormatting.GRAY + I18n.format("gtvoidtech.tooltip.quality.poor"));
-        }
-    }
-
     public enum CasingType implements IStringSerializable {
-
-        BEDROCK_CRUSHER_CASING("bedrock_crusher_casing", false),
-        BEDROCK_COLLECTOR_CASING("bedrock_collector_casing", false),
-        HOT_ISOSTATIC_PRESSURIZATION_CASING("hot_isostatic_pressurization_casing", false),
-        AIR_COLLECTOR("air_collector", false),
-        HSLA_STEEL_CASING("hsla_steel_casing", true),
-        MARAGING_STEEL("maraging_steel", true),
-        HASTELLOY_X_CASING("hastelloy_x_casing", true),
-        ALUMINA_ISOLATING_CASING("alumina_isolating_casing", false),
-        TRINIUM_CASING("trinium_casing", true),
-        TRITANIUM_CASING("tritanium_casing", true),
-        SPECTROMETER_CASING("spectrometer_casing", false),
-        MAGNETIC_SECTOR_CASING("magnetic_sector_casing", false),
-        BIO_REACTOR_CASING("bio_reactor_casing", true),
-        VDA_CASING("vda_casing", true),
-        HYPER_PLASMA_CASING("hyper_plasma_casing", false);
+        BEDROCK_CRUSHER_CASING("bedrock_crusher_casing", false, false),
+        BEDROCK_COLLECTOR_CASING("bedrock_collector_casing", false, false),
+        HOT_ISOSTATIC_PRESSURIZATION_CASING("hot_isostatic_pressurization_casing", false, false),
+        AIR_COLLECTOR("air_collector", false, false),
+        HSLA_STEEL_CASING("hsla_steel_casing", true, true),
+        MARAGING_STEEL("maraging_steel", true, true),
+        HASTELLOY_X_CASING("hastelloy_x_casing", true, true),
+        ALUMINA_ISOLATING_CASING("alumina_isolating_casing", false, false),
+        TRINIUM_CASING("trinium_casing", true, true),
+        TRITANIUM_CASING("tritanium_casing", true, true),
+        SPECTROMETER_CASING("spectrometer_casing", false, false),
+        MAGNETIC_SECTOR_CASING("magnetic_sector_casing", false, false),
+        BIO_REACTOR_CASING("bio_reactor_casing", true, true),
+        VDA_CASING("vda_casing", true, true),
+        HYPER_PLASMA_CASING("hyper_plasma_casing", false, false);
 
         private final String name;
-        private final boolean usesQuality;
+        private final boolean hasQuality;
+        private final boolean quality;
 
-        CasingType(String name, boolean usesQuality) {
+        CasingType(String name, boolean hasQuality, boolean quality) {
             this.name = name;
-            this.usesQuality = usesQuality;
+            this.hasQuality = hasQuality;
+            this.quality = quality;
         }
 
-        public boolean usesQuality() {
-            return usesQuality;
+        public boolean hasQuality() {
+            return hasQuality;
+        }
+
+        public boolean isQuality() {
+            return quality;
         }
 
         @Override

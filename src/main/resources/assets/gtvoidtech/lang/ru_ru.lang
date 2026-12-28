@@ -707,3 +707,12 @@ gtvoidtech.machine.rotor_holder.uxv.name=Держатель ротора (UXV)
 gtvoidtech.machine.hyper_plasma_turbine.name=Гипер-плазменная турбина
 gtvoidtech.machine.hyper_plasma_turbine.tooltip.1=Сверхмощная плазменная турбина для переработки потоков плазмы из Реактора аннигиляции.
 gtvoidtech.machine.hyper_plasma_turbine.tooltip.2=Базовая мощность: 2 097 152 EU/t (масштабируется до UIV/UXV со старшими держателями ротора).
+
+gtvoidtech.machine.energy_hatch.input.uiv.name=UIV Энергетический люк
+gtvoidtech.machine.energy_hatch.output.uiv.name=UIV Динамо-люк
+gtvoidtech.machine.energy_hatch.input_4a.uiv.name=UIV 4A Энергетический люк
+gtvoidtech.machine.energy_hatch.output_4a.uiv.name=UIV 4A Динамо-люк
+gtvoidtech.machine.energy_hatch.input_16a.uiv.name=UIV 16A Энергетический люк
+gtvoidtech.machine.energy_hatch.output_16a.uiv.name=UIV 16A Динамо-люк
+gtvoidtech.machine.energy_hatch.input_64a.uiv.name=UIV 64A Подстанционный энергетический люк
+gtvoidtech.machine.energy_hatch.output_64a.uiv.name=UIV 64A Подстанционный динамо-люк

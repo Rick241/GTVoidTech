@@ -40,7 +40,7 @@ public class assemblerRecipes {
                 .input(OrePrefix.screw, VTMaterials.HSLA_Steel, 64)
                 .circuitMeta(6)
                 .outputs(HIF_RecipeBuilder
-                        .getCasingWithQuality(VTBlockLargeMultiblockCasing.CasingType.HSLA_STEEL_CASING, 1, 0))
+                        .getCasingWithQuality(VTBlockLargeMultiblockCasing.CasingType.HSLA_STEEL_CASING, 1, false))
                 .duration(200)
                 .EUt(VA[GTValues.EV])
                 .buildAndRegister();
@@ -64,7 +64,7 @@ public class assemblerRecipes {
                 .input(OrePrefix.screw, GCYMMaterials.MaragingSteel300, 64)
                 .circuitMeta(6)
                 .outputs(HIF_RecipeBuilder.getCasingWithQuality(VTBlockLargeMultiblockCasing.CasingType.MARAGING_STEEL,
-                        1, 0))
+                        1, false))
                 .duration(200)
                 .EUt(VA[GTValues.EV])
                 .buildAndRegister();
@@ -76,7 +76,7 @@ public class assemblerRecipes {
                 .input(OrePrefix.screw, GCYMMaterials.HastelloyX, 64)
                 .circuitMeta(6)
                 .outputs(HIF_RecipeBuilder
-                        .getCasingWithQuality(VTBlockLargeMultiblockCasing.CasingType.HASTELLOY_X_CASING, 1, 0))
+                        .getCasingWithQuality(VTBlockLargeMultiblockCasing.CasingType.HASTELLOY_X_CASING, 1, false))
                 .duration(200)
                 .EUt(VA[GTValues.EV])
                 .buildAndRegister();

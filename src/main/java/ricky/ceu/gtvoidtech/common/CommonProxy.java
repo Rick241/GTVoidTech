@@ -44,7 +44,6 @@ import mcjty.theoneprobe.api.IProbeHitData;
 import mcjty.theoneprobe.api.IProbeInfo;
 import mcjty.theoneprobe.api.IProbeInfoProvider;
 import mcjty.theoneprobe.api.ProbeMode;
-import org.apache.logging.log4j.LogManager;
 import ricky.ceu.gtvoidtech.GTVoidTech;
 import ricky.ceu.gtvoidtech.api.capability.VTCapabilities;
 import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
@@ -53,12 +52,12 @@ import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
+import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 import ricky.ceu.gtvoidtech.common.container.ContainerPatternTerminal;
 import ricky.ceu.gtvoidtech.common.item.VTMetaItems;
 import ricky.ceu.gtvoidtech.common.item.behaviors.VoidHazardBehavior;
 import ricky.ceu.gtvoidtech.common.metatileentities.VTMetaTileEntities;
-import ricky.ceu.gtvoidtech.common.metatileentities.machines.annihilation.AnnihilationHandler;
 import ricky.ceu.gtvoidtech.common.network.VTNetworkHandler;
 import ricky.ceu.gtvoidtech.common.parts.PartPatternTerminal;
 import ricky.ceu.gtvoidtech.common.pipelike.qubit.TileEntityQubitPipe;
@@ -66,8 +65,11 @@ import ricky.ceu.gtvoidtech.loaders.recipe.VTDisassemblerRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTComponentCasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTRecipes;
 
+import static ricky.ceu.gtvoidtech.common.block.VTMetaBlocks.*;
+
 @Mod.EventBusSubscriber(modid = "gtvoidtech")
 public abstract class CommonProxy implements IGuiHandler {
+
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -92,8 +94,6 @@ public abstract class CommonProxy implements IGuiHandler {
             gregtech.api.GregTechAPI.HEATING_COILS.put(VTMetaBlocks.VT_WIRE_COIL.getState(type), type);
         }
         GameRegistry.registerTileEntity(TileEntityQubitPipe.class, new ResourceLocation("gtvoidtech", "qubit_pipe"));
-
-        AnnihilationHandler.validateFluids(LogManager.getLogger(GTVoidTech.MODID));
     }
 
     public void init() {
@@ -103,7 +103,6 @@ public abstract class CommonProxy implements IGuiHandler {
 
         if (Loader.isModLoaded("theoneprobe")) {
             TheOneProbe.theOneProbeImp.registerProvider(new IProbeInfoProvider() {
-
                 @Override
                 public String getID() {
                     return "gtvoidtech:mte_mod_name";
@@ -114,17 +113,16 @@ public abstract class CommonProxy implements IGuiHandler {
                                          World world, IBlockState blockState, IProbeHitData data) {
                     MetaTileEntity mte = GTUtility.getMetaTileEntity(world, data.getPos());
                     if (mte != null && "gtvoidtech".equals(mte.metaTileEntityId.getNamespace())) {
-                        // Заменяем/добавляем название вашего мода
                         probeInfo.text(TextFormatting.BLUE + "" + TextFormatting.ITALIC + "GT:Void Tech");
                     }
                 }
             });
-        }
 
-        if (net.minecraftforge.fml.common.Loader.isModLoaded("theoneprobe")) {
-            mcjty.theoneprobe.TheOneProbe.theOneProbeImp.registerProvider(
+            TheOneProbe.theOneProbeImp.registerProvider(
                     new ricky.ceu.gtvoidtech.integration.theoneprobe.QubitContainerInfoProvider());
         }
+
+
     }
 
     public void postInit() {
@@ -137,7 +135,7 @@ public abstract class CommonProxy implements IGuiHandler {
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
         GTVTLog.info("GTVoidTech debug - Registering Blocks");
         IForgeRegistry<Block> registry = event.getRegistry();
-        registry.register(VTMetaBlocks.LARGE_MULTIBLOCK_CASING);
+        VTMetaBlocks.processAndRegisterCasings(registry);
         registry.register(VTMetaBlocks.UNIQUE_CASINGS);
         registry.register(VTMetaBlocks.VT_GLASS_CASING);
         registry.register(VTMetaBlocks.ACTIVE_BLOCK_CASING);
@@ -154,6 +152,15 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(VTMetaBlocks.QUBIT_PIPE_ADVANCED);
         registry.register(VTMetaBlocks.QUBIT_PIPE_QUANTUM);
         event.getRegistry().register(VTMetaBlocks.VT_WIRE_COIL);
+
+
+    }
+
+    public static IBlockState getCasingState(VTBlockLargeMultiblockCasing.CasingType type, boolean highQuality) {
+        if (highQuality && HIGH_QUALITY_CASINGS.containsKey(type)) {
+            return HIGH_QUALITY_CASINGS.get(type);
+        }
+        return NORMAL_CASINGS.get(type);
     }
 
     // ==================Регистрация блоков типа ItemBlock===//
@@ -161,6 +168,7 @@ public abstract class CommonProxy implements IGuiHandler {
     public static void registerItems(RegistryEvent.Register<Item> event) {
         GTVTLog.info("GTVoidTech debug - Registering Items");
         IForgeRegistry<Item> registry = event.getRegistry();
+
         registry.register(createItemBlock(VTMetaBlocks.LARGE_MULTIBLOCK_CASING, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.UNIQUE_CASINGS, VariantItemBlock::new));
         registry.register(createItemBlock(VTMetaBlocks.VT_GLASS_CASING, VariantItemBlock::new));
@@ -177,6 +185,9 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(createItemBlock(VTMetaBlocks.QUBIT_PIPE_ADVANCED, ItemBlockPipe::new));
         registry.register(createItemBlock(VTMetaBlocks.QUBIT_PIPE_QUANTUM, ItemBlockPipe::new));
         event.getRegistry().register(createItemBlock(VTMetaBlocks.VT_WIRE_COIL, VariantItemBlock::new));
+        if (!VTMetaBlocks.HIGH_QUALITY_CASINGS.isEmpty()) {
+            registry.register(createItemBlock(VTMetaBlocks.QUALITY_MULTIBLOCK_CASING, VariantItemBlock::new));
+        }
     }
 
     @SubscribeEvent
@@ -236,7 +247,7 @@ public abstract class CommonProxy implements IGuiHandler {
                         .entity(ricky.ceu.gtvoidtech.common.entity.EntityCollapsarBlast.class)
                         .id(new net.minecraft.util.ResourceLocation("gtvoidtech", "collapsar_blast"), 1)
                         .name("collapsar_blast")
-                        .tracker(1024, 20, false)
+                        .tracker(1024, 20, true)
                         .build());
     }
 }

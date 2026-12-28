@@ -45,7 +45,7 @@ public class VTMatBaseElementMaterials {
                 .gas()
                 .build();
 
-        SiliconCarbide = new Material.Builder(id++, vtid("silicon_carbide"))
+        VTMaterials.SiliconCarbide = new Material.Builder(id++, vtid("silicon_carbide"))
                 .dust()
                 .gem()
                 .color(0x2B303A)
@@ -432,7 +432,7 @@ public class VTMatBaseElementMaterials {
                 .color(0xC0C5CE)
                 .iconSet(MaterialIconSet.METALLIC)
                 .flags(DISABLE_DECOMPOSITION)
-                .components(Tin, 18, Silver, 1)
+                .components(Tin, 96, Silver, 3, Copper, 1)
                 .build();
 
         // Фосфатно-солевой буфер (PBS)
@@ -516,14 +516,14 @@ public class VTMatBaseElementMaterials {
                         .vacuumStats(VA[UV], 300))
                 .build();
 
-        LithiumNiobate = new Material.Builder(id++, vtid("lithium_niobate"))
+        VTMaterials.LithiumNiobate = new Material.Builder(id++, vtid("lithium_niobate"))
                 .dust().gem()
                 .color(0xD8E8FF).iconSet(MaterialIconSet.GEM_VERTICAL)
                 .flags(GENERATE_PLATE, GENERATE_LENS)
                 .components(Lithium, 1, Niobium, 1, Oxygen, 3)
                 .build();
 
-        IndiumGalliumArsenide = new Material.Builder(id++, vtid("indium_gallium_arsenide"))
+        VTMaterials.IndiumGalliumArsenide = new Material.Builder(id++, vtid("indium_gallium_arsenide"))
                 .ingot().fluid()
                 .color(0x4B3B6B).iconSet(MaterialIconSet.SHINY)
                 .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE)
@@ -531,7 +531,7 @@ public class VTMatBaseElementMaterials {
                 .blast(b -> b.temp(3800, BlastProperty.GasTier.HIGH).blastStats(VA[LuV], 800))
                 .build();
 
-        ZBLAN = new Material.Builder(id++, vtid("zblan"))
+        VTMaterials.ZBLAN = new Material.Builder(id++, vtid("zblan"))
                 .ingot().fluid()
                 .color(0xA6F2FF).iconSet(MaterialIconSet.GLASS)
                 .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE, GENERATE_LENS)
@@ -539,7 +539,7 @@ public class VTMatBaseElementMaterials {
                 .blast(b -> b.temp(4500, BlastProperty.GasTier.HIGH).blastStats(VA[ZPM], 1000))
                 .build();
 
-        ErbiumDopedZBLAN = new Material.Builder(id++, vtid("erbium_doped_zblan"))
+        VTMaterials.ErbiumDopedZBLAN = new Material.Builder(id++, vtid("erbium_doped_zblan"))
                 .ingot().fluid()
                 .color(0xFF9CE3).iconSet(MaterialIconSet.GLASS)
                 .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE)
@@ -547,26 +547,26 @@ public class VTMatBaseElementMaterials {
                 .blast(b -> b.temp(4800, BlastProperty.GasTier.HIGH).blastStats(VA[UV], 1200))
                 .build();
 
-        PMMA = new Material.Builder(id++, vtid("pmma"))
+        VTMaterials.PMMA = new Material.Builder(id++, vtid("pmma"))
                 .polymer().fluid()
                 .color(0xE8F8FF).iconSet(MaterialIconSet.DULL)
                 .flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_RING)
                 .components(Carbon, 5, Hydrogen, 8, Oxygen, 2)
                 .build();
 
-        BariumBorate = new Material.Builder(id++, vtid("barium_borate"))
+        VTMaterials.BariumBorate = new Material.Builder(id++, vtid("barium_borate"))
                 .dust().gem()
                 .color(0xF5F0FF).iconSet(MaterialIconSet.CERTUS)
                 .flags(GENERATE_PLATE, GENERATE_LENS)
                 .components(Barium, 1, Boron, 2, Oxygen, 4)
                 .build();
 
-        OpticalCoolant = new Material.Builder(id++, vtid("optical_coolant"))
+        VTMaterials.OpticalCoolant = new Material.Builder(id++, vtid("optical_coolant"))
                 .fluid()
                 .color(0x22E5FF)
                 .build();
 
-        LiquidPhotopolymer = new Material.Builder(id++, vtid("liquid_photopolymer"))
+        VTMaterials.LiquidPhotopolymer = new Material.Builder(id++, vtid("liquid_photopolymer"))
                 .fluid()
                 .color(0x7B5CFF)
                 .build();

@@ -30,24 +30,23 @@ public class HIFChamberHandler {
     private int casingTier = 0;
     private int coilTemperature = 0;
     private boolean hasGraphiteCoil = false;
-
     private int targetPressure = 5;
     private int currentPressure = 5;
     private int targetTemperature = AMBIENT_TEMP;
     private int currentTemperature = AMBIENT_TEMP;
-
     private int purity = 0;
     private int argonBuffer = 0;
     private boolean pressurizingMode = false;
     private HIFGasProfile activeGas = HIFGasProfile.NONE;
-
     private boolean wasFullyDumped = true;
     private boolean purityGrantedThisCycle = false;
-
     private int pressurizeTimer = 0;
     private int dumpTimer = 0;
     private int purityDecayTimer = 0;
     private int filterRegenTimer = 0;
+
+    // ✅ Кэш фильтра: заполняется при формировании, не getAbilities() каждый тик
+    private GTVoidTechTraceabilityPredicate.IFilterHatch cachedFilter;
 
     // Поля для diff-синхронизации с клиентом
     private int lastSyncedPressure = -1;
@@ -61,42 +60,16 @@ public class HIFChamberHandler {
     }
 
     // ---------------- Геттеры и сеттеры ----------------
-
-    public int getCasingTier() {
-        return casingTier;
-    }
-
-    public int getCoilTemperature() {
-        return coilTemperature;
-    }
-
-    public int getTargetPressure() {
-        return targetPressure;
-    }
-
-    public int getCurrentPressure() {
-        return currentPressure;
-    }
-
-    public int getTargetTemperature() {
-        return targetTemperature;
-    }
-
-    public int getCurrentTemperature() {
-        return currentTemperature;
-    }
-
-    public int getPurity() {
-        return purity;
-    }
-
-    public boolean isPressurizingMode() {
-        return pressurizingMode;
-    }
-
-    public HIFGasProfile getActiveGas() {
-        return activeGas;
-    }
+    public int getCasingTier() { return casingTier; }
+    public int getCoilTemperature() { return coilTemperature; }
+    public boolean hasGraphiteCoil() { return hasGraphiteCoil; }
+    public int getTargetPressure() { return targetPressure; }
+    public int getCurrentPressure() { return currentPressure; }
+    public int getTargetTemperature() { return targetTemperature; }
+    public int getCurrentTemperature() { return currentTemperature; }
+    public int getPurity() { return purity; }
+    public boolean isPressurizingMode() { return pressurizingMode; }
+    public HIFGasProfile getActiveGas() { return activeGas; }
 
     public void setTargetPressure(int targetPressure) {
         this.targetPressure = Math.max(5, Math.min(getMaxPressure(), targetPressure));
@@ -110,7 +83,8 @@ public class HIFChamberHandler {
     }
 
     public int getMaxPressure() {
-        int idx = Math.max(0, Math.min(casingTier, GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS.length - 1));
+        int idx = Math.max(0, Math.min(casingTier,
+                GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS.length - 1));
         return GTVoidTechTraceabilityPredicate.HIF_PRESSURE_LIMITS[idx];
     }
 
@@ -120,7 +94,6 @@ public class HIFChamberHandler {
         else if (coilTemperature >= 7200) coilCap = 95;
         else if (coilTemperature >= 5400) coilCap = 90;
         else if (coilTemperature >= GRAPHITE_COIL_TEMP) coilCap = hasGraphiteCoil ? 85 : 80;
-
         if (activeGas != HIFGasProfile.NONE) {
             int gasCap = activeGas.maxGasPurity;
             if (hasGraphiteCoil && activeGas == HIFGasProfile.NITROGEN) {
@@ -132,11 +105,15 @@ public class HIFChamberHandler {
     }
 
     // ---------------- Жизненный цикл структуры ----------------
-
     public void onStructureFormed(int casingTier, int coilTemp, boolean isGraphite) {
         this.casingTier = casingTier;
         this.coilTemperature = coilTemp;
         this.hasGraphiteCoil = isGraphite;
+
+        // ✅ Кэшируем фильтр один раз при формировании
+        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = controller.getAbilities(
+                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
+        this.cachedFilter = filters.isEmpty() ? null : filters.get(0);
 
         if (this.targetPressure > getMaxPressure()) this.targetPressure = getMaxPressure();
         if (this.currentPressure > getMaxPressure()) this.currentPressure = getMaxPressure();
@@ -149,6 +126,7 @@ public class HIFChamberHandler {
         this.casingTier = 0;
         this.pressurizingMode = false;
         this.hasGraphiteCoil = false;
+        this.cachedFilter = null; // ✅ сбрасываем кэш
     }
 
     public void togglePressurizingMode() {
@@ -159,22 +137,19 @@ public class HIFChamberHandler {
     }
 
     public void onRecipeCompleted() {
-        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = controller.getAbilities(
-                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
-        if (!filters.isEmpty() && filters.get(0).hasValidFilter()) {
-            filters.get(0).damageFilter(1);
+        // ✅ Используем кэш вместо getAbilities()
+        if (cachedFilter != null && cachedFilter.hasValidFilter()) {
+            cachedFilter.damageFilter(1);
         }
         purity = Math.max(0, purity - 1);
         controller.markDirty();
     }
 
     // ---------------- Тиковое обновление ----------------
-
     public void updateTick() {
-        List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = controller.getAbilities(
-                GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
-        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter = (!filters.isEmpty() &&
-                filters.get(0).hasValidFilter()) ? filters.get(0) : null;
+        // ✅ Используем кэш вместо getAbilities() каждый тик
+        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter =
+                (cachedFilter != null && cachedFilter.hasValidFilter()) ? cachedFilter : null;
 
         boolean hasGasAndPressure = argonBuffer > 0 && currentPressure > 5 && activeGas != HIFGasProfile.NONE;
         int maxPurity = getMaxPurity();
@@ -224,13 +199,11 @@ public class HIFChamberHandler {
 
     private void updateTemperature() {
         if (currentTemperature == targetTemperature) return;
-
         double gasMult = activeGas != HIFGasProfile.NONE ? activeGas.thermalMultiplier : 1.0;
         if (hasGraphiteCoil && activeGas != HIFGasProfile.NONE && activeGas != HIFGasProfile.NITROGEN) {
             gasMult *= 1.25;
         }
         int step = Math.max(5, (int) Math.round(15 * gasMult));
-
         if (currentTemperature < targetTemperature) {
             if (controller.consumeChamberEnergy(GTValues.VA[GTValues.HV])) {
                 currentTemperature = Math.min(targetTemperature, currentTemperature + step);
@@ -252,16 +225,13 @@ public class HIFChamberHandler {
             controller.markDirty();
             return;
         }
-
         HIFGasProfile gasToDrain = (argonBuffer > 0 && activeGas != HIFGasProfile.NONE) ? activeGas :
                 HIFGasProfile.detectFromTanks(controller.getInputFluidInventory());
-
         if (gasToDrain == HIFGasProfile.NONE || !controller.consumeChamberEnergy(ENERGY_PER_PRESSURIZE)) {
             pressurizingMode = false;
             controller.markDirty();
             return;
         }
-
         if (drainWorkingGas(ARGON_PER_SECOND, gasToDrain)) {
             this.activeGas = gasToDrain;
             argonBuffer = Math.min(targetBuf, argonBuffer + ARGON_PER_SECOND);
@@ -274,12 +244,12 @@ public class HIFChamberHandler {
         }
     }
 
+    // ✅ Убран sendChatStatus — чистая логика без побочных эффектов
     private void grantPurityIfEligible() {
         int maxPurity = getMaxPurity();
         if (currentPressure >= targetPressure && targetPressure >= 150 && wasFullyDumped && !purityGrantedThisCycle) {
             if (purity < maxPurity) {
                 purity = Math.min(maxPurity, purity + PURITY_PER_FULL_PRESSURE);
-                controller.sendChatStatus("gtvoidtech.gui.hif.msg.purity_gain", PURITY_PER_FULL_PRESSURE, purity);
             }
             purityGrantedThisCycle = true;
             wasFullyDumped = false;
@@ -375,7 +345,11 @@ public class HIFChamberHandler {
         this.activeGas = (ordinal >= 0 && ordinal < values.length) ? values[ordinal] : HIFGasProfile.NONE;
     }
 
+    // ✅ Добавлены casingTier/coilTemp/hasGraphiteCoil в NBT
     public void writeToNBT(NBTTagCompound data) {
+        data.setInteger("CasingTier", casingTier);
+        data.setInteger("CoilTemperature", coilTemperature);
+        data.setBoolean("HasGraphiteCoil", hasGraphiteCoil);
         data.setInteger("TargetPressure", targetPressure);
         data.setInteger("CurrentPressure", currentPressure);
         data.setInteger("TargetTemp", targetTemperature);
@@ -389,6 +363,9 @@ public class HIFChamberHandler {
     }
 
     public void readFromNBT(NBTTagCompound data) {
+        if (data.hasKey("CasingTier")) casingTier = data.getInteger("CasingTier");
+        if (data.hasKey("CoilTemperature")) coilTemperature = data.getInteger("CoilTemperature");
+        if (data.hasKey("HasGraphiteCoil")) hasGraphiteCoil = data.getBoolean("HasGraphiteCoil");
         if (data.hasKey("TargetPressure")) targetPressure = data.getInteger("TargetPressure");
         if (data.hasKey("CurrentPressure")) currentPressure = data.getInteger("CurrentPressure");
         if (data.hasKey("TargetTemp")) targetTemperature = data.getInteger("TargetTemp");

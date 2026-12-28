@@ -4,6 +4,10 @@
     "model": "minecraft:cube_all"
   },
   "variants": {
+    "quality": {
+      "false": {},
+      "true": {}
+    },
     "variant": {
       "hydraulic_press": {
         "model": "minecraft:cube_bottom_top",

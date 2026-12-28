@@ -794,3 +794,21 @@ gtvoidtech.machine.rotor_holder.uxv.name=UXV Rotor Holder
 gtvoidtech.machine.hyper_plasma_turbine.name=Hyper Plasma Turbine
 gtvoidtech.machine.hyper_plasma_turbine.tooltip.1=Ultra-high output plasma turbine engineered to handle Annihilation Reactor plasma flows.
 gtvoidtech.machine.hyper_plasma_turbine.tooltip.2=Base Output: 2,097,152 EU/t (scales up to UIV/UXV with high-tier Rotor Holders).
+
+tile.quality_multiblock_casing.hsla_steel_casing.name=HSLA Steel Frame
+tile.quality_multiblock_casing.maraging_steel.name=Maraging Steel 300 Casing
+tile.quality_multiblock_casing.hastelloy_x_casing.name=Hastelloy-X Casing
+tile.quality_multiblock_casing.trinium_casing.name=Trinium Casing
+tile.quality_multiblock_casing.tritanium_casing.name=Tritanium Casing
+tile.quality_multiblock_casing.bio_reactor_casing.name=Bio Reactor Casing
+tile.quality_multiblock_casing.vda_casing.name=VDA Casing
+
+
+gtvoidtech.machine.energy_hatch.input.uiv.name=UIV Energy Hatch
+gtvoidtech.machine.energy_hatch.output.uiv.name=UIV Dynamo Hatch
+gtvoidtech.machine.energy_hatch.input_4a.uiv.name=UIV 4A Energy Hatch
+gtvoidtech.machine.energy_hatch.output_4a.uiv.name=UIV 4A Dynamo Hatch
+gtvoidtech.machine.energy_hatch.input_16a.uiv.name=UIV 16A Energy Hatch
+gtvoidtech.machine.energy_hatch.output_16a.uiv.name=UIV 16A Dynamo Hatch
+gtvoidtech.machine.energy_hatch.input_64a.uiv.name=UIV 64A Substation Energy Hatch
+gtvoidtech.machine.energy_hatch.output_64a.uiv.name=UIV 64A Substation Dynamo Hatch

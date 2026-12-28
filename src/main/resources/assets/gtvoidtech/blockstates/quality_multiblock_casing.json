@@ -1,0 +1,52 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "minecraft:cube_all",
+    "textures": {
+      "all": "gtvoidtech:blocks/rendering_error"
+    }
+  },
+  "variants": {
+    "quality": {
+      "false": {},
+      "true": {}
+    },
+    "variant": {
+      "hsla_steel_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/hsla_steel_casing"
+        }
+      },
+      "maraging_steel": {
+        "textures": {
+          "all": "gtvoidtech:blocks/maraging_steel"
+        }
+      },
+      "hastelloy_x_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/hastelloy_x_casing"
+        }
+      },
+      "trinium_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/trinium_casing"
+        }
+      },
+      "tritanium_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/tritanium_casing"
+        }
+      },
+      "bio_reactor_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/bio_reactor_casing"
+        }
+      },
+      "vda_casing": {
+        "textures": {
+          "all": "gtvoidtech:blocks/casings/vda_casing"
+        }
+      }
+    }
+  }
+}

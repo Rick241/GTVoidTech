@@ -155,34 +155,42 @@ public final class VTMetaTileEntities {
                             GTUtility.defaultTankSizeFunction));
         }
 
+        CIRCUIT_ASSEMBLY_LINE = registerMetaTileEntity(id++,
+                new VTCircuitAssemblyLine(vtid("circuit_assembly_line")));
+
         MASS_SPECTROMETER = registerMetaTileEntity(id++,
                 new VTMassSpectrometer(vtid("mass_spectrometer")));
 
         COLLAPSAR_REACTOR = registerMetaTileEntity(id++,
                 new MetaTileEntityCollapsarReactor(vtid("collapsar_reactor")));
 
+        //===========================UIV Энергетические разъёмы===========================
         ENERGY_INPUT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityEnergyHatch(vtid("energy_hatch.input.uiv"), GTValues.UIV, 2, false));
+
         ENERGY_OUTPUT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityEnergyHatch(vtid("energy_hatch.output.uiv"), GTValues.UIV, 2, true));
 
-        FLUID_IMPORT_HATCH_UIV = registerMetaTileEntity(id++,
-                new MetaTileEntityFluidHatch(vtid("fluid_hatch.import.uiv"), GTValues.UIV, false));
-        FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
-                new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
-
-        ENERGY_INPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
-                new MetaTileEntityEnergyHatch(vtid("energy_hatch.input_16a.uiv"), GTValues.UIV, 16, false));
-        ENERGY_OUTPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
-                new MetaTileEntityEnergyHatch(vtid("energy_hatch.output_16a.uiv"), GTValues.UIV, 16, true));
-
         ENERGY_INPUT_HATCH_4A_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityEnergyHatch(vtid("energy_hatch.input_4a.uiv"), GTValues.UIV, 4, false));
+
         ENERGY_OUTPUT_HATCH_4A_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityEnergyHatch(vtid("energy_hatch.output_4a.uiv"), GTValues.UIV, 4, true));
 
-        CIRCUIT_ASSEMBLY_LINE = registerMetaTileEntity(id++,
-                new VTCircuitAssemblyLine(vtid("circuit_assembly_line")));
+        ENERGY_INPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityEnergyHatch(vtid("energy_hatch.input_16a.uiv"), GTValues.UIV, 16, false));
+
+        ENERGY_OUTPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityEnergyHatch(vtid("energy_hatch.output_16a.uiv"), GTValues.UIV, 16, true));
+
+        //===========================UIV Жидкостные люки===========================
+        FLUID_IMPORT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityFluidHatch(vtid("fluid_hatch.import.uiv"), GTValues.UIV, false));
+
+        FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
+                new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
+
+
 
         // Регистрация Кубитовых люков
         QUBIT_INPUT_HATCH = new MetaTileEntityQubitHatch[4];
