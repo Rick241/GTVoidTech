@@ -282,8 +282,6 @@ public class TESRBlackHole extends TileEntitySpecialRenderer<TileEntityBlackHole
             GL20.glAttachShader(shaderProgram, frag);
             GL20.glLinkProgram(shaderProgram);
             if (GL20.glGetProgrami(shaderProgram, GL20.GL_LINK_STATUS) == GL11.GL_FALSE) {
-                System.err.println(
-                        "GTVoidTech BlackHole Shader Link Error: " + GL20.glGetProgramInfoLog(shaderProgram, 1024));
                 shaderProgram = 0;
             }
             GL20.glDeleteShader(vert);

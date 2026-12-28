@@ -13,8 +13,6 @@ import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTMaterials {
 
-    public static int id = VTConfigHolder.startIDs.customMaterialId;
-
     public static Material HiPressureAir;
     public static Material LiquidCarbon;
     public static Material HiPressureArgon;

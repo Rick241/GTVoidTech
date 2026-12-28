@@ -1,7 +1,5 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.hatch;
 
-import static appeng.fluids.helper.DualityFluidInterface.TANK_CAPACITY;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -57,7 +55,7 @@ import codechicken.lib.render.pipeline.IVertexOperation;
 import codechicken.lib.vec.Matrix4;
 
 public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
-                             implements IMultiblockAbilityPart<IItemHandlerModifiable>, ICraftingProvider {
+        implements IMultiblockAbilityPart<IItemHandlerModifiable>, ICraftingProvider {
 
     public static final int PATTERN_SLOTS = 16;
     public static final int INPUT_BUFFER_SLOTS = 16;
@@ -229,8 +227,6 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
                     fluid.amount = stack.getCount();
                 }
                 return fluid;
-            } else {
-                System.out.println("[GTVoidTech] Unknown AE2 fluid NBT format for " + regName + ": " + tag);
             }
         }
 
@@ -295,7 +291,8 @@ public class MTEPatternHatch extends MetaTileEntityAEHostablePart<IAEItemStack>
         if (proxy == null) return;
         try {
             proxy.getGrid().postEvent(new MENetworkCraftingPatternChange(this, proxy.getNode()));
-        } catch (GridAccessException ignored) {}
+        } catch (GridAccessException ignored) {
+        }
     }
 
     private static ItemStack insertIntoHandler(IItemHandlerModifiable handler, ItemStack stack) {

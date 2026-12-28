@@ -1,4 +1,4 @@
-package ricky.ceu.gtvoidtech.api.recipes;
+package ricky.ceu.gtvoidtech.api.recipes.recipeproperties;
 
 import java.util.Map;
 import java.util.TreeMap;

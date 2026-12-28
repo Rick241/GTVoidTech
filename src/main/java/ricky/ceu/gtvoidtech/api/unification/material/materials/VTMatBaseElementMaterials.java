@@ -19,7 +19,7 @@ import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTMatBaseElementMaterials {
 
-    public static int id = VTConfigHolder.startIDs.uniqMaterialId;
+    public static int id = VTConfigHolder.startIDs.customMaterialId;
 
     public static final MaterialIconSet vda_icons = new MaterialIconSet("vda");
     public static final MaterialIconSet bd_icons = new MaterialIconSet("bd");

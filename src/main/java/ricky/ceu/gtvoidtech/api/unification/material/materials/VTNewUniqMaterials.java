@@ -17,10 +17,11 @@ import gregtech.api.unification.material.info.MaterialIconSet;
 import gregtech.api.unification.material.properties.BlastProperty;
 
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
+import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTNewUniqMaterials {
 
-    public static int id = VTMaterials.id;
+    public static int id = VTConfigHolder.startIDs.uniqMaterialId;
 
     public static void register() {
         VTMaterials.vda = new Material.Builder(id++, vtid("vda"))
@@ -70,7 +71,7 @@ public class VTNewUniqMaterials {
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .components(void_capture_gel, 1, VTMaterials.Unknown, 1)
                 .build();
-        VTMaterials.Antimatter = new Material.Builder(32001, vtid("antimatter"))
+        VTMaterials.Antimatter = new Material.Builder(id++, vtid("antimatter"))
                 .plasma(new FluidBuilder().temperature(100_000))
                 .color(0xFF1A55)
                 .build();

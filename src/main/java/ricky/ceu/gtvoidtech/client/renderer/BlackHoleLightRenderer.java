@@ -93,8 +93,7 @@ public class BlackHoleLightRenderer {
         int locInt = GL20.glGetUniformLocation(lightShader, "u_Intensity");
 
         for (TileEntity te : mc.world.loadedTileEntityList) {
-            if (te instanceof TileEntityBlackHole && !te.isInvalid()) {
-                TileEntityBlackHole bh = (TileEntityBlackHole) te;
+            if (te instanceof TileEntityBlackHole bh && !te.isInvalid()) {
                 if (!bh.isHoleFormed()) continue;
                 float scale = bh.getInterpolatedScale(partialTicks);
                 if (scale <= 0.01F) continue;
@@ -172,14 +171,11 @@ public class BlackHoleLightRenderer {
             GL20.glLinkProgram(lightShader);
 
             if (GL20.glGetProgrami(lightShader, GL20.GL_LINK_STATUS) == GL11.GL_FALSE) {
-                System.err
-                        .println("GTVoidTech Light Shader Link Error: " + GL20.glGetProgramInfoLog(lightShader, 1024));
                 lightShader = 0;
             }
             GL20.glDeleteShader(vert);
             GL20.glDeleteShader(frag);
         } catch (Exception e) {
-            e.printStackTrace();
             lightShader = 0;
         }
     }

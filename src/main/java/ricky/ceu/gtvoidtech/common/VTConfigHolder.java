@@ -10,10 +10,6 @@ import ricky.ceu.gtvoidtech.GTVoidTech;
 
 public class VTConfigHolder {
 
-    @Config.Name("General Options")
-    @Config.RequiresMcRestart
-    public static final General general = new General();
-
     @Config.Name("Steam Advanced Furnace max value of Parallel")
     @Config.RequiresMcRestart
     @Config.Comment("Configs for GT:VoidTech steam machines")
@@ -27,17 +23,17 @@ public class VTConfigHolder {
     public static class StartIDs {
 
         @Config.Comment({ "Start ID for custom meta items",
-                "Default: 25000" })
+                "Default: 15000" })
         @Config.RangeInt(min = 0)
         public int metaItemCustomId = 15000;
 
         @Config.Comment({ "Start ID for custom meta machines (MTE)",
-                "Default: 25500" })
+                "Default: 19000" })
         @Config.RangeInt(min = 0, max = 30000)
         public int metaMachineId = 19000;
 
         @Config.Comment({ "Start ID for custom materials",
-                "Default: 9000" })
+                "Default: 12000" })
         @Config.RangeInt(min = 0, max = 30000)
         public int customMaterialId = 12000;
 
@@ -45,9 +41,6 @@ public class VTConfigHolder {
         public int uniqMaterialId = 13000;
     }
 
-    public static class General {
-
-    }
 
     public static class SteamMachines {
 
