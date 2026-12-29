@@ -214,7 +214,7 @@ public class VTMetaBlocks {
         registerItemModel(EMITTER_CASING);
         registerItemModel(SENSOR_CASING);
         registerItemModel(FIELD_GEN_CASING);
-        registerItemModel(VT_WIRE_COIL);
+        VT_WIRE_COIL.onModelRegister();
         registerItemModel(QUALITY_MULTIBLOCK_CASING);
 
         BlockQubitPipe[] qubitPipes = { QUBIT_PIPE_BASIC, QUBIT_PIPE_ADVANCED, QUBIT_PIPE_QUANTUM };

@@ -2,18 +2,23 @@ package ricky.ceu.gtvoidtech.common.block.blocks;
 
 import java.util.List;
 
+import gregtech.api.block.VariantActiveBlock;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.IStringSerializable;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -27,7 +32,7 @@ import gregtech.common.metatileentities.multi.electric.MetaTileEntityMultiSmelte
 
 import ricky.ceu.gtvoidtech.api.GTApi;
 
-public class VTBlockWireCoil extends VariantBlock<VTBlockWireCoil.CoilType> {
+public class VTBlockWireCoil extends VariantActiveBlock<VTBlockWireCoil.CoilType> {
 
     private static int temperature = 3000;
 
@@ -70,6 +75,40 @@ public class VTBlockWireCoil extends VariantBlock<VTBlockWireCoil.CoilType> {
         }
     }
 
+    @SideOnly(Side.CLIENT)
+    public void onModelRegister() {
+        Item item = Item.getItemFromBlock(this);
+        ResourceLocation loc = getRegistryName();
+
+        for (CoilType value : VALUES) {
+            ModelResourceLocation inactive = new ModelResourceLocation(loc, "active=false,variant=" + value.getName());
+            ModelResourceLocation active = new ModelResourceLocation(loc, "active=true,variant=" + value.getName());
+            gregtech.client.model.ActiveVariantBlockBakedModel model =
+                    new gregtech.client.model.ActiveVariantBlockBakedModel(inactive, active,
+                            () -> gregtech.common.ConfigHolder.client.coilsActiveEmissiveTextures);
+
+            int meta = getMetaFromState(getState(value));
+            ModelLoader.setCustomModelResourceLocation(item, meta, inactive);
+            ModelLoader.registerItemVariants(item, active);
+
+            ModelLoader.setCustomStateMapper(this, b -> {
+                java.util.Map<IBlockState, ModelResourceLocation> map = new java.util.HashMap<>();
+                for (IBlockState s : b.getBlockState().getValidStates()) {
+                    map.put(s, model.getModelLocation());
+                }
+                return map;
+            });
+        }
+    }
+
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public boolean canRenderInLayer(@NotNull IBlockState state, @NotNull BlockRenderLayer layer) {
+        return layer == BlockRenderLayer.SOLID || layer == gregtech.client.utils.BloomEffectUtil.getEffectiveBloomLayer();
+    }
+
+
     @Override
     public boolean canCreatureSpawn(@NotNull IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos,
                                     @NotNull EntityLiving.SpawnPlacementType type) {
@@ -80,13 +119,13 @@ public class VTBlockWireCoil extends VariantBlock<VTBlockWireCoil.CoilType> {
     protected boolean canSilkHarvest() {
         return false;
     }
-
+/*
     @SideOnly(Side.CLIENT)
     @Override
     public @NotNull BlockRenderLayer getRenderLayer() {
         return BlockRenderLayer.SOLID;
     }
-
+*/
     public enum CoilType implements IStringSerializable, IHeatingCoilBlockStats {
 
         // Графитовая катушка: 3200 K, level = 2, energyDiscount = 2

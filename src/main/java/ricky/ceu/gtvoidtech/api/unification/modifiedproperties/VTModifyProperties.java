@@ -7,10 +7,14 @@ import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 import gregtech.api.GTValues;
 import gregtech.api.fluids.FluidBuilder;
 import gregtech.api.fluids.store.FluidStorageKeys;
+import gregtech.api.recipes.ModHandler;
+import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.properties.*;
+import gregtech.api.unification.ore.OrePrefix;
+import net.minecraft.item.ItemStack;
 
 public final class VTModifyProperties {
 
@@ -24,10 +28,33 @@ public final class VTModifyProperties {
                     new WireProperties(
                             (int) GTValues.V[GTValues.EV], 2, 4));
         }
-
     }
 
-    public static void initLate() {}
+    public static void initLate() {
+
+        OrePrefix[] prefixes = {
+                OrePrefix.ore,
+                OrePrefix.oreNetherrack,
+                OrePrefix.oreEndstone,
+                OrePrefix.oreBasalt,
+                OrePrefix.oreBlackgranite,
+                OrePrefix.oreMarble,
+                OrePrefix.oreRedgranite,
+                OrePrefix.oreSand,
+                OrePrefix.crushed,
+                OrePrefix.crushedPurified,
+                OrePrefix.crushedCentrifuged,
+                OrePrefix.dust,
+                OrePrefix.dustImpure,
+                OrePrefix.dustPure
+        };
+        for (OrePrefix prefix : prefixes) {
+            ItemStack stack = OreDictUnifier.get(prefix, Materials.Platinum);
+            if (!stack.isEmpty()) {
+                ModHandler.removeFurnaceSmelting(stack);
+            }
+        }
+    }
 
     private static void ingots() {
         Material[] materials = {

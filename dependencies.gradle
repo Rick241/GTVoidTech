@@ -12,8 +12,9 @@ dependencies {
     implementation(rfg.deobf("curse.maven:gregtech-ce-unofficial-557242:5519022"))
     implementation(rfg.deobf("curse.maven:gregicality-multiblocks-564858:5619513"))
     implementation rfg.deobf("curse.maven:ae2-extended-life-570458:6302098")
-    implementation("zone.rong:mixinbooter:12.7") {
+    implementation("zone.rong:mixinbooter:12.8") {
         transitive = false //Old 8.9
     }
+    implementation rfg.deobf("curse.maven:had-enough-items-557549:10362240")
     implementation rfg.deobf("curse.maven:ae2fluidcraft-rework-unofficial-1404390:9205999")
 }

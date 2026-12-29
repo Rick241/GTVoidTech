@@ -113,11 +113,12 @@ public class VTMaterials {
         VTMatBaseElementMaterials.register();
         VTSecondaryMaterials.register();
         VTNewUniqMaterials.register();
+        VTMaterialExtraFlags.init();
     }
 
     public static void initChanges() {
         VTModifyProperties.init();
-        VTMaterialExtraFlags.init();
+
     }
 
     public static void initLateChangers() {

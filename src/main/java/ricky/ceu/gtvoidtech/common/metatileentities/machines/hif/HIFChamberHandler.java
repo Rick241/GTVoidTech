@@ -3,6 +3,10 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines.hif;
 import java.util.List;
 import java.util.Objects;
 
+import gregtech.api.GregTechAPI;
+import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.common.blocks.BlockWireCoil;
+import gregtech.common.blocks.MetaBlocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fluids.FluidStack;
@@ -24,6 +28,10 @@ public class HIFChamberHandler {
     public static final int AMBIENT_TEMP = 300;
     public static final long ENERGY_PER_PRESSURIZE = GTValues.VA[GTValues.EV];
     public static final int GRAPHITE_COIL_TEMP = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
+    public static final int CUPRONICKEL_COIL_TEMP = BlockWireCoil.CoilType.CUPRONICKEL.getCoilTemperature();
+
+    private boolean hasHeatingEnergy = false;
+    private boolean lastSyncedHasEnergy = false;
 
     private final VTHotIsostaticFurnace controller;
 
@@ -57,6 +65,10 @@ public class HIFChamberHandler {
 
     public HIFChamberHandler(VTHotIsostaticFurnace controller) {
         this.controller = controller;
+    }
+
+    public boolean hasHeatingEnergy() {
+        return hasHeatingEnergy;
     }
 
     // ---------------- Геттеры и сеттеры ----------------
@@ -122,7 +134,7 @@ public class HIFChamberHandler {
         if (coilTemperature >= 9000) coilCap = 100;
         else if (coilTemperature >= 7200) coilCap = 95;
         else if (coilTemperature >= 5400) coilCap = 90;
-        else if (coilTemperature >= GRAPHITE_COIL_TEMP) coilCap = hasGraphiteCoil ? 85 : 80;
+        else if (coilTemperature >= CUPRONICKEL_COIL_TEMP) coilCap = hasGraphiteCoil ? 85 : 80;
         if (activeGas != HIFGasProfile.NONE) {
             int gasCap = activeGas.maxGasPurity;
             if (hasGraphiteCoil && activeGas == HIFGasProfile.NITROGEN) {
@@ -133,17 +145,20 @@ public class HIFChamberHandler {
         return coilCap;
     }
 
+
+
     // ---------------- Жизненный цикл структуры ----------------
     public void onStructureFormed(int casingTier, int coilTemp, boolean isGraphite) {
         this.casingTier = casingTier;
         this.coilTemperature = coilTemp;
         this.hasGraphiteCoil = isGraphite;
 
-        // ✅ Кэшируем фильтр один раз при формировании
+        // Кэшируем фильтр
         List<GTVoidTechTraceabilityPredicate.IFilterHatch> filters = controller.getAbilities(
                 GTVoidTechTraceabilityPredicate.FILTER_HATCH_ABILITY);
         this.cachedFilter = filters.isEmpty() ? null : filters.get(0);
 
+        // Адаптируем лимиты к новой катушке
         if (this.targetPressure > getMaxPressure()) this.targetPressure = getMaxPressure();
         if (this.currentPressure > getMaxPressure()) this.currentPressure = getMaxPressure();
         if (this.targetTemperature > this.coilTemperature) this.targetTemperature = this.coilTemperature;
@@ -155,8 +170,10 @@ public class HIFChamberHandler {
         this.casingTier = 0;
         this.pressurizingMode = false;
         this.hasGraphiteCoil = false;
-        this.cachedFilter = null; // ✅ сбрасываем кэш
+        this.hasHeatingEnergy = false;
+        this.cachedFilter = null;
     }
+
 
     public void togglePressurizingMode() {
         this.pressurizingMode = !this.pressurizingMode;
@@ -227,23 +244,52 @@ public class HIFChamberHandler {
     }
 
     private void updateTemperature() {
-        if (currentTemperature == targetTemperature) return;
+        if (currentTemperature == targetTemperature && targetTemperature <= AMBIENT_TEMP) {
+            this.hasHeatingEnergy = false;
+            return;
+        }
+
         double gasMult = activeGas != HIFGasProfile.NONE ? activeGas.thermalMultiplier : 1.0;
         if (hasGraphiteCoil && activeGas != HIFGasProfile.NONE && activeGas != HIFGasProfile.NITROGEN) {
             gasMult *= 1.25;
         }
         int step = Math.max(5, (int) Math.round(15 * gasMult));
-        if (currentTemperature < targetTemperature) {
-            if (controller.consumeChamberEnergy(GTValues.VA[GTValues.HV])) {
-                currentTemperature = Math.min(targetTemperature, currentTemperature + step);
-                controller.markDirty();
+
+        // Расход энергии на нагрев ИЛИ поддержание температуры (> 300K)
+        if (currentTemperature < targetTemperature || currentTemperature > AMBIENT_TEMP) {
+            long hatchVoltage = controller.getHatchVoltage();
+            // При максимальной температуре тратится полный тир люка (например, 8192 EU для IV)
+            // Минимум — 25% от тира люка при низких температурах
+            double tempRatio = Math.max(0.25,
+                    (double) Math.max(currentTemperature, targetTemperature) / Math.max(1, coilTemperature));
+            long requiredEnergy = Math.max(1L, Math.round(hatchVoltage * tempRatio));
+
+            // На удержание уже набранной температуры тратим в 4 раза меньше
+            if (currentTemperature >= targetTemperature) {
+                requiredEnergy = Math.max(1L, requiredEnergy / 4);
             }
-        } else {
+
+            if (controller.consumeChamberEnergy(requiredEnergy)) {
+                this.hasHeatingEnergy = true;
+                if (currentTemperature < targetTemperature) {
+                    currentTemperature = Math.min(targetTemperature, currentTemperature + step);
+                }
+                controller.markDirty();
+                return;
+            } else {
+                this.hasHeatingEnergy = false;
+            }
+        }
+
+        // Если энергии не хватило или целевая температура снижена — остываем
+        if (currentTemperature > AMBIENT_TEMP) {
             int coolStep = Math.max(3, step / 2);
-            currentTemperature = Math.max(targetTemperature, currentTemperature - coolStep);
+            int floorTemp = (currentTemperature > targetTemperature) ? targetTemperature : AMBIENT_TEMP;
+            currentTemperature = Math.max(floorTemp, currentTemperature - coolStep);
             controller.markDirty();
         }
     }
+
 
     private void doPressurizeCycle() {
         int targetBuf = targetPressure * ARGON_PER_PRESSURE;
@@ -333,9 +379,9 @@ public class HIFChamberHandler {
 
     // ---------------- NBT и синхронизация ----------------
     public boolean needsSync() {
-        return lastSyncedPressure != currentPressure || lastSyncedTemp != currentTemperature ||
+        return lastSyncedPressure != currentPressure || lastSyncedHasEnergy != hasHeatingEnergy || lastSyncedTemp != currentTemperature ||
                 lastSyncedPurity != purity || lastSyncedMode != pressurizingMode ||
-                !Objects.equals(lastSyncedGas, activeGas);
+                !Objects.equals (lastSyncedGas, activeGas);
     }
 
     public void markSynced() {
@@ -344,6 +390,7 @@ public class HIFChamberHandler {
         lastSyncedPurity = purity;
         lastSyncedMode = pressurizingMode;
         lastSyncedGas = activeGas;
+        lastSyncedHasEnergy = hasHeatingEnergy;
     }
 
     public void writeSyncData(PacketBuffer buf) {
@@ -356,6 +403,7 @@ public class HIFChamberHandler {
         buf.writeVarInt(currentTemperature);
         buf.writeVarInt(purity);
         buf.writeBoolean(pressurizingMode);
+        buf.writeBoolean(hasHeatingEnergy);
         buf.writeByte(activeGas.ordinal());
     }
 
@@ -369,6 +417,7 @@ public class HIFChamberHandler {
         this.currentTemperature = buf.readVarInt();
         this.purity = buf.readVarInt();
         this.pressurizingMode = buf.readBoolean();
+        this.hasHeatingEnergy = buf.readBoolean();
         int ordinal = buf.readByte();
         HIFGasProfile[] values = HIFGasProfile.values();
         this.activeGas = (ordinal >= 0 && ordinal < values.length) ? values[ordinal] : HIFGasProfile.NONE;
@@ -405,7 +454,8 @@ public class HIFChamberHandler {
         if (data.hasKey("ActiveGas")) {
             try {
                 activeGas = HIFGasProfile.valueOf(data.getString("ActiveGas"));
-            } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+            }
         }
         if (data.hasKey("WasFullyDumped")) wasFullyDumped = data.getBoolean("WasFullyDumped");
         if (data.hasKey("PurityGranted")) purityGrantedThisCycle = data.getBoolean("PurityGranted");

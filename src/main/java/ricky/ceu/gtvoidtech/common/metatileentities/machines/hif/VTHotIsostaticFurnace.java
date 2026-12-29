@@ -1,9 +1,11 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.hif;
 
+import static gregtech.api.GTValues.*;
 import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 
 import java.util.List;
 
+import gregtech.api.GTValues;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -83,10 +85,20 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         super.formStructure(context);
         int tier = context.getOrDefault(GTVoidTechTraceabilityPredicate.HIF_CASING_TIER_KEY, 0);
         Object coilType = context.get("CoilType");
-        boolean isGraphite = (coilType == VTBlockWireCoil.CoilType.GRAPHITE_COIL);
-        int coilTemp = (coilType instanceof IHeatingCoilBlockStats) ?
-                ((IHeatingCoilBlockStats) coilType).getCoilTemperature() : HIFChamberHandler.GRAPHITE_COIL_TEMP;
+
+        // Определяем температуру катушки
+        int coilTemp;
+        boolean isGraphite = false;
+        if (coilType instanceof IHeatingCoilBlockStats) {
+            coilTemp = ((IHeatingCoilBlockStats) coilType).getCoilTemperature();
+            // Проверяем, является ли катушка графитовой (для бонуса к чистоте)
+            isGraphite = (coilTemp == HIFChamberHandler.GRAPHITE_COIL_TEMP);
+        } else {
+            coilTemp = HIFChamberHandler.GRAPHITE_COIL_TEMP;
+        }
+
         chamber.onStructureFormed(tier, coilTemp, isGraphite);
+
         if (getWorld() != null && !getWorld().isRemote && getOffsetTimer() > 0) {
             writeCustomData(SYNC_CASING_TIER, buf -> {
                 buf.writeInt(chamber.getCasingTier());
@@ -95,6 +107,15 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
             syncChamberIfNeeded(true);
         }
     }
+
+    @Override
+    public boolean isActive() {
+        return super.isActive() || (isStructureFormed() &&
+                chamber.getCurrentTemperature() > HIFChamberHandler.AMBIENT_TEMP &&
+                chamber.hasHeatingEnergy());
+    }
+
+
 
     @Override
     public void invalidateStructure() {
@@ -118,6 +139,13 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         energyContainer.changeEnergy(-amount);
         return true;
     }
+
+    long getHatchVoltage() {
+        if (energyContainer == null) return 0;
+        long voltage = energyContainer.getInputVoltage();
+        return voltage > 0 ? voltage : 0;
+    }
+
 
     // ✅ Убран sendChatStatus — сообщения в чат не нужны
 
@@ -184,15 +212,19 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 VTTextures.PRESSURE_MODE,
                 chamber::isPressurizingMode,
                 pressed -> togglePressurizingMode())
-                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
+                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.pressure", 8, 113, width - 16, 18,
                 5.0f, (float) Math.max(5, chamber.getMaxPressure()), (float) chamber.getTargetPressure(),
                 val -> chamber.setTargetPressure(Math.round(val))));
+
+        // Слайдер температуры: максимум = температура катушки (или 300K если структура не сформирована)
+        int maxTemp = Math.max(HIFChamberHandler.AMBIENT_TEMP, chamber.getCoilTemperature());
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.temp", 8, 134, width - 16, 18,
                 (float) HIFChamberHandler.AMBIENT_TEMP,
-                (float) Math.max(HIFChamberHandler.AMBIENT_TEMP, chamber.getCoilTemperature()),
+                (float) maxTemp,
                 (float) chamber.getTargetTemperature(),
                 val -> chamber.setTargetTemperature(Math.round(val))));
+
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 27, 166);
         return builder;
     }
@@ -236,8 +268,13 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                     chamber.getCoilTemperature() == HIFChamberHandler.GRAPHITE_COIL_TEMP);
             scheduleRenderUpdate();
         } else if (dataId == SYNC_CHAMBER_DATA) {
+            boolean prevActive = isActive();
             chamber.readSyncData(buf);
+            if (prevActive != isActive() && getWorld() != null) {
+                scheduleRenderUpdate();
+            }
         }
+
     }
 
     @Override

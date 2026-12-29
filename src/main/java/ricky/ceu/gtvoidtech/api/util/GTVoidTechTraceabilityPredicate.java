@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import gregtech.api.GregTechAPI;
 import net.minecraft.block.state.IBlockState;
 
 import gregtech.api.block.IHeatingCoilBlockStats;
@@ -89,46 +90,26 @@ public final class GTVoidTechTraceabilityPredicate {
      * ИСПРАВЛЕНИЕ: LinkedList заменен на ArrayList.
      */
     public static TraceabilityPredicate minTempCoils(int minTemperature) {
-        IBlockState graphite = VTMetaBlocks.VT_WIRE_COIL.getState(VTBlockWireCoil.CoilType.GRAPHITE_COIL);
-
         return new TraceabilityPredicate(blockWorldState -> {
             IBlockState state = blockWorldState.getBlockState();
-
-            // Проверка кастомной графитовой катушки
-            if (state.equals(graphite)) {
-                int temp = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
-                if (temp >= minTemperature) {
-                    blockWorldState.getMatchContext().set("CoilTemp", temp);
-                    // ✅ Используем уникальный ключ "VT_VA_Block" вместо "VABlock"
-                    blockWorldState.getMatchContext().getOrCreate("VT_VA_Block", java.util.ArrayList::new)
-                            .add(blockWorldState.getPos());
-                    return true;
-                }
+            // Проверяем все катушки из реестра GregTech
+            IHeatingCoilBlockStats stats = GregTechAPI.HEATING_COILS.get(state);
+            if (stats != null && stats.getCoilTemperature() >= minTemperature) {
+                blockWorldState.getMatchContext().set("CoilType", stats);
+                blockWorldState.getMatchContext().getOrCreate("VABlock", java.util.LinkedList::new)
+                        .add(blockWorldState.getPos());
+                return true;
             }
 
-            // Проверка стандартных катушек GT
-            if (state.getBlock() instanceof BlockWireCoil) {
-                IHeatingCoilBlockStats stats = ((BlockWireCoil) state.getBlock()).getState(state);
-                if (stats.getCoilTemperature() >= minTemperature) {
-                    blockWorldState.getMatchContext().set("CoilTemp", stats.getCoilTemperature());
-                    // ✅ Тот же уникальный ключ
-                    blockWorldState.getMatchContext().getOrCreate("VT_VA_Block", java.util.ArrayList::new)
-                            .add(blockWorldState.getPos());
-                    return true;
-                }
-            }
             return false;
         }, () -> {
+            // Динамически собираем все катушки из реестра с температурой >= minTemperature
             java.util.List<BlockInfo> list = new java.util.ArrayList<>();
-            int graphiteTemp = VTBlockWireCoil.CoilType.GRAPHITE_COIL.getTemperature();
-            if (graphiteTemp >= minTemperature) {
-                list.add(new BlockInfo(graphite, null));
+            for (java.util.Map.Entry<IBlockState, IHeatingCoilBlockStats> entry : GregTechAPI.HEATING_COILS.entrySet()) {
+                if (entry.getValue().getCoilTemperature() >= minTemperature) {
+                    list.add(new BlockInfo(entry.getKey(), null));
+                }
             }
-            java.util.Arrays.stream(BlockWireCoil.CoilType.values())
-                    .filter(c -> c.getCoilTemperature() >= minTemperature)
-                    .map(c -> new BlockInfo(
-                            MetaBlocks.WIRE_COIL.getState(c), null))
-                    .forEach(list::add);
             return list.toArray(new BlockInfo[0]);
         });
     }

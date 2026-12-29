@@ -4,7 +4,7 @@
         "type": "CTM",
         "layer": "SOLID",
         "textures": [
-            "gregtech:blocks/casings/coils/graphite_coil_ctm"
+            "gtvoidtech:blocks/coils/graphite_coil_ctm"
         ],
         "extra": {
             "connect_inside": true

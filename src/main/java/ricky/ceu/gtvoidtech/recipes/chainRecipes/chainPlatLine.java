@@ -7,6 +7,10 @@ import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
+import gregtech.api.recipes.RecipeMaps;
+import gregtech.api.recipes.ingredients.IntCircuitIngredient;
+import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.ore.OrePrefix;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -26,28 +30,44 @@ public class chainPlatLine {
         // ШАГ 0: ЗАЧИСТКА СТАРОЙ ПЛАТИНОВОЙ ЛИНИИ GTCEu
         // ============================================================
         GTRecipeHandler.removeRecipesByInputs(CENTRIFUGE_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, PlatinumGroupSludge, 6) },
-                new FluidStack[] { AquaRegia.getFluid(6000) });
+                new ItemStack[]{OreDictUnifier.get(dust, PlatinumGroupSludge, 6)},
+                new FluidStack[]{AquaRegia.getFluid(6000)});
 
 
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, Cooperite, 1) },
-                new FluidStack[] { Oxygen.getFluid(1000) });
+                new ItemStack[]{OreDictUnifier.get(dust, Cooperite, 1)},
+                new FluidStack[]{Oxygen.getFluid(1000)});
+
+        // 1. Удаление обычной плавки (микросхема №1, без газа)
+        GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
+                OreDictUnifier.get(OrePrefix.dust, Materials.Palladium, 1),
+                IntCircuitIngredient.getIntegratedCircuit(1));
+
+        // 2. Удаление ускоренной плавки с азотом (микросхема №2, 1000L Nitrogen)
+        GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
+                new ItemStack[]{
+                        OreDictUnifier.get(OrePrefix.dust, Materials.Palladium, 1),
+                        IntCircuitIngredient.getIntegratedCircuit(2)
+                },
+                new FluidStack[]{
+                        Materials.Nitrogen.getFluid(1000)
+                });
+
 
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, Cooperite, 3) },
-                new FluidStack[] { Oxygen.getFluid(3000) });
+                new ItemStack[]{OreDictUnifier.get(dust, Cooperite, 3)},
+                new FluidStack[]{Oxygen.getFluid(3000)});
 
         GTRecipeHandler.removeRecipesByInputs(CENTRIFUGE_RECIPES,
                 OreDictUnifier.get(dust, Cooperite, 6));
 
         GTRecipeHandler.removeRecipesByInputs(CHEMICAL_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, PalladiumRaw, 5) },
-                new FluidStack[] { HydrochloricAcid.getFluid(1000) });
+                new ItemStack[]{OreDictUnifier.get(dust, PalladiumRaw, 5)},
+                new FluidStack[]{HydrochloricAcid.getFluid(1000)});
 
         GTRecipeHandler.removeRecipesByInputs(LARGE_CHEMICAL_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, PalladiumRaw, 5) },
-                new FluidStack[] { HydrochloricAcid.getFluid(1000) });
+                new ItemStack[]{OreDictUnifier.get(dust, PalladiumRaw, 5)},
+                new FluidStack[]{HydrochloricAcid.getFluid(1000)});
 
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
                 OreDictUnifier.get(dust, IridiumMetalResidue, 1));
@@ -56,22 +76,32 @@ public class chainPlatLine {
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
                 OreDictUnifier.get(dust, Osmium, 1));
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, Iridium, 1) },
-                new FluidStack[] { Argon.getFluid(1000) });
+                new ItemStack[]{OreDictUnifier.get(dust, Iridium, 1)},
+                new FluidStack[]{Argon.getFluid(1000)});
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[] { OreDictUnifier.get(dust, Osmium, 1) },
-                new FluidStack[] { Argon.getFluid(1000) });
+                new ItemStack[]{OreDictUnifier.get(dust, Osmium, 1)},
+                new FluidStack[]{Argon.getFluid(1000)});
 
         // Удаление 6 ванильных рецептов получения шлама через NitricAcid (100 mB)
-        Material[] pgmOres = { Chalcopyrite, Chalcocite, Bornite, Tetrahedrite, Pentlandite, Cooperite };
+        Material[] pgmOres = {Chalcopyrite, Chalcocite, Bornite, Tetrahedrite, Pentlandite, Cooperite};
         for (Material ore : pgmOres) {
             GTRecipeHandler.removeRecipesByInputs(CHEMICAL_RECIPES,
-                    new ItemStack[] { OreDictUnifier.get(crushedPurified, ore, 1) },
-                    new FluidStack[] { NitricAcid.getFluid(100) });
+                    new ItemStack[]{OreDictUnifier.get(crushedPurified, ore, 1)},
+                    new FluidStack[]{NitricAcid.getFluid(100)});
             GTRecipeHandler.removeRecipesByInputs(LARGE_CHEMICAL_RECIPES,
-                    new ItemStack[] { OreDictUnifier.get(crushedPurified, ore, 1) },
-                    new FluidStack[] { NitricAcid.getFluid(100) });
+                    new ItemStack[]{OreDictUnifier.get(crushedPurified, ore, 1)},
+                    new FluidStack[]{NitricAcid.getFluid(100)});
         }
+
+        HOT_ISOSTATIC_FURNACE.recipeBuilder()
+                .input(dust, Palladium, 1)
+                .output(ingot, Palladium, 1)
+                .pressure(150)
+                .temperature(3000)
+                .quality(5)
+                .duration(400)
+                .EUt(VA[EV])
+                .buildAndRegister();
 
         // ============================================================
         // ШАГ 1: ПРОМЫШЛЕННОЕ ПОЛУЧЕНИЕ АНОДНОГО ШЛАМА ИЗ ВСЕХ 6 РУД (EV)
@@ -264,7 +294,7 @@ public class chainPlatLine {
                 .fluidOutputs(DirtyArgon.getFluid(350))
                 .pressure(150)
                 .temperature(3200)
-                .quality(90)
+                .quality(10)
                 .duration(400).EUt(VA[IV]).buildAndRegister();
 
         // Pd: mp 1555°C, HIP 1650°C → ingotHot
@@ -275,7 +305,7 @@ public class chainPlatLine {
                 .fluidOutputs(DirtyArgon.getFluid(350))
                 .pressure(150)
                 .temperature(1650)
-                .quality(90)
+                .quality(10)
                 .duration(400).EUt(VA[EV]).buildAndRegister();
 
         // Ru: mp 2334°C, HIP 2450°C → ingotHot (при наличии ingot-формы у Ruthenium)
@@ -286,7 +316,7 @@ public class chainPlatLine {
                 .fluidOutputs(DirtyArgon.getFluid(350))
                 .pressure(250)
                 .temperature(2450)
-                .quality(95)
+                .quality(10)
                 .duration(450).EUt(VA[IV]).buildAndRegister();
 
         // Ir: mp 2446°C, HIP 2600°C → ingotHot
@@ -308,7 +338,7 @@ public class chainPlatLine {
                 .fluidOutputs(DirtyArgon.getFluid(350))
                 .pressure(200)
                 .temperature(2200)
-                .quality(90)
+                .quality(20)
                 .duration(450).EUt(VA[IV]).buildAndRegister();
 
         // Os: mp 3033°C, HIP 3100°C → ingotHot
@@ -319,7 +349,7 @@ public class chainPlatLine {
                 .fluidOutputs(DirtyArgon.getFluid(500))
                 .pressure(300)
                 .temperature(3100)
-                .quality(95)
+                .quality(20)
                 .duration(600).EUt(VA[IV]).buildAndRegister();
 
         // ============================================================
@@ -345,16 +375,11 @@ public class chainPlatLine {
                 .fluidOutputs(palladium_enriched_solution.getFluid(2000))
                 .duration(300).EUt(VA[EV]).buildAndRegister();
 
-        /*
-        // Переработка остаточного платинового шлака (PlatinumSlag) в концентрат редких МПГ
-        CHEMICAL_PLANT_RECIPES.recipeBuilder()
-                .input(dust, PlatinumGroupSludge, 6)
-                .fluidInputs(SulfuricAcid.getFluid(2000), Chlorine.getFluid(1000))
-                .output(dust, pgm_insoluble_residue, 3)
-                .chancedOutput(dust, Silver, 1, 6000, 500)
-                .chancedOutput(dust, Lead, 1, 5000, 500)
-                .fluidOutputs(DilutedSulfuricAcid.getFluid(2000))
-                .duration(400).EUt(VA[IV]).buildAndRegister();
-        */
+        // Прямой синтез хлорида аммония: NH3 + HCl -> NH4Cl
+        LARGE_CHEMICAL_RECIPES.recipeBuilder()
+                .fluidInputs(Ammonia.getFluid(1000), HydrochloricAcid.getFluid(1000))
+                .circuitMeta(1)
+                .output(dust, AmmoniumChloride, 6)
+                .duration(100).EUt(VA[MV]).buildAndRegister();
     }
 }

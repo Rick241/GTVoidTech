@@ -19,7 +19,7 @@ public class VTHIFRecipes {
                 .circuitMeta(1)
                 .outputQualityCasing(VTBlockLargeMultiblockCasing.CasingType.HSLA_STEEL_CASING, 1, true)
                 .pressure(600)
-                .quality(40)
+                .quality(80)
                 .temperature(4500)
                 .duration(200)
                 .EUt(GTValues.VA[GTValues.EV])
