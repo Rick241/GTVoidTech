@@ -22,18 +22,18 @@ public class VTConfigHolder {
 
     public static class StartIDs {
 
-        @Config.Comment({"Start ID for custom meta items",
-                "Default: 15000"})
+        @Config.Comment({ "Start ID for custom meta items",
+                "Default: 15000" })
         @Config.RangeInt(min = 0)
         public int metaItemCustomId = 15000;
 
-        @Config.Comment({"Start ID for custom meta machines (MTE)",
-                "Default: 19000"})
+        @Config.Comment({ "Start ID for custom meta machines (MTE)",
+                "Default: 19000" })
         @Config.RangeInt(min = 0, max = 30000)
         public int metaMachineId = 19000;
 
-        @Config.Comment({"Start ID for custom materials",
-                "Default: 12000"})
+        @Config.Comment({ "Start ID for custom materials",
+                "Default: 12000" })
         @Config.RangeInt(min = 0, max = 30000)
         public int customMaterialId = 12000;
 
@@ -41,19 +41,18 @@ public class VTConfigHolder {
         public int uniqMaterialId = 13000;
     }
 
-
     public static class SteamMachines {
 
-        @Config.Comment({"Set a max parallel of Advanced Large Steam Oven", "Default: 8"})
+        @Config.Comment({ "Set a max parallel of Advanced Large Steam Oven", "Default: 8" })
         public int maxLargeAdvSteamOvenParallel = 8;
 
-        @Config.Comment({"Set a max parallel of Advanced Large Steam Grinder", "Default: 8"})
+        @Config.Comment({ "Set a max parallel of Advanced Large Steam Grinder", "Default: 8" })
         public int maxLargeSteamGrinderParallel = 8;
 
-        @Config.Comment({"Set a max parallel of Large Bronze Steam Compressor", "Default: 8"})
+        @Config.Comment({ "Set a max parallel of Large Bronze Steam Compressor", "Default: 8" })
         public int maxLargeSteamBronzeCompressorParallel = 8;
 
-        @Config.Comment({"Set a max parallel of Large Bronze Extractor", "Default: 8"})
+        @Config.Comment({ "Set a max parallel of Large Bronze Extractor", "Default: 8" })
         public int maxLargeSteamBronzeExtractorParallel = 8;
     }
 
@@ -61,6 +60,7 @@ public class VTConfigHolder {
     public static Collapsar collapsar = new Collapsar();
 
     public static class Collapsar {
+
         @Config.Comment("Радиус термоядерной аннигиляции в чанках (сфера). 256 = 4096 блоков.")
         @Config.RangeInt(min = 4, max = 512)
         public int blastChunkRadius = 256;

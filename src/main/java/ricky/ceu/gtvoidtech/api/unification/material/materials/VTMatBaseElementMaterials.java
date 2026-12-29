@@ -239,6 +239,12 @@ public class VTMatBaseElementMaterials {
                 .iconSet(MaterialIconSet.DULL)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
+        VTMaterials.pgm_concentrate = new Material.Builder(id++, vtid("pgm_concentrate"))
+                .dust()
+                .color(0x282626)
+                .iconSet(MaterialIconSet.DULL)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
         VTMaterials.ammonium_hexachloroplatinate = new Material.Builder(id++, vtid("ammonium_hexachloroplatinate"))
                 .dust()
                 .color(0xF4D03F)
@@ -278,6 +284,22 @@ public class VTMatBaseElementMaterials {
                 .dust()
                 .color(0x2E4053)
                 .iconSet(MaterialIconSet.FINE)
+                .components(Sodium, 2, Osmium, 1, Oxygen, 4)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+        VTMaterials.palladium_sponge = new Material.Builder(id++, vtid("palladium_sponge"))
+                .dust()
+                .color(0xC9CCD1)
+                .iconSet(MaterialIconSet.SAND)
+                .components(Materials.Palladium, 1)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .build();
+
+        VTMaterials.ruthenium_sponge = new Material.Builder(id++, vtid("ruthenium_sponge"))
+                .dust()
+                .color(0xBFC9D4)
+                .iconSet(MaterialIconSet.SAND)
+                .components(Materials.Ruthenium, 1)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .build();
         VTMaterials.NickelSulfate = new Material.Builder(id++, vtid("nickel_sulfate"))
@@ -286,7 +308,7 @@ public class VTMatBaseElementMaterials {
                 .color(0x27AE60)
                 .iconSet(MaterialIconSet.SHINY)
                 .components(Nickel, 1, Sulfur, 1, Oxygen, 4)
-                .flags(DECOMPOSITION_BY_ELECTROLYZING)
+                .flags(DISABLE_DECOMPOSITION)
                 .build();
         VTMaterials.platinum_sponge = new Material.Builder(id++, vtid("platinum_sponge"))
                 .dust()

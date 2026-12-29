@@ -4,8 +4,6 @@ import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 
 import java.util.List;
 
-import gregtech.api.capability.IMultipleTankHandler;
-import gregtech.api.pattern.MultiblockShapeInfo;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -24,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.block.IHeatingCoilBlockStats;
 import gregtech.api.capability.IHeatingCoil;
+import gregtech.api.capability.IMultipleTankHandler;
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.gui.widgets.AdvancedTextWidget;
@@ -35,6 +34,7 @@ import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
 import gregtech.api.pattern.BlockPattern;
+import gregtech.api.pattern.MultiblockShapeInfo;
 import gregtech.api.pattern.PatternMatchContext;
 import gregtech.api.recipes.Recipe;
 import gregtech.client.renderer.ICubeRenderer;
@@ -184,7 +184,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 VTTextures.PRESSURE_MODE,
                 chamber::isPressurizingMode,
                 pressed -> togglePressurizingMode())
-                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
+                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.pressure", 8, 113, width - 16, 18,
                 5.0f, (float) Math.max(5, chamber.getMaxPressure()), (float) chamber.getTargetPressure(),
                 val -> chamber.setTargetPressure(Math.round(val))));
@@ -281,11 +281,16 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
     @Override
     public ICubeRenderer getBaseTexture(IMultiblockPart sourcePart) {
         switch (chamber.getCasingTier()) {
-            case 1: return VTTextures.HIF_CASING_2;
-            case 2: return VTTextures.HIF_CASING_3;
-            case 3: return VTTextures.HIF_CASING_4;
-            case 4: return VTTextures.HIF_CASING_5;
-            default: return VTTextures.HIF_CASING_1;
+            case 1:
+                return VTTextures.HIF_CASING_2;
+            case 2:
+                return VTTextures.HIF_CASING_3;
+            case 3:
+                return VTTextures.HIF_CASING_4;
+            case 4:
+                return VTTextures.HIF_CASING_5;
+            default:
+                return VTTextures.HIF_CASING_1;
         }
     }
 

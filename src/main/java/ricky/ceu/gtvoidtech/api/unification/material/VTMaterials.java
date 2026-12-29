@@ -9,7 +9,6 @@ import ricky.ceu.gtvoidtech.api.unification.material.materials.VTNewUniqMaterial
 import ricky.ceu.gtvoidtech.api.unification.material.materials.VTSecondaryMaterials;
 import ricky.ceu.gtvoidtech.api.unification.modifiedproperties.VTMaterialExtraFlags;
 import ricky.ceu.gtvoidtech.api.unification.modifiedproperties.VTModifyProperties;
-import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTMaterials {
 
@@ -48,6 +47,9 @@ public class VTMaterials {
     public static Material ruthenium_tetroxide_gas;
     public static Material osmium_tetroxide_gas;
     public static Material pgm_insoluble_residue;
+    public static Material pgm_concentrate;
+    public static Material palladium_sponge;
+    public static Material ruthenium_sponge;
     public static Material ammonium_hexachloroplatinate;
     public static Material diamminedichloropalladium;
     public static Material ammonium_hexachloroiridate;

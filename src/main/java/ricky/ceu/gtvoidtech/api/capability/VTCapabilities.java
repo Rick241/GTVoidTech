@@ -17,6 +17,7 @@ public class VTCapabilities {
     public static void init() {
         CapabilityManager.INSTANCE.register(IQubitContainer.class,
                 new Capability.IStorage<IQubitContainer>() {
+
                     @Override
                     @Nullable
                     public NBTBase writeNBT(Capability<IQubitContainer> capability,
@@ -35,16 +36,44 @@ public class VTCapabilities {
                 // Default implementation: пустой контейнер с нулевой ёмкостью
                 // вместо null, чтобы избежать NPE при запросе capability у блока без реализации
                 () -> new IQubitContainer() {
-                    @Override public long getQubitStored() { return 0; }
-                    @Override public long getQubitCapacity() { return 0; }
-                    @Override public long getQubitPerTick() { return 0; }
-                    @Override public long addQubit(long amount) { return 0; }
-                    @Override public long removeQubit(long amount) { return 0; }
-                    @Override public boolean isOutput() { return false; }
-                    @Override public net.minecraft.nbt.NBTTagCompound serializeNBT() {
+
+                    @Override
+                    public long getQubitStored() {
+                        return 0;
+                    }
+
+                    @Override
+                    public long getQubitCapacity() {
+                        return 0;
+                    }
+
+                    @Override
+                    public long getQubitPerTick() {
+                        return 0;
+                    }
+
+                    @Override
+                    public long addQubit(long amount) {
+                        return 0;
+                    }
+
+                    @Override
+                    public long removeQubit(long amount) {
+                        return 0;
+                    }
+
+                    @Override
+                    public boolean isOutput() {
+                        return false;
+                    }
+
+                    @Override
+                    public net.minecraft.nbt.NBTTagCompound serializeNBT() {
                         return new NBTTagCompound();
                     }
-                    @Override public void deserializeNBT(net.minecraft.nbt.NBTTagCompound compound) {}
+
+                    @Override
+                    public void deserializeNBT(net.minecraft.nbt.NBTTagCompound compound) {}
                 });
     }
 }

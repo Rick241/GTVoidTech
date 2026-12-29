@@ -76,15 +76,41 @@ public class CollapsarHandler {
     }
 
     // ---------------- Геттеры ----------------
-    public long getShieldEnergyStored() { return shieldEnergyStored; }
-    public boolean isShieldFullyCharged() { return shieldFullyCharged; }
-    public double getMassPercent() { return massPercent; }
-    public double getCriticalOverload() { return criticalOverload; }
-    public double getShieldLoadPercent() { return shieldLoadPercent; }
-    public boolean isBlackHoleSpawned() { return blackHoleSpawned; }
-    public boolean isShieldActive() { return shieldActive; }
-    public boolean isBeamsActive() { return beamsActive; }
-    public long getCurrentShieldDrain() { return currentShieldDrain; }
+    public long getShieldEnergyStored() {
+        return shieldEnergyStored;
+    }
+
+    public boolean isShieldFullyCharged() {
+        return shieldFullyCharged;
+    }
+
+    public double getMassPercent() {
+        return massPercent;
+    }
+
+    public double getCriticalOverload() {
+        return criticalOverload;
+    }
+
+    public double getShieldLoadPercent() {
+        return shieldLoadPercent;
+    }
+
+    public boolean isBlackHoleSpawned() {
+        return blackHoleSpawned;
+    }
+
+    public boolean isShieldActive() {
+        return shieldActive;
+    }
+
+    public boolean isBeamsActive() {
+        return beamsActive;
+    }
+
+    public long getCurrentShieldDrain() {
+        return currentShieldDrain;
+    }
 
     public BlockPos getCenterPos() {
         if (centerPos == null) {
@@ -343,17 +369,15 @@ public class CollapsarHandler {
             placedNow = true;
         }
 
-        float scale = blackHoleSpawned
-                ? (0.45F + (float) Math.max(0.0, (massPercent - 100.0) / 400.0) * 1.65F)
-                : 0.0F;
+        float scale = blackHoleSpawned ? (0.45F + (float) Math.max(0.0, (massPercent - 100.0) / 400.0) * 1.65F) : 0.0F;
         // Ключи с округлением: не дёргаем TE из-за микроскопических изменений массы
         float scaleKey = Math.round(scale * 100.0F) / 100.0F;
         float massKey = (float) (Math.round(massPercent * 10.0) / 10.0);
         int facingKey = controller.getFrontFacing().getIndex();
 
-        if (!placedNow && scaleKey == lastPushedScale && massKey == lastPushedMass
-                && beamsActive == lastPushedBeams && shieldActive == lastPushedShield
-                && blackHoleSpawned == lastPushedSpawned && facingKey == lastPushedFacing) {
+        if (!placedNow && scaleKey == lastPushedScale && massKey == lastPushedMass && beamsActive == lastPushedBeams &&
+                shieldActive == lastPushedShield && blackHoleSpawned == lastPushedSpawned &&
+                facingKey == lastPushedFacing) {
             return; // состояние не изменилось — TE не трогаем
         }
 
@@ -372,13 +396,10 @@ public class CollapsarHandler {
 
     // ---------------- Синхронизация с клиентом и NBT ----------------
     public boolean needsSync() {
-        return lastSyncedEnergy != shieldEnergyStored
-                || Math.abs(lastSyncedMass - massPercent) >= 0.01
-                || Math.abs(lastSyncedOverload - criticalOverload) >= 0.1
-                || lastSyncedShield != shieldActive
-                || lastSyncedBeams != beamsActive
-                || lastSyncedCharged != shieldFullyCharged
-                || lastSyncedSpawned != blackHoleSpawned;
+        return lastSyncedEnergy != shieldEnergyStored || Math.abs(lastSyncedMass - massPercent) >= 0.01 ||
+                Math.abs(lastSyncedOverload - criticalOverload) >= 0.1 || lastSyncedShield != shieldActive ||
+                lastSyncedBeams != beamsActive || lastSyncedCharged != shieldFullyCharged ||
+                lastSyncedSpawned != blackHoleSpawned;
     }
 
     public void markSynced() {

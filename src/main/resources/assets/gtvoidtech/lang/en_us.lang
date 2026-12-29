@@ -49,6 +49,7 @@ gtvoidtech.material.nickel_sulfate=Nickel Sulfate
 
 # Platinum Group Metals (PGM) Line
 gtvoidtech.material.platinum_group_leach=PGM Leach Solution
+gtvoidtech.material.pgm_concentrate=PGM Concentrate
 gtvoidtech.material.palladium_enriched_solution=Palladium-Enriched Mother Liquor
 gtvoidtech.material.rhodium_iridium_leach=Rhodium-Iridium Leach Solution
 gtvoidtech.material.ruthenium_tetroxide_gas=Ruthenium Tetroxide

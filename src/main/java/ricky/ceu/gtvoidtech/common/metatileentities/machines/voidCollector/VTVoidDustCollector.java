@@ -20,10 +20,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.pipeline.IVertexOperation;
-import codechicken.lib.vec.Matrix4;
-
 import gregtech.api.capability.GregtechDataCodes;
 import gregtech.api.capability.IEnergyContainer;
 import gregtech.api.capability.IMultipleTankHandler;
@@ -46,6 +42,9 @@ import gregtech.api.pattern.PatternMatchContext;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.core.sound.GTSoundEvents;
 
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.render.pipeline.IVertexOperation;
+import codechicken.lib.vec.Matrix4;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.common.metatileentities.hatch.MTEVoidFilterBlock;
 
@@ -116,9 +115,9 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
 
         builder.widget(new ToggleButtonWidget(173, 99, 18, 18,
                 GuiTextures.BUTTON_POWER, handler::isWorkingEnabled, val -> {
-            handler.setWorkingEnabled(val);
-            syncStatusIfNeeded(true);
-        }));
+                    handler.setWorkingEnabled(val);
+                    syncStatusIfNeeded(true);
+                }));
 
         builder.bindPlayerInventory(entityPlayer.inventory, GuiTextures.SLOT, 18, 144);
         return builder;
@@ -133,17 +132,17 @@ public class VTVoidDustCollector extends MultiblockWithDisplayBase {
         textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.progress",
                 TextFormatting.AQUA + String.valueOf(percent),
                 TextFormatting.AQUA + String.valueOf(handler.getProgressTicks() / 20))
-                .setStyle(new Style().setColor(TextFormatting.GRAY)));
+                        .setStyle(new Style().setColor(TextFormatting.GRAY)));
 
-        textList.add(new TextComponentTranslation(handler.isVoidRiftOpen()
-                ? "gtvoidtech.gui.void_collector.rift_open"
-                : "gtvoidtech.gui.void_collector.rift_blocked")
-                .setStyle(new Style().setColor(handler.isVoidRiftOpen() ? TextFormatting.DARK_PURPLE : TextFormatting.RED)));
+        textList.add(new TextComponentTranslation(handler.isVoidRiftOpen() ? "gtvoidtech.gui.void_collector.rift_open" :
+                "gtvoidtech.gui.void_collector.rift_blocked")
+                        .setStyle(new Style()
+                                .setColor(handler.isVoidRiftOpen() ? TextFormatting.DARK_PURPLE : TextFormatting.RED)));
 
-        textList.add(new TextComponentTranslation(handler.areFiltersValid()
-                ? "gtvoidtech.gui.void_collector.filter_ok"
-                : "gtvoidtech.gui.void_collector.filter_missing")
-                .setStyle(new Style().setColor(handler.areFiltersValid() ? TextFormatting.GREEN : TextFormatting.RED)));
+        textList.add(new TextComponentTranslation(handler.areFiltersValid() ?
+                "gtvoidtech.gui.void_collector.filter_ok" : "gtvoidtech.gui.void_collector.filter_missing")
+                        .setStyle(new Style()
+                                .setColor(handler.areFiltersValid() ? TextFormatting.GREEN : TextFormatting.RED)));
 
         if (!handler.hasGel()) {
             textList.add(new TextComponentTranslation("gtvoidtech.gui.void_collector.no_gel")

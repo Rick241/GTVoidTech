@@ -164,7 +164,7 @@ public final class VTMetaTileEntities {
         COLLAPSAR_REACTOR = registerMetaTileEntity(id++,
                 new MetaTileEntityCollapsarReactor(vtid("collapsar_reactor")));
 
-        //===========================UIV Энергетические разъёмы===========================
+        // ===========================UIV Энергетические разъёмы===========================
         ENERGY_INPUT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityEnergyHatch(vtid("energy_hatch.input.uiv"), GTValues.UIV, 2, false));
 
@@ -183,14 +183,12 @@ public final class VTMetaTileEntities {
         ENERGY_OUTPUT_HATCH_16A_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityEnergyHatch(vtid("energy_hatch.output_16a.uiv"), GTValues.UIV, 16, true));
 
-        //===========================UIV Жидкостные люки===========================
+        // ===========================UIV Жидкостные люки===========================
         FLUID_IMPORT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityFluidHatch(vtid("fluid_hatch.import.uiv"), GTValues.UIV, false));
 
         FLUID_EXPORT_HATCH_UIV = registerMetaTileEntity(id++,
                 new MetaTileEntityFluidHatch(vtid("fluid_hatch.export.uiv"), GTValues.UIV, true));
-
-
 
         // Регистрация Кубитовых люков
         QUBIT_INPUT_HATCH = new MetaTileEntityQubitHatch[4];

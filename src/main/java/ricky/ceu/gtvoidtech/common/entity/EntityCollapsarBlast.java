@@ -128,10 +128,19 @@ public class EntityCollapsarBlast extends Entity {
                 lastDz = 0;
             } else {
                 int side = 2 * r;
-                if (i < side) { lastDx = -r + i; lastDz = -r; }
-                else if (i < 2 * side) { lastDx = r; lastDz = -r + (i - side); }
-                else if (i < 3 * side) { lastDx = r - (i - 2 * side); lastDz = r; }
-                else { lastDx = -r; lastDz = r - (i - 3 * side); }
+                if (i < side) {
+                    lastDx = -r + i;
+                    lastDz = -r;
+                } else if (i < 2 * side) {
+                    lastDx = r;
+                    lastDz = -r + (i - side);
+                } else if (i < 3 * side) {
+                    lastDx = r - (i - 2 * side);
+                    lastDz = r;
+                } else {
+                    lastDx = -r;
+                    lastDz = r - (i - 3 * side);
+                }
             }
             // Углы квадратных колец вне круга — пропускаем без затрат
             if (lastDx * lastDx + lastDz * lastDz > maxChunkRadiusSq) continue;
@@ -227,9 +236,8 @@ public class EntityCollapsarBlast extends Entity {
 
     @Override
     protected void readEntityFromNBT(NBTTagCompound compound) {
-        applyRadius(compound.hasKey("MaxChunkRadius")
-                ? compound.getInteger("MaxChunkRadius")
-                : VTConfigHolder.collapsar.blastChunkRadius);
+        applyRadius(compound.hasKey("MaxChunkRadius") ? compound.getInteger("MaxChunkRadius") :
+                VTConfigHolder.collapsar.blastChunkRadius);
         this.ringRadius = compound.getInteger("RingRadius");
         this.ringCursor = compound.getInteger("RingCursor");
     }

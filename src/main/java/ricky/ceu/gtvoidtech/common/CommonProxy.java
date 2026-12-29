@@ -1,5 +1,7 @@
 package ricky.ceu.gtvoidtech.common;
 
+import static ricky.ceu.gtvoidtech.common.block.VTMetaBlocks.*;
+
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -65,11 +67,8 @@ import ricky.ceu.gtvoidtech.loaders.recipe.VTDisassemblerRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTComponentCasingRecipes;
 import ricky.ceu.gtvoidtech.recipes.VTRecipes;
 
-import static ricky.ceu.gtvoidtech.common.block.VTMetaBlocks.*;
-
 @Mod.EventBusSubscriber(modid = "gtvoidtech")
 public abstract class CommonProxy implements IGuiHandler {
-
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -103,6 +102,7 @@ public abstract class CommonProxy implements IGuiHandler {
 
         if (Loader.isModLoaded("theoneprobe")) {
             TheOneProbe.theOneProbeImp.registerProvider(new IProbeInfoProvider() {
+
                 @Override
                 public String getID() {
                     return "gtvoidtech:mte_mod_name";
@@ -121,8 +121,6 @@ public abstract class CommonProxy implements IGuiHandler {
             TheOneProbe.theOneProbeImp.registerProvider(
                     new ricky.ceu.gtvoidtech.integration.theoneprobe.QubitContainerInfoProvider());
         }
-
-
     }
 
     public void postInit() {
@@ -152,8 +150,6 @@ public abstract class CommonProxy implements IGuiHandler {
         registry.register(VTMetaBlocks.QUBIT_PIPE_ADVANCED);
         registry.register(VTMetaBlocks.QUBIT_PIPE_QUANTUM);
         event.getRegistry().register(VTMetaBlocks.VT_WIRE_COIL);
-
-
     }
 
     public static IBlockState getCasingState(VTBlockLargeMultiblockCasing.CasingType type, boolean highQuality) {

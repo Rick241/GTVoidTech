@@ -281,6 +281,7 @@ public abstract class VTMultiblockController extends GCYMRecipeMapMultiblockCont
     // ---------------- recipe logic ----------------
 
     public static class VTMultiblockRecipeLogic extends GCYMMultiblockRecipeLogic {
+
         private final VTMultiblockController vtController;
 
         public VTMultiblockRecipeLogic(VTMultiblockController controller) {

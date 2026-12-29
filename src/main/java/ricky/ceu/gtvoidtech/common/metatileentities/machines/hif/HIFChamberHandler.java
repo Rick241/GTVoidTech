@@ -60,16 +60,45 @@ public class HIFChamberHandler {
     }
 
     // ---------------- Геттеры и сеттеры ----------------
-    public int getCasingTier() { return casingTier; }
-    public int getCoilTemperature() { return coilTemperature; }
-    public boolean hasGraphiteCoil() { return hasGraphiteCoil; }
-    public int getTargetPressure() { return targetPressure; }
-    public int getCurrentPressure() { return currentPressure; }
-    public int getTargetTemperature() { return targetTemperature; }
-    public int getCurrentTemperature() { return currentTemperature; }
-    public int getPurity() { return purity; }
-    public boolean isPressurizingMode() { return pressurizingMode; }
-    public HIFGasProfile getActiveGas() { return activeGas; }
+    public int getCasingTier() {
+        return casingTier;
+    }
+
+    public int getCoilTemperature() {
+        return coilTemperature;
+    }
+
+    public boolean hasGraphiteCoil() {
+        return hasGraphiteCoil;
+    }
+
+    public int getTargetPressure() {
+        return targetPressure;
+    }
+
+    public int getCurrentPressure() {
+        return currentPressure;
+    }
+
+    public int getTargetTemperature() {
+        return targetTemperature;
+    }
+
+    public int getCurrentTemperature() {
+        return currentTemperature;
+    }
+
+    public int getPurity() {
+        return purity;
+    }
+
+    public boolean isPressurizingMode() {
+        return pressurizingMode;
+    }
+
+    public HIFGasProfile getActiveGas() {
+        return activeGas;
+    }
 
     public void setTargetPressure(int targetPressure) {
         this.targetPressure = Math.max(5, Math.min(getMaxPressure(), targetPressure));
@@ -148,8 +177,8 @@ public class HIFChamberHandler {
     // ---------------- Тиковое обновление ----------------
     public void updateTick() {
         // ✅ Используем кэш вместо getAbilities() каждый тик
-        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter =
-                (cachedFilter != null && cachedFilter.hasValidFilter()) ? cachedFilter : null;
+        GTVoidTechTraceabilityPredicate.IFilterHatch activeFilter = (cachedFilter != null &&
+                cachedFilter.hasValidFilter()) ? cachedFilter : null;
 
         boolean hasGasAndPressure = argonBuffer > 0 && currentPressure > 5 && activeGas != HIFGasProfile.NONE;
         int maxPurity = getMaxPurity();

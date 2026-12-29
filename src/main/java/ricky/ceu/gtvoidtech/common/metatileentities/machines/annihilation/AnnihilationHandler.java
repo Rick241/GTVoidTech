@@ -83,20 +83,46 @@ public class AnnihilationHandler {
     }
 
     // ---------------- Геттеры ----------------
-    public ReactorPhase getPhase() { return phase; }
-    public boolean isReactorEnabled() { return reactorEnabled; }
-    public int getStartupTicks() { return startupTicks; }
-    public long getMagnetBufferEU() { return magnetBufferEU; }
-    public double getMagneticFieldPercent() { return magneticFieldPercent; }
-    public int getBlanketTemp() { return blanketTemp; }
-    public double getChamberPressurePercent() { return chamberPressurePercent; }
-    public double getGammaInstability() { return gammaInstability; }
-    public int getLastPlasmaRate() { return lastPlasmaRate; }
+    public ReactorPhase getPhase() {
+        return phase;
+    }
+
+    public boolean isReactorEnabled() {
+        return reactorEnabled;
+    }
+
+    public int getStartupTicks() {
+        return startupTicks;
+    }
+
+    public long getMagnetBufferEU() {
+        return magnetBufferEU;
+    }
+
+    public double getMagneticFieldPercent() {
+        return magneticFieldPercent;
+    }
+
+    public int getBlanketTemp() {
+        return blanketTemp;
+    }
+
+    public double getChamberPressurePercent() {
+        return chamberPressurePercent;
+    }
+
+    public double getGammaInstability() {
+        return gammaInstability;
+    }
+
+    public int getLastPlasmaRate() {
+        return lastPlasmaRate;
+    }
 
     // ---------------- Жизненный цикл структуры ----------------
     public void onStructureFormed() {
-        java.util.List<MTEAntimatterHatch> hatches =
-                controller.getAbilities(MTEAntimatterHatch.ANTIMATTER_HATCH_ABILITY);
+        java.util.List<MTEAntimatterHatch> hatches = controller
+                .getAbilities(MTEAntimatterHatch.ANTIMATTER_HATCH_ABILITY);
         this.antimatterHatch = hatches.isEmpty() ? null : hatches.get(0);
     }
 

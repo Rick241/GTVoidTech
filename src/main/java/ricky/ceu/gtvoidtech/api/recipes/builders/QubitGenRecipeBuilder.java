@@ -4,7 +4,6 @@ import gregtech.api.recipes.Recipe;
 import gregtech.api.recipes.RecipeBuilder;
 import gregtech.api.recipes.RecipeMap;
 import gregtech.api.util.EnumValidationResult;
-import gregtech.api.util.GTLog;
 
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.QubitGenProperty;
 
@@ -27,7 +26,7 @@ public class QubitGenRecipeBuilder extends RecipeBuilder<QubitGenRecipeBuilder> 
 
     public QubitGenRecipeBuilder qubitGen(int qubitPerTick) {
         if (qubitPerTick <= 0) {
-                    new IllegalArgumentException();
+            new IllegalArgumentException();
             this.recipeStatus = EnumValidationResult.INVALID;
         }
         this.applyProperty(QubitGenProperty.getInstance(), qubitPerTick);

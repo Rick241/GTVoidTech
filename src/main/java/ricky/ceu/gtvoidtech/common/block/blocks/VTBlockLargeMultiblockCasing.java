@@ -2,6 +2,7 @@ package ricky.ceu.gtvoidtech.common.block.blocks;
 
 import java.util.EnumSet;
 import java.util.Set;
+
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -15,8 +16,11 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
 import org.jetbrains.annotations.NotNull;
+
 import gregtech.api.block.VariantBlock;
+
 import ricky.ceu.gtvoidtech.api.GTApi;
 
 public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMultiblockCasing.CasingType> {
@@ -58,6 +62,7 @@ public class VTBlockLargeMultiblockCasing extends VariantBlock<VTBlockLargeMulti
     }
 
     public enum CasingType implements IStringSerializable {
+
         BEDROCK_CRUSHER_CASING("bedrock_crusher_casing", false, false),
         BEDROCK_COLLECTOR_CASING("bedrock_collector_casing", false, false),
         HOT_ISOSTATIC_PRESSURIZATION_CASING("hot_isostatic_pressurization_casing", false, false),

@@ -1,7 +1,6 @@
 package ricky.ceu.gtvoidtech.api.recipes.builders;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -26,8 +25,7 @@ import ricky.ceu.gtvoidtech.common.event.VTMaterialQualityHandler;
 
 public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
 
-    public HIF_RecipeBuilder() {
-    }
+    public HIF_RecipeBuilder() {}
 
     public HIF_RecipeBuilder(RecipeBuilder<HIF_RecipeBuilder> recipeBuilder) {
         super(recipeBuilder);
@@ -65,8 +63,8 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
     public static ItemStack getCasingWithQuality(VTBlockLargeMultiblockCasing.CasingType type, int count,
                                                  boolean hasQuality) {
         if (type.hasQuality() && type.isQuality() && hasQuality) {
-            VTBlockQualityMultiblockCasing.QualityCasingType qType =
-                    VTBlockQualityMultiblockCasing.QualityCasingType.byName(type.getName());
+            VTBlockQualityMultiblockCasing.QualityCasingType qType = VTBlockQualityMultiblockCasing.QualityCasingType
+                    .byName(type.getName());
             if (qType != null) {
                 return new ItemStack(VTMetaBlocks.QUALITY_MULTIBLOCK_CASING, count, qType.ordinal() | 0x08);
             }
@@ -99,7 +97,8 @@ public class HIF_RecipeBuilder extends RecipeBuilder<HIF_RecipeBuilder> {
         ItemStack tagged = VTMaterialQualityHandler.withQuality(base, requiredQuality);
         this.inputs(new GTRecipeItemInput(tagged).setNBTMatchingCondition(
                 NBTMatcher.EQUAL_TO,
-                NBTCondition.create(NBTTagType.BYTE, VTMaterialQualityHandler.QUALITY_TAG, (byte) (requiredQuality ? 1 : 0))));
+                NBTCondition.create(NBTTagType.BYTE, VTMaterialQualityHandler.QUALITY_TAG,
+                        (byte) (requiredQuality ? 1 : 0))));
         return this;
     }
 

@@ -1,16 +1,13 @@
 package ricky.ceu.gtvoidtech.api.recipes.builders;
 
-import gregtech.api.recipes.Recipe;
 import gregtech.api.recipes.RecipeBuilder;
-import gregtech.api.recipes.RecipeMap;
 import gregtech.api.util.EnumValidationResult;
 
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.QubitProperty;
 
 public class QubitRecipeBuilder extends RecipeBuilder<QubitRecipeBuilder> {
 
-    public QubitRecipeBuilder() {
-    }
+    public QubitRecipeBuilder() {}
 
     public QubitRecipeBuilder(QubitRecipeBuilder recipeBuilder) {
         super(recipeBuilder);
@@ -23,7 +20,7 @@ public class QubitRecipeBuilder extends RecipeBuilder<QubitRecipeBuilder> {
 
     public QubitRecipeBuilder qubits(int qubitsPerTick) {
         if (qubitsPerTick <= 0) {
-                    new IllegalArgumentException();
+            new IllegalArgumentException();
             this.recipeStatus = EnumValidationResult.INVALID;
         }
         this.applyProperty(QubitProperty.getInstance(), qubitsPerTick);

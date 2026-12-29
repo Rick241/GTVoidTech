@@ -1,7 +1,5 @@
 package ricky.ceu.gtvoidtech.common.block;
 
-import java.util.Objects;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -13,7 +11,6 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import net.minecraftforge.registries.IForgeRegistry;
 import org.jetbrains.annotations.NotNull;
 
 import gregtech.common.blocks.MetaBlocks;
@@ -27,14 +24,14 @@ import ricky.ceu.gtvoidtech.common.tileentity.TileEntityBlackHole;
 
 public class VTMetaBlocks {
 
-    public static final java.util.Map<VTBlockLargeMultiblockCasing.CasingType, IBlockState> NORMAL_CASINGS = new java.util.EnumMap<>(VTBlockLargeMultiblockCasing.CasingType.class);
-    public static final java.util.Map<VTBlockLargeMultiblockCasing.CasingType, IBlockState> HIGH_QUALITY_CASINGS = new java.util.EnumMap<>(VTBlockLargeMultiblockCasing.CasingType.class);
-
+    public static final java.util.Map<VTBlockLargeMultiblockCasing.CasingType, IBlockState> NORMAL_CASINGS = new java.util.EnumMap<>(
+            VTBlockLargeMultiblockCasing.CasingType.class);
+    public static final java.util.Map<VTBlockLargeMultiblockCasing.CasingType, IBlockState> HIGH_QUALITY_CASINGS = new java.util.EnumMap<>(
+            VTBlockLargeMultiblockCasing.CasingType.class);
 
     // Основные классы с блоками
     public static VTBlockLargeMultiblockCasing LARGE_MULTIBLOCK_CASING;
     public static VTBlockQualityMultiblockCasing QUALITY_MULTIBLOCK_CASING;
-
 
     public static VTBlockUniqueCasings UNIQUE_CASINGS;
     public static VTActiveBlockCasing ACTIVE_BLOCK_CASING;
@@ -78,8 +75,8 @@ public class VTMetaBlocks {
             NORMAL_CASINGS.put(type, LARGE_MULTIBLOCK_CASING.getState(type));
 
             if (type.hasQuality() && type.isQuality()) {
-                VTBlockQualityMultiblockCasing.QualityCasingType qType =
-                        VTBlockQualityMultiblockCasing.QualityCasingType.valueOf(type.name());
+                VTBlockQualityMultiblockCasing.QualityCasingType qType = VTBlockQualityMultiblockCasing.QualityCasingType
+                        .valueOf(type.name());
                 IBlockState qState = QUALITY_MULTIBLOCK_CASING
                         .getState(qType)
                         .withProperty(VTBlockQualityMultiblockCasing.QUALITY, true);
@@ -93,18 +90,14 @@ public class VTMetaBlocks {
         }
     }
 
-
     public static void init() {
-
         // Карты для быстрого получения IBlockState / ItemStack по CasingType
-
 
         LARGE_MULTIBLOCK_CASING = new VTBlockLargeMultiblockCasing();
         LARGE_MULTIBLOCK_CASING.setRegistryName("large_multiblock_casing");
 
         QUALITY_MULTIBLOCK_CASING = new VTBlockQualityMultiblockCasing();
         QUALITY_MULTIBLOCK_CASING.setRegistryName("quality_multiblock_casing");
-
 
         // Qubit pipes
         QUBIT_PIPE_BASIC = new BlockQubitPipe(QubitPipeType.BASIC);
@@ -224,7 +217,7 @@ public class VTMetaBlocks {
         registerItemModel(VT_WIRE_COIL);
         registerItemModel(QUALITY_MULTIBLOCK_CASING);
 
-        BlockQubitPipe[] qubitPipes = {QUBIT_PIPE_BASIC, QUBIT_PIPE_ADVANCED, QUBIT_PIPE_QUANTUM};
+        BlockQubitPipe[] qubitPipes = { QUBIT_PIPE_BASIC, QUBIT_PIPE_ADVANCED, QUBIT_PIPE_QUANTUM };
 
         for (BlockQubitPipe pipe : qubitPipes) {
             ModelLoader.setCustomStateMapper(pipe, new StateMapperBase() {
@@ -243,7 +236,8 @@ public class VTMetaBlocks {
     @SideOnly(Side.CLIENT)
     private static void registerQualityCasingModels() {
         Item item = Item.getItemFromBlock(QUALITY_MULTIBLOCK_CASING);
-        for (VTBlockQualityMultiblockCasing.QualityCasingType type : VTBlockQualityMultiblockCasing.QualityCasingType.values()) {
+        for (VTBlockQualityMultiblockCasing.QualityCasingType type : VTBlockQualityMultiblockCasing.QualityCasingType
+                .values()) {
             ModelResourceLocation locFalse = new ModelResourceLocation(
                     QUALITY_MULTIBLOCK_CASING.getRegistryName(),
                     "quality=false,variant=" + type.getName());
@@ -263,8 +257,7 @@ public class VTMetaBlocks {
                     Item.getItemFromBlock(block),
                     block.getMetaFromState(state),
                     new ModelResourceLocation(block.getRegistryName(),
-                            MetaBlocks.statePropertiesToString(state.getProperties()))
-            );
+                            MetaBlocks.statePropertiesToString(state.getProperties())));
         }
     }
 }

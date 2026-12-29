@@ -21,7 +21,6 @@ public class VTMaterialQualityHandler {
 
     public static final String QUALITY_TAG = "HasQuality";
 
-
     /**
      * Записывает уровень качества в ItemStack (0 = низкое, 1 = высокое, 2+ = сверхчистое)
      */
@@ -86,8 +85,7 @@ public class VTMaterialQualityHandler {
     }
 
     public static boolean hasQuality(ItemStack stack) {
-        return !stack.isEmpty() && stack.hasTagCompound()
-                && stack.getTagCompound() != null
-                && stack.getTagCompound().getBoolean(QUALITY_TAG);
+        return !stack.isEmpty() && stack.hasTagCompound() && stack.getTagCompound() != null &&
+                stack.getTagCompound().getBoolean(QUALITY_TAG);
     }
 }

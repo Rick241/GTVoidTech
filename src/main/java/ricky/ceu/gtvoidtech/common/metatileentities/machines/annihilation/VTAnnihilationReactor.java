@@ -284,7 +284,8 @@ public class VTAnnihilationReactor extends MultiblockWithDisplayBase {
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, boolean advanced){
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               boolean advanced) {
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gtvoidtech.machine.annihilation_reactor.tooltip.1"));
         tooltip.add(I18n.format("gtvoidtech.machine.annihilation_reactor.tooltip.2"));

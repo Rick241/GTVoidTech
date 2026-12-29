@@ -65,14 +65,37 @@ public class VoidCollectorHandler {
     }
 
     // ---------------- чистые геттеры (безопасны для рендера и GUI) ----------------
-    public int getProgressTicks() { return progressTicks; }
-    public boolean isActive() { return isActive; }
-    public boolean isWorkingEnabled() { return workingEnabled; }
-    public boolean isVoidRiftOpen() { return voidRiftOpen; }
-    public boolean areFiltersValid() { return filtersValid; }
-    public boolean hasGel() { return hasGel; }
-    public boolean canOutput() { return canOutput; }
-    public boolean hasEnergy() { return hasEnergy; }
+    public int getProgressTicks() {
+        return progressTicks;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public boolean isWorkingEnabled() {
+        return workingEnabled;
+    }
+
+    public boolean isVoidRiftOpen() {
+        return voidRiftOpen;
+    }
+
+    public boolean areFiltersValid() {
+        return filtersValid;
+    }
+
+    public boolean hasGel() {
+        return hasGel;
+    }
+
+    public boolean canOutput() {
+        return canOutput;
+    }
+
+    public boolean hasEnergy() {
+        return hasEnergy;
+    }
 
     public void setWorkingEnabled(boolean enabled) {
         World world = controller.getWorld();
@@ -111,8 +134,7 @@ public class VoidCollectorHandler {
     private void cacheStructureParts() {
         cachedFilters.clear();
         cachedFilters.addAll(controller.getAbilities(MTEVoidFilterBlock.VOID_FILTER_ABILITY));
-        List<MTEVoidRiftScanner> scanners =
-                controller.getAbilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY);
+        List<MTEVoidRiftScanner> scanners = controller.getAbilities(MTEVoidRiftScanner.VOID_RIFT_SCANNER_ABILITY);
         cachedScanner = scanners.isEmpty() ? null : scanners.get(0);
     }
 
@@ -273,8 +295,8 @@ public class VoidCollectorHandler {
 
     public static IBlockState getVentCasingState(boolean active) {
         return VTMetaBlocks.ACTIVE_BLOCK_CASING.getState(
-                active ? VTActiveBlockCasing.CasingType.VENT_CASING_ACTIVE
-                        : VTActiveBlockCasing.CasingType.VENT_CASING);
+                active ? VTActiveBlockCasing.CasingType.VENT_CASING_ACTIVE :
+                        VTActiveBlockCasing.CasingType.VENT_CASING);
     }
 
     private void cacheVentPositions() {
@@ -296,14 +318,10 @@ public class VoidCollectorHandler {
 
     // ---------------- синхронизация и NBT ----------------
     public boolean needsStatusSync() {
-        return progressTicks / 20 != lastSyncedSeconds
-                || voidRiftOpen != lastSyncedRift
-                || filtersValid != lastSyncedFilters
-                || isActive != lastSyncedActive
-                || workingEnabled != lastSyncedWorking
-                || hasGel != lastSyncedGel
-                || canOutput != lastSyncedOutput
-                || hasEnergy != lastSyncedEnergy;
+        return progressTicks / 20 != lastSyncedSeconds || voidRiftOpen != lastSyncedRift ||
+                filtersValid != lastSyncedFilters || isActive != lastSyncedActive ||
+                workingEnabled != lastSyncedWorking || hasGel != lastSyncedGel || canOutput != lastSyncedOutput ||
+                hasEnergy != lastSyncedEnergy;
     }
 
     public void markStatusSynced() {

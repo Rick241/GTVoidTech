@@ -204,7 +204,7 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
                 TextFormattingUtil.formatNumbers(handler.getShieldEnergyStored()),
                 TextFormattingUtil.formatNumbers(CollapsarHandler.MAX_SHIELD_ENERGY),
                 String.format("%.1f", chargePercent) + "%")
-                .setStyle(new Style().setColor(chargeColor)));
+                        .setStyle(new Style().setColor(chargeColor)));
 
         if (handler.getMassPercent() >= CollapsarHandler.SHIELD_FAILURE_MASS) {
             textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.shield_broken")
@@ -215,7 +215,7 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
                     "gtvoidtech.multiblock.collapsar.shield_off";
             textList.add(new TextComponentTranslation(shieldKey,
                     TextFormattingUtil.formatNumbers(handler.getCurrentShieldDrain()))
-                    .setStyle(new Style().setColor(shieldColor)));
+                            .setStyle(new Style().setColor(shieldColor)));
         }
 
         if (!handler.isShieldFullyCharged()) {
@@ -226,7 +226,7 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
         TextFormatting massColor = handler.isBlackHoleSpawned() ? TextFormatting.AQUA : TextFormatting.YELLOW;
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.mass_percent",
                 String.format("%.2f", handler.getMassPercent()) + "%")
-                .setStyle(new Style().setColor(massColor)));
+                        .setStyle(new Style().setColor(massColor)));
 
         if (handler.isBlackHoleSpawned()) {
             double load = handler.getShieldLoadPercent();
@@ -234,12 +234,12 @@ public class MetaTileEntityCollapsarReactor extends MultiblockWithDisplayBase {
                     (load >= 75.0 ? TextFormatting.GOLD : TextFormatting.GREEN);
             textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.shield_load",
                     String.format("%.1f", load) + "%")
-                    .setStyle(new Style().setColor(loadColor)));
+                            .setStyle(new Style().setColor(loadColor)));
         }
 
         textList.add(new TextComponentTranslation("gtvoidtech.multiblock.collapsar.critical_red",
                 String.format("%.1f", handler.getCriticalOverload()) + "%")
-                .setStyle(new Style().setColor(TextFormatting.RED)));
+                        .setStyle(new Style().setColor(TextFormatting.RED)));
     }
 
     // ---------------- Структура и рендер ----------------

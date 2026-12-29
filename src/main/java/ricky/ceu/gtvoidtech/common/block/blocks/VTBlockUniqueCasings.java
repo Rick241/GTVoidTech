@@ -2,7 +2,9 @@ package ricky.ceu.gtvoidtech.common.block.blocks;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.annotation.Nullable;
+
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
@@ -21,8 +23,11 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
 import org.jetbrains.annotations.NotNull;
+
 import gregtech.api.block.VariantBlock;
+
 import ricky.ceu.gtvoidtech.api.GTApi;
 
 public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.CasingType> {
@@ -45,8 +50,8 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
         if (QUALITY == null) {
             QUALITY = PropertyBool.create("quality");
         }
-        java.util.List<net.minecraft.block.properties.IProperty<?>> props =
-                new java.util.ArrayList<>(super.createBlockState().getProperties());
+        java.util.List<net.minecraft.block.properties.IProperty<?>> props = new java.util.ArrayList<>(
+                super.createBlockState().getProperties());
         props.add(QUALITY);
         return new BlockStateContainer(this, props.toArray(new net.minecraft.block.properties.IProperty[0]));
     }
@@ -75,6 +80,7 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
             }
         }
     }
+
     @Override
     public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing,
                                             float hitX, float hitY, float hitZ, int meta,
@@ -93,22 +99,23 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
     }
 
     @Override
-    public @NotNull List<ItemStack> getDrops(IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
+    public @NotNull List<ItemStack> getDrops(IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state,
+                                             int fortune) {
         List<ItemStack> drops = new ArrayList<>();
         drops.add(new ItemStack(this, 1, getMetaFromState(state)));
         return drops;
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, @NotNull ITooltipFlag flag) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               @NotNull ITooltipFlag flag) {
         int meta = stack.getMetadata();
         CasingType[] values = CasingType.values();
         int variantOrdinal = meta & 0x07;
         if (variantOrdinal >= values.length || !values[variantOrdinal].usesQuality()) return;
         boolean quality = (meta & 0x08) != 0;
-        tooltip.add(quality
-                ? TextFormatting.GREEN + I18n.format("gtvoidtech.tooltip.quality.good")
-                : TextFormatting.GRAY + I18n.format("gtvoidtech.tooltip.quality.poor"));
+        tooltip.add(quality ? TextFormatting.GREEN + I18n.format("gtvoidtech.tooltip.quality.good") :
+                TextFormatting.GRAY + I18n.format("gtvoidtech.tooltip.quality.poor"));
     }
 
     @Override
@@ -124,6 +131,7 @@ public class VTBlockUniqueCasings extends VariantBlock<VTBlockUniqueCasings.Casi
     }
 
     public enum CasingType implements IStringSerializable {
+
         HYDRAULIC_PRESS("hydraulic_press", false),
         PRESS_PIPE("press_pipe", true);
 

@@ -2,11 +2,9 @@ package ricky.ceu.gtvoidtech.api.util;
 
 import static gregtech.api.metatileentity.multiblock.MultiblockControllerBase.abilities;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -192,7 +190,8 @@ public final class GTVoidTechTraceabilityPredicate {
     // 0 = Сталь (50 бар), 1 = Alumina (150 бар), 2 = HSLA (400 бар),
     // 3 = Maraging 300 (700 бар), 4 = Hastelloy X (1000 бар)
     // Примечание: массив HIF_PRESSURE_LIMITS в оригинале имел 5 элементов, но комментарий говорил про 6 уровней (0-5).
-    // Я привел массив в соответствие с комментарием (добавил 50 для стали, если это было задумано, или оставил как есть).
+    // Я привел массив в соответствие с комментарием (добавил 50 для стали, если это было задумано, или оставил как
+    // есть).
     // В оригинале: { 50, 150, 400, 700, 1000 } (5 элементов). Индексы 0..4.
     public static final String HIF_CASING_TIER_KEY = "HIFCasingTier";
     public static final int[] HIF_PRESSURE_LIMITS = { 50, 150, 400, 700, 1000 };

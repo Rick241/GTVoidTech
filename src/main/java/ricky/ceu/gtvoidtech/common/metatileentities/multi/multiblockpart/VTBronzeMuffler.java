@@ -91,7 +91,7 @@ public class VTBronzeMuffler extends MetaTileEntityMultiblockPart implements
             if (getController() == null) {
                 this.isActive = false;
             } else if (this.isActive || getController().isActive()) {
-                if(!getWorld().isRemote && getOffsetTimer() % 20== 0){
+                if (!getWorld().isRemote && getOffsetTimer() % 20 == 0) {
                     refreshFrontFaceFree();
                 }
                 if (getWorld().isRemote && getOffsetTimer() % 4 == 0) {

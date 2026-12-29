@@ -1,14 +1,18 @@
 package ricky.ceu.gtvoidtech.common.metatileentities.machines.quantComp;
 
 import java.util.List;
+
 import org.jetbrains.annotations.NotNull;
+
 import gregtech.api.capability.impl.MultiblockRecipeLogic;
 import gregtech.api.recipes.Recipe;
 import gregtech.common.ConfigHolder;
+
 import ricky.ceu.gtvoidtech.api.capability.IQubitContainer;
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.QubitGenProperty;
 
 public class QuantumComputerRecipeLogic extends MultiblockRecipeLogic {
+
     private final VTQuantumComputer controller;
 
     public QuantumComputerRecipeLogic(VTQuantumComputer controller) {
@@ -54,7 +58,6 @@ public class QuantumComputerRecipeLogic extends MultiblockRecipeLogic {
                 }
             }
             controller.setCurrentQubitPerTick(totalGen - remaining);
-
 
             controller.updateBufferStats();
 

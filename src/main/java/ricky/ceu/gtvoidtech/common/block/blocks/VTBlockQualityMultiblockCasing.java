@@ -1,6 +1,7 @@
 package ricky.ceu.gtvoidtech.common.block.blocks;
 
 import java.util.List;
+
 import javax.annotation.Nullable;
 
 import net.minecraft.block.SoundType;
@@ -20,8 +21,11 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
 import org.jetbrains.annotations.NotNull;
+
 import gregtech.api.block.VariantBlock;
+
 import ricky.ceu.gtvoidtech.api.GTApi;
 
 public class VTBlockQualityMultiblockCasing extends VariantBlock<VTBlockQualityMultiblockCasing.QualityCasingType> {
@@ -44,8 +48,8 @@ public class VTBlockQualityMultiblockCasing extends VariantBlock<VTBlockQualityM
         if (QUALITY == null) {
             QUALITY = PropertyBool.create("quality");
         }
-        java.util.List<net.minecraft.block.properties.IProperty<?>> props =
-                new java.util.ArrayList<>(super.createBlockState().getProperties());
+        java.util.List<net.minecraft.block.properties.IProperty<?>> props = new java.util.ArrayList<>(
+                super.createBlockState().getProperties());
         props.add(QUALITY);
         return new BlockStateContainer(this, props.toArray(new net.minecraft.block.properties.IProperty[0]));
     }
@@ -63,7 +67,8 @@ public class VTBlockQualityMultiblockCasing extends VariantBlock<VTBlockQualityM
     }
 
     @Override
-    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip, @NotNull ITooltipFlag flag) {
+    public void addInformation(ItemStack stack, @Nullable World world, @NotNull List<String> tooltip,
+                               @NotNull ITooltipFlag flag) {
         tooltip.add(TextFormatting.GREEN + I18n.format("gtvoidtech.tooltip.quality.good"));
     }
 
@@ -80,6 +85,7 @@ public class VTBlockQualityMultiblockCasing extends VariantBlock<VTBlockQualityM
     }
 
     public enum QualityCasingType implements IStringSerializable {
+
         HSLA_STEEL_CASING("hsla_steel_casing"),
         MARAGING_STEEL("maraging_steel"),
         HASTELLOY_X_CASING("hastelloy_x_casing"),
@@ -87,7 +93,6 @@ public class VTBlockQualityMultiblockCasing extends VariantBlock<VTBlockQualityM
         TRITANIUM_CASING("tritanium_casing"),
         BIO_REACTOR_CASING("bio_reactor_casing"),
         VDA_CASING("vda_casing");
-
 
         private final String name;
 
@@ -109,7 +114,5 @@ public class VTBlockQualityMultiblockCasing extends VariantBlock<VTBlockQualityM
             }
             return null;
         }
-
     }
 }
-

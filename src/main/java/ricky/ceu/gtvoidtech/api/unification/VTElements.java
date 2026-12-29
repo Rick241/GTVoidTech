@@ -6,6 +6,7 @@ import gregtech.api.unification.Element;
 import gregtech.api.unification.Elements;
 
 public class VTElements {
+
     // Элемент для материала Unknown (неизвестная пыль до анализа в Масс-Спектрометре)
     // §5§kV — мерцающий фиолетовый символ, означающий неизвестную структуру
     public static final Element v = Elements.add(4, 6, -1, null, "unknown_void", "\u00a75\u00a7kV", false);

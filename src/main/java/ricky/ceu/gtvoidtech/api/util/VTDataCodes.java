@@ -1,8 +1,8 @@
 package ricky.ceu.gtvoidtech.api.util;
 
-import ricky.ceu.gtvoidtech.common.VTConfigHolder;
-
 import static gregtech.api.capability.GregtechDataCodes.assignId;
+
+import ricky.ceu.gtvoidtech.common.VTConfigHolder;
 
 public class VTDataCodes {
 
