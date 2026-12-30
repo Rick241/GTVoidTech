@@ -10,11 +10,24 @@ dependencies {
 
     // Hard Dependencies
     implementation(rfg.deobf("curse.maven:gregtech-ce-unofficial-557242:5519022"))
+            {
+                exclude group: 'mezz.jei'
+                exclude group: 'mcjty.theoneprobe'
+            }
     implementation(rfg.deobf("curse.maven:gregicality-multiblocks-564858:5619513"))
     implementation rfg.deobf("curse.maven:ae2-extended-life-570458:6302098")
     implementation("zone.rong:mixinbooter:12.8") {
         transitive = false //Old 8.9
     }
     implementation rfg.deobf("curse.maven:had-enough-items-557549:10362240")
+    implementation rfg.deobf("curse.maven:the-one-probe-community-edition-885670:10643088")
     implementation rfg.deobf("curse.maven:ae2fluidcraft-rework-unofficial-1404390:9205999")
+    configurations.configureEach {
+        exclude group: 'mezz.jei'
+        exclude module: 'jei_1.12.2'
+        exclude group: 'mcjty.theoneprobe'
+        exclude module: 'top-245211'
+    }
+
+
 }

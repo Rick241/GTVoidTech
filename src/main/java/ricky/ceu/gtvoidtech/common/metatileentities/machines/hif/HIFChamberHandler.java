@@ -3,16 +3,13 @@ package ricky.ceu.gtvoidtech.common.metatileentities.machines.hif;
 import java.util.List;
 import java.util.Objects;
 
-import gregtech.api.GregTechAPI;
-import gregtech.api.block.IHeatingCoilBlockStats;
-import gregtech.common.blocks.BlockWireCoil;
-import gregtech.common.blocks.MetaBlocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fluids.FluidStack;
 
 import gregtech.api.GTValues;
 import gregtech.api.capability.IMultipleTankHandler;
+import gregtech.common.blocks.BlockWireCoil;
 
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
@@ -145,8 +142,6 @@ public class HIFChamberHandler {
         return coilCap;
     }
 
-
-
     // ---------------- Жизненный цикл структуры ----------------
     public void onStructureFormed(int casingTier, int coilTemp, boolean isGraphite) {
         this.casingTier = casingTier;
@@ -173,7 +168,6 @@ public class HIFChamberHandler {
         this.hasHeatingEnergy = false;
         this.cachedFilter = null;
     }
-
 
     public void togglePressurizingMode() {
         this.pressurizingMode = !this.pressurizingMode;
@@ -290,7 +284,6 @@ public class HIFChamberHandler {
         }
     }
 
-
     private void doPressurizeCycle() {
         int targetBuf = targetPressure * ARGON_PER_PRESSURE;
         if (argonBuffer >= targetBuf) {
@@ -379,9 +372,10 @@ public class HIFChamberHandler {
 
     // ---------------- NBT и синхронизация ----------------
     public boolean needsSync() {
-        return lastSyncedPressure != currentPressure || lastSyncedHasEnergy != hasHeatingEnergy || lastSyncedTemp != currentTemperature ||
+        return lastSyncedPressure != currentPressure || lastSyncedHasEnergy != hasHeatingEnergy ||
+                lastSyncedTemp != currentTemperature ||
                 lastSyncedPurity != purity || lastSyncedMode != pressurizingMode ||
-                !Objects.equals (lastSyncedGas, activeGas);
+                !Objects.equals(lastSyncedGas, activeGas);
     }
 
     public void markSynced() {
@@ -454,8 +448,7 @@ public class HIFChamberHandler {
         if (data.hasKey("ActiveGas")) {
             try {
                 activeGas = HIFGasProfile.valueOf(data.getString("ActiveGas"));
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) {}
         }
         if (data.hasKey("WasFullyDumped")) wasFullyDumped = data.getBoolean("WasFullyDumped");
         if (data.hasKey("PurityGranted")) purityGrantedThisCycle = data.getBoolean("PurityGranted");

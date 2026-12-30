@@ -118,7 +118,6 @@ public class VTMaterials {
 
     public static void initChanges() {
         VTModifyProperties.init();
-
     }
 
     public static void initLateChangers() {

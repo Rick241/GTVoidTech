@@ -7,21 +7,19 @@ import static gregtech.api.unification.ore.OrePrefix.*;
 import static ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
-import gregtech.api.recipes.RecipeMaps;
-import gregtech.api.recipes.ingredients.IntCircuitIngredient;
-import gregtech.api.unification.material.Materials;
-import gregtech.api.unification.ore.OrePrefix;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import gregtech.api.recipes.GTRecipeHandler;
+import gregtech.api.recipes.ingredients.IntCircuitIngredient;
 import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.Material;
+import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.ore.OrePrefix;
 
 public class chainPlatLine {
 
     public static void init() {
-
         // Расширяем лимиты жидкостных слотов для EBF и Большого электролизера
         BLAST_RECIPES.setMaxFluidOutputs(2);
         ELECTROLYZER_RECIPES.setMaxFluidInputs(2);
@@ -30,13 +28,12 @@ public class chainPlatLine {
         // ШАГ 0: ЗАЧИСТКА СТАРОЙ ПЛАТИНОВОЙ ЛИНИИ GTCEu
         // ============================================================
         GTRecipeHandler.removeRecipesByInputs(CENTRIFUGE_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, PlatinumGroupSludge, 6)},
-                new FluidStack[]{AquaRegia.getFluid(6000)});
-
+                new ItemStack[] { OreDictUnifier.get(dust, PlatinumGroupSludge, 6) },
+                new FluidStack[] { AquaRegia.getFluid(6000) });
 
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, Cooperite, 1)},
-                new FluidStack[]{Oxygen.getFluid(1000)});
+                new ItemStack[] { OreDictUnifier.get(dust, Cooperite, 1) },
+                new FluidStack[] { Oxygen.getFluid(1000) });
 
         // 1. Удаление обычной плавки (микросхема №1, без газа)
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
@@ -45,29 +42,28 @@ public class chainPlatLine {
 
         // 2. Удаление ускоренной плавки с азотом (микросхема №2, 1000L Nitrogen)
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[]{
+                new ItemStack[] {
                         OreDictUnifier.get(OrePrefix.dust, Materials.Palladium, 1),
                         IntCircuitIngredient.getIntegratedCircuit(2)
                 },
-                new FluidStack[]{
+                new FluidStack[] {
                         Materials.Nitrogen.getFluid(1000)
                 });
 
-
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, Cooperite, 3)},
-                new FluidStack[]{Oxygen.getFluid(3000)});
+                new ItemStack[] { OreDictUnifier.get(dust, Cooperite, 3) },
+                new FluidStack[] { Oxygen.getFluid(3000) });
 
         GTRecipeHandler.removeRecipesByInputs(CENTRIFUGE_RECIPES,
                 OreDictUnifier.get(dust, Cooperite, 6));
 
         GTRecipeHandler.removeRecipesByInputs(CHEMICAL_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, PalladiumRaw, 5)},
-                new FluidStack[]{HydrochloricAcid.getFluid(1000)});
+                new ItemStack[] { OreDictUnifier.get(dust, PalladiumRaw, 5) },
+                new FluidStack[] { HydrochloricAcid.getFluid(1000) });
 
         GTRecipeHandler.removeRecipesByInputs(LARGE_CHEMICAL_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, PalladiumRaw, 5)},
-                new FluidStack[]{HydrochloricAcid.getFluid(1000)});
+                new ItemStack[] { OreDictUnifier.get(dust, PalladiumRaw, 5) },
+                new FluidStack[] { HydrochloricAcid.getFluid(1000) });
 
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
                 OreDictUnifier.get(dust, IridiumMetalResidue, 1));
@@ -76,21 +72,21 @@ public class chainPlatLine {
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
                 OreDictUnifier.get(dust, Osmium, 1));
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, Iridium, 1)},
-                new FluidStack[]{Argon.getFluid(1000)});
+                new ItemStack[] { OreDictUnifier.get(dust, Iridium, 1) },
+                new FluidStack[] { Argon.getFluid(1000) });
         GTRecipeHandler.removeRecipesByInputs(BLAST_RECIPES,
-                new ItemStack[]{OreDictUnifier.get(dust, Osmium, 1)},
-                new FluidStack[]{Argon.getFluid(1000)});
+                new ItemStack[] { OreDictUnifier.get(dust, Osmium, 1) },
+                new FluidStack[] { Argon.getFluid(1000) });
 
         // Удаление 6 ванильных рецептов получения шлама через NitricAcid (100 mB)
-        Material[] pgmOres = {Chalcopyrite, Chalcocite, Bornite, Tetrahedrite, Pentlandite, Cooperite};
+        Material[] pgmOres = { Chalcopyrite, Chalcocite, Bornite, Tetrahedrite, Pentlandite, Cooperite };
         for (Material ore : pgmOres) {
             GTRecipeHandler.removeRecipesByInputs(CHEMICAL_RECIPES,
-                    new ItemStack[]{OreDictUnifier.get(crushedPurified, ore, 1)},
-                    new FluidStack[]{NitricAcid.getFluid(100)});
+                    new ItemStack[] { OreDictUnifier.get(crushedPurified, ore, 1) },
+                    new FluidStack[] { NitricAcid.getFluid(100) });
             GTRecipeHandler.removeRecipesByInputs(LARGE_CHEMICAL_RECIPES,
-                    new ItemStack[]{OreDictUnifier.get(crushedPurified, ore, 1)},
-                    new FluidStack[]{NitricAcid.getFluid(100)});
+                    new ItemStack[] { OreDictUnifier.get(crushedPurified, ore, 1) },
+                    new FluidStack[] { NitricAcid.getFluid(100) });
         }
 
         HOT_ISOSTATIC_FURNACE.recipeBuilder()

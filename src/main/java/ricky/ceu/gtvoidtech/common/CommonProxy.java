@@ -52,7 +52,6 @@ import ricky.ceu.gtvoidtech.api.recipes.VTRecipeMaps;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTAirCollectorRecipes;
 import ricky.ceu.gtvoidtech.api.recipes.multiblock.VTBedrockCrusherRecipes;
 import ricky.ceu.gtvoidtech.api.unification.material.VTMaterials;
-import ricky.ceu.gtvoidtech.api.unification.modifiedproperties.VTMaterialExtraFlags;
 import ricky.ceu.gtvoidtech.api.util.GTVTLog;
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;

@@ -1,5 +1,5 @@
 package ricky.ceu.gtvoidtech.integration.jei;
-
+/*
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,3 +37,4 @@ public class VTJEIPlugin implements IModPlugin {
                 "gtvoidtech.jei.qubit_pipe_basic");
     }
 }
+*/

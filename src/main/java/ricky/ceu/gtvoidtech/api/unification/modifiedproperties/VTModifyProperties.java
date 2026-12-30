@@ -4,6 +4,8 @@ import static gregtech.api.unification.material.Materials.*;
 import static gregtech.api.unification.material.properties.PropertyKey.*;
 import static ricky.ceu.gtvoidtech.api.unification.material.VTMaterials.*;
 
+import net.minecraft.item.ItemStack;
+
 import gregtech.api.GTValues;
 import gregtech.api.fluids.FluidBuilder;
 import gregtech.api.fluids.store.FluidStorageKeys;
@@ -11,10 +13,8 @@ import gregtech.api.recipes.ModHandler;
 import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
-import gregtech.api.unification.material.info.MaterialFlags;
 import gregtech.api.unification.material.properties.*;
 import gregtech.api.unification.ore.OrePrefix;
-import net.minecraft.item.ItemStack;
 
 public final class VTModifyProperties {
 
@@ -31,7 +31,6 @@ public final class VTModifyProperties {
     }
 
     public static void initLate() {
-
         OrePrefix[] prefixes = {
                 OrePrefix.ore,
                 OrePrefix.oreNetherrack,
@@ -100,5 +99,4 @@ public final class VTModifyProperties {
             }
         }
     }
-
 }

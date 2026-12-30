@@ -2,7 +2,6 @@ package ricky.ceu.gtvoidtech.common.block.blocks;
 
 import java.util.List;
 
-import gregtech.api.block.VariantActiveBlock;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -26,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import gregtech.api.block.IHeatingCoilBlockStats;
+import gregtech.api.block.VariantActiveBlock;
 import gregtech.api.block.VariantBlock;
 import gregtech.client.utils.TooltipHelper;
 import gregtech.common.metatileentities.multi.electric.MetaTileEntityMultiSmelter;
@@ -83,9 +83,9 @@ public class VTBlockWireCoil extends VariantActiveBlock<VTBlockWireCoil.CoilType
         for (CoilType value : VALUES) {
             ModelResourceLocation inactive = new ModelResourceLocation(loc, "active=false,variant=" + value.getName());
             ModelResourceLocation active = new ModelResourceLocation(loc, "active=true,variant=" + value.getName());
-            gregtech.client.model.ActiveVariantBlockBakedModel model =
-                    new gregtech.client.model.ActiveVariantBlockBakedModel(inactive, active,
-                            () -> gregtech.common.ConfigHolder.client.coilsActiveEmissiveTextures);
+            gregtech.client.model.ActiveVariantBlockBakedModel model = new gregtech.client.model.ActiveVariantBlockBakedModel(
+                    inactive, active,
+                    () -> gregtech.common.ConfigHolder.client.coilsActiveEmissiveTextures);
 
             int meta = getMetaFromState(getState(value));
             ModelLoader.setCustomModelResourceLocation(item, meta, inactive);
@@ -101,13 +101,12 @@ public class VTBlockWireCoil extends VariantActiveBlock<VTBlockWireCoil.CoilType
         }
     }
 
-
     @SideOnly(Side.CLIENT)
     @Override
     public boolean canRenderInLayer(@NotNull IBlockState state, @NotNull BlockRenderLayer layer) {
-        return layer == BlockRenderLayer.SOLID || layer == gregtech.client.utils.BloomEffectUtil.getEffectiveBloomLayer();
+        return layer == BlockRenderLayer.SOLID ||
+                layer == gregtech.client.utils.BloomEffectUtil.getEffectiveBloomLayer();
     }
-
 
     @Override
     public boolean canCreatureSpawn(@NotNull IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos,
@@ -119,13 +118,15 @@ public class VTBlockWireCoil extends VariantActiveBlock<VTBlockWireCoil.CoilType
     protected boolean canSilkHarvest() {
         return false;
     }
-/*
-    @SideOnly(Side.CLIENT)
-    @Override
-    public @NotNull BlockRenderLayer getRenderLayer() {
-        return BlockRenderLayer.SOLID;
-    }
-*/
+
+    /*
+     * @SideOnly(Side.CLIENT)
+     * 
+     * @Override
+     * public @NotNull BlockRenderLayer getRenderLayer() {
+     * return BlockRenderLayer.SOLID;
+     * }
+     */
     public enum CoilType implements IStringSerializable, IHeatingCoilBlockStats {
 
         // Графитовая катушка: 3200 K, level = 2, energyDiscount = 2

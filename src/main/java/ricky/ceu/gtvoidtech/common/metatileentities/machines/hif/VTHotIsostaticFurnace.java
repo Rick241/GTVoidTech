@@ -5,7 +5,6 @@ import static ricky.ceu.gtvoidtech.api.util.VTDataCodes.SYNC_CASING_TIER;
 
 import java.util.List;
 
-import gregtech.api.GTValues;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -51,7 +50,6 @@ import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_QualityProperty;
 import ricky.ceu.gtvoidtech.api.recipes.recipeproperties.HIF_TemperatureProperty;
 import ricky.ceu.gtvoidtech.api.render.VTTextures;
 import ricky.ceu.gtvoidtech.api.util.GTVoidTechTraceabilityPredicate;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 
 public class VTHotIsostaticFurnace extends VTMultiblockController implements IHeatingCoil {
 
@@ -115,8 +113,6 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 chamber.hasHeatingEnergy());
     }
 
-
-
     @Override
     public void invalidateStructure() {
         super.invalidateStructure();
@@ -145,7 +141,6 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
         long voltage = energyContainer.getInputVoltage();
         return voltage > 0 ? voltage : 0;
     }
-
 
     // ✅ Убран sendChatStatus — сообщения в чат не нужны
 
@@ -212,7 +207,7 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 VTTextures.PRESSURE_MODE,
                 chamber::isPressurizingMode,
                 pressed -> togglePressurizingMode())
-                .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
+                        .setTooltipText("gtvoidtech.gui.hif.pressurize.tooltip"));
         builder.widget(new SliderWidget("gtvoidtech.gui.hif.slider.pressure", 8, 113, width - 16, 18,
                 5.0f, (float) Math.max(5, chamber.getMaxPressure()), (float) chamber.getTargetPressure(),
                 val -> chamber.setTargetPressure(Math.round(val))));
@@ -274,7 +269,6 @@ public class VTHotIsostaticFurnace extends VTMultiblockController implements IHe
                 scheduleRenderUpdate();
             }
         }
-
     }
 
     @Override

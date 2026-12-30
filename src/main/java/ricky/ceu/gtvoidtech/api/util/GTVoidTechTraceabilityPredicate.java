@@ -8,9 +8,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import gregtech.api.GregTechAPI;
 import net.minecraft.block.state.IBlockState;
 
+import gregtech.api.GregTechAPI;
 import gregtech.api.block.IHeatingCoilBlockStats;
 import gregtech.api.capability.IMufflerHatch;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
@@ -18,13 +18,11 @@ import gregtech.api.pattern.PatternStringError;
 import gregtech.api.pattern.TraceabilityPredicate;
 import gregtech.api.util.BlockInfo;
 import gregtech.common.blocks.BlockMetalCasing;
-import gregtech.common.blocks.BlockWireCoil;
 import gregtech.common.blocks.MetaBlocks;
 
 import ricky.ceu.gtvoidtech.common.block.VTMetaBlocks;
 import ricky.ceu.gtvoidtech.common.block.blocks.BlockRotatableTierCasing;
 import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockLargeMultiblockCasing;
-import ricky.ceu.gtvoidtech.common.block.blocks.VTBlockWireCoil;
 
 @SuppressWarnings("unused")
 public final class GTVoidTechTraceabilityPredicate {
@@ -105,7 +103,8 @@ public final class GTVoidTechTraceabilityPredicate {
         }, () -> {
             // Динамически собираем все катушки из реестра с температурой >= minTemperature
             java.util.List<BlockInfo> list = new java.util.ArrayList<>();
-            for (java.util.Map.Entry<IBlockState, IHeatingCoilBlockStats> entry : GregTechAPI.HEATING_COILS.entrySet()) {
+            for (java.util.Map.Entry<IBlockState, IHeatingCoilBlockStats> entry : GregTechAPI.HEATING_COILS
+                    .entrySet()) {
                 if (entry.getValue().getCoilTemperature() >= minTemperature) {
                     list.add(new BlockInfo(entry.getKey(), null));
                 }
